@@ -19,6 +19,17 @@ class QueryTests(unittest.TestCase):
         self.assertIn("Primary Decomposition Theorem", result)
         self.assertIn("Prerequisites:", result)
 
+    def test_query_returns_multiple_results_in_requested_order(self):
+        result = query_module("50003", "12.4", "9.2", "12.15")
+
+        result_positions = [
+            result.index("Proposition 12.4"),
+            result.index("Proposition 9.2"),
+            result.index("Proposition 12.15"),
+        ]
+        self.assertEqual(sorted(result_positions), result_positions)
+        self.assertEqual(2, result.count("\n\n"))
+
     def test_query_returns_all_results_for_a_module(self):
         result = query_module("50003")
 
@@ -55,6 +66,19 @@ class QueryTests(unittest.TestCase):
 
         self.assertIn("Chapter 12:", output.getvalue())
         self.assertIn("Theorem 12.10", output.getvalue())
+
+    def test_root_command_accepts_multiple_results_in_requested_order(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            main(["50003", "12.4", "9.2", "12.15"])
+
+        result = output.getvalue()
+        result_positions = [
+            result.index("Proposition 12.4"),
+            result.index("Proposition 9.2"),
+            result.index("Proposition 12.15"),
+        ]
+        self.assertEqual(sorted(result_positions), result_positions)
 
     def test_module_code_must_have_five_digits(self):
         with self.assertRaisesRegex(ValueError, "exactly five digits"):

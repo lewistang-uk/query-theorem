@@ -33,18 +33,31 @@ def _find_module(module_number: str) -> ModuleCatalog:
 
 
 def query_module(
-    module_number: str, statement_number: Optional[str] = None
+    module_number: str,
+    statement_number: Optional[str] = None,
+    *additional_statement_numbers: str
 ) -> str:
-    """Return formatted results for a module, chapter, or individual result."""
+    """Return formatted results for a module, chapter, or selected results."""
     catalog = _find_module(module_number)
     if statement_number is None:
+        if additional_statement_numbers:
+            raise ValueError(
+                "A statement number is required before additional numbers."
+            )
         return format_all_results(catalog)
-    return format_lookup(statement_number, catalog)
+    statement_numbers = (statement_number,) + additional_statement_numbers
+    return "\n\n".join(
+        format_lookup(number, catalog) for number in statement_numbers
+    )
 
 
-def query_statement(module_number: str, statement_number: str) -> str:
-    """Return formatted information for a result or chapter in the module."""
-    return query_module(module_number, statement_number)
+def query_statement(
+    module_number: str, statement_number: str, *additional_statement_numbers: str
+) -> str:
+    """Return formatted information for one or more results or chapters."""
+    return query_module(
+        module_number, statement_number, *additional_statement_numbers
+    )
 
 
 def main(argv: Optional[List[str]] = None) -> None:
@@ -56,13 +69,14 @@ def main(argv: Optional[List[str]] = None) -> None:
         help="five-digit module number, for example 50001",
     )
     parser.add_argument(
-        "statement_number",
-        help="result number (1.59) or chapter number (12)",
+        "statement_numbers",
+        nargs="*",
+        help="one or more result numbers (1.59) or chapter numbers (12)",
     )
     args = parser.parse_args(argv)
 
     try:
-        print(query_statement(args.module_number, args.statement_number))
+        print(query_module(args.module_number, *args.statement_numbers))
     except (FileNotFoundError, KeyError, ValueError) as error:
         parser.error(str(error))
 
