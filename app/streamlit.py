@@ -34,6 +34,11 @@ if submitted:
             # format with bold and blank lines between theorems using regex
             result = re.sub(r"\n(?=  [A-Za-z]+ \d)", "\n\n", result)
             result = re.sub(
+                r"(?m)^(Chapter \d+: )(.+)$",
+                r"\1**\2**",
+                result,
+            )
+            result = re.sub(
                 r"(?m)^(  [A-Za-z]+ \d+(?:\.\d+)? \()([^)]+)(\):)",
                 r"\1**\2**\3",
                 result,
