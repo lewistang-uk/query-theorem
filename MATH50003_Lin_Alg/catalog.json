@@ -1,0 +1,733 @@
+{
+  "schema_version": 1,
+  "name": "MATH 50003 - Linear Algebra",
+  "chapters": [
+    {
+      "number": 2,
+      "title": "Some revision from 1st Year Linear Algebra",
+      "results": [
+        {
+          "number": "2.1",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For linear maps S and T and a basis B, the matrix of ST is [S]B[T]B.",
+          "prerequisites": []
+        },
+        {
+          "number": "2.2",
+          "kind": "Proposition",
+          "name": "Change of basis",
+          "description": "A change-of-basis matrix is invertible, and the matrices of a linear map in two bases are similar.",
+          "prerequisites": []
+        },
+        {
+          "number": "2.3",
+          "kind": "Proposition",
+          "name": "",
+          "description": "The eigenvalues of a linear map are the roots of its characteristic polynomial; its eigenvectors lie in the corresponding eigenspace; its matrix is diagonal exactly when the basis consists of eigenvectors.",
+          "prerequisites": []
+        },
+        {
+          "number": "2.5",
+          "kind": "Proposition",
+          "name": "",
+          "description": "Every linear map on a finite-dimensional complex vector space has an eigenvalue.",
+          "prerequisites": []
+        },
+        {
+          "number": "2.6",
+          "kind": "Proposition",
+          "name": "",
+          "description": "Eigenvectors corresponding to distinct eigenvalues are linearly independent.",
+          "prerequisites": []
+        },
+        {
+          "number": "2.7",
+          "kind": "Corollary",
+          "name": "",
+          "description": "A linear map on an n-dimensional space is diagonalizable if its characteristic polynomial has n distinct roots in the field.",
+          "prerequisites": [
+            "2.6"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Algebraic and geometric multiplicities of eigenvalues",
+      "results": [
+        {
+          "number": "3.3",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For every eigenvalue, its geometric multiplicity is at most its algebraic multiplicity.",
+          "prerequisites": []
+        },
+        {
+          "number": "3.4",
+          "kind": "Theorem",
+          "name": "",
+          "description": "A linear map is diagonalizable exactly when the sum of its geometric multiplicities equals the dimension, equivalently when each eigenvalue's geometric and algebraic multiplicities agree.",
+          "prerequisites": [
+            "2.6",
+            "3.3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Direct sums",
+      "results": [
+        {
+          "number": "4.2",
+          "kind": "Proposition",
+          "name": "",
+          "description": "V = V1 direct-sum V2 exactly when V1 intersect V2 = {0} and dim(V1) + dim(V2) = dim(V).",
+          "prerequisites": []
+        },
+        {
+          "number": "4.3",
+          "kind": "Proposition",
+          "name": "",
+          "description": "V is the direct sum of subspaces V1,...,Vk exactly when the union of bases of those subspaces is a basis of V (and their dimensions sum to dim V).",
+          "prerequisites": [
+            "4.2"
+          ]
+        },
+        {
+          "number": "4.6",
+          "kind": "Proposition",
+          "name": "",
+          "description": "If V is a direct sum of T-invariant subspaces, the matrix of T in the concatenated bases is block diagonal, with blocks given by the restrictions.",
+          "prerequisites": []
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Quotient spaces",
+      "results": [
+        {
+          "number": "5.1",
+          "kind": "Proposition",
+          "name": "",
+          "description": "The cosets of a subspace W form a vector space V/W under the natural addition and scalar multiplication.",
+          "prerequisites": []
+        },
+        {
+          "number": "5.2",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For finite-dimensional V, dim(V/W) = dim(V) - dim(W).",
+          "prerequisites": []
+        },
+        {
+          "number": "5.4",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For a T-invariant subspace W and compatible bases, the matrix of T has block upper triangular form with the restriction to W and the induced quotient map on the diagonal.",
+          "prerequisites": [
+            "5.2"
+          ]
+        },
+        {
+          "number": "5.6",
+          "kind": "Corollary",
+          "name": "",
+          "description": "If W is T-invariant, the characteristic polynomial of T is the product of the characteristic polynomials of its restriction to W and its induced map on V/W.",
+          "prerequisites": [
+            "5.4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Triangularisation",
+      "results": [
+        {
+          "number": "6.1",
+          "kind": "Proposition",
+          "name": "",
+          "description": "Products of upper triangular matrices are upper triangular; their diagonal entries multiply termwise. The characteristic polynomial and determinant of an upper triangular matrix come from its diagonal entries.",
+          "prerequisites": []
+        },
+        {
+          "number": "6.2",
+          "kind": "Theorem",
+          "name": "Triangularisation Theorem",
+          "description": "If the characteristic polynomial of a linear map splits into linear factors over the field, there is a basis in which its matrix is upper triangular.",
+          "prerequisites": [
+            "5.2",
+            "5.4",
+            "5.6"
+          ]
+        },
+        {
+          "number": "6.3",
+          "kind": "Corollary",
+          "name": "",
+          "description": "A square matrix whose characteristic polynomial splits over the field is similar over that field to an upper triangular matrix.",
+          "prerequisites": [
+            "6.2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "The Cayley-Hamilton theorem",
+      "results": [
+        {
+          "number": "7.1",
+          "kind": "Theorem",
+          "name": "Cayley-Hamilton Theorem",
+          "description": "A linear map satisfies its own characteristic polynomial: p(T) = 0.",
+          "prerequisites": [
+            "5.4",
+            "5.6"
+          ]
+        },
+        {
+          "number": "7.2",
+          "kind": "Corollary",
+          "name": "",
+          "description": "A square matrix satisfies its own characteristic polynomial: p(A) = 0.",
+          "prerequisites": [
+            "7.1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Polynomials",
+      "results": [
+        {
+          "number": "8.1",
+          "kind": "Proposition",
+          "name": "Euclidean Algorithm",
+          "description": "For polynomials f and nonconstant g over a field, f = qg + r for some q and r, where r = 0 or deg(r) < deg(g).",
+          "prerequisites": []
+        },
+        {
+          "number": "8.3",
+          "kind": "Proposition",
+          "name": "",
+          "description": "Any two nonzero polynomials have a greatest common divisor, unique up to multiplication by a nonzero scalar.",
+          "prerequisites": [
+            "8.1"
+          ]
+        },
+        {
+          "number": "8.5",
+          "kind": "Proposition",
+          "name": "Bezout identity",
+          "description": "If d = gcd(f,g), there are polynomials r and s such that d = rf + sg.",
+          "prerequisites": [
+            "8.1",
+            "8.3"
+          ]
+        },
+        {
+          "number": "8.10",
+          "kind": "Proposition",
+          "name": "",
+          "description": "If an irreducible polynomial divides a product ab, it divides a or b.",
+          "prerequisites": [
+            "8.5"
+          ]
+        },
+        {
+          "number": "8.11",
+          "kind": "Corollary",
+          "name": "",
+          "description": "If an irreducible polynomial divides a product of finitely many polynomials, it divides at least one factor.",
+          "prerequisites": [
+            "8.10"
+          ]
+        },
+        {
+          "number": "8.12",
+          "kind": "Theorem",
+          "name": "Unique Factorization Theorem",
+          "description": "Every nonconstant polynomial factors into irreducibles, uniquely up to order and multiplication of factors by scalars.",
+          "prerequisites": [
+            "8.11"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "The minimal polynomial of a linear map",
+      "results": [
+        {
+          "number": "9.2",
+          "kind": "Proposition",
+          "name": "",
+          "description": "Every linear map has a unique minimal polynomial mT; p(T) = 0 exactly when mT divides p.",
+          "prerequisites": [
+            "8.1"
+          ]
+        },
+        {
+          "number": "9.3",
+          "kind": "Proposition",
+          "name": "",
+          "description": "The minimal polynomial divides the characteristic polynomial and has every eigenvalue as a root.",
+          "prerequisites": [
+            "7.1",
+            "9.2"
+          ]
+        },
+        {
+          "number": "9.5",
+          "kind": "Theorem",
+          "name": "",
+          "description": "Every irreducible factor of the characteristic polynomial divides the minimal polynomial.",
+          "prerequisites": [
+            "7.1",
+            "8.10",
+            "9.6"
+          ]
+        },
+        {
+          "number": "9.6",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For a T-invariant subspace W, the characteristic polynomial of T is the product for the restriction and quotient maps, and both of their minimal polynomials divide the minimal polynomial of T.",
+          "prerequisites": [
+            "5.6",
+            "9.2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Primary Decomposition",
+      "results": [
+        {
+          "number": "10.1",
+          "kind": "Theorem",
+          "name": "Primary Decomposition Theorem",
+          "description": "If mT = product(fi^ni) for distinct irreducible fi, then V is the direct sum of ker(fi(T)^ni); each summand is T-invariant and the restriction has minimal polynomial fi^ni.",
+          "prerequisites": [
+            "10.5"
+          ]
+        },
+        {
+          "number": "10.4",
+          "kind": "Corollary",
+          "name": "",
+          "description": "A linear map is diagonalizable exactly when its minimal polynomial is a product of distinct linear factors.",
+          "prerequisites": [
+            "4.3",
+            "10.1"
+          ]
+        },
+        {
+          "number": "10.5",
+          "kind": "Proposition",
+          "name": "",
+          "description": "If coprime polynomials g1,g2 satisfy g1(T)g2(T)=0, then V is the direct sum of ker(g1(T)) and ker(g2(T)); both subspaces are T-invariant, and if mT=g1g2, the restrictions have minimal polynomials g1 and g2.",
+          "prerequisites": [
+            "4.2",
+            "8.5",
+            "9.2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Jordan Canonical Form",
+      "results": [
+        {
+          "number": "11.2",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For a Jordan block Jn(lambda), its characteristic and minimal polynomials are (x-lambda)^n; lambda has algebraic multiplicity n and geometric multiplicity 1, and powers of Jn(lambda)-lambda*I have the stated nilpotent ranks.",
+          "prerequisites": [
+            "6.1",
+            "9.3"
+          ]
+        },
+        {
+          "number": "11.3",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For a block diagonal matrix, the characteristic polynomial is the product of the block polynomials, the minimal polynomial is their least common multiple, eigenspace dimensions add, and polynomial evaluation acts blockwise.",
+          "prerequisites": [
+            "9.2"
+          ]
+        },
+        {
+          "number": "11.4",
+          "kind": "Theorem",
+          "name": "Jordan Canonical Form",
+          "description": "If a matrix's characteristic polynomial splits over the field, it is similar to a direct sum of Jordan blocks, unique up to block order.",
+          "prerequisites": [
+            "11.9",
+            "11.10"
+          ]
+        },
+        {
+          "number": "11.7",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For each eigenvalue, the sum of its Jordan block sizes is its algebraic multiplicity, the number of such blocks is its geometric multiplicity, and the largest block size is its exponent in the minimal polynomial.",
+          "prerequisites": [
+            "11.2",
+            "11.3"
+          ]
+        },
+        {
+          "number": "11.9",
+          "kind": "Theorem",
+          "name": "",
+          "description": "A Jordan canonical form, when it exists, is uniquely determined by the matrix up to reordering its Jordan blocks.",
+          "prerequisites": [
+            "11.2"
+          ]
+        },
+        {
+          "number": "11.10",
+          "kind": "Theorem",
+          "name": "",
+          "description": "If the characteristic polynomial of a linear map splits into linear factors, there is a basis in which its matrix is in Jordan canonical form.",
+          "prerequisites": [
+            "4.3",
+            "4.6",
+            "10.1",
+            "11.11"
+          ]
+        },
+        {
+          "number": "11.11",
+          "kind": "Theorem",
+          "name": "",
+          "description": "Every nilpotent linear map has a basis in which its matrix is a direct sum of nilpotent Jordan blocks.",
+          "prerequisites": [
+            "4.3",
+            "5.2"
+          ]
+        },
+        {
+          "number": "11.12",
+          "kind": "Corollary",
+          "name": "",
+          "description": "A linear map with only one eigenvalue has a basis in which its matrix is a direct sum of Jordan blocks for that eigenvalue.",
+          "prerequisites": [
+            "11.11"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Cyclic Decomposition and Rational Canonical Form",
+      "results": [
+        {
+          "number": "12.4",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For a cyclic subspace generated by v with annihilator mv of degree k, the first k iterates of v form a basis, the restriction has companion matrix C(mv), and its minimal polynomial is mv.",
+          "prerequisites": [
+            "9.2"
+          ]
+        },
+        {
+          "number": "12.6",
+          "kind": "Theorem",
+          "name": "Cyclic Decomposition Theorem",
+          "description": "If mT=f^k for irreducible f, V is a direct sum of cyclic T-invariant subspaces with annihilators f^ki, where k=k1>=...>=kr; the number and exponents are uniquely determined.",
+          "prerequisites": [
+            "4.3",
+            "5.2",
+            "9.6",
+            "12.4",
+            "12.15"
+          ]
+        },
+        {
+          "number": "12.7",
+          "kind": "Corollary",
+          "name": "",
+          "description": "Under the cyclic decomposition hypotheses, T has a basis whose matrix is a direct sum of companion matrices C(f^ki), with uniquely determined exponents.",
+          "prerequisites": [
+            "12.4",
+            "12.6"
+          ]
+        },
+        {
+          "number": "12.9",
+          "kind": "Corollary",
+          "name": "",
+          "description": "A matrix with minimal polynomial x^k is similar to a direct sum of companion matrices C(x^ki), with k=k1>=...>=kr uniquely determined.",
+          "prerequisites": [
+            "12.7"
+          ]
+        },
+        {
+          "number": "12.10",
+          "kind": "Theorem",
+          "name": "Rational Canonical Form Theorem",
+          "description": "For any finite-dimensional linear map, factor its minimal polynomial into powers of distinct irreducibles; there is a basis giving a direct sum of companion matrices of those powers, with the block counts and exponents uniquely determined.",
+          "prerequisites": [
+            "10.1",
+            "12.7"
+          ]
+        },
+        {
+          "number": "12.11",
+          "kind": "Corollary",
+          "name": "",
+          "description": "Every square matrix over any field is similar over that field to a unique rational canonical form matrix.",
+          "prerequisites": [
+            "12.10"
+          ]
+        },
+        {
+          "number": "12.15",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For a cyclic subspace with annihilator f^k, the image under f(T)^(k-i) is cyclic with annihilator f^i and dimension id; any polynomial coprime to f maps the cyclic subspace onto itself.",
+          "prerequisites": [
+            "12.4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "title": "The dual space",
+      "results": [
+        {
+          "number": "13.4",
+          "kind": "Proposition",
+          "name": "",
+          "description": "The dual vectors to a basis form a basis of V*, so dim(V*) = dim(V).",
+          "prerequisites": []
+        },
+        {
+          "number": "13.7",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For a subspace W of a finite-dimensional vector space V, its annihilator has dimension dim(V)-dim(W).",
+          "prerequisites": [
+            "13.4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Inner Product Spaces",
+      "results": [
+        {
+          "number": "14.4",
+          "kind": "Proposition",
+          "name": "Cauchy-Schwarz and triangle inequalities",
+          "description": "Inner products satisfy |(u,v)| <= ||u||||v||, ||u+v|| <= ||u||+||v||, and the distance triangle inequality.",
+          "prerequisites": []
+        },
+        {
+          "number": "14.7",
+          "kind": "Theorem",
+          "name": "",
+          "description": "Every finite-dimensional inner product space has an orthonormal basis, and any orthonormal set extends to one.",
+          "prerequisites": []
+        },
+        {
+          "number": "14.10",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For every subspace W of a finite-dimensional inner product space, V = W direct-sum W-perpendicular.",
+          "prerequisites": [
+            "14.7"
+          ]
+        },
+        {
+          "number": "14.11",
+          "kind": "Proposition",
+          "name": "",
+          "description": "In an orthonormal basis, a vector's coordinates are its inner products with the basis vectors, and its squared norm is the sum of the squared absolute values of those coordinates.",
+          "prerequisites": []
+        },
+        {
+          "number": "14.13",
+          "kind": "Proposition",
+          "name": "",
+          "description": "Orthogonal projection onto W gives the closest vector in W; the distance to W is ||v-pi_W(v)||, and the projection is computed from any orthonormal basis of W.",
+          "prerequisites": [
+            "14.10"
+          ]
+        },
+        {
+          "number": "14.14",
+          "kind": "Proposition",
+          "name": "",
+          "description": "Every linear functional on a finite-dimensional inner product space has the unique form w -> (w,v) for some v.",
+          "prerequisites": [
+            "14.7",
+            "14.11"
+          ]
+        },
+        {
+          "number": "14.15",
+          "kind": "Proposition",
+          "name": "",
+          "description": "The change-of-basis matrix between orthonormal bases satisfies P^T conjugate(P)=I.",
+          "prerequisites": []
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Linear maps on inner product spaces",
+      "results": [
+        {
+          "number": "15.1",
+          "kind": "Proposition",
+          "name": "",
+          "description": "Every linear map on a finite-dimensional inner product space has a unique adjoint T* satisfying (T(u),v)=(u,T*(v)).",
+          "prerequisites": [
+            "14.14"
+          ]
+        },
+        {
+          "number": "15.4",
+          "kind": "Proposition",
+          "name": "",
+          "description": "In an orthonormal basis, the matrix of the adjoint is the conjugate transpose of the matrix of the map.",
+          "prerequisites": [
+            "14.11"
+          ]
+        },
+        {
+          "number": "15.5",
+          "kind": "Theorem",
+          "name": "Spectral Theorem",
+          "description": "A self-adjoint linear map on a finite-dimensional inner product space has an orthonormal basis of eigenvectors.",
+          "prerequisites": [
+            "2.5",
+            "14.10",
+            "15.7"
+          ]
+        },
+        {
+          "number": "15.6",
+          "kind": "Corollary",
+          "name": "",
+          "description": "Every real symmetric matrix is orthogonally diagonalizable, and every complex Hermitian matrix is unitarily diagonalizable.",
+          "prerequisites": [
+            "14.15",
+            "15.4",
+            "15.5"
+          ]
+        },
+        {
+          "number": "15.7",
+          "kind": "Lemma",
+          "name": "",
+          "description": "A self-adjoint map has real eigenvalues, eigenvectors for distinct eigenvalues are orthogonal, and the orthogonal complement of an invariant subspace is invariant.",
+          "prerequisites": [
+            "2.5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "title": "Bilinear and Quadratic Forms",
+      "results": [
+        {
+          "number": "16.4",
+          "kind": "Theorem",
+          "name": "",
+          "description": "A bilinear form satisfies (v,w)=0 exactly when (w,v)=0 if and only if it is symmetric or skew-symmetric.",
+          "prerequisites": []
+        },
+        {
+          "number": "16.6",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For a non-degenerate bilinear form and a subspace W, dim(W-perpendicular)=dim(V)-dim(W).",
+          "prerequisites": [
+            "13.4",
+            "13.7"
+          ]
+        },
+        {
+          "number": "16.7",
+          "kind": "Proposition",
+          "name": "",
+          "description": "If P changes basis from B1 to B2, the matrix of a bilinear form changes by congruence: fB2=P^T fB1 P.",
+          "prerequisites": []
+        },
+        {
+          "number": "16.9",
+          "kind": "Theorem",
+          "name": "",
+          "description": "Over a field of characteristic not 2, every non-degenerate skew-symmetric bilinear form has even dimension and a basis with matrix a direct sum of standard 2-by-2 symplectic blocks.",
+          "prerequisites": [
+            "4.2",
+            "4.3",
+            "16.6"
+          ]
+        },
+        {
+          "number": "16.10",
+          "kind": "Corollary",
+          "name": "",
+          "description": "Every invertible skew-symmetric matrix over a field of characteristic not 2 has even size and is congruent to a direct sum of standard symplectic blocks.",
+          "prerequisites": [
+            "16.9"
+          ]
+        },
+        {
+          "number": "16.12",
+          "kind": "Theorem",
+          "name": "",
+          "description": "Over a field of characteristic not 2, every non-degenerate symmetric bilinear form has an orthogonal basis with nonzero diagonal entries.",
+          "prerequisites": [
+            "4.2",
+            "4.3",
+            "16.6"
+          ]
+        },
+        {
+          "number": "16.13",
+          "kind": "Corollary",
+          "name": "",
+          "description": "Every invertible symmetric matrix over a field of characteristic not 2 is congruent to a diagonal matrix.",
+          "prerequisites": [
+            "16.7",
+            "16.12"
+          ]
+        },
+        {
+          "number": "16.21",
+          "kind": "Proposition",
+          "name": "",
+          "description": "Every non-degenerate quadratic form over a field of characteristic not 2 is equivalent to a diagonal quadratic form.",
+          "prerequisites": [
+            "16.13"
+          ]
+        },
+        {
+          "number": "16.23",
+          "kind": "Theorem",
+          "name": "",
+          "description": "Non-degenerate quadratic forms over C are equivalent to the sum of squares; over R they are classified by their unique positive and negative indices; over Q there are infinitely many inequivalent forms.",
+          "prerequisites": [
+            "16.21"
+          ]
+        }
+      ]
+    }
+  ]
+}
