@@ -42,7 +42,15 @@ def format_lookup(number: str, catalog: ModuleCatalog) -> str:
     return format_result(catalog.get_result(number), catalog)
 
 
+def format_all_results(catalog: ModuleCatalog) -> str:
+    """Return all module results in the same order used by the CLI."""
+    return "\n".join(
+        format_chapter(chapter, catalog) for chapter in catalog.chapters
+    )
+
+
 def print_all_results(catalog: ModuleCatalog) -> None:
     """Print all numbered results in the module's catalog order."""
-    for chapter in catalog.chapters:
-        print(format_chapter(chapter, catalog))
+    formatted = format_all_results(catalog)
+    if formatted:
+        print(formatted)

@@ -5,3 +5,6 @@ description = "Browse and query numbered mathematics results from JSON catalogs.
 readme = "README.md"
 requires-python = ">=3.7"
 dependencies = []
+
+[project.optional-dependencies]
+app = ["streamlit>=1.0"]

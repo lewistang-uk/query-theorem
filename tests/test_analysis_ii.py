@@ -8,7 +8,7 @@ from maths_modules.formatting import format_result
 ROOT = Path(__file__).resolve().parents[1]
 
 
-class AnalysisIICatalogTests(unittest.TestCase):
+class AnalysisIITests(unittest.TestCase):
     def setUp(self):
         self.catalog = load_module("MATH50001_Analysis_II", ROOT)
 

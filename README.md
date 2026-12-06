@@ -45,6 +45,18 @@ python MATH50003_Lin_Alg\theorem_tree.py 12.10
 python MATH50003_Lin_Alg\theorem_tree.py 12
 ```
 
+## Streamlit interface
+
+Install the requirements and start the app from the repository root:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m streamlit run app/streamlit.py
+```
+
+Enter a module number alone to list its results, or add a chapter or result
+number, for example `50003`, `50003 12`, or `50003 12.6`.
+
 ## Add a mathematics module
 
 Create a folder named for the module (the folder name is its command-line ID),

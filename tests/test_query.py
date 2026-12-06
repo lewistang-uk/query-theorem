@@ -1,11 +1,13 @@
 import io
 import unittest
 from contextlib import redirect_stdout
+from unittest.mock import patch
 
-from query_statement import main, query_statement
+from maths_modules.cli import main as module_cli_main
+from query_statement import main, query_module, query_statement
 
 
-class QueryStatementTests(unittest.TestCase):
+class QueryTests(unittest.TestCase):
     def test_query_uses_module_code_and_statement_number(self):
         result = query_statement("50001", "1.59")
 
@@ -16,6 +18,20 @@ class QueryStatementTests(unittest.TestCase):
 
         self.assertIn("Primary Decomposition Theorem", result)
         self.assertIn("Prerequisites:", result)
+
+    def test_query_returns_all_results_for_a_module(self):
+        result = query_module("50003")
+
+        self.assertIn("Chapter 12: Cyclic Decomposition and Rational Canonical Form", result)
+        self.assertIn("Theorem 12.10 (Rational Canonical Form Theorem)", result)
+
+    def test_module_query_matches_module_cli_output(self):
+        output = io.StringIO()
+        with patch("sys.argv", ["maths_modules", "MATH50003_Lin_Alg"]):
+            with redirect_stdout(output):
+                module_cli_main()
+
+        self.assertEqual(query_module("50003") + "\n", output.getvalue())
 
     def test_query_returns_all_results_for_a_chapter(self):
         result = query_statement("50003", "12")
