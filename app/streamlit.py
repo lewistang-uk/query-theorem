@@ -1,3 +1,4 @@
+import re
 import sys
 from pathlib import Path
 
@@ -30,4 +31,12 @@ if submitted:
         except (FileNotFoundError, KeyError, ValueError) as error:
             st.error(str(error))
         else:
-            st.text(result)
+            # format with bold and blank lines between theorems using regex
+            result = re.sub(r"\n(?=  [A-Za-z]+ \d)", "\n\n", result)
+            result = re.sub(
+                r"(?m)^(  [A-Za-z]+ \d+(?:\.\d+)? \()([^)]+)(\):)",
+                r"\1**\2**\3",
+                result,
+            )
+            result = re.sub(r"(?<!\n)\n(?!\n)", "  \n", result)
+            st.markdown(result)
