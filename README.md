@@ -19,6 +19,14 @@ python query_statement.py 50001 1.59
 python query_statement.py 50003 12.10
 ```
 
+Query multiple results from the same module by listing their numbers after the
+module number. Results are returned in the order requested, including when the
+numbers come from different chapters:
+
+```powershell
+python query_statement.py 50003 12.15 12.4
+```
+
 Query a whole chapter by using its number without a dot:
 
 ```powershell
@@ -54,8 +62,10 @@ python -m pip install -r requirements.txt
 python -m streamlit run app/streamlit.py
 ```
 
-Enter a module number alone to list its results, or add a chapter or result
-number, for example `50003`, `50003 12`, or `50003 12.6`.
+Enter a module number alone to list its results, or add one or more chapter or
+result numbers separated by spaces. Multiple results are returned in the order
+requested, even if they are from different chapters. For example, enter
+`50003 12.15 12.4` to retrieve those two results in that order.
 
 ## Add a mathematics module
 

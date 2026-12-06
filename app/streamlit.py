@@ -12,11 +12,11 @@ if str(REPOSITORY_ROOT) not in sys.path:
 from query_statement import query_module
 
 
-st.set_page_config(page_title="Mathematics result lookup")
-st.title("Mathematics result lookup")
+st.set_page_config(page_title="Result lookup")
+st.title("Result lookup")
 
 with st.form("query_form"):
-    query = st.text_input("Query", placeholder="50003 12.6")
+    query = st.text_input("Query", placeholder="50003 12.6 12.4")
     submitted = st.form_submit_button("Search")
 
 if submitted:
