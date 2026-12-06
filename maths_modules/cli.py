@@ -4,7 +4,7 @@ import argparse
 from typing import Optional
 
 from .catalog import REPOSITORY_ROOT, discover_modules, load_module
-from .formatting import format_result, print_all_results
+from .formatting import format_lookup, print_all_results
 
 
 def _print_modules() -> None:
@@ -27,7 +27,7 @@ def main(default_module: Optional[str] = None) -> None:
     parser.add_argument(
         "number",
         nargs="?",
-        help="result number to look up, for example 12.10",
+        help="result number (12.10) or chapter number (12)",
     )
     args = parser.parse_args()
     module_slug = default_module
@@ -42,6 +42,6 @@ def main(default_module: Optional[str] = None) -> None:
         if args.number is None:
             print_all_results(catalog)
         else:
-            print(format_result(catalog.get_result(args.number), catalog))
+            print(format_lookup(args.number, catalog))
     except (FileNotFoundError, KeyError, ValueError) as error:
         parser.error(str(error))

@@ -1,6 +1,8 @@
 """Output formatting for module catalogs."""
 
-from .catalog import ModuleCatalog, Result
+import re
+
+from .catalog import Chapter, ModuleCatalog, Result
 
 
 def format_result(result: Result, catalog: ModuleCatalog) -> str:
@@ -24,9 +26,23 @@ def format_result(result: Result, catalog: ModuleCatalog) -> str:
     return "{}\n  Prerequisites: {}".format(formatted, prerequisites)
 
 
+def format_chapter(chapter: Chapter, catalog: ModuleCatalog) -> str:
+    lines = ["Chapter {}: {}".format(chapter.number, chapter.title)]
+    lines.extend(
+        "  " + format_result(result, catalog) for result in chapter.results
+    )
+    return "\n".join(lines)
+
+
+def format_lookup(number: str, catalog: ModuleCatalog) -> str:
+    normalized_number = number.strip()
+    if re.fullmatch(r"[0-9]+", normalized_number):
+        chapter = catalog.get_chapter(int(normalized_number))
+        return format_chapter(chapter, catalog)
+    return format_result(catalog.get_result(number), catalog)
+
+
 def print_all_results(catalog: ModuleCatalog) -> None:
     """Print all numbered results in the module's catalog order."""
     for chapter in catalog.chapters:
-        print("Chapter {}: {}".format(chapter.number, chapter.title))
-        for result in chapter.results:
-            print("  " + format_result(result, catalog))
+        print(format_chapter(chapter, catalog))

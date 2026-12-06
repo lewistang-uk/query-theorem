@@ -19,6 +19,12 @@ python query_statement.py 50001 1.59
 python query_statement.py 50003 12.10
 ```
 
+Query a whole chapter by using its number without a dot:
+
+```powershell
+python query_statement.py 50003 12
+```
+
 List a module's results or look up one result:
 
 ```powershell
@@ -26,6 +32,7 @@ python -m maths_modules MATH50001_Analysis_II
 python -m maths_modules MATH50001_Analysis_II 1.59
 python -m maths_modules MATH50003_Lin_Alg
 python -m maths_modules MATH50003_Lin_Alg 12.10
+python -m maths_modules MATH50003_Lin_Alg 12
 ```
 
 The module-specific commands remain available:
@@ -35,6 +42,7 @@ python MATH50001_Analysis_II\theorem_tree.py
 python MATH50001_Analysis_II\theorem_tree.py 1.59
 python MATH50003_Lin_Alg\theorem_tree.py
 python MATH50003_Lin_Alg\theorem_tree.py 12.10
+python MATH50003_Lin_Alg\theorem_tree.py 12
 ```
 
 ## Add a mathematics module

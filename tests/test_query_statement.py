@@ -17,12 +17,28 @@ class QueryStatementTests(unittest.TestCase):
         self.assertIn("Primary Decomposition Theorem", result)
         self.assertIn("Prerequisites:", result)
 
+    def test_query_returns_all_results_for_a_chapter(self):
+        result = query_statement("50003", "12")
+
+        self.assertIn("Chapter 12: Cyclic Decomposition and Rational Canonical Form", result)
+        self.assertIn("Proposition 12.4", result)
+        self.assertIn("Theorem 12.10 (Rational Canonical Form Theorem)", result)
+        self.assertNotIn("Theorem 13.", result)
+
     def test_root_command_prints_the_query_result(self):
         output = io.StringIO()
         with redirect_stdout(output):
             main(["50001", "1.59"])
 
         self.assertIn("Theorem 1.59", output.getvalue())
+
+    def test_root_command_prints_chapter_results(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            main(["50003", "12"])
+
+        self.assertIn("Chapter 12:", output.getvalue())
+        self.assertIn("Theorem 12.10", output.getvalue())
 
     def test_module_code_must_have_five_digits(self):
         with self.assertRaisesRegex(ValueError, "exactly five digits"):
@@ -35,6 +51,10 @@ class QueryStatementTests(unittest.TestCase):
     def test_unknown_statement_is_reported(self):
         with self.assertRaisesRegex(KeyError, "No theorem"):
             query_statement("50001", "99.99")
+
+    def test_unknown_chapter_is_reported(self):
+        with self.assertRaisesRegex(KeyError, "No chapter numbered 99"):
+            query_statement("50003", "99")
 
 
 if __name__ == "__main__":

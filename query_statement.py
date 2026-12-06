@@ -5,7 +5,7 @@ import re
 from typing import List, Optional
 
 from maths_modules.catalog import ModuleCatalog, REPOSITORY_ROOT, discover_modules
-from maths_modules.formatting import format_result
+from maths_modules.formatting import format_lookup
 
 
 def _find_module(module_number: str) -> ModuleCatalog:
@@ -33,9 +33,9 @@ def _find_module(module_number: str) -> ModuleCatalog:
 
 
 def query_statement(module_number: str, statement_number: str) -> str:
-    """Return formatted information for one result in the requested module."""
+    """Return formatted information for a result or chapter in the module."""
     catalog = _find_module(module_number)
-    return format_result(catalog.get_result(statement_number), catalog)
+    return format_lookup(statement_number, catalog)
 
 
 def main(argv: Optional[List[str]] = None) -> None:
@@ -48,7 +48,7 @@ def main(argv: Optional[List[str]] = None) -> None:
     )
     parser.add_argument(
         "statement_number",
-        help="result number, for example 1.59",
+        help="result number (1.59) or chapter number (12)",
     )
     args = parser.parse_args(argv)
 

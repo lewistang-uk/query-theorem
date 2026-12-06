@@ -56,6 +56,12 @@ class ModuleCatalog:
                 )
             ) from None
 
+    def get_chapter(self, number: int) -> Chapter:
+        for chapter in self.chapters:
+            if chapter.number == number:
+                return chapter
+        raise KeyError("No chapter numbered {}.".format(number))
+
 
 def _require_string(data: dict, key: str, context: str) -> str:
     value = data.get(key)
