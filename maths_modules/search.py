@@ -24,6 +24,7 @@ from typing import Dict, Iterable, List, Tuple
 
 from .catalog import ModuleCatalog, Result
 from .errors import InvalidQueryError
+from .latex import strip_latex_commands
 
 
 # A token is a run of letters or digits; everything else (spaces, hyphens,
@@ -86,11 +87,12 @@ def tokenize(text: str) -> List[str]:
     """Split text into normalized search terms, dropping stopwords.
 
     Single characters are dropped too: in these catalogs they are almost
-    always variable names (T, V, W) that match unrelated results.
+    always variable names (T, V, W) that match unrelated results. LaTeX
+    commands are removed first, so ``\\mathbf`` and ``\\frac`` are not terms.
     """
     return [
         _normalize(token)
-        for token in TOKEN_PATTERN.findall(text.lower())
+        for token in TOKEN_PATTERN.findall(strip_latex_commands(text).lower())
         if len(token) > 1 and token not in STOPWORDS
     ]
 

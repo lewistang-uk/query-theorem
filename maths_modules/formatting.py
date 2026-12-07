@@ -1,9 +1,10 @@
 """Render catalogs, lookups and search results as plain text or Markdown.
 
 Every public function takes ``markdown``. Plain text is what the command line
-prints. Markdown is for the web app: it bolds chapter titles and result names
-and escapes catalog text, so a description such as ``T*`` is shown literally
-instead of starting italics.
+prints, with any LaTeX left as source. Markdown is for the web app: it bolds
+chapter titles and result names, passes inline math (``$...$``) through for
+KaTeX to render, and escapes all other catalog text, so a description such as
+``T*`` is shown literally instead of starting italics.
 """
 
 import re
@@ -11,18 +12,28 @@ from dataclasses import dataclass
 from typing import Callable, Iterable, List, Sequence, Tuple, Union
 
 from .catalog import Chapter, ModuleCatalog, Result
+from .latex import split_math
 
 # Something a lookup can return: a whole chapter ("12") or one result ("12.10").
 Item = Union[Chapter, Result]
 
 # Characters that can start emphasis, code, links, HTML, tables,
-# strikethrough or (in Streamlit) LaTeX inside running text.
+# strikethrough or (in Streamlit) math inside running text. Only text outside
+# $...$ is escaped. Loaded catalogs never have a stray $ there, but escaping
+# it keeps hand-built results from opening math by accident.
 _MARKDOWN_SPECIAL = re.compile(r"([\\`*_\[\]<>#|~$])")
 
 
 def _escape_markdown(text: str) -> str:
-    """Put a backslash before each special character so it shows literally."""
-    return _MARKDOWN_SPECIAL.sub(r"\\\1", text)
+    """Escape Markdown outside math, and leave ``$...$`` math untouched.
+
+    Inside math, characters such as ``_`` and ``|`` are LaTeX, not Markdown,
+    and escaping them would break the formula.
+    """
+    return "".join(
+        segment if is_math else _MARKDOWN_SPECIAL.sub(r"\\\1", segment)
+        for is_math, segment in split_math(text)
+    )
 
 
 @dataclass(frozen=True)

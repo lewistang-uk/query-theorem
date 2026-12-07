@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Dict, List, Tuple
 
 from .errors import CatalogError, InvalidQueryError, NotFoundError
+from .latex import check_math
 
 
 # Module folders sit directly in the repository root, one level above this
@@ -123,6 +124,16 @@ def _require_string(data: dict, key: str, context: str) -> str:
     return value
 
 
+def _require_text(data: dict, key: str, context: str) -> str:
+    """Like ``_require_string``, for text that may contain ``$...$`` math."""
+    value = _require_string(data, key, context)
+    try:
+        check_math(value)
+    except ValueError as error:
+        raise CatalogError("{} '{}' {}.".format(context, key, error)) from None
+    return value
+
+
 def _parse_result(data: object, context: str) -> Result:
     """Build a ``Result`` from one entry of a chapter's ``results`` array."""
     if not isinstance(data, dict):
@@ -138,8 +149,8 @@ def _parse_result(data: object, context: str) -> Result:
     return Result(
         number=_require_string(data, "number", context),
         kind=_require_string(data, "kind", context),
-        name=_require_string(data, "name", context),
-        description=_require_string(data, "description", context),
+        name=_require_text(data, "name", context),
+        description=_require_text(data, "description", context),
         prerequisites=tuple(prerequisites),
     )
 

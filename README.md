@@ -77,6 +77,7 @@ phrase) are subclasses of `maths_modules.QueryError`.
   running it.
 - `maths_modules/search.py`: the in-memory TF-IDF search index.
 - `maths_modules/formatting.py`: plain-text and Markdown output.
+- `maths_modules/latex.py`: finding and checking `$...$` math in catalog text.
 - `maths_modules/cli.py`: the command line.
 - `app/streamlit.py`: the web interface.
 
@@ -94,6 +95,15 @@ The catalog format is versioned and uses these fields:
 - Chapter: integer `number`, `title`, and a `results` array.
 - Result: string `number`, `kind`, `name`, and `description`, plus an optional
   `prerequisites` array of result-number strings.
+
+Result names and descriptions may contain inline LaTeX between single dollar
+signs, for example `$\\nabla\\cdot\\mathbf{A} = 0$` (backslashes are doubled
+inside JSON strings). The web interface renders it with KaTeX; the command
+line prints the LaTeX source. Every `$` opens or closes math, so a catalog
+cannot contain a literal dollar sign, and the loader rejects one left
+unmatched. Keep words outside the math where you can ("the divergence
+theorem states $...$"): search only sees text, and ignores LaTeX commands
+such as `\frac`.
 
 Prerequisites must refer to results in the same catalog. They represent direct
 numbered-result dependencies; include definitions or other unnumbered
