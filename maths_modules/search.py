@@ -2,6 +2,18 @@
 
 The index is built in memory from the catalog itself, so every module is
 searchable and the index can never drift out of sync with its catalog.
+
+How ranking works, in brief:
+
+1. Each result becomes a "document": the words of its name, description and
+   chapter title, with stopwords removed and plurals folded to the singular.
+2. Each word gets an IDF (inverse document frequency) weight: words found in
+   few results weigh more than words found in many.
+3. Each document becomes a vector of word weights, (1 + log count) * IDF,
+   scaled to length 1.
+4. The search phrase is turned into a vector the same way, and each result's
+   score is the cosine similarity between the two vectors: 0 when they share
+   no words, approaching 1 as they use the same rare words.
 """
 
 import math
@@ -14,7 +26,10 @@ from .catalog import ModuleCatalog, Result
 from .errors import InvalidQueryError
 
 
+# A token is a run of letters or digits; everything else (spaces, hyphens,
+# brackets) separates tokens. Text is lowercased before matching.
 TOKEN_PATTERN = re.compile(r"[a-z0-9]+")
+# How many results a search returns unless the caller asks otherwise.
 DEFAULT_LIMIT = 10
 
 # How many times each field counts towards a result's term frequencies. A
@@ -24,6 +39,8 @@ NAME_WEIGHT = 3
 DESCRIPTION_WEIGHT = 1
 CHAPTER_TITLE_WEIGHT = 1
 
+# Common words that say nothing about a result's topic. Without this list,
+# words like "the" and "of" give almost every result a small positive score.
 STOPWORDS = frozenset(
     """
     a about all an and any are as at be by can do does each every for from has
@@ -33,6 +50,8 @@ STOPWORDS = frozenset(
     """.split()
 )
 
+# Plurals the suffix rules in _normalize would get wrong ("matrices" would
+# otherwise become "matrice").
 IRREGULAR_FORMS = {
     "bases": "basis",
     "indices": "index",
@@ -42,11 +61,20 @@ IRREGULAR_FORMS = {
 
 
 def _normalize(token: str) -> str:
-    """Map simple plural forms onto their singular so they match."""
+    """Map simple plural forms onto their singular so they match.
+
+    This is deliberately crude; it only needs to map a word's singular and
+    plural to the same token, not to produce real English. For example,
+    "series" becomes "sery", but so does every other "series".
+    """
     if token in IRREGULAR_FORMS:
         return IRREGULAR_FORMS[token]
+    # "properties" -> "property". The length check stops short words such as
+    # "ties" from becoming "ty".
     if len(token) > 4 and token.endswith("ies"):
         return token[:-3] + "y"
+    # "eigenvalues" -> "eigenvalue". Words ending in -ss, -us or -is are
+    # usually singular ("class", "modulus", "basis"), so keep their "s".
     if len(token) > 3 and token.endswith("s") and not token.endswith(
         ("ss", "us", "is")
     ):
@@ -55,7 +83,11 @@ def _normalize(token: str) -> str:
 
 
 def tokenize(text: str) -> List[str]:
-    """Split text into normalized search terms, dropping stopwords."""
+    """Split text into normalized search terms, dropping stopwords.
+
+    Single characters are dropped too: in these catalogs they are almost
+    always variable names (T, V, W) that match unrelated results.
+    """
     return [
         _normalize(token)
         for token in TOKEN_PATTERN.findall(text.lower())
@@ -64,6 +96,12 @@ def tokenize(text: str) -> List[str]:
 
 
 def _weighted_terms(fields: Iterable[Tuple[str, int]]) -> Counter:
+    """Count the terms in several (text, weight) fields.
+
+    Each occurrence of a term adds the weight of the field it appears in, so
+    a word in a result's name (weight 3) counts three times as much as the
+    same word in its description.
+    """
     terms = Counter()  # type: Counter
     for text, weight in fields:
         for token in tokenize(text):
@@ -74,12 +112,22 @@ def _weighted_terms(fields: Iterable[Tuple[str, int]]) -> Counter:
 def _unit_vector(
     terms: Counter, idf_weights: Dict[str, float]
 ) -> Dict[str, float]:
-    """Return an L2-normalized TF-IDF vector with sublinear term frequency."""
+    """Return an L2-normalized TF-IDF vector with sublinear term frequency.
+
+    The vector is a dict from term to weight. A term missing from ``idf_weights`` appears in no result, so it can
+    never contribute to a match and is dropped. Returns an empty dict when no
+    known terms remain.
+    """
+    # 1 + log(count) is "sublinear" term frequency: a word used five times
+    # counts for more than one used once, but not five times as much.
     vector = {
         term: (1 + math.log(count)) * idf_weights[term]
         for term, count in terms.items()
         if term in idf_weights
     }
+    # Scale to length 1 so long descriptions do not win just by containing
+    # more words. With both vectors at length 1, their dot product is the
+    # cosine similarity.
     norm = math.sqrt(sum(weight * weight for weight in vector.values()))
     if not norm:
         return {}
@@ -87,9 +135,15 @@ def _unit_vector(
 
 
 class SearchIndex:
-    """TF-IDF index over the results of one module catalog."""
+    """TF-IDF index over the results of one module catalog.
+
+    Building the index does all the work that does not depend on the query:
+    each result's vector and each term's IDF weight. A search then only has
+    to score the query against the stored vectors.
+    """
 
     def __init__(self, catalog: ModuleCatalog) -> None:
+        # ``_results[i]`` and ``_vectors[i]`` describe the same result.
         self._results = catalog.results
         documents = [
             _weighted_terms(
@@ -102,10 +156,14 @@ class SearchIndex:
             for chapter in catalog.chapters
             for result in chapter.results
         ]
+        # How many results contain each term at least once (iterating over a
+        # Counter yields each of its keys once).
         document_frequencies = Counter(
             term for document in documents for term in document
         )
         document_count = len(documents)
+        # Smoothed IDF, as in scikit-learn: the +1s keep the weight positive
+        # and finite even for a term that appears in every result.
         self._idf_weights = {
             term: math.log((1 + document_count) / (1 + frequency)) + 1
             for term, frequency in document_frequencies.items()
@@ -119,13 +177,17 @@ class SearchIndex:
     ) -> List[Tuple[float, Result]]:
         """Return up to ``limit`` (similarity, result) pairs, best first."""
         query = _unit_vector(Counter(tokenize(phrase)), self._idf_weights)
+        # Nothing to match on: the phrase was all stopwords or unknown words.
         if not query:
             return []
         scored = []
         for result, vector in zip(self._results, self._vectors):
+            # Cosine similarity: only terms in both vectors contribute, so
+            # sum over the (short) query rather than the whole result vector.
             similarity = sum(
                 weight * vector.get(term, 0.0) for term, weight in query.items()
             )
+            # Results sharing no terms with the query are not shown at all.
             if similarity > 0:
                 scored.append((similarity, result))
         # Stable sort keeps catalog order among equal scores.
@@ -135,14 +197,23 @@ class SearchIndex:
 
 @lru_cache(maxsize=None)
 def build_index(catalog: ModuleCatalog) -> SearchIndex:
-    """Return a cached search index for a catalog."""
+    """Return a cached search index for a catalog.
+
+    The cache key is the catalog itself. Catalogs compare by content, so a
+    catalog loaded again from an unchanged file reuses the existing index,
+    while an edited catalog gets a new one.
+    """
     return SearchIndex(catalog)
 
 
 def search_catalog(
     catalog: ModuleCatalog, phrase: str, limit: int = DEFAULT_LIMIT
 ) -> List[Tuple[float, Result]]:
-    """Rank a catalog's results by TF-IDF similarity to a phrase."""
+    """Rank a catalog's results by TF-IDF similarity to a phrase.
+
+    Returns up to ``limit`` (similarity, result) pairs, best match first.
+    Raises ``InvalidQueryError`` for an empty phrase or a limit below 1.
+    """
     if not phrase.strip():
         raise InvalidQueryError("A natural-language search phrase cannot be empty.")
     if limit < 1:

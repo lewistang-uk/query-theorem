@@ -12,6 +12,7 @@ from typing import Callable, Iterable, List, Sequence, Tuple, Union
 
 from .catalog import Chapter, ModuleCatalog, Result
 
+# Something a lookup can return: a whole chapter ("12") or one result ("12.10").
 Item = Union[Chapter, Result]
 
 # Characters that can start emphasis, code, links, HTML, tables,
@@ -20,15 +21,27 @@ _MARKDOWN_SPECIAL = re.compile(r"([\\`*_\[\]<>#|~$])")
 
 
 def _escape_markdown(text: str) -> str:
+    """Put a backslash before each special character so it shows literally."""
     return _MARKDOWN_SPECIAL.sub(r"\\\1", text)
 
 
 @dataclass(frozen=True)
 class _Style:
+    """The differences between plain-text and Markdown output.
+
+    The rendering functions below are written once and take a style, so the
+    two formats cannot drift apart in structure.
+    """
+
+    # Applied to all catalog text, so it cannot be read as formatting.
     escape: Callable[[str], str]
+    # Emphasis for chapter titles and the name of the result being shown.
     strong: Callable[[str], str]
+    # Ends a line inside one entry (between a result and its prerequisites).
     line_break: str
+    # Put before each result listed under a chapter heading.
     chapter_indent: str
+    # Goes between a chapter heading and its results, and between results.
     chapter_separator: str
 
 
@@ -42,18 +55,27 @@ _TEXT = _Style(
 _MARKDOWN = _Style(
     escape=_escape_markdown,
     strong=lambda text: "**{}**".format(_escape_markdown(text)),
+    # Markdown joins single newlines into one paragraph; two trailing spaces
+    # force a line break instead.
     line_break="  \n",
+    # Leading spaces do nothing in Markdown, and four would start a code block.
     chapter_indent="",
+    # A blank line makes each result its own paragraph.
     chapter_separator="\n\n",
 )
 
 
 def _style(markdown: bool) -> _Style:
+    """Pick the style for the public functions' ``markdown`` flag."""
     return _MARKDOWN if markdown else _TEXT
 
 
 def _reference(result: Result, style: _Style, strong_name: bool = False) -> str:
-    """Return e.g. ``Theorem 12.6 (Cyclic Decomposition Theorem)``."""
+    """Return e.g. ``Theorem 12.6 (Cyclic Decomposition Theorem)``.
+
+    ``strong_name`` emphasises the name. It is used for the result being
+    shown, not for the results listed as its prerequisites.
+    """
     label = style.escape(result.label)
     if not result.name:
         return label
@@ -61,7 +83,12 @@ def _reference(result: Result, style: _Style, strong_name: bool = False) -> str:
     return "{} ({})".format(label, name)
 
 
+# _result and _chapter do the rendering; the public format_* functions below
+# only choose a style and call them.
+
+
 def _result(result: Result, catalog: ModuleCatalog, style: _Style) -> str:
+    """Render ``Kind N (Name): description`` and a prerequisites line."""
     if result.prerequisites:
         prerequisites = ", ".join(
             _reference(catalog.results_by_number[number], style)
@@ -69,6 +96,8 @@ def _result(result: Result, catalog: ModuleCatalog, style: _Style) -> str:
         )
     else:
         prerequisites = "None among the numbered results"
+    # The two spaces before "Prerequisites" indent it under the result in
+    # plain text; Markdown ignores them.
     return "{}: {}{}  Prerequisites: {}".format(
         _reference(result, style, strong_name=True),
         style.escape(result.description),
@@ -78,6 +107,7 @@ def _result(result: Result, catalog: ModuleCatalog, style: _Style) -> str:
 
 
 def _chapter(chapter: Chapter, catalog: ModuleCatalog, style: _Style) -> str:
+    """Render a chapter heading followed by each of its results."""
     heading = "Chapter {}: {}".format(chapter.number, style.strong(chapter.title))
     return style.chapter_separator.join(
         [heading]
@@ -108,6 +138,7 @@ def format_items(
     """Return chapters and results in the given order, separated by blank lines."""
     style = _style(markdown)
     return "\n\n".join(
+        # Chapters and results can be mixed freely, as in "50003 12 9.2".
         _chapter(item, catalog, style)
         if isinstance(item, Chapter)
         else _result(item, catalog, style)
@@ -127,8 +158,15 @@ def format_search(
     show_similarity: bool = True,
     markdown: bool = False,
 ) -> str:
-    """Return ranked search matches under a heading naming the phrase."""
+    """Return ranked search matches under a heading naming the phrase.
+
+    ``matches`` is what ``search_catalog`` returns. ``show_similarity`` adds
+    each match's score; the web app hides it because the raw numbers mean
+    little to a reader.
+    """
     style = _style(markdown)
+    # repr() quotes the phrase, choosing double quotes if it contains an
+    # apostrophe (as in "Sylvester's law").
     quoted_phrase = style.escape(repr(phrase))
     if not matches:
         return "No results found for phrase: {}.".format(quoted_phrase)
@@ -145,7 +183,10 @@ def format_search(
 
 
 def format_module_list(catalogs: Sequence[ModuleCatalog]) -> str:
-    """Return a plain-text list of module folder names and titles."""
+    """Return a plain-text list of module folder names and titles.
+
+    The command line prints this when it is run without a module.
+    """
     if not catalogs:
         return "No module catalogs found."
     lines: List[str] = ["Available modules:"]

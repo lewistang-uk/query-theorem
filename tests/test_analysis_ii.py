@@ -1,3 +1,5 @@
+"""Checks on the real MATH 50001 Analysis II catalog data."""
+
 import unittest
 from pathlib import Path
 
@@ -16,6 +18,8 @@ class AnalysisIITests(unittest.TestCase):
         self.assertEqual(self.catalog.name, "MATH 50001 - Analysis II")
         self.assertEqual([chapter.number for chapter in self.catalog.chapters], [1, 2])
         self.assertEqual(len(self.catalog.results), 70)
+        # Compare numbers as (chapter, result) integer pairs, so that 1.10
+        # sorts after 1.9 rather than before it.
         self.assertEqual(
             [tuple(map(int, result.number.split("."))) for result in self.catalog.results],
             sorted(

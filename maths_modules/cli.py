@@ -1,4 +1,9 @@
-"""Command-line entry point for listing, looking up and searching catalogs."""
+"""Command-line entry point for listing, looking up and searching catalogs.
+
+Run as ``python -m maths_modules`` or ``python query_statement.py``; both call
+``main``. This module only reads arguments and prints. The work is done by
+``run_query``, which the web app shares.
+"""
 
 import argparse
 from typing import List, Optional
@@ -11,12 +16,14 @@ from .search import DEFAULT_LIMIT
 
 
 def build_parser() -> argparse.ArgumentParser:
+    """Return the argument parser that ``main`` uses."""
     parser = argparse.ArgumentParser(
         description=(
             "Look up numbered results from a mathematics module, or search one "
             "by phrase. Run with no arguments to list the modules."
         )
     )
+    # Optional so that running with no arguments can list the modules.
     parser.add_argument(
         "module",
         nargs="?",
@@ -44,6 +51,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Optional[List[str]] = None) -> None:
+    """Run the command line.
+
+    ``argv`` defaults to ``sys.argv[1:]``; tests pass their own list. Errors
+    the user can fix are printed as a usage error and exit with status 2.
+    """
     parser = build_parser()
     args = parser.parse_args(argv)
 
@@ -54,7 +66,10 @@ def main(argv: Optional[List[str]] = None) -> None:
             print(format_module_list(discover_modules()))
             print("Use: python -m maths_modules <module> [numbers ...] [-m PHRASE]")
             return
+        # Query itself rejects a phrase combined with numbers.
         query = Query(args.module, tuple(args.numbers), args.match, args.limit)
         print(run_query(query))
+    # Only QueryError is caught: any other exception is a bug and should keep
+    # its traceback. parser.error prints the message and exits.
     except QueryError as error:
         parser.error(str(error))

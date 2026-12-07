@@ -1,3 +1,5 @@
+"""The TF-IDF search: tokenizing, plural handling, ranking and limits."""
+
 import unittest
 
 from maths_modules.catalog import load_module
@@ -13,6 +15,7 @@ class SearchTests(unittest.TestCase):
 
     def test_plural_query_matches_singular_text(self):
         catalog = load_module("MATH50003_Lin_Alg")
+        # Plural folding should make the two searches identical.
         singular = [r.number for _, r in search_catalog(catalog, "eigenvalue")]
         plural = [r.number for _, r in search_catalog(catalog, "eigenvalues")]
 

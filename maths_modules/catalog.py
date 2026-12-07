@@ -1,4 +1,11 @@
-"""Load, validate and locate data-driven theorem catalogs."""
+"""Load, validate and locate data-driven theorem catalogs.
+
+Each mathematics module is a folder in the repository root (for example
+``MATH50003_Lin_Alg``) containing a ``catalog.json`` file. This module turns
+that JSON into immutable ``ModuleCatalog`` objects, rejects malformed or
+inconsistent data with a ``CatalogError``, and finds a module from a
+five-digit code or a folder name.
+"""
 
 import json
 import re
@@ -10,14 +17,26 @@ from typing import Dict, List, Tuple
 from .errors import CatalogError, InvalidQueryError, NotFoundError
 
 
+# Module folders sit directly in the repository root, one level above this
+# package.
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 CATALOG_FILENAME = "catalog.json"
+# Increase this when the JSON format changes in a way older code cannot read.
 SUPPORTED_SCHEMA_VERSION = 1
+# An all-digit identifier is a module code such as "50003", not a folder name.
 MODULE_CODE_PATTERN = re.compile(r"[0-9]+")
 
 
 @dataclass(frozen=True)
 class Result:
+    """One numbered theorem, proposition, corollary or lemma.
+
+    ``number`` is a string such as ``"12.10"``, so that it is not confused
+    with a float (where 12.1 and 12.10 would be equal). ``name`` is empty for
+    unnamed results. ``prerequisites`` holds the numbers of results in the
+    same catalog that this one directly depends on.
+    """
+
     number: str
     kind: str
     name: str
@@ -32,6 +51,8 @@ class Result:
 
 @dataclass(frozen=True)
 class Chapter:
+    """A numbered chapter and its results, in lecture-note order."""
+
     number: int
     title: str
     results: Tuple[Result, ...]
@@ -39,6 +60,15 @@ class Chapter:
 
 @dataclass(frozen=True)
 class ModuleCatalog:
+    """A whole module: its folder name (``slug``), title and chapters.
+
+    The class is frozen and holds only tuples, so it can never change after
+    loading. That makes it safe to cache the derived lookups below with
+    ``cached_property`` and to use catalogs as keys in the search index
+    cache. Cached values are not dataclass fields, so they do not affect
+    equality or hashing.
+    """
+
     slug: str
     name: str
     chapters: Tuple[Chapter, ...]
@@ -50,17 +80,22 @@ class ModuleCatalog:
 
     @cached_property
     def results_by_number(self) -> Dict[str, Result]:
+        """Map each result number to its result."""
         return {result.number: result for result in self.results}
 
     @cached_property
     def chapters_by_number(self) -> Dict[int, Chapter]:
+        """Map each chapter number to its chapter."""
         return {chapter.number: chapter for chapter in self.chapters}
 
     def get_result(self, number: str) -> Result:
+        """Return the result with this number, or raise ``NotFoundError``."""
         normalized_number = number.strip()
         try:
             return self.results_by_number[normalized_number]
         except KeyError:
+            # "from None" hides the internal KeyError from the traceback; the
+            # user only needs to know the number is unknown.
             raise NotFoundError(
                 "No theorem, proposition, corollary, or lemma numbered {}.".format(
                     normalized_number
@@ -68,13 +103,20 @@ class ModuleCatalog:
             ) from None
 
     def get_chapter(self, number: int) -> Chapter:
+        """Return the chapter with this number, or raise ``NotFoundError``."""
         try:
             return self.chapters_by_number[number]
         except KeyError:
             raise NotFoundError("No chapter numbered {}.".format(number)) from None
 
 
+# The _parse_* helpers check one JSON object each. ``context`` describes where
+# that object is (file, chapter and result position), so an error message can
+# point straight at the bad entry.
+
+
 def _require_string(data: dict, key: str, context: str) -> str:
+    """Return ``data[key]``, or raise ``CatalogError`` if it is not a string."""
     value = data.get(key)
     if not isinstance(value, str):
         raise CatalogError("{} must contain a string '{}'.".format(context, key))
@@ -82,8 +124,10 @@ def _require_string(data: dict, key: str, context: str) -> str:
 
 
 def _parse_result(data: object, context: str) -> Result:
+    """Build a ``Result`` from one entry of a chapter's ``results`` array."""
     if not isinstance(data, dict):
         raise CatalogError("{} must be an object.".format(context))
+    # Prerequisites are optional; a result without the key has none.
     prerequisites = data.get("prerequisites", [])
     if not isinstance(prerequisites, list) or not all(
         isinstance(number, str) for number in prerequisites
@@ -101,9 +145,11 @@ def _parse_result(data: object, context: str) -> Result:
 
 
 def _parse_chapter(data: object, context: str) -> Chapter:
+    """Build a ``Chapter``, and its results, from one ``chapters`` entry."""
     if not isinstance(data, dict):
         raise CatalogError("{} must be an object.".format(context))
     number = data.get("number")
+    # bool is a subclass of int in Python, so ``true`` would otherwise pass.
     if not isinstance(number, int) or isinstance(number, bool):
         raise CatalogError("{} must contain an integer 'number'.".format(context))
     title = _require_string(data, "title", context)
@@ -118,6 +164,9 @@ def _parse_chapter(data: object, context: str) -> Chapter:
 
 
 def _validate_references(catalog: ModuleCatalog, catalog_path: Path) -> None:
+    """Check rules that span the whole catalog rather than a single entry."""
+    # A lookup dict keeps only one entry per key, so it is shorter than the
+    # full tuple exactly when some number appears more than once.
     if len(catalog.chapters_by_number) != len(catalog.chapters):
         raise CatalogError("{} contains duplicate chapter numbers.".format(catalog_path))
     if len(catalog.results_by_number) != len(catalog.results):
@@ -159,13 +208,18 @@ def load_catalog(path: Path) -> ModuleCatalog:
         _parse_chapter(chapter, "{} chapter {}".format(catalog_path, index))
         for index, chapter in enumerate(chapters_data, start=1)
     )
+    # The folder name, not anything in the JSON, is the module's identifier.
     catalog = ModuleCatalog(catalog_path.parent.name, name, chapters)
     _validate_references(catalog, catalog_path)
     return catalog
 
 
 def module_slugs(modules_root: Path = REPOSITORY_ROOT) -> List[str]:
-    """Return the names of folders under ``modules_root`` that hold a catalog."""
+    """Return the names of folders under ``modules_root`` that hold a catalog.
+
+    Only folder names are read; no catalog is loaded, so this stays cheap
+    even when there are many modules.
+    """
     root = Path(modules_root)
     if not root.is_dir():
         raise NotFoundError("Module directory does not exist: {}".format(root))
@@ -198,12 +252,15 @@ def find_module(identifier: str, modules_root: Path = REPOSITORY_ROOT) -> Module
     identifier = identifier.strip()
     slugs = module_slugs(modules_root)
     if MODULE_CODE_PATTERN.fullmatch(identifier):
+        # A short or long run of digits is almost certainly a typo for a
+        # module code, so say so instead of reporting an unknown folder.
         if len(identifier) != 5:
             raise InvalidQueryError("Module number must be exactly five digits.")
         prefix = "MATH" + identifier
         matches = [
             slug for slug in slugs if slug == prefix or slug.startswith(prefix + "_")
         ]
+        # ``description`` names the identifier in error messages below.
         description = "module number {}".format(identifier)
     else:
         matches = [slug for slug in slugs if slug.lower() == identifier.lower()]
@@ -211,6 +268,7 @@ def find_module(identifier: str, modules_root: Path = REPOSITORY_ROOT) -> Module
 
     if not matches:
         raise NotFoundError("No module catalog found for {}.".format(description))
+    # Two folders such as MATH50003_A and MATH50003_B make a code ambiguous.
     if len(matches) > 1:
         raise InvalidQueryError(
             "{} matches multiple catalogs: {}.".format(

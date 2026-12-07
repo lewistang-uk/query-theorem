@@ -1,3 +1,5 @@
+"""The command line: arguments, output and error reporting."""
+
 import io
 import subprocess
 import sys
@@ -12,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def run_main(*argv):
+    """Run the CLI with these arguments and return what it printed."""
     output = io.StringIO()
     with redirect_stdout(output):
         main(list(argv))
@@ -20,6 +23,7 @@ def run_main(*argv):
 
 class CliTests(unittest.TestCase):
     def run_main_expecting_error(self, *argv):
+        """Run the CLI, expect it to exit, and return (exit code, stderr)."""
         error_output = io.StringIO()
         with redirect_stderr(error_output):
             with self.assertRaises(SystemExit) as context:
@@ -69,6 +73,8 @@ class CliTests(unittest.TestCase):
         self.assertIn("error: No theorem", error)
 
     def test_query_statement_script_and_package_agree(self):
+        # Run both as real subprocesses, since the point is that the two ways
+        # of starting the program find the same code.
         def run(*command):
             return subprocess.run(
                 [sys.executable, *command, "50003", "12.10"],

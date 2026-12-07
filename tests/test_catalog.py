@@ -1,3 +1,5 @@
+"""Catalog validation and module lookup, using small temporary catalogs."""
+
 import json
 import unittest
 from pathlib import Path
@@ -8,6 +10,7 @@ from maths_modules.errors import CatalogError, InvalidQueryError, NotFoundError
 
 
 def write_catalog(directory, chapters):
+    """Write a minimal valid catalog.json into ``directory``; return its path."""
     path = Path(directory) / "catalog.json"
     path.write_text(
         json.dumps({"schema_version": 1, "name": "Test Module", "chapters": chapters}),
@@ -17,6 +20,7 @@ def write_catalog(directory, chapters):
 
 
 def chapter(number, *result_numbers):
+    """Return chapter JSON with one unnamed theorem per result number."""
     return {
         "number": number,
         "title": "Chapter {}".format(number),

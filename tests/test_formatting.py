@@ -1,3 +1,5 @@
+"""Plain-text and Markdown rendering, including Markdown escaping."""
+
 import unittest
 
 from maths_modules import find_module, format_catalog, format_result
@@ -8,6 +10,8 @@ class FormattingTests(unittest.TestCase):
     def setUp(self):
         self.catalog = find_module("50003")
 
+    # Proposition 15.1 mentions the adjoint "T*", which Markdown would read as
+    # the start of italics unless it is escaped.
     def test_text_is_not_escaped(self):
         formatted = format_result(self.catalog.get_result("15.1"), self.catalog)
 
@@ -31,6 +35,7 @@ class FormattingTests(unittest.TestCase):
             self.catalog.get_result("12.10"), self.catalog, markdown=True
         )
 
+        # Two trailing spaces are Markdown's hard line break.
         self.assertIn("  \n  Prerequisites:", formatted)
 
     def test_search_without_matches(self):

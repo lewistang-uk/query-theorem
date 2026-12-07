@@ -1,4 +1,15 @@
-"""Reusable catalogs, lookups and search for mathematics modules."""
+"""Reusable catalogs, lookups and search for mathematics modules.
+
+The names below are the public API; import them from ``maths_modules``
+directly. Submodules:
+
+- ``catalog``: data classes, loading and validation, finding modules.
+- ``query``: the ``Query`` type, parsing one-line queries, running them.
+- ``search``: the in-memory TF-IDF search index.
+- ``formatting``: plain-text and Markdown output.
+- ``errors``: the exceptions users can trigger.
+- ``cli``: the command line.
+"""
 
 from .catalog import (
     Chapter,

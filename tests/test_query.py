@@ -1,3 +1,5 @@
+"""Running queries end to end, and parsing the web app's one-line queries."""
+
 import unittest
 
 from maths_modules import InvalidQueryError, NotFoundError, Query, parse_query, run_query
@@ -24,6 +26,7 @@ class RunQueryTests(unittest.TestCase):
             result.index("Proposition 12.15"),
         ]
         self.assertEqual(sorted(positions), positions)
+        # Three results are separated by exactly two blank lines.
         self.assertEqual(2, result.count("\n\n"))
 
     def test_whole_module(self):

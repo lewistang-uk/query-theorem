@@ -1,3 +1,5 @@
+"""Checks on the real MATH 50003 Linear Algebra catalog data."""
+
 import unittest
 from pathlib import Path
 
