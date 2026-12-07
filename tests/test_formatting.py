@@ -3,6 +3,7 @@
 import unittest
 
 from maths_modules import find_module, format_catalog, format_result
+from maths_modules.catalog import Result
 from maths_modules.formatting import format_module_list, format_search
 
 
@@ -10,19 +11,21 @@ class FormattingTests(unittest.TestCase):
     def setUp(self):
         self.catalog = find_module("50003")
 
-    # Proposition 15.1 mentions the adjoint "T*", which Markdown would read as
+    # Catalog math hides most Markdown characters inside $...$, so these use
+    # a hand-built result with "T*" in its text, which Markdown would read as
     # the start of italics unless it is escaped.
-    def test_text_is_not_escaped(self):
-        formatted = format_result(self.catalog.get_result("15.1"), self.catalog)
+    def adjoint_result(self):
+        return Result("9.9", "Proposition", "", "The adjoint T* satisfies (Tu, v) = (u, T*v).")
 
-        self.assertIn("adjoint T* satisfying", formatted)
+    def test_text_is_not_escaped(self):
+        formatted = format_result(self.adjoint_result(), self.catalog)
+
+        self.assertIn("adjoint T* satisfies", formatted)
 
     def test_markdown_escapes_catalog_text(self):
-        formatted = format_result(
-            self.catalog.get_result("15.1"), self.catalog, markdown=True
-        )
+        formatted = format_result(self.adjoint_result(), self.catalog, markdown=True)
 
-        self.assertIn(r"adjoint T\* satisfying", formatted)
+        self.assertIn(r"adjoint T\* satisfies", formatted)
 
     def test_markdown_bolds_result_names_and_chapter_titles(self):
         formatted = format_catalog(self.catalog, markdown=True)

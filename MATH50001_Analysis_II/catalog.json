@@ -13,105 +13,105 @@
           "number": "1.5",
           "kind": "Proposition",
           "name": "Componentwise convergence",
-          "description": "A sequence in R^n converges if and only if each of its coordinate sequences converges."
+          "description": "A sequence $(x_i)_{i \\ge 0}$ in $\\mathbb{R}^n$ converges to $x$ if and only if each coordinate converges: $x_i \\to x$ exactly when $x^k_i \\to x^k$ for every $k = 1, \\dots, n$."
         },
         {
           "number": "1.19",
           "kind": "Theorem",
           "name": "Composition of continuous maps",
-          "description": "The composition of maps continuous at the relevant points is continuous at the initial point."
+          "description": "Let $A \\subseteq \\mathbb{R}^n$ and $B \\subseteq \\mathbb{R}^m$ be open. If $f : A \\to B$ is continuous at $p$ and $g : B \\to \\mathbb{R}^l$ is continuous at $f(p)$, then the composition $g \\circ f$ is continuous at $p$."
         },
         {
           "number": "1.21",
           "kind": "Theorem",
           "name": "Algebra of limits",
-          "description": "Limits preserve sums and products, and preserve quotients when the denominator limit is nonzero."
+          "description": "If $f, g : A \\to \\mathbb{R}$ on an open $A \\subseteq \\mathbb{R}^n$ have limits $F$ and $G$ as $x \\to p$, then the limits of the sum and product are $F + G$ and $FG$, and the limit of the quotient $f/g$ is $F/G$ when $G \\neq 0$."
         },
         {
           "number": "1.22",
           "kind": "Corollary",
           "name": "Algebra of continuous functions",
-          "description": "Sums and products of functions continuous at a point are continuous there; quotients are also continuous when the denominator is nonzero.",
+          "description": "If $f, g : A \\to \\mathbb{R}$ are continuous at $p$, then so are the sum $f + g$ and the product $fg$, and so is the quotient $f/g$ when $g(p) \\neq 0$.",
           "prerequisites": ["1.21"]
         },
         {
           "number": "1.26",
           "kind": "Lemma",
           "name": "Linear approximation of a derivative",
-          "description": "A real function is differentiable at a point exactly when it admits an affine linear approximation there with error that is small compared with the distance to the point."
+          "description": "A function $f : (a, b) \\to \\mathbb{R}$ is differentiable at $p$ if and only if it has an affine linear approximation $A_\\lambda(x) = \\lambda(x - p) + f(p)$ with $\\displaystyle\\lim_{x \\to p} \\frac{|f(x) - A_\\lambda(x)|}{|x - p|} = 0$."
         },
         {
           "number": "1.28",
           "kind": "Lemma",
           "name": "Differentiability implies continuity",
-          "description": "A map differentiable at a point is continuous at that point."
+          "description": "If $f : \\Omega \\to \\mathbb{R}^m$ on an open $\\Omega \\subseteq \\mathbb{R}^n$ is differentiable at $p$, then it is continuous at $p$."
         },
         {
           "number": "1.33",
           "kind": "Theorem",
           "name": "Uniqueness of the derivative",
-          "description": "If a derivative exists at a point, it is unique."
+          "description": "The derivative, if it exists, is unique: at most one linear map $\\Lambda$ satisfies $\\displaystyle\\lim_{h \\to 0} \\frac{\\|f(p + h) - f(p) - \\Lambda[h]\\|}{\\|h\\|} = 0$."
         },
         {
           "number": "1.38",
           "kind": "Theorem",
           "name": "Chain Rule",
-          "description": "For differentiable maps g and f, the derivative of f composed with g is Df(g(p)) composed with Dg(p)."
+          "description": "If $g : \\Omega \\to \\Omega'$ is differentiable at $p$ and $f : \\Omega' \\to \\mathbb{R}^l$ is differentiable at $g(p)$, then $h = f \\circ g$ is differentiable at $p$ with derivative $Dh(p) = Df(g(p)) \\circ Dg(p)$."
         },
         {
           "number": "1.43",
           "kind": "Theorem",
           "name": "Jacobian from component derivatives",
-          "description": "For a differentiable map into R^m, its Jacobian has the component partial derivatives as its rows."
+          "description": "If $f = (f^1, \\dots, f^m) : \\Omega \\to \\mathbb{R}^m$ is differentiable at $p$, its Jacobian is the matrix of partial derivatives $Df(p) = \\big[D_j f^i(p)\\big]$, whose $i$-th row holds the partial derivatives $D_1 f^i(p), \\dots, D_n f^i(p)$ of the component $f^i$."
         },
         {
           "number": "1.44",
           "kind": "Corollary",
           "name": "Jacobian Chain Rule",
-          "description": "The Jacobian of a composition is the product of the Jacobians at the corresponding points.",
+          "description": "If $g$ is differentiable at $p$ and $f$ is differentiable at $g(p)$, the Jacobian of $h = f \\circ g$ is the product of the Jacobians: $Dh(p) = \\big[D_k f^i(g(p))\\big]\\,\\big[D_j g^k(p)\\big]$.",
           "prerequisites": ["1.38", "1.43"]
         },
         {
           "number": "1.45",
           "kind": "Lemma",
           "name": "Derivative at a local extremum",
-          "description": "If a differentiable real-valued function has a local maximum or minimum at an interior point, its derivative there is zero."
+          "description": "If $f : \\Omega \\to \\mathbb{R}$ is differentiable on an open $\\Omega \\subseteq \\mathbb{R}^n$ and has a local maximum or local minimum at $p \\in \\Omega$, then $Df(p) = 0$."
         },
         {
           "number": "1.48",
           "kind": "Theorem",
           "name": "Continuous partial derivatives imply differentiability",
-          "description": "If the partial derivatives exist near a point and are continuous at that point, the function is differentiable there."
+          "description": "If $f : \\Omega \\to \\mathbb{R}$ has partial derivatives $D_i f(x)$ at every point of the open set $\\Omega$, and each map $x \\mapsto D_i f(x)$ is continuous at $p$, then $f$ is differentiable at $p$."
         },
         {
           "number": "1.53",
           "kind": "Theorem",
           "name": "Schwarz's Theorem",
-          "description": "If the mixed second partial derivatives exist and are continuous, their order can be interchanged; in particular, the Hessian is symmetric."
+          "description": "If $f : \\Omega \\to \\mathbb{R}$ is differentiable and the second partial derivatives $D_i D_j f$ and $D_j D_i f$ exist and are continuous on $\\Omega$, then $D_i D_j f(p) = D_j D_i f(p)$ at every $p$; so the Hessian $\\operatorname{Hess} f(p) = [D_i D_j f(p)]$ is symmetric."
         },
         {
           "number": "1.56",
           "kind": "Theorem",
           "name": "Taylor's Theorem",
-          "description": "A sufficiently differentiable function has a degree-(k-1) Taylor expansion about a point with a remainder involving derivatives of order k."
+          "description": "If $f : B_r(p) \\to \\mathbb{R}$ is $k$ times continuously differentiable, then for $\\|h\\| < r$ it has the Taylor expansion $\\displaystyle f(p + h) = \\sum_{|\\alpha| \\le k-1} \\frac{h^\\alpha}{\\alpha!} D^\\alpha f(p) + R_k(p, h)$ over multi-indices $\\alpha$, with remainder $\\displaystyle R_k(p, h) = \\sum_{|\\alpha| = k} \\frac{h^\\alpha}{\\alpha!} D^\\alpha f(x)$ for some $x$ with $0 < \\|x - p\\| < \\|h\\|$."
         },
         {
           "number": "1.59",
           "kind": "Theorem",
           "name": "Inverse Function Theorem",
-          "description": "A continuously differentiable map with invertible derivative at a point is locally bijective with a continuously differentiable inverse."
+          "description": "Let $f : \\Omega \\to \\mathbb{R}^n$ be continuously differentiable on an open $\\Omega \\subseteq \\mathbb{R}^n$, with $Df(q)$ invertible. Then there are open sets $U \\ni q$ and $V \\ni f(q)$ such that $f : U \\to V$ is a bijection, the inverse $f^{-1} : V \\to U$ is continuously differentiable, and $Df^{-1}(y) = \\big(Df(f^{-1}(y))\\big)^{-1}$ for all $y \\in V$."
         },
         {
           "number": "1.65",
           "kind": "Theorem",
           "name": "Implicit Function Theorem (low-dimensional version)",
-          "description": "Near a zero of a continuously differentiable F(x,y) with nonzero partial derivative in y, the equation F(x,y)=0 defines y as a continuously differentiable function of x."
+          "description": "Let $F : \\Omega \\to \\mathbb{R}$ be continuously differentiable on an open $\\Omega \\subseteq \\mathbb{R}^2$, with $F(x', y') = 0$ and $D_2 F(x', y') \\neq 0$. Then there are open sets $A \\ni x'$ and $B \\ni y'$ and a continuously differentiable $f : A \\to B$ such that, for $(x, y) \\in A \\times B$, $F(x, y) = 0$ if and only if $y = f(x)$."
         },
         {
           "number": "1.68",
           "kind": "Theorem",
           "name": "Implicit Function Theorem",
-          "description": "If the derivative of f with respect to its y variables is invertible at a zero, the equation f(x,y)=0 locally defines y as a continuously differentiable function of x."
+          "description": "Let $\\Omega \\subseteq \\mathbb{R}^n$ and $\\Omega' \\subseteq \\mathbb{R}^m$ be open and $f : \\Omega \\times \\Omega' \\to \\mathbb{R}^m$ continuously differentiable. If $f(a, b) = 0$ and the $m \\times m$ matrix $\\big[D_{n+j} f^i(a, b)\\big]_{1 \\le i, j \\le m}$ is invertible, there are open sets $A \\ni a$ and $B \\ni b$ and a continuously differentiable $g : A \\to B$ such that, for $(x, y) \\in A \\times B$, $f(x, y) = 0$ if and only if $y = g(x)$."
         }
       ]
     },
@@ -123,213 +123,213 @@
           "number": "2.10",
           "kind": "Lemma",
           "name": "Positivity of the integral",
-          "description": "A continuous nonnegative function on [a,b] that is not identically zero has strictly positive integral."
+          "description": "If $f : [a, b] \\to \\mathbb{R}$ is continuous, $f \\ge 0$ on $[a, b]$, and $f$ is not identically zero, then $\\displaystyle\\int_a^b f(t)\\,dt > 0$."
         },
         {
           "number": "2.24",
           "kind": "Lemma",
           "name": "A norm induces a metric",
-          "description": "The distance d(u,v)=||u-v|| defined by a norm is a metric on the vector space."
+          "description": "If $\\|\\cdot\\|$ is a norm on a vector space $V$, then $d(u, v) = \\|u - v\\|$ is a metric on $V$."
         },
         {
           "number": "2.34",
           "kind": "Lemma",
           "name": "Metric balls are open",
-          "description": "Every open ball in a metric space is an open set."
+          "description": "In a metric space $(X, d)$, every ball $B_\\epsilon(x)$ with $\\epsilon > 0$ is open."
         },
         {
           "number": "2.35",
           "kind": "Lemma",
           "name": "Empty and whole space are open",
-          "description": "The empty set and the whole metric space are open."
+          "description": "In any metric space $(X, d)$, the empty set and the whole space $X$ are open."
         },
         {
           "number": "2.37",
           "kind": "Lemma",
           "name": "Unions of open sets",
-          "description": "The union of any collection of open sets in a metric space is open."
+          "description": "In a metric space, the union of any number (finite, countable or uncountable) of open sets is open."
         },
         {
           "number": "2.38",
           "kind": "Lemma",
           "name": "Finite intersections of open sets",
-          "description": "The intersection of finitely many open sets in a metric space is open."
+          "description": "In a metric space, the intersection $G_1 \\cap \\dots \\cap G_m$ of finitely many open sets is open."
         },
         {
           "number": "2.44",
           "kind": "Lemma",
           "name": "Uniqueness of metric limits",
-          "description": "A convergent sequence in a metric space has a unique limit."
+          "description": "If a sequence $(x_n)_{n \\ge 1}$ converges in a metric space $(X, d)$, then its limit is unique."
         },
         {
           "number": "2.46",
           "kind": "Corollary",
           "name": "Equivalent metrics preserve convergence",
-          "description": "Topologically equivalent metrics on a set give the same convergent sequences."
+          "description": "If $d_1$ and $d_2$ are topologically equivalent metrics on $X$, a sequence converges in $(X, d_1)$ if and only if it converges in $(X, d_2)$."
         },
         {
           "number": "2.50",
           "kind": "Theorem",
           "name": "Closed sets and open complements",
-          "description": "A subset of a metric space is closed if and only if its complement is open."
+          "description": "A subset $V$ of a metric space $(X, d)$ is closed if and only if its complement $X \\setminus V$ is open."
         },
         {
           "number": "2.51",
           "kind": "Lemma",
           "name": "Operations on closed sets",
-          "description": "Arbitrary intersections and finite unions of closed sets in a metric space are closed.",
+          "description": "In a metric space, the intersection of any number (finite, countable or uncountable) of closed sets is closed, and the union of finitely many closed sets is closed.",
           "prerequisites": ["2.50", "2.37", "2.38"]
         },
         {
           "number": "2.61",
           "kind": "Lemma",
           "name": "Sequential characterization of limit points",
-          "description": "A point is a limit point of a set exactly when a sequence of distinct points from that set converges to it."
+          "description": "In a metric space, $x$ is a limit point of $V$ if and only if some sequence of points in $V \\setminus \\{x\\}$ converges to $x$."
         },
         {
           "number": "2.67",
           "kind": "Theorem",
           "name": "Continuity and open preimages",
-          "description": "A map between metric spaces is continuous exactly when the preimage of every open set is open."
+          "description": "A map $f : A_1 \\to A_2$ between metric spaces is continuous if and only if the preimage $f^{-1}(U)$ of every open set $U$ in $A_2$ is open in $A_1$."
         },
         {
           "number": "2.70",
           "kind": "Theorem",
           "name": "Sequential characterization of continuity",
-          "description": "Continuity at a point is equivalent to preserving limits of sequences converging to that point.",
+          "description": "A map $f : X \\to Y$ between metric spaces is continuous at $x$ if and only if $f(x_n) \\to f(x)$ for every sequence $x_n \\to x$ in $X$.",
           "prerequisites": ["2.67", "2.35", "2.37", "2.38"]
         },
         {
           "number": "2.95",
           "kind": "Lemma",
           "name": "Neighborhood characterization of open sets",
-          "description": "A set in a topological space is open exactly when every point in it has a neighborhood contained in the set."
+          "description": "In a topological space $(A, \\tau)$, a set $G$ is open if and only if every $x \\in G$ has a neighbourhood contained in $G$."
         },
         {
           "number": "2.103",
           "kind": "Theorem",
           "name": "Uniqueness of limits in Hausdorff spaces",
-          "description": "Every convergent sequence in a Hausdorff topological space has a unique limit."
+          "description": "In a Hausdorff topological space $(A, \\tau)$, a convergent sequence has a unique limit."
         },
         {
           "number": "2.106",
           "kind": "Lemma",
           "name": "Operations on closed sets in a topology",
-          "description": "The empty set and whole space are closed; arbitrary intersections and finite unions of closed sets are closed.",
+          "description": "In a topological space $(A, \\tau)$, the empty set and $A$ are closed, the intersection of any number of closed sets is closed, and the union of finitely many closed sets is closed.",
           "prerequisites": ["2.51"]
         },
         {
           "number": "2.107",
           "kind": "Lemma",
           "name": "Singletons are closed in Hausdorff spaces",
-          "description": "Every singleton subset of a Hausdorff topological space is closed."
+          "description": "In a Hausdorff topological space $(A, \\tau)$, every singleton $\\{a\\}$ is closed."
         },
         {
           "number": "2.110",
           "kind": "Lemma",
           "name": "Properties of closure",
-          "description": "Closure is monotone under inclusion, and a set is closed exactly when it equals its closure."
+          "description": "For subsets $S$ and $T$ of a topological space, closure is monotone, so $S \\subseteq T$ implies $\\overline{S} \\subseteq \\overline{T}$; and $S$ is closed if and only if $S = \\overline{S}$."
         },
         {
           "number": "2.114",
           "kind": "Theorem",
           "name": "Continuity and closed preimages",
-          "description": "A map between topological spaces is continuous exactly when the preimage of every closed set is closed."
+          "description": "A map $f : X \\to Y$ between topological spaces is continuous if and only if the preimage of every closed set in $Y$ is closed in $X$."
         },
         {
           "number": "2.115",
           "kind": "Theorem",
           "name": "Composition of continuous maps",
-          "description": "The composition of continuous maps between topological spaces is continuous."
+          "description": "If $f : X \\to Y$ and $g : Y \\to Z$ are continuous maps between topological spaces, then the composition $g \\circ f : X \\to Z$ is continuous."
         },
         {
           "number": "2.116",
           "kind": "Lemma",
           "name": "Constant maps are continuous",
-          "description": "Every constant map between topological spaces is continuous."
+          "description": "For topological spaces $X$ and $Y$ and a point $y \\in Y$, the constant map $f(x) = y$ is continuous."
         },
         {
           "number": "2.133",
           "kind": "Proposition",
           "name": "Closed intervals are compact",
-          "description": "Every closed interval [a,b] is compact in the usual metric on R."
+          "description": "For real numbers $a \\le b$, the closed interval $[a, b]$ is compact in $(\\mathbb{R}, d_1)$."
         },
         {
           "number": "2.134",
           "kind": "Proposition",
           "name": "Closed subsets of compact spaces are compact",
-          "description": "A closed subset of a compact metric space is compact."
+          "description": "If $X$ is a compact metric space and $Y \\subseteq X$ is closed, then $Y$ is compact."
         },
         {
           "number": "2.135",
           "kind": "Theorem",
           "name": "Compact subsets are closed",
-          "description": "Every compact subset of a metric space is closed.",
+          "description": "Every compact subset $Y$ of a metric space $(X, d)$ is closed.",
           "prerequisites": ["2.50"]
         },
         {
           "number": "2.136",
           "kind": "Theorem",
           "name": "Products of compact spaces",
-          "description": "The product of two compact metric spaces is compact under the product metrics defined in the notes."
+          "description": "If the metric spaces $X$ and $Y$ are compact, then the product $X \\times Y$ is compact under any of the product metrics of Definition 2.22."
         },
         {
           "number": "2.137",
           "kind": "Corollary",
           "name": "Compact Euclidean boxes",
-          "description": "Every finite product of closed bounded intervals is compact in Euclidean space.",
+          "description": "Every box $[a_1, b_1] \\times [a_2, b_2] \\times \\dots \\times [a_n, b_n]$ is compact in Euclidean space $\\mathbb{R}^n$.",
           "prerequisites": ["2.133", "2.136"]
         },
         {
           "number": "2.141",
           "kind": "Lemma",
           "name": "Compact metric spaces are bounded",
-          "description": "Every compact metric space is bounded."
+          "description": "Every compact metric space $(X, d)$ is bounded."
         },
         {
           "number": "2.142",
           "kind": "Theorem",
           "name": "Heine-Borel Theorem",
-          "description": "A subset of Euclidean R^n is compact exactly when it is closed and bounded.",
+          "description": "A subset $X$ of the Euclidean space $(\\mathbb{R}^n, d_2)$ is compact if and only if it is closed and bounded.",
           "prerequisites": ["2.141", "2.135", "2.137", "2.134"]
         },
         {
           "number": "2.147",
           "kind": "Lemma",
           "name": "Sequential compactness criterion",
-          "description": "A sequence has a convergent subsequence exactly when some point has every neighborhood containing infinitely many terms of the sequence."
+          "description": "A sequence $(x_n)_{n \\ge 1}$ in a metric space $X$ has a subsequence converging in $X$ if and only if there is a point $x \\in X$ such that every ball $B_\\epsilon(x)$ contains $x_i$ for infinitely many $i$."
         },
         {
           "number": "2.149",
           "kind": "Theorem",
           "name": "Compactness implies sequential compactness",
-          "description": "Every compact metric space is sequentially compact.",
+          "description": "Every compact metric space $(X, d)$ is sequentially compact.",
           "prerequisites": ["2.147"]
         },
         {
           "number": "2.150",
           "kind": "Theorem",
           "name": "Bolzano-Weierstrass Theorem",
-          "description": "Every bounded sequence in R^m has a convergent subsequence.",
+          "description": "Every bounded sequence in $\\mathbb{R}^m$ has a convergent subsequence.",
           "prerequisites": ["2.137", "2.149"]
         },
         {
           "number": "2.153",
           "kind": "Theorem",
           "name": "Sequential compactness implies compactness",
-          "description": "A sequentially compact metric space is compact."
+          "description": "Every sequentially compact metric space $(X, d)$ is compact."
         },
         {
           "number": "2.155",
           "kind": "Theorem",
           "name": "Continuous images of compact sets",
-          "description": "The image of a compact set under a continuous map between metric spaces is compact."
+          "description": "If $f : X \\to Y$ is a continuous map between metric spaces and $Z \\subseteq X$ is compact, then the image $f(Z)$ is compact."
         },
         {
           "number": "2.156",
           "kind": "Corollary",
           "name": "Compactness is invariant under homeomorphism",
-          "description": "Two homeomorphic metric spaces are compact together or non-compact together.",
+          "description": "If $f : X \\to Y$ is a homeomorphism of metric spaces, then $X$ is compact if and only if $Y$ is compact.",
           "prerequisites": ["2.155"]
         },
         {
@@ -343,111 +343,111 @@
           "number": "2.158",
           "kind": "Corollary",
           "name": "Uniform continuity on a closed interval",
-          "description": "Every continuous real-valued function on a closed bounded interval is uniformly continuous.",
+          "description": "If $a < b$, every continuous function $f : [a, b] \\to \\mathbb{R}$ is uniformly continuous.",
           "prerequisites": ["2.133", "2.157"]
         },
         {
           "number": "2.159",
           "kind": "Theorem",
           "name": "Extreme Value Theorem",
-          "description": "A continuous real-valued function on a compact metric space is bounded and attains its maximum and minimum.",
+          "description": "If $(X, d)$ is a compact metric space and $f : X \\to \\mathbb{R}$ is continuous, then $f$ is bounded above and below on $X$ and attains its upper and lower bounds (its maximum and minimum).",
           "prerequisites": ["2.155", "2.142"]
         },
         {
           "number": "2.166",
           "kind": "Lemma",
           "name": "Completeness of Euclidean space",
-          "description": "Euclidean R^m is complete under its usual metric."
+          "description": "For every $m \\ge 1$, the Euclidean space $(\\mathbb{R}^m, d_2)$ is complete."
         },
         {
           "number": "2.168",
           "kind": "Proposition",
           "name": "L2 metric on continuous functions is incomplete",
-          "description": "The space C[a,b] is not complete under the L2 metric and is therefore not a Banach space under the corresponding norm."
+          "description": "The metric space $(C[a, b], d_2)$ is not complete; equivalently, $(C[a, b], \\|\\cdot\\|_2)$ is not a Banach space."
         },
         {
           "number": "2.171",
           "kind": "Theorem",
           "name": "Uniform limits preserve continuity",
-          "description": "A uniform limit of continuous functions on [a,b] is continuous."
+          "description": "If a sequence of continuous functions $f_n : [a, b] \\to \\mathbb{R}$ converges uniformly to $f$, then the uniform limit $f$ is continuous."
         },
         {
           "number": "2.172",
           "kind": "Theorem",
           "name": "Completeness of C[a,b] in the uniform metric",
-          "description": "C[a,b] is complete in the uniform metric and is a Banach space under the uniform norm.",
+          "description": "The metric space $(C[a, b], d_\\infty)$ is complete; equivalently, $(C[a, b], \\|\\cdot\\|_\\infty)$ is a Banach space.",
           "prerequisites": ["2.171"]
         },
         {
           "number": "2.173",
           "kind": "Theorem",
           "name": "Compact metric spaces are complete",
-          "description": "Every compact metric space is complete.",
+          "description": "Every compact metric space $(X, d)$ is complete.",
           "prerequisites": ["2.149"]
         },
         {
           "number": "2.176",
           "kind": "Theorem",
           "name": "Arzela-Ascoli Theorem",
-          "description": "Every uniformly bounded and equicontinuous family of continuous functions on [a,b] is sequentially compact in the uniform metric.",
+          "description": "If a collection $C$ of continuous functions $f : [a, b] \\to \\mathbb{R}$ is uniformly bounded and uniformly equicontinuous, then every sequence in $C$ has a subsequence converging in $(C[a, b], d_\\infty)$.",
           "prerequisites": ["2.150", "2.172"]
         },
         {
           "number": "2.178",
           "kind": "Theorem",
           "name": "Banach Fixed Point Theorem",
-          "description": "A contraction on a nonempty complete metric space has a unique fixed point."
+          "description": "If $(X, d)$ is a non-empty complete metric space and $f : X \\to X$ is a contraction, then $f$ has a unique fixed point in $X$."
         },
         {
           "number": "2.189",
           "kind": "Lemma",
           "name": "Disconnectedness and two-valued maps",
-          "description": "A subset of a metric space is disconnected exactly when there is a continuous map from it onto {0,1}."
+          "description": "A subset $T$ of a metric space is disconnected if and only if there is a continuous map $f : T \\to \\mathbb{R}$ with $f(T) = \\{0, 1\\}$."
         },
         {
           "number": "2.190",
           "kind": "Lemma",
           "name": "Characterization of intervals",
-          "description": "A nonempty subset of R is an interval exactly when it contains every real number between any two of its points."
+          "description": "A non-empty set $S \\subseteq \\mathbb{R}$ is an interval if and only if, for all $x, y \\in S$ and $z \\in \\mathbb{R}$ with $x < z < y$, we have $z \\in S$."
         },
         {
           "number": "2.191",
           "kind": "Theorem",
           "name": "Connected subsets of R are intervals",
-          "description": "Every connected subset of R with the usual metric is an interval.",
+          "description": "Every connected subset $S$ of $(\\mathbb{R}, d_1)$ is an interval.",
           "prerequisites": ["2.190"]
         },
         {
           "number": "2.192",
           "kind": "Theorem",
           "name": "Intervals are connected",
-          "description": "Every closed interval [a,b] is connected in R with the usual metric."
+          "description": "For real numbers $a < b$, the interval $[a, b]$ is connected in $(\\mathbb{R}, d_1)$."
         },
         {
           "number": "2.194",
           "kind": "Theorem",
           "name": "Continuous images of connected sets",
-          "description": "A continuous image of a connected subset of a metric space is connected."
+          "description": "If $f : A_1 \\to A_2$ is a continuous map between metric spaces and $S \\subseteq A_1$ is connected, then the image $f(S)$ is connected."
         },
         {
           "number": "2.195",
           "kind": "Corollary",
           "name": "Connectedness is invariant under homeomorphism",
-          "description": "Homeomorphic metric spaces are either both connected or both disconnected.",
+          "description": "If $f : X \\to Y$ is a homeomorphism of metric spaces, then $X$ is connected if and only if $Y$ is connected.",
           "prerequisites": ["2.194"]
         },
         {
           "number": "2.196",
           "kind": "Theorem",
           "name": "Intermediate Value Theorem on connected spaces",
-          "description": "A continuous real-valued function on a connected metric space that takes a negative and a positive value also takes the value zero.",
+          "description": "If $X$ is a connected metric space, $f : X \\to \\mathbb{R}$ is continuous, and $f(a) < 0 < f(b)$ for some $a, b \\in X$, then $f(c) = 0$ for some $c \\in X$.",
           "prerequisites": ["2.189"]
         },
         {
           "number": "2.197",
           "kind": "Corollary",
           "name": "Intermediate Value Theorem on an interval",
-          "description": "A continuous function on [a,b] that takes both negative and positive values has a zero in [a,b].",
+          "description": "If $f : [a, b] \\to \\mathbb{R}$ is continuous and $f(x) < 0 < f(y)$ for some $x, y \\in [a, b]$, then $f(z) = 0$ for some $z \\in [a, b]$.",
           "prerequisites": ["2.196", "2.192"]
         },
         {
