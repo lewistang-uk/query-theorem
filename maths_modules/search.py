@@ -11,9 +11,11 @@ from functools import lru_cache
 from typing import Dict, Iterable, List, Tuple
 
 from .catalog import ModuleCatalog, Result
+from .errors import InvalidQueryError
 
 
 TOKEN_PATTERN = re.compile(r"[a-z0-9]+")
+DEFAULT_LIMIT = 10
 
 # How many times each field counts towards a result's term frequencies. A
 # result's name is the strongest signal of what it is about; the chapter title
@@ -112,7 +114,9 @@ class SearchIndex:
             _unit_vector(document, self._idf_weights) for document in documents
         ]
 
-    def search(self, phrase: str, limit: int = 10) -> List[Tuple[float, Result]]:
+    def search(
+        self, phrase: str, limit: int = DEFAULT_LIMIT
+    ) -> List[Tuple[float, Result]]:
         """Return up to ``limit`` (similarity, result) pairs, best first."""
         query = _unit_vector(Counter(tokenize(phrase)), self._idf_weights)
         if not query:
@@ -136,11 +140,11 @@ def build_index(catalog: ModuleCatalog) -> SearchIndex:
 
 
 def search_catalog(
-    catalog: ModuleCatalog, phrase: str, limit: int = 10
+    catalog: ModuleCatalog, phrase: str, limit: int = DEFAULT_LIMIT
 ) -> List[Tuple[float, Result]]:
     """Rank a catalog's results by TF-IDF similarity to a phrase."""
     if not phrase.strip():
-        raise ValueError("A natural-language search phrase cannot be empty.")
+        raise InvalidQueryError("A natural-language search phrase cannot be empty.")
     if limit < 1:
-        raise ValueError("The result limit must be at least 1.")
+        raise InvalidQueryError("The result limit must be at least 1.")
     return build_index(catalog).search(phrase, limit)

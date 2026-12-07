@@ -1,47 +1,60 @@
-"""Command-line entry point for listing and querying module catalogs."""
+"""Command-line entry point for listing, looking up and searching catalogs."""
 
 import argparse
-from typing import Optional
+from typing import List, Optional
 
-from .catalog import REPOSITORY_ROOT, discover_modules, load_module
-from .formatting import format_lookup, print_all_results
-
-
-def _print_modules() -> None:
-    modules = discover_modules(REPOSITORY_ROOT)
-    if not modules:
-        print("No module catalogs found.")
-        return
-    print("Available modules:")
-    for module in modules:
-        print("  {}: {}".format(module.slug, module.name))
-    print("Use: python -m maths_modules <module> [result-number]")
+from .catalog import discover_modules
+from .errors import QueryError
+from .formatting import format_module_list
+from .query import Query, run_query
+from .search import DEFAULT_LIMIT
 
 
-def main(default_module: Optional[str] = None) -> None:
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="List or look up numbered results from a mathematics module."
+        description=(
+            "Look up numbered results from a mathematics module, or search one "
+            "by phrase. Run with no arguments to list the modules."
+        )
     )
-    if default_module is None:
-        parser.add_argument("module", nargs="?", help="module folder name")
     parser.add_argument(
-        "number",
+        "module",
         nargs="?",
-        help="result number (12.10) or chapter number (12)",
+        help="five-digit module number (50003) or module folder (MATH50003_Lin_Alg)",
     )
-    args = parser.parse_args()
-    module_slug = default_module
-    if default_module is None:
-        module_slug = args.module
-    if module_slug is None:
-        _print_modules()
-        return
+    parser.add_argument(
+        "numbers",
+        nargs="*",
+        help="result numbers (12.10) or chapter numbers (12); omit to list everything",
+    )
+    parser.add_argument(
+        "-m",
+        "--match",
+        metavar="PHRASE",
+        help="find relevant results using a natural-language phrase",
+    )
+    parser.add_argument(
+        "-n",
+        "--limit",
+        type=int,
+        default=DEFAULT_LIMIT,
+        help="maximum number of phrase-search results (default: %(default)s)",
+    )
+    return parser
+
+
+def main(argv: Optional[List[str]] = None) -> None:
+    parser = build_parser()
+    args = parser.parse_args(argv)
 
     try:
-        catalog = load_module(module_slug)
-        if args.number is None:
-            print_all_results(catalog)
-        else:
-            print(format_lookup(args.number, catalog))
-    except (FileNotFoundError, KeyError, ValueError) as error:
+        if args.module is None:
+            if args.match is not None:
+                parser.error("A module is required for phrase search.")
+            print(format_module_list(discover_modules()))
+            print("Use: python -m maths_modules <module> [numbers ...] [-m PHRASE]")
+            return
+        query = Query(args.module, tuple(args.numbers), args.match, args.limit)
+        print(run_query(query))
+    except QueryError as error:
         parser.error(str(error))

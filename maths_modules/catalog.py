@@ -1,18 +1,19 @@
-"""Load and validate data-driven theorem catalogs."""
+"""Load, validate and locate data-driven theorem catalogs."""
 
 import json
+import re
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
-from typing import Dict, Tuple
+from typing import Dict, List, Tuple
+
+from .errors import CatalogError, InvalidQueryError, NotFoundError
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 CATALOG_FILENAME = "catalog.json"
 SUPPORTED_SCHEMA_VERSION = 1
-
-
-class CatalogError(ValueError):
-    """Raised when a module catalog is malformed or internally inconsistent."""
+MODULE_CODE_PATTERN = re.compile(r"[0-9]+")
 
 
 @dataclass(frozen=True)
@@ -22,6 +23,11 @@ class Result:
     name: str
     description: str
     prerequisites: Tuple[str, ...] = ()
+
+    @property
+    def label(self) -> str:
+        """Return the result's kind and number, e.g. ``Theorem 12.6``."""
+        return "{} {}".format(self.kind, self.number)
 
 
 @dataclass(frozen=True)
@@ -37,30 +43,35 @@ class ModuleCatalog:
     name: str
     chapters: Tuple[Chapter, ...]
 
-    @property
+    @cached_property
     def results(self) -> Tuple[Result, ...]:
+        """All results in catalog order."""
         return tuple(result for chapter in self.chapters for result in chapter.results)
 
-    @property
+    @cached_property
     def results_by_number(self) -> Dict[str, Result]:
         return {result.number: result for result in self.results}
+
+    @cached_property
+    def chapters_by_number(self) -> Dict[int, Chapter]:
+        return {chapter.number: chapter for chapter in self.chapters}
 
     def get_result(self, number: str) -> Result:
         normalized_number = number.strip()
         try:
             return self.results_by_number[normalized_number]
         except KeyError:
-            raise KeyError(
+            raise NotFoundError(
                 "No theorem, proposition, corollary, or lemma numbered {}.".format(
                     normalized_number
                 )
             ) from None
 
     def get_chapter(self, number: int) -> Chapter:
-        for chapter in self.chapters:
-            if chapter.number == number:
-                return chapter
-        raise KeyError("No chapter numbered {}.".format(number))
+        try:
+            return self.chapters_by_number[number]
+        except KeyError:
+            raise NotFoundError("No chapter numbered {}.".format(number)) from None
 
 
 def _require_string(data: dict, key: str, context: str) -> str:
@@ -70,7 +81,7 @@ def _require_string(data: dict, key: str, context: str) -> str:
     return value
 
 
-def _parse_result(data: dict, context: str) -> Result:
+def _parse_result(data: object, context: str) -> Result:
     if not isinstance(data, dict):
         raise CatalogError("{} must be an object.".format(context))
     prerequisites = data.get("prerequisites", [])
@@ -87,6 +98,38 @@ def _parse_result(data: dict, context: str) -> Result:
         description=_require_string(data, "description", context),
         prerequisites=tuple(prerequisites),
     )
+
+
+def _parse_chapter(data: object, context: str) -> Chapter:
+    if not isinstance(data, dict):
+        raise CatalogError("{} must be an object.".format(context))
+    number = data.get("number")
+    if not isinstance(number, int) or isinstance(number, bool):
+        raise CatalogError("{} must contain an integer 'number'.".format(context))
+    title = _require_string(data, "title", context)
+    results_data = data.get("results")
+    if not isinstance(results_data, list):
+        raise CatalogError("{} must contain a list of results.".format(context))
+    results = tuple(
+        _parse_result(result, "{} result {}".format(context, index))
+        for index, result in enumerate(results_data, start=1)
+    )
+    return Chapter(number, title, results)
+
+
+def _validate_references(catalog: ModuleCatalog, catalog_path: Path) -> None:
+    if len(catalog.chapters_by_number) != len(catalog.chapters):
+        raise CatalogError("{} contains duplicate chapter numbers.".format(catalog_path))
+    if len(catalog.results_by_number) != len(catalog.results):
+        raise CatalogError("{} contains duplicate result numbers.".format(catalog_path))
+    for result in catalog.results:
+        for prerequisite in result.prerequisites:
+            if prerequisite not in catalog.results_by_number:
+                raise CatalogError(
+                    "{} result {} refers to unknown prerequisite {}.".format(
+                        catalog_path, result.number, prerequisite
+                    )
+                )
 
 
 def load_catalog(path: Path) -> ModuleCatalog:
@@ -107,63 +150,76 @@ def load_catalog(path: Path) -> ModuleCatalog:
                 catalog_path, data.get("schema_version"), SUPPORTED_SCHEMA_VERSION
             )
         )
-
-    module_name = _require_string(data, "name", str(catalog_path))
-    chapter_data = data.get("chapters")
-    if not isinstance(chapter_data, list):
+    name = _require_string(data, "name", str(catalog_path))
+    chapters_data = data.get("chapters")
+    if not isinstance(chapters_data, list):
         raise CatalogError("{} must contain a list of chapters.".format(catalog_path))
 
-    chapters = []
-    for chapter_index, item in enumerate(chapter_data):
-        context = "{} chapter {}".format(catalog_path, chapter_index + 1)
-        if not isinstance(item, dict):
-            raise CatalogError("{} must be an object.".format(context))
-        number = item.get("number")
-        title = _require_string(item, "title", context)
-        results_data = item.get("results")
-        if not isinstance(number, int) or isinstance(number, bool):
-            raise CatalogError("{} must contain an integer 'number'.".format(context))
-        if not isinstance(results_data, list):
-            raise CatalogError("{} must contain a list of results.".format(context))
-        results = tuple(
-            _parse_result(result, "{} result {}".format(context, result_index + 1))
-            for result_index, result in enumerate(results_data)
-        )
-        chapters.append(Chapter(number, title, results))
-
-    catalog = ModuleCatalog(catalog_path.parent.name, module_name, tuple(chapters))
-    results_by_number = catalog.results_by_number
-    if len(results_by_number) != len(catalog.results):
-        raise CatalogError("{} contains duplicate result numbers.".format(catalog_path))
-    for result in catalog.results:
-        for prerequisite in result.prerequisites:
-            if prerequisite not in results_by_number:
-                raise CatalogError(
-                    "{} result {} refers to unknown prerequisite {}.".format(
-                        catalog_path, result.number, prerequisite
-                    )
-                )
+    chapters = tuple(
+        _parse_chapter(chapter, "{} chapter {}".format(catalog_path, index))
+        for index, chapter in enumerate(chapters_data, start=1)
+    )
+    catalog = ModuleCatalog(catalog_path.parent.name, name, chapters)
+    _validate_references(catalog, catalog_path)
     return catalog
 
 
+def module_slugs(modules_root: Path = REPOSITORY_ROOT) -> List[str]:
+    """Return the names of folders under ``modules_root`` that hold a catalog."""
+    root = Path(modules_root)
+    if not root.is_dir():
+        raise NotFoundError("Module directory does not exist: {}".format(root))
+    return sorted(
+        (
+            path.name
+            for path in root.iterdir()
+            if path.is_dir() and (path / CATALOG_FILENAME).is_file()
+        ),
+        key=str.lower,
+    )
+
+
 def load_module(slug: str, modules_root: Path = REPOSITORY_ROOT) -> ModuleCatalog:
-    """Load a module catalog from ``<modules_root>/<slug>/catalog.json``."""
+    """Load the catalog at ``<modules_root>/<slug>/catalog.json``."""
     catalog_path = Path(modules_root) / slug / CATALOG_FILENAME
     if not catalog_path.is_file():
-        raise FileNotFoundError(
+        raise NotFoundError(
             "No module catalog found for {!r} at {}.".format(slug, catalog_path)
         )
     return load_catalog(catalog_path)
 
 
+def find_module(identifier: str, modules_root: Path = REPOSITORY_ROOT) -> ModuleCatalog:
+    """Load a module by five-digit code (``50003``) or folder name.
+
+    Folder names match case-insensitively. A code matches the folder
+    ``MATH<code>`` or any folder starting with ``MATH<code>_``.
+    """
+    identifier = identifier.strip()
+    slugs = module_slugs(modules_root)
+    if MODULE_CODE_PATTERN.fullmatch(identifier):
+        if len(identifier) != 5:
+            raise InvalidQueryError("Module number must be exactly five digits.")
+        prefix = "MATH" + identifier
+        matches = [
+            slug for slug in slugs if slug == prefix or slug.startswith(prefix + "_")
+        ]
+        description = "module number {}".format(identifier)
+    else:
+        matches = [slug for slug in slugs if slug.lower() == identifier.lower()]
+        description = "module {!r}".format(identifier)
+
+    if not matches:
+        raise NotFoundError("No module catalog found for {}.".format(description))
+    if len(matches) > 1:
+        raise InvalidQueryError(
+            "{} matches multiple catalogs: {}.".format(
+                description[0].upper() + description[1:], ", ".join(matches)
+            )
+        )
+    return load_module(matches[0], modules_root)
+
+
 def discover_modules(modules_root: Path = REPOSITORY_ROOT) -> Tuple[ModuleCatalog, ...]:
-    """Return catalogs from immediate subdirectories of the module root."""
-    root = Path(modules_root)
-    if not root.is_dir():
-        raise FileNotFoundError("Module directory does not exist: {}".format(root))
-    catalogs = [
-        load_catalog(path / CATALOG_FILENAME)
-        for path in sorted(root.iterdir(), key=lambda item: item.name.lower())
-        if path.is_dir() and (path / CATALOG_FILENAME).is_file()
-    ]
-    return tuple(catalogs)
+    """Load every catalog under ``modules_root``, sorted by folder name."""
+    return tuple(load_module(slug, modules_root) for slug in module_slugs(modules_root))
