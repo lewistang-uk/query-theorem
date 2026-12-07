@@ -28,18 +28,18 @@ class AnalysisIITests(unittest.TestCase):
             ),
         )
         self.assertEqual(self.catalog.results[0].number, "1.5")
-        self.assertEqual(self.catalog.results[-1].number, "2.199")
+        self.assertEqual(self.catalog.results[-1].number, "2.203")
 
     def test_number_lookup_includes_the_result_and_its_prerequisites(self):
-        result = self.catalog.get_result("2.138")
+        result = self.catalog.get_result("2.142")
 
         self.assertEqual(result.name, "Heine-Borel Theorem")
         self.assertEqual(
             result.prerequisites,
-            ("2.137", "2.131", "2.133", "2.130"),
+            ("2.141", "2.135", "2.137", "2.134"),
         )
         self.assertIn(
-            "Lemma 2.137 (Compact metric spaces are bounded)",
+            "Lemma 2.141 (Compact metric spaces are bounded)",
             format_result(result, self.catalog),
         )
 

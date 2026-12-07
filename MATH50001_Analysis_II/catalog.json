@@ -249,212 +249,213 @@
           "description": "Every constant map between topological spaces is continuous."
         },
         {
-          "number": "2.129",
+          "number": "2.133",
           "kind": "Proposition",
           "name": "Closed intervals are compact",
           "description": "Every closed interval [a,b] is compact in the usual metric on R."
         },
         {
-          "number": "2.130",
+          "number": "2.134",
           "kind": "Proposition",
           "name": "Closed subsets of compact spaces are compact",
           "description": "A closed subset of a compact metric space is compact."
         },
         {
-          "number": "2.131",
+          "number": "2.135",
           "kind": "Theorem",
           "name": "Compact subsets are closed",
           "description": "Every compact subset of a metric space is closed.",
           "prerequisites": ["2.50"]
         },
         {
-          "number": "2.132",
+          "number": "2.136",
           "kind": "Theorem",
           "name": "Products of compact spaces",
           "description": "The product of two compact metric spaces is compact under the product metrics defined in the notes."
         },
         {
-          "number": "2.133",
+          "number": "2.137",
           "kind": "Corollary",
           "name": "Compact Euclidean boxes",
           "description": "Every finite product of closed bounded intervals is compact in Euclidean space.",
-          "prerequisites": ["2.129", "2.132"]
+          "prerequisites": ["2.133", "2.136"]
         },
         {
-          "number": "2.137",
+          "number": "2.141",
           "kind": "Lemma",
           "name": "Compact metric spaces are bounded",
           "description": "Every compact metric space is bounded."
         },
         {
-          "number": "2.138",
+          "number": "2.142",
           "kind": "Theorem",
           "name": "Heine-Borel Theorem",
           "description": "A subset of Euclidean R^n is compact exactly when it is closed and bounded.",
-          "prerequisites": ["2.137", "2.131", "2.133", "2.130"]
+          "prerequisites": ["2.141", "2.135", "2.137", "2.134"]
         },
         {
-          "number": "2.143",
+          "number": "2.147",
           "kind": "Lemma",
           "name": "Sequential compactness criterion",
           "description": "A sequence has a convergent subsequence exactly when some point has every neighborhood containing infinitely many terms of the sequence."
         },
         {
-          "number": "2.145",
+          "number": "2.149",
           "kind": "Theorem",
           "name": "Compactness implies sequential compactness",
           "description": "Every compact metric space is sequentially compact.",
-          "prerequisites": ["2.143"]
+          "prerequisites": ["2.147"]
         },
         {
-          "number": "2.146",
+          "number": "2.150",
           "kind": "Theorem",
           "name": "Bolzano-Weierstrass Theorem",
           "description": "Every bounded sequence in R^m has a convergent subsequence.",
-          "prerequisites": ["2.133", "2.145"]
+          "prerequisites": ["2.137", "2.149"]
         },
         {
-          "number": "2.149",
+          "number": "2.153",
           "kind": "Theorem",
           "name": "Sequential compactness implies compactness",
           "description": "A sequentially compact metric space is compact."
         },
         {
-          "number": "2.151",
+          "number": "2.155",
           "kind": "Theorem",
           "name": "Continuous images of compact sets",
           "description": "The image of a compact set under a continuous map between metric spaces is compact."
         },
         {
-          "number": "2.152",
+          "number": "2.156",
           "kind": "Corollary",
           "name": "Compactness is invariant under homeomorphism",
           "description": "Two homeomorphic metric spaces are compact together or non-compact together.",
-          "prerequisites": ["2.151"]
+          "prerequisites": ["2.155"]
         },
         {
-          "number": "2.153",
+          "number": "2.157",
           "kind": "Theorem",
           "name": "Uniform continuity on compact spaces",
           "description": "Every continuous map from a compact metric space to a metric space is uniformly continuous.",
           "prerequisites": ["2.149"]
         },
         {
-          "number": "2.154",
+          "number": "2.158",
           "kind": "Corollary",
           "name": "Uniform continuity on a closed interval",
           "description": "Every continuous real-valued function on a closed bounded interval is uniformly continuous.",
-          "prerequisites": ["2.129", "2.153"]
+          "prerequisites": ["2.133", "2.157"]
         },
         {
-          "number": "2.155",
+          "number": "2.159",
           "kind": "Theorem",
           "name": "Extreme Value Theorem",
           "description": "A continuous real-valued function on a compact metric space is bounded and attains its maximum and minimum.",
-          "prerequisites": ["2.151", "2.138"]
+          "prerequisites": ["2.155", "2.142"]
         },
         {
-          "number": "2.162",
+          "number": "2.166",
           "kind": "Lemma",
           "name": "Completeness of Euclidean space",
           "description": "Euclidean R^m is complete under its usual metric."
         },
         {
-          "number": "2.164",
+          "number": "2.168",
           "kind": "Proposition",
           "name": "L2 metric on continuous functions is incomplete",
           "description": "The space C[a,b] is not complete under the L2 metric and is therefore not a Banach space under the corresponding norm."
         },
         {
-          "number": "2.167",
+          "number": "2.171",
           "kind": "Theorem",
           "name": "Uniform limits preserve continuity",
           "description": "A uniform limit of continuous functions on [a,b] is continuous."
         },
         {
-          "number": "2.168",
+          "number": "2.172",
           "kind": "Theorem",
           "name": "Completeness of C[a,b] in the uniform metric",
           "description": "C[a,b] is complete in the uniform metric and is a Banach space under the uniform norm.",
-          "prerequisites": ["2.167"]
+          "prerequisites": ["2.171"]
         },
         {
-          "number": "2.169",
+          "number": "2.173",
           "kind": "Theorem",
           "name": "Compact metric spaces are complete",
-          "description": "Every compact metric space is complete."
+          "description": "Every compact metric space is complete.",
+          "prerequisites": ["2.149"]
         },
         {
-          "number": "2.172",
+          "number": "2.176",
           "kind": "Theorem",
           "name": "Arzela-Ascoli Theorem",
           "description": "Every uniformly bounded and equicontinuous family of continuous functions on [a,b] is sequentially compact in the uniform metric.",
-          "prerequisites": ["2.146", "2.168"]
+          "prerequisites": ["2.150", "2.172"]
         },
         {
-          "number": "2.174",
+          "number": "2.178",
           "kind": "Theorem",
           "name": "Banach Fixed Point Theorem",
           "description": "A contraction on a nonempty complete metric space has a unique fixed point."
         },
         {
-          "number": "2.185",
+          "number": "2.189",
           "kind": "Lemma",
           "name": "Disconnectedness and two-valued maps",
           "description": "A subset of a metric space is disconnected exactly when there is a continuous map from it onto {0,1}."
         },
         {
-          "number": "2.186",
+          "number": "2.190",
           "kind": "Lemma",
           "name": "Characterization of intervals",
           "description": "A nonempty subset of R is an interval exactly when it contains every real number between any two of its points."
         },
         {
-          "number": "2.187",
+          "number": "2.191",
           "kind": "Theorem",
           "name": "Connected subsets of R are intervals",
           "description": "Every connected subset of R with the usual metric is an interval.",
-          "prerequisites": ["2.186"]
-        },
-        {
-          "number": "2.188",
-          "kind": "Theorem",
-          "name": "Intervals are connected",
-          "description": "Every closed interval [a,b] is connected in R with the usual metric."
-        },
-        {
-          "number": "2.190",
-          "kind": "Theorem",
-          "name": "Continuous images of connected sets",
-          "description": "A continuous image of a connected subset of a metric space is connected."
-        },
-        {
-          "number": "2.191",
-          "kind": "Corollary",
-          "name": "Connectedness is invariant under homeomorphism",
-          "description": "Homeomorphic metric spaces are either both connected or both disconnected.",
           "prerequisites": ["2.190"]
         },
         {
           "number": "2.192",
           "kind": "Theorem",
-          "name": "Intermediate Value Theorem on connected spaces",
-          "description": "A continuous real-valued function on a connected metric space that takes a negative and a positive value also takes the value zero.",
-          "prerequisites": ["2.185"]
+          "name": "Intervals are connected",
+          "description": "Every closed interval [a,b] is connected in R with the usual metric."
         },
         {
-          "number": "2.193",
+          "number": "2.194",
+          "kind": "Theorem",
+          "name": "Continuous images of connected sets",
+          "description": "A continuous image of a connected subset of a metric space is connected."
+        },
+        {
+          "number": "2.195",
+          "kind": "Corollary",
+          "name": "Connectedness is invariant under homeomorphism",
+          "description": "Homeomorphic metric spaces are either both connected or both disconnected.",
+          "prerequisites": ["2.194"]
+        },
+        {
+          "number": "2.196",
+          "kind": "Theorem",
+          "name": "Intermediate Value Theorem on connected spaces",
+          "description": "A continuous real-valued function on a connected metric space that takes a negative and a positive value also takes the value zero.",
+          "prerequisites": ["2.189"]
+        },
+        {
+          "number": "2.197",
           "kind": "Corollary",
           "name": "Intermediate Value Theorem on an interval",
           "description": "A continuous function on [a,b] that takes both negative and positive values has a zero in [a,b].",
-          "prerequisites": ["2.192", "2.188"]
+          "prerequisites": ["2.196", "2.192"]
         },
         {
-          "number": "2.199",
+          "number": "2.203",
           "kind": "Theorem",
           "name": "Path connectedness implies connectedness",
           "description": "Every path-connected metric space is connected.",
-          "prerequisites": ["2.185", "2.193"]
+          "prerequisites": ["2.189", "2.197"]
         }
       ]
     }
