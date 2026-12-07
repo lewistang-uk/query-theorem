@@ -33,6 +33,14 @@ Query a whole chapter by using its number without a dot:
 python query_statement.py 50003 12
 ```
 
+Search the MATH 50003 catalog by a natural-language phrase with `-m`. Results
+are ranked by TF-IDF similarity; do not combine this option with statement or
+chapter numbers:
+
+```powershell
+python query_statement.py 50003 -m "cyclic decomposition"
+```
+
 List a module's results or look up one result:
 
 ```powershell
@@ -65,7 +73,9 @@ python -m streamlit run app/streamlit.py
 Enter a module number alone to list its results, or add one or more chapter or
 result numbers separated by spaces. Multiple results are returned in the order
 requested, even if they are from different chapters. For example, enter
-`50003 12.15 12.4` to retrieve those two results in that order.
+`50003 12.15 12.4` to retrieve those two results in that order. To search by
+phrase, enter `50003 -m "cyclic decomposition"`; the web interface shows the
+ranked results without similarity scores.
 
 ## Add a mathematics module
 
@@ -94,3 +104,11 @@ python -m maths_modules MATH60001_Real_Analysis 3.2
 
 Python callers can use `load_module("MATH50003_Lin_Alg")` and then call
 `catalog.get_result("12.10")` or `print_all_results(catalog)`.
+
+The MATH 50003 linear algebra catalog also includes TF-IDF vectors for its
+statement descriptions in `MATH50003_Lin_Alg\tfidf_embeddings.json`. Regenerate
+them after changing the catalog with:
+
+```powershell
+python MATH50003_Lin_Alg\generate_tfidf_embeddings.py
+```

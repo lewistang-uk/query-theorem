@@ -1,10 +1,10 @@
 import io
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from unittest.mock import patch
 
 from maths_modules.cli import main as module_cli_main
-from query_statement import main, query_module, query_statement
+from query_statement import main, query_module, query_statement, search_by_phrase
 
 
 class QueryTests(unittest.TestCase):
@@ -79,6 +79,41 @@ class QueryTests(unittest.TestCase):
             result.index("Proposition 12.15"),
         ]
         self.assertEqual(sorted(result_positions), result_positions)
+
+    def test_phrase_search_ranks_relevant_results(self):
+        result = search_by_phrase("50003", "cyclic decomposition")
+
+        self.assertTrue(result.startswith("Results for phrase 'cyclic decomposition':"))
+        self.assertLess(
+            result.index("Corollary 12.7:"),
+            result.index("Proposition 12.15:"),
+        )
+        self.assertIn("Theorem 12.6 (Cyclic Decomposition Theorem)", result)
+        self.assertIn("Similarity:", result)
+
+    def test_phrase_search_can_hide_similarity_scores(self):
+        result = search_by_phrase(
+            "50003", "cyclic decomposition", show_similarity=False
+        )
+
+        self.assertIn("Theorem 12.6 (Cyclic Decomposition Theorem)", result)
+        self.assertNotIn("Similarity:", result)
+
+    def test_root_command_accepts_phrase_search(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            main(["50003", "-m", "cyclic decomposition"])
+
+        self.assertIn("Theorem 12.6 (Cyclic Decomposition Theorem)", output.getvalue())
+
+    def test_phrase_search_cannot_be_combined_with_statement_numbers(self):
+        error_output = io.StringIO()
+        with redirect_stderr(error_output):
+            with self.assertRaises(SystemExit) as error:
+                main(["50003", "12.6", "-m", "cyclic"])
+
+        self.assertEqual(2, error.exception.code)
+        self.assertIn("cannot be combined", error_output.getvalue())
 
     def test_module_code_must_have_five_digits(self):
         with self.assertRaisesRegex(ValueError, "exactly five digits"):
