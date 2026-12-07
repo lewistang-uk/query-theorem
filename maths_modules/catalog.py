@@ -5,6 +5,11 @@ Each mathematics module is a folder in the repository root (for example
 that JSON into immutable ``ModuleCatalog`` objects, rejects malformed or
 inconsistent data with a ``CatalogError``, and finds a module from a
 five-digit code or a folder name.
+
+A catalog can also list other module codes under ``aliases``, for a module
+whose content another module shares: MATH50003 Linear Algebra and Numerical
+Analysis contains MATH50012 Linear Algebra for JMC, so the 50003 catalog
+lists 50012, and either code finds it.
 """
 
 import json
@@ -73,6 +78,9 @@ class ModuleCatalog:
     slug: str
     name: str
     chapters: Tuple[Chapter, ...]
+    # Other modules this catalog covers, as (five-digit code, module name)
+    # pairs; ``find_module`` finds the catalog by any of these codes too.
+    aliases: Tuple[Tuple[str, str], ...] = ()
 
     @cached_property
     def results(self) -> Tuple[Result, ...]:
@@ -132,6 +140,23 @@ def _require_text(data: dict, key: str, context: str) -> str:
     except ValueError as error:
         raise CatalogError("{} '{}' {}.".format(context, key, error)) from None
     return value
+
+
+def _parse_aliases(data: dict, context: str) -> Tuple[Tuple[str, str], ...]:
+    """Return the optional ``aliases`` object as (code, name) pairs.
+
+    The JSON maps each five-digit module code to that module's name, for
+    example ``{"50012": "Linear Algebra for JMC"}``.
+    """
+    aliases = data.get("aliases", {})
+    if not isinstance(aliases, dict) or not all(
+        MODULE_CODE_PATTERN.fullmatch(code) and len(code) == 5 and isinstance(name, str)
+        for code, name in aliases.items()
+    ):
+        raise CatalogError(
+            "{} 'aliases' must map five-digit module codes to module names.".format(context)
+        )
+    return tuple(aliases.items())
 
 
 def _parse_result(data: object, context: str) -> Result:
@@ -220,7 +245,12 @@ def load_catalog(path: Path) -> ModuleCatalog:
         for index, chapter in enumerate(chapters_data, start=1)
     )
     # The folder name, not anything in the JSON, is the module's identifier.
-    catalog = ModuleCatalog(catalog_path.parent.name, name, chapters)
+    catalog = ModuleCatalog(
+        catalog_path.parent.name,
+        name,
+        chapters,
+        _parse_aliases(data, str(catalog_path)),
+    )
     _validate_references(catalog, catalog_path)
     return catalog
 
@@ -258,7 +288,13 @@ def find_module(identifier: str, modules_root: Path = REPOSITORY_ROOT) -> Module
     """Load a module by five-digit code (``50003``) or folder name.
 
     Folder names match case-insensitively. A code matches the folder
-    ``MATH<code>`` or any folder starting with ``MATH<code>_``.
+    ``MATH<code>`` or any folder starting with ``MATH<code>_``, and any
+    catalog that lists the code in its ``aliases``.
+
+    A code that matches more than one catalog is rejected rather than
+    resolved by a rule, because it names a module split across catalogs:
+    once Numerical Analysis has its own catalog listing 50003, the code 50003
+    will cover two catalogs, and the user should choose 50012 or 50016.
     """
     identifier = identifier.strip()
     slugs = module_slugs(modules_root)
@@ -271,6 +307,14 @@ def find_module(identifier: str, modules_root: Path = REPOSITORY_ROOT) -> Module
         matches = [
             slug for slug in slugs if slug == prefix or slug.startswith(prefix + "_")
         ]
+        # Aliases live inside the JSON, so finding them means loading every
+        # catalog. That is a few small files, and it is the only way to
+        # notice a code that is one folder's own and another catalog's alias.
+        for slug in slugs:
+            if slug not in matches and any(
+                code == identifier for code, _ in load_module(slug, modules_root).aliases
+            ):
+                matches.append(slug)
         # ``description`` names the identifier in error messages below.
         description = "module number {}".format(identifier)
     else:

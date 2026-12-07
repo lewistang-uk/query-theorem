@@ -3,7 +3,7 @@
 import unittest
 
 from maths_modules import find_module, format_catalog, format_result
-from maths_modules.formatting import format_search
+from maths_modules.formatting import format_module_list, format_search
 
 
 class FormattingTests(unittest.TestCase):
@@ -42,6 +42,17 @@ class FormattingTests(unittest.TestCase):
         self.assertEqual(
             "No results found for phrase: 'xyz'.",
             format_search("xyz", [], self.catalog),
+        )
+
+
+    def test_module_list_shows_aliases_under_their_catalog(self):
+        listing = format_module_list([find_module("50003"), find_module("50013")])
+
+        self.assertIn(
+            "  MATH50003_Lin_Alg: MATH 50003 - Linear Algebra\n"
+            "    also MATH 50012 - Linear Algebra for JMC\n"
+            "  MATH50013_",
+            listing,
         )
 
 

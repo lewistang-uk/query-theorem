@@ -5,18 +5,25 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from maths_modules.catalog import find_module, load_catalog
+from maths_modules.catalog import discover_modules, find_module, load_catalog
 from maths_modules.errors import CatalogError, InvalidQueryError, NotFoundError
 
 
-def write_catalog(directory, chapters):
+def write_catalog(directory, chapters, aliases=None):
     """Write a minimal valid catalog.json into ``directory``; return its path."""
+    data = {"schema_version": 1, "name": "Test Module", "chapters": chapters}
+    if aliases is not None:
+        data["aliases"] = aliases
     path = Path(directory) / "catalog.json"
-    path.write_text(
-        json.dumps({"schema_version": 1, "name": "Test Module", "chapters": chapters}),
-        encoding="utf-8",
-    )
+    path.write_text(json.dumps(data), encoding="utf-8")
     return path
+
+
+def write_module(root, slug, aliases=None):
+    """Create the folder ``root/slug`` holding a one-result catalog."""
+    folder = Path(root) / slug
+    folder.mkdir()
+    write_catalog(folder, [chapter(1, "1.1")], aliases)
 
 
 def chapter(number, *result_numbers):
@@ -55,6 +62,24 @@ class CatalogTests(unittest.TestCase):
             with self.assertRaisesRegex(CatalogError, "duplicate result numbers"):
                 load_catalog(path)
 
+    def test_aliases_are_loaded_in_order(self):
+        with TemporaryDirectory() as directory:
+            path = write_catalog(
+                directory, [chapter(1, "1.1")], {"50012": "A for JMC", "50016": "B"}
+            )
+
+            self.assertEqual(
+                load_catalog(path).aliases, (("50012", "A for JMC"), ("50016", "B"))
+            )
+
+    def test_malformed_aliases_are_rejected(self):
+        for aliases in (["50012"], {"5012": "Short code"}, {"50012": 3}):
+            with self.subTest(aliases=aliases), TemporaryDirectory() as directory:
+                path = write_catalog(directory, [chapter(1, "1.1")], aliases)
+
+                with self.assertRaisesRegex(CatalogError, "'aliases' must map"):
+                    load_catalog(path)
+
 
 class FindModuleTests(unittest.TestCase):
     def test_module_code_and_folder_name_find_the_same_catalog(self):
@@ -71,6 +96,40 @@ class FindModuleTests(unittest.TestCase):
 
             with self.assertRaisesRegex(InvalidQueryError, "matches multiple catalogs"):
                 find_module("12345", Path(directory))
+
+    def test_alias_finds_the_catalog(self):
+        with TemporaryDirectory() as directory:
+            write_module(directory, "MATH12345_A", {"54321": "A for JMC"})
+
+            self.assertEqual("MATH12345_A", find_module("54321", Path(directory)).slug)
+
+    # A module split across two catalogs: its code is one folder's own and
+    # the other's alias, so neither catalog is the answer on its own.
+    def test_code_shared_by_a_folder_and_an_alias_is_ambiguous(self):
+        with TemporaryDirectory() as directory:
+            write_module(directory, "MATH12345_A")
+            write_module(directory, "MATH54321_B", {"12345": "A and B"})
+
+            with self.assertRaisesRegex(
+                InvalidQueryError, "matches multiple catalogs: MATH12345_A, MATH54321_B"
+            ):
+                find_module("12345", Path(directory))
+
+    def test_real_module_codes_each_find_one_catalog(self):
+        for catalog in discover_modules():
+            codes = [catalog.slug[4:9]] + [code for code, _ in catalog.aliases]
+            for code in codes:
+                with self.subTest(code=code):
+                    self.assertEqual(find_module(code).slug, catalog.slug)
+
+    def test_jmc_module_codes_find_the_shared_catalogs(self):
+        for code, slug in [
+            ("50017", "MATH50001_Analysis_II"),
+            ("50012", "MATH50003_Lin_Alg"),
+            ("50015", "MATH50004_Multivariable_Calculus"),
+        ]:
+            with self.subTest(code=code):
+                self.assertEqual(find_module(code).slug, slug)
 
     def test_unknown_module_is_reported(self):
         with self.assertRaisesRegex(NotFoundError, "No module catalog found for module 'nope'"):

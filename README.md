@@ -17,9 +17,11 @@ List the available modules:
 python -m maths_modules
 ```
 
-Name a module by its five-digit number or by its folder name, then give result
-numbers (`12.10`) or chapter numbers (`12`). Results are printed in the order
-requested, even across chapters. With no numbers, the whole module is printed.
+Name a module by its five-digit number (or another code listed in its
+`aliases`, such as `50012` for the linear algebra catalog) or by its folder
+name, then give result numbers (`12.10`) or chapter numbers (`12`). Results
+are printed in the order requested, even across chapters. With no numbers, the
+whole module is printed.
 
 ```powershell
 python query_statement.py 50001 1.59
@@ -91,7 +93,8 @@ in the order they should be printed.
 
 The catalog format is versioned and uses these fields:
 
-- Top level: `schema_version` (currently `1`), `name`, and `chapters`.
+- Top level: `schema_version` (currently `1`), `name`, and `chapters`, plus
+  an optional `aliases` object (see below).
 - Chapter: integer `number`, `title`, and a `results` array.
 - Result: string `number`, `kind`, `name`, and `description`, plus an optional
   `prerequisites` array of result-number strings.
@@ -104,6 +107,21 @@ cannot contain a literal dollar sign, and the loader rejects one left
 unmatched. Keep words outside the math where you can ("the divergence
 theorem states $...$"): search only sees text, and ignores LaTeX commands
 such as `\frac`.
+
+When another module shares a catalog's content, list its code under
+`aliases`, mapping each five-digit code to that module's name. The code then
+finds the catalog too, and `python -m maths_modules` lists it under the
+catalog. For example, MATH50003 Linear Algebra and Numerical Analysis contains
+MATH50012 Linear Algebra for JMC:
+
+```json
+"aliases": {"50012": "Linear Algebra for JMC"}
+```
+
+A code that finds more than one catalog is rejected as ambiguous. That is
+deliberate for a module split across catalogs: once Numerical Analysis has
+its own catalog with `"aliases": {"50003": ...}`, the code `50003` will
+ask the user to choose between `50012` and `50016`.
 
 Prerequisites must refer to results in the same catalog. They represent direct
 numbered-result dependencies; include definitions or other unnumbered

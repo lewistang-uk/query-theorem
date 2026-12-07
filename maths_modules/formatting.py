@@ -196,10 +196,17 @@ def format_search(
 def format_module_list(catalogs: Sequence[ModuleCatalog]) -> str:
     """Return a plain-text list of module folder names and titles.
 
+    Each catalog's aliases are listed under it, so the list shows every
+    module code that finds something.
+
     The command line prints this when it is run without a module.
     """
     if not catalogs:
         return "No module catalogs found."
     lines: List[str] = ["Available modules:"]
-    lines.extend("  {}: {}".format(catalog.slug, catalog.name) for catalog in catalogs)
+    for catalog in catalogs:
+        lines.append("  {}: {}".format(catalog.slug, catalog.name))
+        lines.extend(
+            "    also MATH {} - {}".format(code, name) for code, name in catalog.aliases
+        )
     return "\n".join(lines)
