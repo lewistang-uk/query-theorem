@@ -33,12 +33,14 @@ Query a whole chapter by using its number without a dot:
 python query_statement.py 50003 12
 ```
 
-Search the MATH 50003 catalog by a natural-language phrase with `-m`. Results
-are ranked by TF-IDF similarity; do not combine this option with statement or
-chapter numbers:
+Search any module by a natural-language phrase with `-m`. Results are ranked
+by TF-IDF similarity over each result's name, description and chapter title,
+and the top 10 are shown (change this with `-n`). Do not combine this option
+with statement or chapter numbers:
 
 ```powershell
 python query_statement.py 50003 -m "cyclic decomposition"
+python query_statement.py 50001 -m "continuous maps" -n 3
 ```
 
 List a module's results or look up one result:
@@ -105,10 +107,7 @@ python -m maths_modules MATH60001_Real_Analysis 3.2
 Python callers can use `load_module("MATH50003_Lin_Alg")` and then call
 `catalog.get_result("12.10")` or `print_all_results(catalog)`.
 
-The MATH 50003 linear algebra catalog also includes TF-IDF vectors for its
-statement descriptions in `MATH50003_Lin_Alg\tfidf_embeddings.json`. Regenerate
-them after changing the catalog with:
-
-```powershell
-python MATH50003_Lin_Alg\generate_tfidf_embeddings.py
-```
+The search index is built in memory from `catalog.json`, so new or edited
+catalogs are searchable without any extra step. Python callers can use
+`maths_modules.search.search_catalog(catalog, "phrase")` to get ranked
+`(similarity, result)` pairs.

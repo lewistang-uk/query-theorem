@@ -85,11 +85,31 @@ class QueryTests(unittest.TestCase):
 
         self.assertTrue(result.startswith("Results for phrase 'cyclic decomposition':"))
         self.assertLess(
+            result.index("Theorem 12.6 (Cyclic Decomposition Theorem)"),
             result.index("Corollary 12.7:"),
-            result.index("Proposition 12.15:"),
         )
-        self.assertIn("Theorem 12.6 (Cyclic Decomposition Theorem)", result)
         self.assertIn("Similarity:", result)
+
+    def test_phrase_search_ranks_named_results_first(self):
+        result = search_by_phrase("50003", "jordan normal form", limit=1)
+
+        self.assertIn("Theorem 11.4 (Jordan Canonical Form)", result)
+        self.assertEqual(1, result.count("Prerequisites:"))
+
+    def test_phrase_search_works_for_every_module(self):
+        result = search_by_phrase("50001", "composition of continuous maps")
+
+        self.assertIn("(Composition of continuous maps)", result)
+
+    def test_phrase_search_ignores_stopwords(self):
+        self.assertEqual(
+            "No results found for phrase: 'what is the'.",
+            search_by_phrase("50003", "what is the"),
+        )
+
+    def test_phrase_search_rejects_empty_phrase(self):
+        with self.assertRaisesRegex(ValueError, "cannot be empty"):
+            search_by_phrase("50003", "   ")
 
     def test_phrase_search_can_hide_similarity_scores(self):
         result = search_by_phrase(

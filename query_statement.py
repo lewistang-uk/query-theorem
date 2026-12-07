@@ -1,15 +1,14 @@
 """Look up a numbered result using its five-digit module code."""
 
 import argparse
-import json
-import math
 import re
-from collections import Counter
-from pathlib import Path
 from typing import List, Optional
 
 from maths_modules.catalog import ModuleCatalog, REPOSITORY_ROOT, discover_modules
-from maths_modules.formatting import format_all_results, format_lookup
+from maths_modules.formatting import format_all_results, format_lookup, format_result
+from maths_modules.search import search_catalog
+
+DEFAULT_SEARCH_LIMIT = 10
 
 
 def _find_module(module_number: str) -> ModuleCatalog:
@@ -65,83 +64,22 @@ def query_statement(
 
 
 def search_by_phrase(
-    module_number: str, phrase: str, show_similarity: bool = True
+    module_number: str,
+    phrase: str,
+    show_similarity: bool = True,
+    limit: int = DEFAULT_SEARCH_LIMIT,
 ) -> str:
-    """Return catalog results ranked by TF-IDF similarity to a phrase."""
+    """Return the results most relevant to a phrase, best match first."""
     catalog = _find_module(module_number)
-    if not phrase.strip():
-        raise ValueError("A natural-language search phrase cannot be empty.")
-
-    embeddings_path = REPOSITORY_ROOT / catalog.slug / "tfidf_embeddings.json"
-    if not embeddings_path.is_file():
-        raise FileNotFoundError(
-            "Natural-language search is not available for module {}.".format(
-                module_number
-            )
-        )
-    embeddings = json.loads(embeddings_path.read_text(encoding="utf-8"))
-    if embeddings.get("schema_version") != 1 or embeddings.get("method") != "tf-idf":
-        raise ValueError(
-            "Unsupported TF-IDF embeddings format in {}.".format(embeddings_path)
-        )
-
-    vocabulary = embeddings["vocabulary"]
-    idf_weights = embeddings["idf_weights"]
-    if len(vocabulary) != len(idf_weights):
-        raise ValueError(
-            "TF-IDF vocabulary and IDF weights do not align in {}.".format(
-                embeddings_path
-            )
-        )
-    vocabulary_indices = {
-        term: index for index, term in enumerate(vocabulary)
-    }
-
-    statement_vectors = embeddings["statements"]
-    result_numbers = [result.number for result in catalog.results]
-    if [statement["number"] for statement in statement_vectors] != result_numbers:
-        raise ValueError(
-            "TF-IDF embeddings do not match the catalog; regenerate {}.".format(
-                embeddings_path
-            )
-        )
-
-    token_pattern = re.compile(embeddings["token_pattern"])
-    term_frequencies = Counter(token_pattern.findall(phrase.lower()))
-    query_weights = {
-        vocabulary_indices[term]: count * idf_weights[vocabulary_indices[term]]
-        for term, count in term_frequencies.items()
-        if term in vocabulary_indices
-    }
-    query_norm = math.sqrt(sum(weight * weight for weight in query_weights.values()))
-    if not query_norm:
-        return "No results found for phrase: {!r}.".format(phrase)
-    query_weights = {
-        index: weight / query_norm for index, weight in query_weights.items()
-    }
-
-    scored_results = []
-    for statement in statement_vectors:
-        similarity = sum(
-            query_weights.get(index, 0.0) * weight
-            for index, weight in statement["vector"]
-        )
-        if similarity > 0:
-            scored_results.append((similarity, statement["number"]))
-    scored_results.sort(key=lambda item: item[0], reverse=True)
-
-    if not scored_results:
+    matches = search_catalog(catalog, phrase, limit)
+    if not matches:
         return "No results found for phrase: {!r}.".format(phrase)
     return "Results for phrase {!r}:\n\n{}".format(
         phrase,
         "\n\n".join(
-            (
-                "Similarity: {:.3f}\n".format(similarity)
-                if show_similarity
-                else ""
-            )
-            + format_lookup(number, catalog)
-            for similarity, number in scored_results
+            ("Similarity: {:.3f}\n".format(similarity) if show_similarity else "")
+            + format_result(result, catalog)
+            for similarity, result in matches
         ),
     )
 
@@ -165,6 +103,13 @@ def main(argv: Optional[List[str]] = None) -> None:
         metavar="PHRASE",
         help="find relevant results using a natural-language phrase",
     )
+    parser.add_argument(
+        "-n",
+        "--limit",
+        type=int,
+        default=DEFAULT_SEARCH_LIMIT,
+        help="maximum number of phrase-search results (default: %(default)s)",
+    )
     args = parser.parse_args(argv)
 
     if args.match is not None and args.statement_numbers:
@@ -175,7 +120,9 @@ def main(argv: Optional[List[str]] = None) -> None:
 
     try:
         if args.match is not None:
-            result = search_by_phrase(args.module_number, args.match)
+            result = search_by_phrase(
+                args.module_number, args.match, limit=args.limit
+            )
         else:
             result = query_module(args.module_number, *args.statement_numbers)
         print(result)

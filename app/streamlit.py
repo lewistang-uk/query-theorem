@@ -1,5 +1,4 @@
 import re
-import shlex
 import sys
 from pathlib import Path
 
@@ -11,6 +10,16 @@ if str(REPOSITORY_ROOT) not in sys.path:
     sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from query_statement import query_module, search_by_phrase
+
+
+MATCH_QUERY = re.compile(r"^\s*(\S+)\s+(?:-m|--match)(?:\s+(.*?))?\s*$")
+MATCH_USAGE = 'Use natural-language search as: 50003 -m "your phrase".'
+
+
+def _strip_quotes(phrase: str) -> str:
+    if len(phrase) >= 2 and phrase[0] == phrase[-1] and phrase[0] in "\"'":
+        return phrase[1:-1]
+    return phrase
 
 
 st.set_page_config(page_title="Result lookup")
@@ -25,21 +34,21 @@ with st.form("query_form"):
 
 if submitted:
     try:
-        parts = shlex.split(query)
-        if not parts:
-            raise ValueError("Enter a module number and a query.")
-
-        if len(parts) > 1 and parts[1] in ("-m", "--match"):
-            if len(parts) < 3:
-                raise ValueError(
-                    'Use natural-language search as: 50003 -m "your phrase".'
-                )
+        match_query = MATCH_QUERY.match(query)
+        parts = query.split()
+        if match_query is not None:
+            phrase = _strip_quotes(match_query.group(2) or "")
+            if not phrase.strip():
+                raise ValueError(MATCH_USAGE)
             result = search_by_phrase(
-                parts[0], " ".join(parts[2:]), show_similarity=False
+                match_query.group(1), phrase, show_similarity=False
             )
-        elif any(part in ("-m", "--match") for part in parts[1:]):
+        elif any(part in ("-m", "--match") for part in parts):
+            raise ValueError(MATCH_USAGE)
+        elif not parts:
             raise ValueError(
-                'Use natural-language search as: 50003 -m "your phrase".'
+                "Enter a module number, optionally followed by chapter or "
+                "result numbers."
             )
         else:
             result = query_module(parts[0], *parts[1:])
