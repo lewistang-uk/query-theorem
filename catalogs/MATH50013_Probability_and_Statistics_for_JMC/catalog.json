@@ -1,0 +1,959 @@
+{
+  "schema_version": 1,
+  "name": "MATH 50013 - Probability and Statistics for JMC",
+  "chapters": [
+    {
+      "number": 2,
+      "title": "Probability Theory",
+      "results": [
+        {
+          "number": "2.3b",
+          "kind": "Proposition",
+          "name": "Closure properties of sigma algebras",
+          "description": "A sigma algebra $\\mathcal{F}$ on $\\mathcal{S}$ contains $\\varnothing$ and $\\mathcal{S}$ and is closed under complements, countable unions and, by De Morgan's law, countable intersections: $\\bigcap_{i=1}^\\infty A_i = \\left(\\bigcup_{i=1}^\\infty A_i^c\\right)^c \\in \\mathcal{F}$.",
+          "prerequisites": []
+        },
+        {
+          "number": "2.6",
+          "kind": "Proposition",
+          "name": "Intersection of sigma algebras",
+          "description": "If $\\{\\mathcal{F}_i : i \\in I\\}$ is a non-empty collection of sigma algebras on $\\mathcal{S}$, then $\\bigcap_{i \\in I}\\mathcal{F}_i$ is a sigma algebra. The Borel sigma algebra $\\mathcal{B}$ (Definition 2.7) is the intersection of all sigma algebras on $\\mathbb{R}$ containing every interval, so it is the smallest sigma algebra containing the intervals.",
+          "prerequisites": [
+            "2.3b"
+          ]
+        },
+        {
+          "number": "2.8",
+          "kind": "Definition",
+          "name": "Kolmogorov axioms of probability",
+          "description": "A probability function $P$ on $(\\mathcal{S}, \\mathcal{F})$ satisfies $P(A) \\ge 0$ for all $A \\in \\mathcal{F}$, $P(\\mathcal{S}) = 1$, and countable additivity: if $A_1, A_2, \\dots$ are pairwise disjoint then $P\\left(\\bigcup_{i=1}^\\infty A_i\\right) = \\sum_{i=1}^\\infty P(A_i)$. The triple $(\\mathcal{S}, \\mathcal{F}, P)$ is a probability space.",
+          "prerequisites": []
+        },
+        {
+          "number": "2.12",
+          "kind": "Proposition",
+          "name": "Properties of probability functions",
+          "description": "For events $A, B$ and a partition $\\{C_1, C_2, \\dots\\}$ of $\\mathcal{S}$: $P(\\varnothing) = 0$; $P(A) \\le 1$; complement rule $P(A^c) = 1 - P(A)$; inclusion-exclusion $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$; monotonicity, if $A \\subseteq B$ then $P(A) \\le P(B)$; and $P(A) = \\sum_{i=1}^\\infty P(A \\cap C_i)$.",
+          "prerequisites": [
+            "2.8"
+          ]
+        },
+        {
+          "number": "2.13",
+          "kind": "Example",
+          "name": "Bonferroni's inequality",
+          "description": "The probability of an intersection is bounded below by the individual probabilities: $P(A \\cap B) \\ge P(A) + P(B) - 1$, and in general $P\\left(\\bigcap_{i=1}^n A_i\\right) \\ge \\sum_{i=1}^n P(A_i) - (n - 1)$. It is informative only when the right-hand side is positive.",
+          "prerequisites": [
+            "2.12"
+          ]
+        },
+        {
+          "number": "2.13b",
+          "kind": "Formula",
+          "name": "Classical and frequentist probability",
+          "description": "Classical interpretation: if the $n$ outcomes of a finite sample space are equally likely (the principle of insufficient reason), $P(A) = |A|/n$. Frequentist interpretation: $P(A) = \\lim_{n \\to \\infty} n_A/n$, the limiting proportion of $n$ repetitions in which $A$ occurs. Subjective interpretation: $P(A)$ is a degree of belief.",
+          "prerequisites": []
+        },
+        {
+          "number": "2.14",
+          "kind": "Definition",
+          "name": "Conditional probability",
+          "description": "For $P(B) > 0$, the conditional probability of $A$ given $B$ is $P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}$: the sample space shrinks to $B$. In general $P(A \\mid B) \\ne P(B \\mid A)$.",
+          "prerequisites": [
+            "2.8"
+          ]
+        },
+        {
+          "number": "2.17",
+          "kind": "Definition",
+          "name": "Independent events",
+          "description": "Events $A$ and $B$ are independent if $P(A \\cap B) = P(A)P(B)$. If $P(B) > 0$ this is equivalent to $P(A \\mid B) = P(A)$. Disjoint events with positive probabilities are never independent.",
+          "prerequisites": [
+            "2.14"
+          ]
+        },
+        {
+          "number": "2.18",
+          "kind": "Definition",
+          "name": "Mutually independent events",
+          "description": "Events $A_1, \\dots, A_n$ are mutually independent if every subcollection satisfies $P\\left(\\bigcap_{j=1}^k A_{i_j}\\right) = \\prod_{j=1}^k P(A_{i_j})$. Pairwise independence is not enough, nor is factorisation of the whole collection alone.",
+          "prerequisites": [
+            "2.17"
+          ]
+        },
+        {
+          "number": "2.20",
+          "kind": "Example",
+          "name": "Complements of independent events are independent",
+          "description": "If $A$ and $B$ are independent then so are $A$ and $B^c$, since $P(A \\cap B^c) = P(A) - P(A)P(B) = P(A)P(B^c)$; likewise $A^c$ and $B$, and $A^c$ and $B^c$.",
+          "prerequisites": [
+            "2.12",
+            "2.17"
+          ]
+        },
+        {
+          "number": "2.23",
+          "kind": "Definition",
+          "name": "Conditional independence",
+          "description": "Events $A_1, A_2$ are conditionally independent given $B$, with $P(B) > 0$, if $P(A_1 \\cap A_2 \\mid B) = P(A_1 \\mid B)P(A_2 \\mid B)$; equivalently, when $P(A_2 \\cap B) > 0$, $P(A_1 \\mid A_2, B) = P(A_1 \\mid B)$.",
+          "prerequisites": [
+            "2.14",
+            "2.17"
+          ]
+        },
+        {
+          "number": "2.24",
+          "kind": "Theorem",
+          "name": "Law of total probability",
+          "description": "If $\\{A_1, A_2, \\dots\\}$ is a partition of $\\mathcal{S}$ with $P(A_i) > 0$ for all $i$, then $P(B) = \\sum_{i=1}^\\infty P(B \\mid A_i)P(A_i)$. In particular $P(B) = P(B \\mid A)P(A) + P(B \\mid A^c)P(A^c)$.",
+          "prerequisites": [
+            "2.12",
+            "2.14"
+          ]
+        },
+        {
+          "number": "2.25",
+          "kind": "Theorem",
+          "name": "Bayes' theorem",
+          "description": "If $P(A) > 0$ and $P(B) > 0$ then $P(A \\mid B) = \\dfrac{P(B \\mid A)P(A)}{P(B)}$. More generally, for a partition $\\{A_1, A_2, \\dots\\}$ with $P(A_i) > 0$, $P(A_i \\mid B) = \\dfrac{P(B \\mid A_i)P(A_i)}{\\sum_j P(B \\mid A_j)P(A_j)}$. Applications include diagnostic tests (false positives for a rare disease) and the Monty Hall problem.",
+          "prerequisites": [
+            "2.14",
+            "2.24"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Random Variables and Probability Distributions",
+      "results": [
+        {
+          "number": "3.3b",
+          "kind": "Proposition",
+          "name": "Distribution of a random variable",
+          "description": "A random variable $X : \\mathcal{S} \\to \\mathbb{R}$ (measurable: $X^{-1}(B) \\in \\mathcal{F}$ for every Borel set $B$) induces the probability function $P_X(B) = P\\{X^{-1}(B)\\}$ on $(\\mathbb{R}, \\mathcal{B})$, written $P(X \\in B)$, called the distribution of $X$. $X$ and $Y$ are identically distributed if $P(X \\in B) = P(Y \\in B)$ for all $B \\in \\mathcal{B}$.",
+          "prerequisites": [
+            "2.8"
+          ]
+        },
+        {
+          "number": "3.8",
+          "kind": "Definition",
+          "name": "Cumulative distribution function",
+          "description": "The cumulative distribution function (CDF) of $X$ is $F_X(x) = P(X \\le x)$ for $x \\in \\mathbb{R}$, and $P(a < X \\le b) = F_X(b) - F_X(a)$.",
+          "prerequisites": [
+            "3.3b"
+          ]
+        },
+        {
+          "number": "3.9",
+          "kind": "Theorem",
+          "name": "Properties of the CDF",
+          "description": "A CDF satisfies $\\lim_{x \\to -\\infty} F_X(x) = 0$ and $\\lim_{x \\to \\infty} F_X(x) = 1$, is non-decreasing, and is right-continuous: $\\lim_{x \\downarrow x_0} F_X(x) = F_X(x_0)$. Conversely, every function with these properties is the CDF of some random variable.",
+          "prerequisites": [
+            "3.8"
+          ]
+        },
+        {
+          "number": "3.10",
+          "kind": "Theorem",
+          "name": "CDFs characterise distributions",
+          "description": "Two random variables $X$ and $Y$ are identically distributed if and only if $F_X(x) = F_Y(x)$ for all $x \\in \\mathbb{R}$.",
+          "prerequisites": [
+            "3.8"
+          ]
+        },
+        {
+          "number": "3.12b",
+          "kind": "Formula",
+          "name": "Probability mass function",
+          "description": "A discrete random variable (countable range $\\mathbb{X}$) has probability mass function (PMF) $f_X(x) = P(X = x)$, with $\\sum_{x \\in \\mathbb{X}} f_X(x) = 1$. Its CDF is the step function $F_X(x) = \\sum_{x_i \\le x} f_X(x_i)$, and for ordered support $x_1 < x_2 < \\dots$, $f_X(x_i) = F_X(x_i) - F_X(x_{i-1})$. Two discrete random variables are identically distributed if and only if they have the same PMF.",
+          "prerequisites": [
+            "3.8",
+            "3.10"
+          ]
+        },
+        {
+          "number": "3.15b",
+          "kind": "Formula",
+          "name": "Probability density function",
+          "description": "An (absolutely) continuous random variable has a probability density function (PDF) with $F_X(x) = \\displaystyle\\int_{-\\infty}^x f_X(t)\\,dt$. Then $P(X = x) = 0$, $f_X(x) = F_X'(x)$ where differentiable, $P(a < X < b) = F_X(b) - F_X(a) = \\displaystyle\\int_a^b f_X(t)\\,dt$ (the same with $\\le$), $P(X \\in B) = \\displaystyle\\int_B f_X(t)\\,dt$ and $\\displaystyle\\int_{-\\infty}^\\infty f_X(t)\\,dt = 1$. Unlike a PMF, a PDF can exceed 1.",
+          "prerequisites": [
+            "3.8"
+          ]
+        },
+        {
+          "number": "3.17b",
+          "kind": "Formula",
+          "name": "Distribution of a transformed random variable",
+          "description": "For $Y = g(X)$: $P(Y \\in B) = P(X \\in g^{-1}(B))$ and $F_Y(y) = P(X \\in B_y)$ with $B_y = \\{x : g(x) \\le y\\}$. If $g$ is strictly increasing, $F_Y(y) = F_X(g^{-1}(y))$; if strictly decreasing, $F_Y(y) = 1 - F_X(g^{-1}(y))$. If $X$ is discrete, $f_Y(y) = \\sum_{x : g(x) = y} f_X(x)$.",
+          "prerequisites": [
+            "3.12b",
+            "3.15b"
+          ]
+        },
+        {
+          "number": "3.21",
+          "kind": "Example",
+          "name": "Probability integral transform",
+          "description": "If $X \\sim U(0, 1)$ and $F$ is a CDF, then $Y = F^{-1}(X)$ has CDF $F$, since $P(F^{-1}(X) \\le y) = P(X \\le F(y)) = F(y)$. This holds for any CDF using the generalised inverse $F^{-1}(x) = \\inf\\{y : F(y) \\ge x\\}$, for which $x \\le F(y) \\iff F^{-1}(x) \\le y$.",
+          "prerequisites": [
+            "3.17b"
+          ]
+        },
+        {
+          "number": "3.22",
+          "kind": "Theorem",
+          "name": "Change of variables for a monotone transformation",
+          "description": "Let $X$ have PDF $f_X$, continuous on its support $\\mathcal{X}$, and $Y = g(X)$ with $g$ monotone and $g^{-1}$ continuously differentiable on $\\mathcal{Y} = g(\\mathcal{X})$. Then $f_Y(y) = f_X(g^{-1}(y))\\left|\\dfrac{d}{dy}g^{-1}(y)\\right|$ for $y \\in \\mathcal{Y}$, and $f_Y(y) = 0$ elsewhere.",
+          "prerequisites": [
+            "3.15b",
+            "3.17b"
+          ]
+        },
+        {
+          "number": "3.24",
+          "kind": "Definition",
+          "name": "Expected value",
+          "description": "The expectation (mean) of $X$ is $E(X) = \\sum_{x \\in \\mathbb{X}} x f_X(x)$ if $X$ is discrete and $E(X) = \\displaystyle\\int_{-\\infty}^\\infty x f_X(x)\\,dx$ if continuous, often written $\\mu_X$. It is finite if $\\sum |x| f_X(x) < \\infty$ (respectively $\\displaystyle\\int |x| f_X(x)\\,dx < \\infty$).",
+          "prerequisites": [
+            "3.12b",
+            "3.15b"
+          ]
+        },
+        {
+          "number": "3.27",
+          "kind": "Theorem",
+          "name": "Expectation of a function of a random variable",
+          "description": "For $Y = g(X)$, $E(g(X)) = \\sum_{x \\in \\mathbb{X}} g(x) f_X(x)$ if $X$ is discrete and $E(g(X)) = \\displaystyle\\int_{-\\infty}^\\infty g(x) f_X(x)\\,dx$ if continuous, without first finding the distribution of $Y$.",
+          "prerequisites": [
+            "3.24"
+          ]
+        },
+        {
+          "number": "3.28b",
+          "kind": "Formula",
+          "name": "Linearity of expectation",
+          "description": "For functions $g, h$ and constants $a, b$, $E(ag(X) + bh(X)) = aE(g(X)) + bE(h(X))$. In particular $E(aX + b) = aE(X) + b$.",
+          "prerequisites": [
+            "3.27"
+          ]
+        },
+        {
+          "number": "3.29b",
+          "kind": "Formula",
+          "name": "Variance",
+          "description": "The variance is $\\operatorname{Var}(X) = E\\left[(X - E(X))^2\\right] = E(X^2) - E(X)^2$, written $\\sigma^2$ or $\\sigma_X^2$, and $\\operatorname{Var}(aX + b) = a^2\\,\\operatorname{Var}(X)$.",
+          "prerequisites": [
+            "3.28b"
+          ]
+        },
+        {
+          "number": "3.30",
+          "kind": "Definition",
+          "name": "Standard deviation and moments",
+          "description": "The standard deviation is $\\operatorname{sd}(X) = \\sqrt{\\operatorname{Var}(X)}$, in the same units as $X$. The $k$th moment is $E(X^k)$ and the $k$th central moment is $E((X - \\mu)^k)$ with $\\mu = E(X)$: the mean is the first moment and the variance the second central moment.",
+          "prerequisites": [
+            "3.29b"
+          ]
+        },
+        {
+          "number": "3.32b",
+          "kind": "Formula",
+          "name": "Bernoulli distribution",
+          "description": "$X \\sim \\text{Bernoulli}(p)$ takes value 1 (success) with probability $p$ and 0 (failure) otherwise: $f_X(x) = p^x(1 - p)^{1 - x}$ for $x \\in \\{0, 1\\}$. Mean $E(X) = p$ and variance $\\operatorname{Var}(X) = p(1 - p)$.",
+          "prerequisites": [
+            "3.29b"
+          ]
+        },
+        {
+          "number": "3.32c",
+          "kind": "Formula",
+          "name": "Binomial distribution",
+          "description": "The number of successes in $n$ independent Bernoulli($p$) trials, $X \\sim \\text{Binomial}(n, p)$, has PMF $f_X(x) = \\dbinom{n}{x} p^x (1 - p)^{n - x}$ for $x = 0, 1, \\dots, n$, with $\\dbinom{n}{x} = \\dfrac{n!}{x!(n - x)!}$. Mean $E(X) = np$ and variance $\\operatorname{Var}(X) = np(1 - p)$.",
+          "prerequisites": [
+            "3.32b"
+          ]
+        },
+        {
+          "number": "3.33b",
+          "kind": "Formula",
+          "name": "Geometric distribution",
+          "description": "The trial number of the first success in independent Bernoulli($p$) trials, $X \\sim \\text{Geometric}(p)$, has PMF $f_X(x) = p(1 - p)^{x - 1}$ for $x = 1, 2, \\dots$ and CDF $F_X(x) = 1 - (1 - p)^x$. Mean $E(X) = 1/p$ and variance $\\operatorname{Var}(X) = (1 - p)/p^2$. The alternative form $Y = X - 1$ counts failures before the first success: $f_Y(y) = p(1 - p)^y$ for $y = 0, 1, \\dots$ and $E(Y) = (1 - p)/p$.",
+          "prerequisites": [
+            "3.32b"
+          ]
+        },
+        {
+          "number": "3.36b",
+          "kind": "Formula",
+          "name": "Poisson distribution",
+          "description": "$X \\sim \\text{Poisson}(\\lambda)$, with rate $\\lambda > 0$, has PMF $f_X(x) = \\dfrac{e^{-\\lambda}\\lambda^x}{x!}$ for $x = 0, 1, 2, \\dots$, and equal mean and variance: $E(X) = \\operatorname{Var}(X) = \\lambda$. It counts events occurring at an average rate, arising as the limit of $\\text{Binomial}(N, rT/N)$ as $N \\to \\infty$ with $\\lambda = rT$.",
+          "prerequisites": [
+            "3.32c"
+          ]
+        },
+        {
+          "number": "3.36c",
+          "kind": "Proposition",
+          "name": "Poisson approximation to the binomial",
+          "description": "For large $n$ and small $p$ (typically $p < 0.1$), $\\text{Binomial}(n, p) \\approx \\text{Poisson}(np)$.",
+          "prerequisites": [
+            "3.32c",
+            "3.36b"
+          ]
+        },
+        {
+          "number": "3.38b",
+          "kind": "Formula",
+          "name": "Discrete uniform distribution",
+          "description": "$X \\sim U(\\{1, \\dots, n\\})$ has PMF $f_X(x) = 1/n$ for $x = 1, \\dots, n$, mean $E(X) = \\dfrac{n + 1}{2}$ and variance $\\operatorname{Var}(X) = \\dfrac{n^2 - 1}{12}$.",
+          "prerequisites": [
+            "3.29b"
+          ]
+        },
+        {
+          "number": "3.38c",
+          "kind": "Formula",
+          "name": "Continuous uniform distribution",
+          "description": "$X \\sim U(a, b)$ has PDF $f_X(x) = \\dfrac{1}{b - a}$ for $a < x < b$ and CDF $F_X(x) = \\dfrac{x - a}{b - a}$ on $(a, b)$. Mean $E(X) = \\dfrac{a + b}{2}$ and variance $\\operatorname{Var}(X) = \\dfrac{(b - a)^2}{12}$. If $X \\sim U(0, 1)$, the standard uniform, then $a + (b - a)X \\sim U(a, b)$.",
+          "prerequisites": [
+            "3.29b"
+          ]
+        },
+        {
+          "number": "3.38d",
+          "kind": "Formula",
+          "name": "Exponential distribution",
+          "description": "$X \\sim \\text{Exp}(\\lambda)$ has PDF $f_X(x) = \\lambda e^{-\\lambda x}$ and CDF $F_X(x) = 1 - e^{-\\lambda x}$ for $x \\ge 0$, mean $E(X) = 1/\\lambda = \\theta$ and variance $\\operatorname{Var}(X) = 1/\\lambda^2 = \\theta^2$. It models the waiting time until an event occurring at constant rate $\\lambda$ (the continuous analogue of the geometric distribution).",
+          "prerequisites": [
+            "3.29b"
+          ]
+        },
+        {
+          "number": "3.38e",
+          "kind": "Proposition",
+          "name": "Lack of memory property",
+          "description": "If $X \\sim \\text{Exp}(\\lambda)$ then $P(X > s + t \\mid X > t) = \\dfrac{e^{-\\lambda(s + t)}}{e^{-\\lambda t}} = P(X > s)$ for all $s, t > 0$: the memoryless property. Among continuous distributions, only the exponential has it.",
+          "prerequisites": [
+            "2.14",
+            "3.38d"
+          ]
+        },
+        {
+          "number": "3.38f",
+          "kind": "Proposition",
+          "name": "Waiting times in a Poisson process are exponential",
+          "description": "If the number of events $N_x$ in every interval of length $x$ is $\\text{Poisson}(\\lambda x)$ (a homogeneous Poisson process), then the time between events is $\\text{Exp}(\\lambda)$, since $P(N_x = 0) = e^{-\\lambda x}$.",
+          "prerequisites": [
+            "3.36b",
+            "3.38d"
+          ]
+        },
+        {
+          "number": "3.38g",
+          "kind": "Formula",
+          "name": "Normal distribution",
+          "description": "$X \\sim N(\\mu, \\sigma^2)$ (Gaussian) has PDF $f_X(x) = \\dfrac{1}{\\sqrt{2\\pi\\sigma^2}}\\exp\\left\\{-\\dfrac{(x - \\mu)^2}{2\\sigma^2}\\right\\}$, mean $\\mu$ and variance $\\sigma^2$. The standard normal $N(0, 1)$ has PDF $\\phi(x) = \\dfrac{1}{\\sqrt{2\\pi}}e^{-x^2/2}$ and CDF $\\Phi(x) = \\displaystyle\\int_{-\\infty}^x \\phi(t)\\,dt$, which has no closed form and is read from tables.",
+          "prerequisites": []
+        },
+        {
+          "number": "3.38h",
+          "kind": "Proposition",
+          "name": "Standardising a normal random variable",
+          "description": "If $X \\sim N(0, 1)$ then $\\sigma X + \\mu \\sim N(\\mu, \\sigma^2)$; conversely if $Y \\sim N(\\mu, \\sigma^2)$ then $(Y - \\mu)/\\sigma \\sim N(0, 1)$, so $F_Y(y) = \\Phi\\left(\\dfrac{y - \\mu}{\\sigma}\\right)$. By symmetry $\\Phi(-z) = 1 - \\Phi(z)$ and $P(Z > z) = \\Phi(-z)$. Quantiles: $\\Phi(1.645) = 0.95$, $\\Phi(1.96) = 0.975$, $\\Phi(2.576) = 0.995$, so $N(0, 1)$ lies in $[-1.96, 1.96]$ with probability 0.95.",
+          "prerequisites": [
+            "3.17b",
+            "3.38g"
+          ]
+        },
+        {
+          "number": "3.40",
+          "kind": "Example",
+          "name": "Log-normal distribution",
+          "description": "If $X \\sim N(\\mu, \\sigma^2)$ then $Y = e^X$ has the log-normal PDF $f_Y(y) = \\dfrac{1}{y\\sqrt{2\\pi\\sigma^2}}\\exp\\left[-\\dfrac{(\\log y - \\mu)^2}{2\\sigma^2}\\right]$ for $y > 0$. Its mean and variance are not $\\mu$ and $\\sigma^2$: $E(Y) = e^{\\mu + \\sigma^2/2}$.",
+          "prerequisites": [
+            "3.22",
+            "3.38g"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Joint Distributions",
+      "results": [
+        {
+          "number": "4.3",
+          "kind": "Definition",
+          "name": "Joint cumulative distribution function",
+          "description": "The joint CDF of $X$ and $Y$ is $F_{XY}(x, y) = P(X \\le x, Y \\le y)$, with marginals $F_X(x) = F_{XY}(x, \\infty)$ and $F_Y(y) = F_{XY}(\\infty, y)$. It is non-decreasing in each argument, $F_{XY}(x, -\\infty) = F_{XY}(-\\infty, y) = 0$, $F_{XY}(\\infty, \\infty) = 1$, and $P(x_1 < X \\le x_2, y_1 < Y \\le y_2) = F_{XY}(x_2, y_2) - F_{XY}(x_1, y_2) - F_{XY}(x_2, y_1) + F_{XY}(x_1, y_1)$.",
+          "prerequisites": [
+            "3.8"
+          ]
+        },
+        {
+          "number": "4.5b",
+          "kind": "Formula",
+          "name": "Joint and marginal PMFs and PDFs",
+          "description": "The joint PMF is $f_{XY}(x, y) = P(X = x, Y = y)$, with marginal $f_X(x) = \\sum_{y} f_{XY}(x, y)$. The joint PDF satisfies $P((X, Y) \\in B) = \\displaystyle\\iint_B f_{XY}(x, y)\\,dx\\,dy$ and $f_{XY}(x, y) = \\dfrac{\\partial^2}{\\partial x\\,\\partial y}F_{XY}(x, y)$, with marginal $f_X(x) = \\displaystyle\\int_{-\\infty}^\\infty f_{XY}(x, y)\\,dy$. Both are non-negative and sum or integrate to 1.",
+          "prerequisites": [
+            "4.3"
+          ]
+        },
+        {
+          "number": "4.6",
+          "kind": "Definition",
+          "name": "Independent random variables",
+          "description": "$X$ and $Y$ are independent if $P(X \\in B_X, Y \\in B_Y) = P(X \\in B_X)P(Y \\in B_Y)$ for all Borel sets. Equivalently the joint CDF, PMF or PDF factorises: $f_{XY}(x, y) = f_X(x)f_Y(y)$ for all $x, y$. A factorising formula is not enough if the support of $(X, Y)$ is not a product set.",
+          "prerequisites": [
+            "4.5b"
+          ]
+        },
+        {
+          "number": "4.9",
+          "kind": "Definition",
+          "name": "Conditional distributions",
+          "description": "The conditional PMF or PDF of $Y$ given $X = x$ is $f_{Y \\mid X}(y \\mid x) = \\dfrac{f_{XY}(x, y)}{f_X(x)}$ for $f_X(x) \\ne 0$. $X$ and $Y$ are independent if and only if $f_{Y \\mid X}(y \\mid x) = f_Y(y)$ wherever $f_X(x) \\ne 0$.",
+          "prerequisites": [
+            "4.6"
+          ]
+        },
+        {
+          "number": "4.9b",
+          "kind": "Formula",
+          "name": "Expectation of functions of two random variables",
+          "description": "$E(g(X, Y)) = \\sum_y\\sum_x g(x, y)f_{XY}(x, y)$ or $\\displaystyle\\iint g(x, y)f_{XY}(x, y)\\,dx\\,dy$. Expectation is linear, so $E(X + Y) = E(X) + E(Y)$ always. If $X$ and $Y$ are independent, $E(g_1(X)g_2(Y)) = E(g_1(X))E(g_2(Y))$, in particular $E(XY) = E(X)E(Y)$, and $\\operatorname{Var}(X + Y) = \\operatorname{Var}(X) + \\operatorname{Var}(Y)$.",
+          "prerequisites": [
+            "3.28b",
+            "4.6"
+          ]
+        },
+        {
+          "number": "4.10",
+          "kind": "Definition",
+          "name": "Conditional expectation",
+          "description": "The conditional expectation of $Y$ given $X = x$ is $E(Y \\mid X = x) = \\sum_y y f_{Y \\mid X}(y \\mid x)$ or $\\displaystyle\\int_{-\\infty}^\\infty y f_{Y \\mid X}(y \\mid x)\\,dy$, a function of $x$ only.",
+          "prerequisites": [
+            "4.9"
+          ]
+        },
+        {
+          "number": "4.11",
+          "kind": "Theorem",
+          "name": "Law of total expectation",
+          "description": "$E(X) = E_Y\\left[E(X \\mid Y)\\right]$; in the continuous case $E(X) = \\displaystyle\\int_{-\\infty}^\\infty E(X \\mid Y = y)f_Y(y)\\,dy$ (the tower property).",
+          "prerequisites": [
+            "4.10"
+          ]
+        },
+        {
+          "number": "4.13",
+          "kind": "Definition",
+          "name": "Covariance",
+          "description": "The covariance is $\\sigma_{XY} = \\operatorname{Cov}(X, Y) = E[(X - \\mu_X)(Y - \\mu_Y)] = E(XY) - E(X)E(Y)$. Positive covariance means large values of $X$ tend to go with large values of $Y$.",
+          "prerequisites": [
+            "4.9b"
+          ]
+        },
+        {
+          "number": "4.14",
+          "kind": "Definition",
+          "name": "Correlation",
+          "description": "The correlation is $\\rho_{XY} = \\operatorname{Cor}(X, Y) = \\dfrac{\\sigma_{XY}}{\\sigma_X\\sigma_Y}$, which is invariant to the scale of $X$ and $Y$. $X$ and $Y$ are uncorrelated if $\\rho_{XY} = 0$.",
+          "prerequisites": [
+            "4.13"
+          ]
+        },
+        {
+          "number": "4.14b",
+          "kind": "Proposition",
+          "name": "Properties of covariance and correlation",
+          "description": "$\\rho_{XY} \\in [-1, 1]$, and $\\rho_{XY} = \\pm 1$ if and only if $Y = a + cX$ with $c$ of the same sign; it measures the strength of a linear relationship. Independent random variables are uncorrelated, but uncorrelated ones need not be independent. In general $\\operatorname{Var}(X + Y) = \\operatorname{Var}(X) + \\operatorname{Var}(Y) + 2\\,\\operatorname{Cov}(X, Y)$.",
+          "prerequisites": [
+            "4.9b",
+            "4.14"
+          ]
+        },
+        {
+          "number": "4.18",
+          "kind": "Example",
+          "name": "Sum of independent Poisson random variables",
+          "description": "If $X \\sim \\text{Poisson}(\\lambda)$ and $Y \\sim \\text{Poisson}(\\eta)$ are independent, then $X + Y \\sim \\text{Poisson}(\\lambda + \\eta)$, and conditionally $X \\mid X + Y = z \\sim \\text{Binomial}\\left(z, \\dfrac{\\lambda}{\\lambda + \\eta}\\right)$.",
+          "prerequisites": [
+            "3.32c",
+            "3.36b",
+            "4.6"
+          ]
+        },
+        {
+          "number": "4.19",
+          "kind": "Theorem",
+          "name": "Convolution theorem",
+          "description": "If $X$ and $Y$ are independent and $Z = X + Y$, then $f_Z(z) = \\sum_{x} f_X(x)f_Y(z - x)$ in the discrete case and $f_Z(z) = \\displaystyle\\int_{-\\infty}^\\infty f_X(x)f_Y(z - x)\\,dx$ in the continuous case.",
+          "prerequisites": [
+            "4.6"
+          ]
+        },
+        {
+          "number": "4.21",
+          "kind": "Theorem",
+          "name": "Sum of independent normal random variables",
+          "description": "If $X \\sim N(\\mu_X, \\sigma_X^2)$ and $Y \\sim N(\\mu_Y, \\sigma_Y^2)$ are independent, then $X + Y \\sim N(\\mu_X + \\mu_Y, \\sigma_X^2 + \\sigma_Y^2)$; the proof convolves the PDFs and completes the square.",
+          "prerequisites": [
+            "3.38h",
+            "4.19"
+          ]
+        },
+        {
+          "number": "4.21b",
+          "kind": "Formula",
+          "name": "Change of variables for bivariate transformations",
+          "description": "If $(U, V) = g(X, Y)$ is a one-to-one transformation of continuous $(X, Y)$ with inverse $(x, y) = (h_1(u, v), h_2(u, v))$, then $f_{UV}(u, v) = f_{XY}(h_1(u, v), h_2(u, v))\\,|J|$, where $|J| = \\left|\\dfrac{\\partial h_1}{\\partial u}\\dfrac{\\partial h_2}{\\partial v} - \\dfrac{\\partial h_1}{\\partial v}\\dfrac{\\partial h_2}{\\partial u}\\right|$ is the absolute Jacobian determinant. For discrete $(X, Y)$, $f_{UV}(u, v) = \\sum_{(x, y) : g(x, y) = (u, v)} f_{XY}(x, y)$. Always state the support of $(U, V)$.",
+          "prerequisites": [
+            "4.5b"
+          ]
+        },
+        {
+          "number": "4.22",
+          "kind": "Example",
+          "name": "Gamma and beta distributions",
+          "description": "The gamma function $\\Gamma(\\alpha) = \\displaystyle\\int_0^\\infty t^{\\alpha - 1}e^{-t}\\,dt$ satisfies $\\Gamma(\\alpha) = (\\alpha - 1)\\Gamma(\\alpha - 1)$, $\\Gamma(n) = (n - 1)!$ and $\\Gamma(1/2) = \\sqrt{\\pi}$. $X \\sim \\text{Gamma}(\\alpha, \\beta)$ has PDF $\\dfrac{\\beta^\\alpha}{\\Gamma(\\alpha)}x^{\\alpha - 1}e^{-\\beta x}$ for $x > 0$, mean $\\alpha/\\beta$ and variance $\\alpha/\\beta^2$ (in scale form $\\theta = 1/\\beta$: mean $\\alpha\\theta$, variance $\\alpha\\theta^2$). $X \\sim \\text{Beta}(\\alpha, \\beta)$ has PDF $\\dfrac{x^{\\alpha - 1}(1 - x)^{\\beta - 1}}{B(\\alpha, \\beta)}$ on $(0, 1)$ with $B(\\alpha, \\beta) = \\dfrac{\\Gamma(\\alpha)\\Gamma(\\beta)}{\\Gamma(\\alpha + \\beta)}$. If $X \\sim \\text{Gamma}(\\lambda, 1)$ and $Y \\sim \\text{Gamma}(\\xi, 1)$ are independent, then $X + Y \\sim \\text{Gamma}(\\lambda + \\xi, 1)$ and $X/(X + Y) \\sim \\text{Beta}(\\lambda, \\xi)$, independently.",
+          "prerequisites": [
+            "4.21b"
+          ]
+        },
+        {
+          "number": "4.23",
+          "kind": "Theorem",
+          "name": "Sum of independent gamma random variables",
+          "description": "If $X \\sim \\text{Gamma}(\\lambda, \\theta)$ and $Y \\sim \\text{Gamma}(\\xi, \\theta)$ are independent, then $X + Y \\sim \\text{Gamma}(\\lambda + \\xi, \\theta)$. In particular a sum of $n$ independent $\\text{Exp}(\\lambda)$ random variables is $\\text{Gamma}(n, \\lambda)$.",
+          "prerequisites": [
+            "4.22"
+          ]
+        },
+        {
+          "number": "4.23b",
+          "kind": "Formula",
+          "name": "Mean and variance of a sum of i.i.d. random variables",
+          "description": "A random sample $X_1, \\dots, X_n$ is i.i.d. (independent and identically distributed), with joint PDF or PMF $\\prod_{i=1}^n f_{X_1}(x_i)$. With common mean $\\mu$ and variance $\\sigma^2$, $E\\left(\\sum_{i=1}^n X_i\\right) = n\\mu$ and $\\operatorname{Var}\\left(\\sum_{i=1}^n X_i\\right) = n\\sigma^2$, so the sample mean has $E(\\overline{X}) = \\mu$ and $\\operatorname{Var}(\\overline{X}) = \\sigma^2/n$.",
+          "prerequisites": [
+            "4.9b"
+          ]
+        },
+        {
+          "number": "4.24",
+          "kind": "Theorem",
+          "name": "Central limit theorem (informal statement)",
+          "description": "For a random sample with mean $\\mu$ and variance $\\sigma^2$, $\\dfrac{\\sum_{i=1}^n X_i - n\\mu}{\\sqrt{n}\\,\\sigma} = \\dfrac{\\overline{X} - \\mu}{\\sigma/\\sqrt{n}}$ is approximately $N(0, 1)$ for large $n$: $\\overline{X} \\approx N(\\mu, \\sigma^2/n)$ and $\\sum_{i=1}^n X_i \\approx N(n\\mu, n\\sigma^2)$, whatever the distribution of the $X_i$. For normal $X_i$ this is exact. See Theorem 8.1 for the precise statement.",
+          "prerequisites": [
+            "4.23b"
+          ]
+        },
+        {
+          "number": "4.25",
+          "kind": "Example",
+          "name": "Normal approximation to the binomial",
+          "description": "Since $\\text{Binomial}(n, p)$ is a sum of $n$ independent Bernoulli($p$) random variables, the central limit theorem gives $\\text{Binomial}(n, p) \\approx N(np, np(1 - p))$ for large $n$.",
+          "prerequisites": [
+            "3.32c",
+            "4.24"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Estimation",
+      "results": [
+        {
+          "number": "5.1",
+          "kind": "Definition",
+          "name": "Statistics and sample moments",
+          "description": "A statistic $T = T(X_1, \\dots, X_n)$ is a function of the sample, so itself a random variable; used to approximate a parameter it is a (point) estimator, and its realised value $t$ an estimate. Sample mean $\\overline{X} = \\dfrac{1}{n}\\sum_{i=1}^n X_i$; sample variance $S^2 = \\dfrac{1}{n}\\sum_{i=1}^n (X_i - \\overline{X})^2 = \\dfrac{1}{n}\\sum_{i=1}^n X_i^2 - \\overline{X}^2$; sample standard deviation $S$; order statistics $X_{(1)} \\le \\dots \\le X_{(n)}$; sample median $X_{((n+1)/2)}$ for odd $n$ and $(X_{(n/2)} + X_{(n/2+1)})/2$ for even $n$.",
+          "prerequisites": []
+        },
+        {
+          "number": "5.1b",
+          "kind": "Example",
+          "name": "Sampling distribution of the exponential sample mean",
+          "description": "If $X_1, \\dots, X_n$ are i.i.d. $\\text{Exp}(\\lambda)$, then $\\overline{X} \\sim \\text{Gamma}(n, n\\lambda)$, with PDF $\\dfrac{(n\\lambda)^n t^{n-1}e^{-n\\lambda t}}{(n - 1)!}$ for $t > 0$, so $E(\\overline{X}) = 1/\\lambda$.",
+          "prerequisites": [
+            "3.38d",
+            "4.23",
+            "5.1"
+          ]
+        },
+        {
+          "number": "5.1c",
+          "kind": "Definition",
+          "name": "Bias of an estimator",
+          "description": "The bias of an estimator $T$ of $\\theta$ is $\\operatorname{bias}(T, \\theta) = E(T \\mid \\theta) - \\theta$; $T$ is unbiased if its bias is zero for every $\\theta$.",
+          "prerequisites": [
+            "5.1"
+          ]
+        },
+        {
+          "number": "5.1d",
+          "kind": "Proposition",
+          "name": "Unbiased estimators of the mean and variance",
+          "description": "The sample mean is always unbiased for the population mean, $E(\\overline{X}) = \\mu$. The sample variance $S^2$ is biased, $E(S^2) = \\dfrac{n - 1}{n}\\sigma^2$; the bias-corrected sample variance $S_{n-1}^2 = \\dfrac{1}{n - 1}\\sum_{i=1}^n (X_i - \\overline{X})^2$ is unbiased for $\\sigma^2$, whatever the distribution.",
+          "prerequisites": [
+            "4.23b",
+            "5.1c"
+          ]
+        },
+        {
+          "number": "5.1e",
+          "kind": "Definition",
+          "name": "Efficiency of estimators",
+          "description": "An unbiased estimator $\\hat\\Theta$ is more efficient than an unbiased $\\hat\\Psi$ if $\\operatorname{Var}(\\hat\\Theta \\mid \\theta) \\le \\operatorname{Var}(\\hat\\Psi \\mid \\theta)$ for all $\\theta$, with strict inequality for some $\\theta$; it is efficient if it is more efficient than every other estimator. For $n \\ge 2$, $\\overline{X}$ (variance $\\sigma^2/n$) is more efficient than $X_1$ (variance $\\sigma^2$) for $\\mu$.",
+          "prerequisites": [
+            "5.1d"
+          ]
+        },
+        {
+          "number": "5.1f",
+          "kind": "Proposition",
+          "name": "Consistency of estimators",
+          "description": "An estimator $\\hat\\Theta$ is consistent for $\\theta$ if it converges in probability: $P(|\\hat\\Theta - \\theta| > \\epsilon) \\to 0$ as $n \\to \\infty$ for every $\\epsilon > 0$. An unbiased estimator with $\\operatorname{Var}(\\hat\\Theta) \\to 0$ is consistent; so $\\overline{X}$ is a consistent estimator of $\\mu$.",
+          "prerequisites": [
+            "5.1d",
+            "8.10"
+          ]
+        },
+        {
+          "number": "5.1g",
+          "kind": "Definition",
+          "name": "Likelihood and maximum likelihood estimator",
+          "description": "For a random sample with PMF or PDF $f_{X \\mid \\theta}$, the likelihood function is $L(\\theta \\mid x) = \\prod_{i=1}^n f_{X \\mid \\theta}(x_i)$ and the log-likelihood $\\ell(\\theta \\mid x) = \\sum_{i=1}^n \\log f_{X \\mid \\theta}(x_i)$. The maximum likelihood estimator (MLE) is $\\hat\\theta_{\\text{MLE}} = \\operatorname*{argmax}_\\theta L(\\theta \\mid x)$, usually found by solving $\\partial\\ell/\\partial\\theta = 0$ and checking the second derivative is negative.",
+          "prerequisites": [
+            "4.23b"
+          ]
+        },
+        {
+          "number": "5.2",
+          "kind": "Example",
+          "name": "MLE for a binomial proportion",
+          "description": "For an i.i.d. sample from $\\text{Binomial}(m, p)$, $\\ell(p) = \\text{const} + \\log(p)\\sum x_i + \\log(1 - p)\\left(mn - \\sum x_i\\right)$, so the MLE of the proportion is $\\hat p = \\bar{x}/m$ (for one Bernoulli sample, $\\hat p = \\bar{x}$). The log-likelihood is concave.",
+          "prerequisites": [
+            "3.32c",
+            "5.1g"
+          ]
+        },
+        {
+          "number": "5.3",
+          "kind": "Example",
+          "name": "MLE for the normal mean and variance",
+          "description": "For an i.i.d. $N(\\mu, \\sigma^2)$ sample, $\\ell(\\mu, \\sigma^2) = -\\dfrac{n}{2}\\log(2\\pi) - n\\log\\sigma - \\dfrac{\\sum_{i=1}^n (x_i - \\mu)^2}{2\\sigma^2}$. The MLE of the mean is $\\hat\\mu = \\bar{x}$, whatever $\\sigma^2$, and the MLE of the variance is the (biased) sample variance $\\hat\\sigma^2 = \\dfrac{1}{n}\\sum_{i=1}^n (x_i - \\bar{x})^2$.",
+          "prerequisites": [
+            "3.38g",
+            "5.1g"
+          ]
+        },
+        {
+          "number": "5.3b",
+          "kind": "Proposition",
+          "name": "Properties of the MLE",
+          "description": "The MLE is not necessarily unbiased, but for large $n$ it is approximately normal with mean the true $\\theta$; it is consistent and asymptotically efficient, and if an efficient estimator exists it is the MLE. It is equivariant: the MLE of $g(\\theta)$ is $g(\\hat\\theta)$, e.g. the MLE of $e^\\mu$ is $e^{\\bar{x}}$.",
+          "prerequisites": [
+            "5.1e",
+            "5.1f",
+            "5.1g"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Confidence Intervals",
+      "results": [
+        {
+          "number": "6.1",
+          "kind": "Example",
+          "name": "Approximate confidence interval for a mean or proportion",
+          "description": "By the central limit theorem, for large $n$ an approximate $100(1 - \\alpha)\\%$ confidence interval for a mean is $\\left[\\bar{x} - z_{1-\\alpha/2}\\dfrac{\\sigma}{\\sqrt{n}},\\ \\bar{x} + z_{1-\\alpha/2}\\dfrac{\\sigma}{\\sqrt{n}}\\right]$, where $z_\\alpha = \\Phi^{-1}(\\alpha)$ (95%: $z_{0.975} = 1.96$; 99%: $z_{0.995} = 2.576$). For a proportion, plug in the estimated variance: $\\hat p \\pm z_{1-\\alpha/2}\\sqrt{\\hat p(1 - \\hat p)/n}$. The interval is random and contains the true parameter with probability $1 - \\alpha$, whatever its value.",
+          "prerequisites": [
+            "3.38h",
+            "4.24"
+          ]
+        },
+        {
+          "number": "6.1b",
+          "kind": "Formula",
+          "name": "Confidence interval for a normal mean with known variance",
+          "description": "For an i.i.d. $N(\\mu, \\sigma^2)$ sample with $\\sigma^2$ known, $\\dfrac{\\overline{X} - \\mu}{\\sigma/\\sqrt{n}} \\sim N(0, 1)$ exactly, so $\\left[\\bar{x} - z_{1-\\alpha/2}\\dfrac{\\sigma}{\\sqrt{n}},\\ \\bar{x} + z_{1-\\alpha/2}\\dfrac{\\sigma}{\\sqrt{n}}\\right]$ is an exact $100(1 - \\alpha)\\%$ confidence interval for $\\mu$.",
+          "prerequisites": [
+            "4.21",
+            "6.1"
+          ]
+        },
+        {
+          "number": "6.1c",
+          "kind": "Formula",
+          "name": "Confidence interval for a normal mean with unknown variance",
+          "description": "For an i.i.d. $N(\\mu, \\sigma^2)$ sample with $\\sigma^2$ unknown, $\\dfrac{\\overline{X} - \\mu}{S_{n-1}/\\sqrt{n}} \\sim t_{n-1}$ (Student's t-distribution with $n - 1$ degrees of freedom), so $\\left[\\bar{x} - t_{n-1,1-\\alpha/2}\\dfrac{s_{n-1}}{\\sqrt{n}},\\ \\bar{x} + t_{n-1,1-\\alpha/2}\\dfrac{s_{n-1}}{\\sqrt{n}}\\right]$ is an exact $100(1 - \\alpha)\\%$ confidence interval. The t-distribution has heavier tails than $N(0, 1)$, so this interval is wider; $t_\\nu \\to N(0, 1)$ as $\\nu \\to \\infty$, and for $\\nu > 40$ normal tables suffice.",
+          "prerequisites": [
+            "5.1d",
+            "6.1b"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Hypothesis Testing",
+      "results": [
+        {
+          "number": "7.1",
+          "kind": "Definition",
+          "name": "Errors, power and p-values",
+          "description": "A test of $H_0 : \\theta \\in \\Theta_0$ against $H_1 : \\theta \\in \\Theta_1$ rejects $H_0$ at the $100\\alpha\\%$ level when the test statistic lies in a rejection region $R$ with $P(T \\in R \\mid H_0) = \\alpha$. Type I error: rejecting a true $H_0$, with probability $\\alpha$ (the significance level). Type II error: not rejecting $H_0$ when $H_1$ is true, $\\beta = P(T \\notin R \\mid \\theta \\in \\Theta_1)$. The power is $1 - \\beta = P(T \\in R \\mid \\theta \\in \\Theta_1)$. The p-value is the smallest significance level at which $H_0$ would be rejected. Tests are two-sided ($H_1 : \\theta \\ne \\theta_0$) or one-sided ($H_1 : \\theta > \\theta_0$).",
+          "prerequisites": []
+        },
+        {
+          "number": "7.1b",
+          "kind": "Formula",
+          "name": "z-test for a normal mean with known variance",
+          "description": "To test $H_0 : \\mu = \\mu_0$ against $H_1 : \\mu \\ne \\mu_0$ with $\\sigma^2$ known, use $z = \\dfrac{\\bar{x} - \\mu_0}{\\sigma/\\sqrt{n}}$, which is $N(0, 1)$ under $H_0$ (approximately, for large $n$, by the central limit theorem). Reject at the $100\\alpha\\%$ level if $|z| > z_{1-\\alpha/2}$; the p-value is $2(1 - \\Phi(|z|))$.",
+          "prerequisites": [
+            "3.38h",
+            "7.1"
+          ]
+        },
+        {
+          "number": "7.2b",
+          "kind": "Proposition",
+          "name": "Duality of confidence intervals and hypothesis tests",
+          "description": "A $100(1 - \\alpha)\\%$ confidence interval for $\\theta$ is exactly the set of values $\\theta_0$ for which $H_0 : \\theta = \\theta_0$ is not rejected at the $100\\alpha\\%$ level (the Neyman construction).",
+          "prerequisites": [
+            "6.1b",
+            "7.1b"
+          ]
+        },
+        {
+          "number": "7.2c",
+          "kind": "Formula",
+          "name": "t-test for a normal mean with unknown variance",
+          "description": "To test $H_0 : \\mu = \\mu_0$ with $\\sigma^2$ unknown, use $t = \\dfrac{\\bar{x} - \\mu_0}{s_{n-1}/\\sqrt{n}}$, which is $t_{n-1}$ under $H_0$. Reject at the $100\\alpha\\%$ level if $|t| > t_{n-1,1-\\alpha/2}$.",
+          "prerequisites": [
+            "6.1c",
+            "7.1"
+          ]
+        },
+        {
+          "number": "7.4b",
+          "kind": "Formula",
+          "name": "Paired samples test",
+          "description": "For paired data $(X_1, Y_1), \\dots, (X_n, Y_n)$, test $H_0 : \\mu_X = \\mu_Y$ by applying a one-sample test to the differences $Z_i = X_i - Y_i$ with $H_0 : \\mu_Z = 0$.",
+          "prerequisites": [
+            "7.1b",
+            "7.2c"
+          ]
+        },
+        {
+          "number": "7.4c",
+          "kind": "Formula",
+          "name": "Two-sample z-test with known variances",
+          "description": "For independent samples from $N(\\mu_X, \\sigma_X^2)$ and $N(\\mu_Y, \\sigma_Y^2)$ with known variances, $\\overline{X} - \\overline{Y} \\sim N\\left(\\mu_X - \\mu_Y, \\dfrac{\\sigma_X^2}{n_1} + \\dfrac{\\sigma_Y^2}{n_2}\\right)$. Test $H_0 : \\mu_X = \\mu_Y$ with $z = \\dfrac{\\bar{x} - \\bar{y}}{\\sqrt{\\sigma_X^2/n_1 + \\sigma_Y^2/n_2}}$, rejecting if $|z| > z_{1-\\alpha/2}$.",
+          "prerequisites": [
+            "4.21",
+            "7.1b"
+          ]
+        },
+        {
+          "number": "7.4d",
+          "kind": "Formula",
+          "name": "Pooled two-sample t-test",
+          "description": "For independent normal samples with a common unknown variance, the bias-corrected pooled sample variance $S_{n_1+n_2-2}^2 = \\dfrac{\\sum_{i=1}^{n_1}(X_i - \\overline{X})^2 + \\sum_{i=1}^{n_2}(Y_i - \\overline{Y})^2}{n_1 + n_2 - 2} = \\dfrac{(n_1 - 1)S_{n_1-1}^2 + (n_2 - 1)S_{n_2-1}^2}{n_1 + n_2 - 2}$ is unbiased for $\\sigma^2$, and under $H_0 : \\mu_X = \\mu_Y$, $t = \\dfrac{\\bar{x} - \\bar{y}}{s_{n_1+n_2-2}\\sqrt{1/n_1 + 1/n_2}} \\sim t_{n_1+n_2-2}$. Two-sided: reject if $|t| > t_{n_1+n_2-2,1-\\alpha/2}$; one-sided ($H_1 : \\mu_X > \\mu_Y$): reject if $t > t_{n_1+n_2-2,1-\\alpha}$.",
+          "prerequisites": [
+            "5.1d",
+            "7.2c",
+            "7.4c"
+          ]
+        },
+        {
+          "number": "7.5b",
+          "kind": "Formula",
+          "name": "Chi-square goodness of fit test",
+          "description": "For counts $O_1, \\dots, O_k$ in $k$ categories with expected counts $E_j = np_j$ under $H_0$, the chi-square statistic $\\chi^2 = \\sum_{j=1}^k \\dfrac{(O_j - E_j)^2}{E_j}$ is approximately $\\chi^2_{k-m-1}$, where $m$ is the number of parameters estimated from the data. The test is one-sided: reject at the $100\\alpha\\%$ level if $\\chi^2 > \\chi^2_{k-m-1,1-\\alpha}$. Merge categories so that every $E_j \\ge 5$.",
+          "prerequisites": [
+            "7.1",
+            "7.7b"
+          ]
+        },
+        {
+          "number": "7.6b",
+          "kind": "Formula",
+          "name": "Chi-square test of independence",
+          "description": "For a $k \\times \\ell$ contingency table with counts $n_{ij}$, row sums $n_{i\\bullet}$ and column sums $n_{\\bullet j}$, the expected counts under independence are $\\hat n_{ij} = \\dfrac{n_{i\\bullet}\\,n_{\\bullet j}}{n}$. Compare $\\sum_{i,j}\\dfrac{(n_{ij} - \\hat n_{ij})^2}{\\hat n_{ij}}$ with $\\chi^2_{(k-1)(\\ell-1)}$, rejecting independence if it exceeds $\\chi^2_{(k-1)(\\ell-1),1-\\alpha}$.",
+          "prerequisites": [
+            "7.5b"
+          ]
+        },
+        {
+          "number": "7.7b",
+          "kind": "Formula",
+          "name": "Chi-square distribution and degrees of freedom",
+          "description": "If $Z_1, \\dots, Z_k$ are i.i.d. $N(0, 1)$, then $Z_1^2 + \\dots + Z_k^2 \\sim \\chi^2_k$, with mean $k$ and variance $2k$; equivalently $\\chi^2_k = \\text{Gamma}(k/2, 1/2)$. For independent $Y_i \\sim N(\\mu_i, \\sigma_i^2)$, $\\sum_{i=1}^k \\left(\\dfrac{Y_i - \\mu_i}{\\sigma_i}\\right)^2 \\sim \\chi^2_k$. Each constraint fixing the expected counts from the data (including $\\sum E_i = \\sum O_i$) removes one degree of freedom, giving $k - m - 1$.",
+          "prerequisites": [
+            "3.38g",
+            "4.22"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Convergence Concepts",
+      "results": [
+        {
+          "number": "8.1",
+          "kind": "Theorem",
+          "name": "Central limit theorem",
+          "description": "Let $X_1, X_2, \\dots$ be i.i.d. with $E(X_i) = \\mu$ and $\\operatorname{Var}(X_i) = \\sigma^2 < \\infty$, and $G_n$ the CDF of $\\dfrac{\\overline{X}_n - \\mu}{\\sigma/\\sqrt{n}}$. Then $\\lim_{n \\to \\infty} G_n(x) = \\Phi(x)$ for all $x$: $\\dfrac{\\overline{X}_n - \\mu}{\\sigma/\\sqrt{n}} \\xrightarrow{d} N(0, 1)$. For example, $\\dfrac{\\sqrt{n}(\\overline{X}_n - p)}{\\sqrt{p(1 - p)}} \\xrightarrow{d} N(0, 1)$ for Bernoulli($p$) samples.",
+          "prerequisites": [
+            "4.24",
+            "8.3"
+          ]
+        },
+        {
+          "number": "8.3",
+          "kind": "Definition",
+          "name": "Convergence in distribution",
+          "description": "$X_n$ converges in distribution to $X$, written $X_n \\xrightarrow{d} X$, if $\\lim_{n \\to \\infty} F_{X_n}(x) = F_X(x)$ at every point where $F_X$ is continuous. If $P(X = c) = 1$ the limit is degenerate at $c$, written $X_n \\xrightarrow{d} c$ (Definition 8.4).",
+          "prerequisites": [
+            "3.9"
+          ]
+        },
+        {
+          "number": "8.5",
+          "kind": "Example",
+          "name": "Maximum of a uniform sample",
+          "description": "If $X_1, \\dots, X_n$ are i.i.d. $U(0, \\alpha)$ and $M_n = \\max_i X_i$, then $F_{M_n}(m) = (m/\\alpha)^n$ for $0 \\le m \\le \\alpha$, and $U_n = n(\\alpha - M_n)/\\alpha$ has $F_{U_n}(u) = 1 - (1 - u/n)^n \\to 1 - e^{-u}$, so $U_n \\xrightarrow{d} \\text{Exp}(1)$.",
+          "prerequisites": [
+            "3.38c",
+            "3.38d",
+            "8.3"
+          ]
+        },
+        {
+          "number": "8.7",
+          "kind": "Theorem",
+          "name": "Moment generating function and moments",
+          "description": "The moment generating function (MGF) of $X$ is $M_X(t) = E(e^{tX})$, provided it exists for $|t| < \\epsilon$ for some $\\epsilon > 0$ (Definition 8.6). Then $E(X^n) = M_X^{(n)}(0) = \\dfrac{d^n}{dt^n}M_X(t)\\Big|_{t=0}$, since $M_X(t) = 1 + E(X)t + \\dfrac{E(X^2)}{2!}t^2 + \\dots$.",
+          "prerequisites": [
+            "3.27"
+          ]
+        },
+        {
+          "number": "8.8",
+          "kind": "Example",
+          "name": "MGF of the normal distribution",
+          "description": "If $X \\sim N(0, 1)$ then $M_X(t) = e^{t^2/2}$ (by completing the square), giving moments $E(X) = 0$, $E(X^2) = 1$, $E(X^3) = 0$, $E(X^4) = 3$. If $X \\sim N(\\mu, \\sigma^2)$ then $M_X(t) = e^{\\mu t + \\sigma^2 t^2/2}$.",
+          "prerequisites": [
+            "3.38g",
+            "8.7"
+          ]
+        },
+        {
+          "number": "8.8b",
+          "kind": "Theorem",
+          "name": "MGFs of linear transformations and sums",
+          "description": "$M_{aX+b}(t) = e^{bt}M_X(at)$. If $X_1, \\dots, X_n$ are independent and $Z = X_1 + \\dots + X_n$, then $M_Z(t) = \\prod_{i=1}^n M_{X_i}(t)$; for an i.i.d. sample, $M_{\\overline{X}}(t) = [M_X(t/n)]^n$. Example: $\\text{Gamma}(\\alpha, \\beta)$ has MGF $\\left(\\dfrac{\\beta}{\\beta - t}\\right)^\\alpha$, so a sum of independent $\\text{Gamma}(\\alpha_i, \\beta)$ is $\\text{Gamma}\\left(\\sum_i \\alpha_i, \\beta\\right)$.",
+          "prerequisites": [
+            "4.9b",
+            "8.7"
+          ]
+        },
+        {
+          "number": "8.8c",
+          "kind": "Theorem",
+          "name": "Uniqueness and convergence of MGFs",
+          "description": "If $M_X$ exists near zero, all moments $E(|X|^r)$ are finite. Characterisation: if $M_X(t) = M_Y(t)$ in a neighbourhood of zero then $F_X = F_Y$. Convergence: if $M_{X_n}(t) \\to M_X(t)$ near zero, where $M_X$ is an MGF, then $X_n \\xrightarrow{d} X$. This is sufficient but not necessary, and moments alone do not characterise a distribution (except with finite support).",
+          "prerequisites": [
+            "8.3",
+            "8.7"
+          ]
+        },
+        {
+          "number": "8.9",
+          "kind": "Theorem",
+          "name": "Proof of the central limit theorem via MGFs",
+          "description": "If the i.i.d. $X_i$ have an MGF, write $W_i = (X_i - \\mu)/\\sigma$ and $Z_n = \\sum_{i=1}^n W_i/\\sqrt{n}$. A Taylor expansion gives $M_{Z_n}(t) = \\left[1 + \\dfrac{t^2}{2n}M_W''(r_n)\\right]^n$ with $r_n \\to 0$, so $\\log M_{Z_n}(t) \\to t^2/2$ and $M_{Z_n}(t) \\to e^{t^2/2}$, the MGF of $N(0, 1)$. Hence $Z_n \\xrightarrow{d} N(0, 1)$.",
+          "prerequisites": [
+            "8.1",
+            "8.8",
+            "8.8b",
+            "8.8c"
+          ]
+        },
+        {
+          "number": "8.10",
+          "kind": "Definition",
+          "name": "Convergence in probability",
+          "description": "$X_n$ converges in probability to $X$, written $X_n \\xrightarrow{p} X$, if for every $\\epsilon > 0$, $\\lim_{n \\to \\infty} P(|X_n - X| \\ge \\epsilon) = 0$. Example: $X_n = X + Y_n$ with $Y_n \\sim N(0, 1/n)$ has $P(|X_n - X| \\ge \\epsilon) = 2\\Phi(-\\sqrt{n}\\,\\epsilon) \\to 0$.",
+          "prerequisites": []
+        },
+        {
+          "number": "8.13",
+          "kind": "Theorem",
+          "name": "Convergence in probability implies convergence in distribution",
+          "description": "If $X_n \\xrightarrow{p} X$ then $X_n \\xrightarrow{d} X$. The converse is false: $X \\sim N(0, 1)$ and $X_n = -X$ give $X_n \\xrightarrow{d} X$ but not in probability. For a constant limit the two agree: $X_n \\xrightarrow{d} c$ if and only if $X_n \\xrightarrow{p} c$.",
+          "prerequisites": [
+            "8.3",
+            "8.10"
+          ]
+        },
+        {
+          "number": "8.13b",
+          "kind": "Theorem",
+          "name": "Slutsky's theorem",
+          "description": "If $X_n \\xrightarrow{d} X$ and $Y_n \\xrightarrow{d} c$ for a constant $c$, then $X_nY_n \\xrightarrow{d} cX$ and $X_n + Y_n \\xrightarrow{d} X + c$.",
+          "prerequisites": [
+            "8.13"
+          ]
+        },
+        {
+          "number": "8.14",
+          "kind": "Theorem",
+          "name": "Weak law of large numbers",
+          "description": "If $X_1, X_2, \\dots$ are i.i.d. with $E(X_i) = \\mu$ and $\\operatorname{Var}(X_i) = \\sigma^2 < \\infty$, then $\\overline{X}_n \\xrightarrow{p} \\mu$: $\\lim_{n \\to \\infty} P(|\\overline{X}_n - \\mu| < \\epsilon) = 1$ for every $\\epsilon > 0$, since $P(|\\overline{X}_n - \\mu| \\ge \\epsilon) \\le \\dfrac{\\sigma^2}{n\\epsilon^2}$. So the sample mean is a consistent estimator of $\\mu$.",
+          "prerequisites": [
+            "4.23b",
+            "8.10",
+            "8.15"
+          ]
+        },
+        {
+          "number": "8.15",
+          "kind": "Theorem",
+          "name": "Markov's inequality",
+          "description": "For a non-negative function $g$ and any $r > 0$, $P(g(X) \\ge r) \\le \\dfrac{E[g(X)]}{r}$. With $g(x) = (x - \\mu)^2$ this gives Chebyshev's inequality $P(|X - \\mu| \\ge \\epsilon) \\le \\dfrac{\\sigma^2}{\\epsilon^2}$.",
+          "prerequisites": [
+            "3.27"
+          ]
+        },
+        {
+          "number": "8.16",
+          "kind": "Theorem",
+          "name": "Jensen's inequality",
+          "description": "If $g$ is convex ($g'' \\ge 0$) then $E[g(X)] \\ge g(E(X))$; if $g$ is concave ($g'' \\le 0$) then $E[g(X)] \\le g(E(X))$. Equality holds if and only if $P(g(X) = a + bX) = 1$ for some $a, b$, i.e. $g$ is linear on the support of $X$. The proof uses the tangent line to $g$ at $E(X)$.",
+          "prerequisites": [
+            "3.28b"
+          ]
+        },
+        {
+          "number": "8.17",
+          "kind": "Example",
+          "name": "Unbiasedness is not preserved by transformations",
+          "description": "If $\\hat\\theta$ is unbiased for $\\theta$, $g(\\hat\\theta)$ is generally biased for $g(\\theta)$. For $X \\sim \\text{Binomial}(n, p)$, $\\hat P = X/n$ is unbiased for $p$, but by Jensen's inequality the odds-ratio estimator $\\hat P/(1 - \\hat P)$ overestimates $p/(1 - p)$ (here its expectation is even infinite).",
+          "prerequisites": [
+            "5.1c",
+            "8.16"
+          ]
+        }
+      ]
+    }
+  ]
+}

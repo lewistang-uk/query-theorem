@@ -1,0 +1,736 @@
+{
+  "schema_version": 1,
+  "name": "MATH 50003 - Linear Algebra",
+  "aliases": {
+    "50012": "Linear Algebra for JMC"
+  },
+  "chapters": [
+    {
+      "number": 2,
+      "title": "Some revision from 1st Year Linear Algebra",
+      "results": [
+        {
+          "number": "2.1",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For linear maps $S, T : V \\to V$ and a basis $B$ of $V$, the matrix of the composition is $[ST]_B = [S]_B [T]_B$.",
+          "prerequisites": []
+        },
+        {
+          "number": "2.2",
+          "kind": "Proposition",
+          "name": "Change of basis",
+          "description": "A change-of-basis matrix $P$ is invertible, and the matrices of a linear map $T : V \\to V$ in the two bases are similar: $[T]_F = P^{-1} [T]_E P$.",
+          "prerequisites": []
+        },
+        {
+          "number": "2.3",
+          "kind": "Proposition",
+          "name": "",
+          "description": "The eigenvalues of $T$ are the roots of its characteristic polynomial; the eigenvectors for an eigenvalue $\\lambda$ are the nonzero vectors in the eigenspace $E_\\lambda = \\ker(\\lambda I_V - T)$; and $[T]_B$ is diagonal if and only if $B$ consists of eigenvectors of $T$.",
+          "prerequisites": []
+        },
+        {
+          "number": "2.5",
+          "kind": "Proposition",
+          "name": "",
+          "description": "Every linear map $T : V \\to V$ on a finite-dimensional complex vector space has an eigenvalue $\\lambda \\in \\mathbb{C}$.",
+          "prerequisites": []
+        },
+        {
+          "number": "2.6",
+          "kind": "Proposition",
+          "name": "",
+          "description": "Eigenvectors $v_1, \\dots, v_k$ of $T$ corresponding to distinct eigenvalues $\\lambda_1, \\dots, \\lambda_k$ are linearly independent.",
+          "prerequisites": []
+        },
+        {
+          "number": "2.7",
+          "kind": "Corollary",
+          "name": "",
+          "description": "If $\\dim V = n$ and the characteristic polynomial of $T : V \\to V$ has $n$ distinct roots in $F$, then $T$ is diagonalizable.",
+          "prerequisites": [
+            "2.6"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Algebraic and geometric multiplicities of eigenvalues",
+      "results": [
+        {
+          "number": "3.3",
+          "kind": "Proposition",
+          "name": "",
+          "description": "If $\\lambda$ is an eigenvalue of $T : V \\to V$, its geometric multiplicity is at most its algebraic multiplicity: $g(\\lambda) \\le a(\\lambda)$.",
+          "prerequisites": []
+        },
+        {
+          "number": "3.4",
+          "kind": "Theorem",
+          "name": "",
+          "description": "Let $T$ act on an $n$-dimensional space with distinct eigenvalues $\\lambda_1, \\dots, \\lambda_r$. Then $T$ is diagonalizable if and only if the geometric multiplicities sum to the dimension, $\\sum_{i=1}^r g(\\lambda_i) = n$, if and only if $g(\\lambda_i) = a(\\lambda_i)$ for all $i$.",
+          "prerequisites": [
+            "2.6",
+            "3.3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Direct sums",
+      "results": [
+        {
+          "number": "4.2",
+          "kind": "Proposition",
+          "name": "",
+          "description": "A space is the direct sum $V = V_1 \\oplus V_2$ if and only if $V_1 \\cap V_2 = \\{0\\}$ and $\\dim V_1 + \\dim V_2 = \\dim V$.",
+          "prerequisites": []
+        },
+        {
+          "number": "4.3",
+          "kind": "Proposition",
+          "name": "",
+          "description": "A space is the direct sum $V = V_1 \\oplus \\dots \\oplus V_k$ if and only if $\\dim V = \\sum_{i=1}^k \\dim V_i$ and, for bases $B_i$ of the $V_i$, the union $B_1 \\cup \\dots \\cup B_k$ is a basis of $V$.",
+          "prerequisites": [
+            "4.2"
+          ]
+        },
+        {
+          "number": "4.6",
+          "kind": "Proposition",
+          "name": "",
+          "description": "If $V = V_1 \\oplus \\dots \\oplus V_k$ with each $V_i$ invariant under $T$, and $B_i$ is a basis of $V_i$, then in the basis $B = B_1 \\cup \\dots \\cup B_k$ the matrix of $T$ is block diagonal: $[T]_B = [T_{V_1}]_{B_1} \\oplus \\dots \\oplus [T_{V_k}]_{B_k}$.",
+          "prerequisites": []
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Quotient spaces",
+      "results": [
+        {
+          "number": "5.1",
+          "kind": "Proposition",
+          "name": "",
+          "description": "The quotient space $V/W$ of cosets $W + v$ is a vector space over $F$ under $(W + v_1) + (W + v_2) = W + (v_1 + v_2)$ and $\\lambda(W + v) = W + \\lambda v$.",
+          "prerequisites": []
+        },
+        {
+          "number": "5.2",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For a subspace $W$ of a finite-dimensional space $V$, the quotient space has dimension $\\dim V/W = \\dim V - \\dim W$.",
+          "prerequisites": []
+        },
+        {
+          "number": "5.4",
+          "kind": "Proposition",
+          "name": "",
+          "description": "Let $W$ be a $T$-invariant subspace, let a basis $B_W$ of $W$ extend to a basis $B$ of $V$, and let $\\bar{B}$ be the induced basis of $V/W$. With $X = [T_W]_{B_W}$ and $Y = [\\bar{T}]_{\\bar{B}}$, the matrix of $T$ is block upper triangular: $[T]_B = \\begin{pmatrix} X & Z \\\\ 0 & Y \\end{pmatrix}$.",
+          "prerequisites": [
+            "5.2"
+          ]
+        },
+        {
+          "number": "5.6",
+          "kind": "Corollary",
+          "name": "",
+          "description": "If $W$ is $T$-invariant, the characteristic polynomial of $T$ is the product of those of the restriction $T_W$ and of the induced quotient map $\\bar{T}$ on $V/W$: $c_T(x) = c_{T_W}(x)\\, c_{\\bar{T}}(x)$.",
+          "prerequisites": [
+            "5.4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Triangularisation",
+      "results": [
+        {
+          "number": "6.1",
+          "kind": "Proposition",
+          "name": "",
+          "description": "If $A$ and $B$ are upper triangular with diagonal entries $\\lambda_1, \\dots, \\lambda_n$ and $\\mu_1, \\dots, \\mu_n$, then $A$ has characteristic polynomial $\\prod_{i=1}^n (x - \\lambda_i)$, eigenvalues $\\lambda_1, \\dots, \\lambda_n$ and determinant $\\prod_{i=1}^n \\lambda_i$, and the product $AB$ is upper triangular with diagonal entries $\\lambda_1 \\mu_1, \\dots, \\lambda_n \\mu_n$.",
+          "prerequisites": []
+        },
+        {
+          "number": "6.2",
+          "kind": "Theorem",
+          "name": "Triangularisation Theorem",
+          "description": "If the characteristic polynomial of $T : V \\to V$ factorizes into linear factors, $c(x) = \\prod_{i=1}^n (x - \\lambda_i)$ with all $\\lambda_i \\in F$, then there is a basis $B$ of $V$ in which $[T]_B$ is upper triangular.",
+          "prerequisites": [
+            "5.2",
+            "5.4",
+            "5.6"
+          ]
+        },
+        {
+          "number": "6.3",
+          "kind": "Corollary",
+          "name": "",
+          "description": "If the characteristic polynomial of an $n \\times n$ matrix $A$ over $F$ factorizes into linear factors, then $A$ is similar over $F$ to an upper triangular matrix.",
+          "prerequisites": [
+            "6.2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "The Cayley-Hamilton theorem",
+      "results": [
+        {
+          "number": "7.1",
+          "kind": "Theorem",
+          "name": "Cayley-Hamilton Theorem",
+          "description": "A linear map $T : V \\to V$ on a finite-dimensional space satisfies its own characteristic polynomial $p(x)$: $p(T) = 0$.",
+          "prerequisites": [
+            "5.4",
+            "5.6"
+          ]
+        },
+        {
+          "number": "7.2",
+          "kind": "Corollary",
+          "name": "",
+          "description": "An $n \\times n$ matrix $A$ satisfies its own characteristic polynomial $p(x)$: $p(A) = 0$.",
+          "prerequisites": [
+            "7.1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Polynomials",
+      "results": [
+        {
+          "number": "8.1",
+          "kind": "Proposition",
+          "name": "Euclidean Algorithm",
+          "description": "For polynomials $f, g \\in F[x]$ with $\\deg(g) \\ge 1$, there are $q, r \\in F[x]$ with $f = qg + r$, where $r = 0$ or $\\deg(r) < \\deg(g)$.",
+          "prerequisites": []
+        },
+        {
+          "number": "8.3",
+          "kind": "Proposition",
+          "name": "",
+          "description": "Any nonzero polynomials $f, g \\in F[x]$ have a greatest common divisor $\\gcd(f, g)$, unique up to multiplication by a scalar.",
+          "prerequisites": [
+            "8.1"
+          ]
+        },
+        {
+          "number": "8.5",
+          "kind": "Proposition",
+          "name": "Bezout identity",
+          "description": "If $d = \\gcd(f, g)$, there are polynomials $r, s \\in F[x]$ with $d = rf + sg$.",
+          "prerequisites": [
+            "8.1",
+            "8.3"
+          ]
+        },
+        {
+          "number": "8.10",
+          "kind": "Proposition",
+          "name": "",
+          "description": "If $p \\in F[x]$ is irreducible and $p \\mid ab$, then $p \\mid a$ or $p \\mid b$.",
+          "prerequisites": [
+            "8.5"
+          ]
+        },
+        {
+          "number": "8.11",
+          "kind": "Corollary",
+          "name": "",
+          "description": "If $p \\in F[x]$ is irreducible and divides a product $g_1 \\cdots g_r$, then $p \\mid g_i$ for some $i$.",
+          "prerequisites": [
+            "8.10"
+          ]
+        },
+        {
+          "number": "8.12",
+          "kind": "Theorem",
+          "name": "Unique Factorization Theorem",
+          "description": "Every polynomial $f \\in F[x]$ with $\\deg(f) \\ge 1$ factorizes as a product $f = p_1 \\cdots p_r$ of irreducible polynomials, uniquely apart from the order and multiplying the factors by scalars.",
+          "prerequisites": [
+            "8.11"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "The minimal polynomial of a linear map",
+      "results": [
+        {
+          "number": "9.2",
+          "kind": "Proposition",
+          "name": "",
+          "description": "A linear map $T$ has a unique minimal polynomial $m_T(x)$, and for $p(x) \\in F[x]$, $p(T) = 0$ if and only if $m_T(x) \\mid p(x)$.",
+          "prerequisites": [
+            "8.1"
+          ]
+        },
+        {
+          "number": "9.3",
+          "kind": "Proposition",
+          "name": "",
+          "description": "The minimal polynomial $m_T(x)$ divides the characteristic polynomial $c_T(x)$, and every eigenvalue of $T$ is a root of $m_T(x)$.",
+          "prerequisites": [
+            "7.1",
+            "9.2"
+          ]
+        },
+        {
+          "number": "9.5",
+          "kind": "Theorem",
+          "name": "",
+          "description": "Every irreducible factor $p(x)$ of the characteristic polynomial $c_T(x)$ divides the minimal polynomial $m_T(x)$.",
+          "prerequisites": [
+            "7.1",
+            "8.10",
+            "9.6"
+          ]
+        },
+        {
+          "number": "9.6",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For a $T$-invariant subspace $W$, with restriction $T_W$ and quotient map $\\bar{T}$ on $V/W$, the characteristic polynomials satisfy $c_T(x) = c_{T_W}(x)\\, c_{\\bar{T}}(x)$, and the minimal polynomials $m_{T_W}(x)$ and $m_{\\bar{T}}(x)$ both divide $m_T(x)$.",
+          "prerequisites": [
+            "5.6",
+            "9.2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Primary Decomposition",
+      "results": [
+        {
+          "number": "10.1",
+          "kind": "Theorem",
+          "name": "Primary Decomposition Theorem",
+          "description": "If the minimal polynomial factorizes as $m_T(x) = \\prod_{i=1}^k f_i(x)^{n_i}$ with distinct irreducible $f_i$, and $V_i = \\ker f_i(T)^{n_i}$, then $V = V_1 \\oplus \\dots \\oplus V_k$, each $V_i$ is $T$-invariant, and the restriction $T_{V_i}$ has minimal polynomial $f_i(x)^{n_i}$.",
+          "prerequisites": [
+            "10.5"
+          ]
+        },
+        {
+          "number": "10.4",
+          "kind": "Corollary",
+          "name": "",
+          "description": "A linear map $T$ is diagonalizable if and only if its minimal polynomial is a product of distinct linear factors, $m_T(x) = \\prod_{i=1}^k (x - \\lambda_i)$.",
+          "prerequisites": [
+            "4.3",
+            "10.1"
+          ]
+        },
+        {
+          "number": "10.5",
+          "kind": "Proposition",
+          "name": "",
+          "description": "If $g_1, g_2 \\in F[x]$ are coprime and $g_1(T)\\, g_2(T) = 0$, then $V = V_1 \\oplus V_2$ with each $V_i = \\ker g_i(T)$ invariant under $T$; if moreover $m_T(x) = g_1(x)\\, g_2(x)$, the restrictions have minimal polynomials $m_{T_{V_i}}(x) = g_i(x)$.",
+          "prerequisites": [
+            "4.2",
+            "8.5",
+            "9.2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Jordan Canonical Form",
+      "results": [
+        {
+          "number": "11.2",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For a Jordan block $J = J_n(\\lambda)$, the characteristic and minimal polynomials are both $(x - \\lambda)^n$; $\\lambda$ is the only eigenvalue, with algebraic multiplicity $n$ and geometric multiplicity one; $J - \\lambda I = J_n(0)$ sends $e_n \\mapsto e_{n-1} \\mapsto \\dots \\mapsto e_1 \\mapsto 0$; and $(J - \\lambda I)^n = 0$, while for $i < n$ the power $(J - \\lambda I)^i$ has rank $n - i$.",
+          "prerequisites": [
+            "6.1",
+            "9.3"
+          ]
+        },
+        {
+          "number": "11.3",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For a block diagonal matrix $A = A_1 \\oplus \\dots \\oplus A_k$ whose blocks have characteristic polynomials $c_i(x)$ and minimal polynomials $m_i(x)$, the characteristic polynomial is $c_A(x) = \\prod_{i=1}^k c_i(x)$, the minimal polynomial is the least common multiple $m_A(x) = \\operatorname{lcm}(m_1(x), \\dots, m_k(x))$, eigenspace dimensions add, $\\dim E_\\lambda(A) = \\sum_{i=1}^k \\dim E_\\lambda(A_i)$, and polynomials act blockwise, $q(A) = q(A_1) \\oplus \\dots \\oplus q(A_k)$.",
+          "prerequisites": [
+            "9.2"
+          ]
+        },
+        {
+          "number": "11.4",
+          "kind": "Theorem",
+          "name": "Jordan Canonical Form",
+          "description": "If the characteristic polynomial of an $n \\times n$ matrix $A$ is a product of linear factors over $F$, then $A$ is similar to $J = J_{n_1}(\\lambda_1) \\oplus \\dots \\oplus J_{n_k}(\\lambda_k)$ with $\\sum n_i = n$, unique up to the order of the Jordan blocks; $J$ is the Jordan canonical form of $A$.",
+          "prerequisites": [
+            "11.9",
+            "11.10"
+          ]
+        },
+        {
+          "number": "11.7",
+          "kind": "Proposition",
+          "name": "",
+          "description": "Let $J_{n_1}(\\lambda), \\dots, J_{n_a}(\\lambda)$ be the Jordan blocks for an eigenvalue $\\lambda$ in a Jordan canonical form. Their sizes sum to the algebraic multiplicity, $n_1 + \\dots + n_a = a(\\lambda)$; their number is the geometric multiplicity, $a = g(\\lambda)$; and the largest size $\\max(n_1, \\dots, n_a) = r$ is the exponent of the highest power $(x - \\lambda)^r$ dividing the minimal polynomial.",
+          "prerequisites": [
+            "11.2",
+            "11.3"
+          ]
+        },
+        {
+          "number": "11.9",
+          "kind": "Theorem",
+          "name": "",
+          "description": "If $A$ is similar to a Jordan canonical form matrix $J = J_{n_1}(\\lambda_1) \\oplus \\dots \\oplus J_{n_k}(\\lambda_k)$, then $J$ is uniquely determined by $A$ apart from the order of the Jordan blocks.",
+          "prerequisites": [
+            "11.2"
+          ]
+        },
+        {
+          "number": "11.10",
+          "kind": "Theorem",
+          "name": "",
+          "description": "If $T : V \\to V$ is a linear map whose characteristic polynomial $c_T(x)$ is a product of linear factors, there is a basis $B$ of $V$ such that the matrix $[T]_B$ is in Jordan canonical form.",
+          "prerequisites": [
+            "4.3",
+            "4.6",
+            "10.1",
+            "11.11"
+          ]
+        },
+        {
+          "number": "11.11",
+          "kind": "Theorem",
+          "name": "",
+          "description": "If $S : V \\to V$ is nilpotent, there is a basis $B$ of $V$ in which $S$ is a direct sum of nilpotent Jordan blocks: $[S]_B = J_{n_1}(0) \\oplus \\dots \\oplus J_{n_k}(0)$.",
+          "prerequisites": [
+            "4.3",
+            "5.2"
+          ]
+        },
+        {
+          "number": "11.12",
+          "kind": "Corollary",
+          "name": "",
+          "description": "With $S$ and $B$ as in Theorem 11.11, the map $T = S + \\lambda I_V$ has $[T]_B = J_{n_1}(\\lambda) \\oplus \\dots \\oplus J_{n_k}(\\lambda)$; so a linear map with only one eigenvalue has a Jordan canonical form.",
+          "prerequisites": [
+            "11.11"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Cyclic Decomposition and Rational Canonical Form",
+      "results": [
+        {
+          "number": "12.4",
+          "kind": "Proposition",
+          "name": "",
+          "description": "Let $Z(v, T)$ be the cyclic subspace generated by $v$, with $T$-annihilator $m_v(x) = x^k + a_{k-1} x^{k-1} + \\dots + a_0$. Then $B = \\{v, T(v), \\dots, T^{k-1}(v)\\}$ is a basis of $Z(v, T)$, so $\\dim Z(v, T) = k$; the restriction $T_v$ has the companion matrix $[T_v]_B = C(m_v)$; and the minimal polynomial of $T_v$ is $m_v(x)$.",
+          "prerequisites": [
+            "9.2"
+          ]
+        },
+        {
+          "number": "12.6",
+          "kind": "Theorem",
+          "name": "Cyclic Decomposition Theorem",
+          "description": "If the minimal polynomial is $m_T(x) = f(x)^k$ with $f \\in F[x]$ irreducible, there are $v_1, \\dots, v_r \\in V$ with $V = Z(v_1, T) \\oplus \\dots \\oplus Z(v_r, T)$, where each cyclic subspace $Z(v_i, T)$ has $T$-annihilator $f(x)^{k_i}$ and $k = k_1 \\ge k_2 \\ge \\dots \\ge k_r$; the numbers $r$ and $k_1, \\dots, k_r$ are uniquely determined by $T$.",
+          "prerequisites": [
+            "4.3",
+            "5.2",
+            "9.6",
+            "12.4",
+            "12.15"
+          ]
+        },
+        {
+          "number": "12.7",
+          "kind": "Corollary",
+          "name": "",
+          "description": "Under the hypotheses of the Cyclic Decomposition Theorem, there is a basis $B$ of $V$ in which $T$ is a direct sum of companion matrices, $[T]_B = C(f(x)^{k_1}) \\oplus \\dots \\oplus C(f(x)^{k_r})$, where $k = k_1 \\ge k_2 \\ge \\dots \\ge k_r$ are uniquely determined by $T$.",
+          "prerequisites": [
+            "12.4",
+            "12.6"
+          ]
+        },
+        {
+          "number": "12.9",
+          "kind": "Corollary",
+          "name": "",
+          "description": "If an $n \\times n$ matrix $A$ has minimal polynomial $m_A(x) = x^k$, then $A$ is similar to a direct sum of companion matrices, $A \\sim C(x^{k_1}) \\oplus \\dots \\oplus C(x^{k_r})$, with $k = k_1 \\ge k_2 \\ge \\dots \\ge k_r$ uniquely determined by $A$.",
+          "prerequisites": [
+            "12.7"
+          ]
+        },
+        {
+          "number": "12.10",
+          "kind": "Theorem",
+          "name": "Rational Canonical Form Theorem",
+          "description": "If the minimal polynomial factorizes as $m_T(x) = \\prod_{i=1}^t f_i(x)^{k_i}$ with distinct irreducible $f_i \\in F[x]$, there is a basis $B$ of $V$ in which $T$ is a direct sum of companion matrices, $[T]_B = C(f_1^{k_{11}}) \\oplus \\dots \\oplus C(f_1^{k_{1 r_1}}) \\oplus \\dots \\oplus C(f_t^{k_{t1}}) \\oplus \\dots \\oplus C(f_t^{k_{t r_t}})$, where $k_i = k_{i1} \\ge \\dots \\ge k_{i r_i}$; the numbers $r_i$ and $k_{ij}$ are uniquely determined by $T$.",
+          "prerequisites": [
+            "10.1",
+            "12.7"
+          ]
+        },
+        {
+          "number": "12.11",
+          "kind": "Corollary",
+          "name": "",
+          "description": "Every $n \\times n$ matrix $A$ over a field $F$ is similar over $F$ to a unique matrix in rational canonical form: a direct sum of companion matrices of powers of the irreducible factors of its minimal polynomial, as in the Rational Canonical Form Theorem.",
+          "prerequisites": [
+            "12.10"
+          ]
+        },
+        {
+          "number": "12.15",
+          "kind": "Proposition",
+          "name": "",
+          "description": "Let $Z = Z(v, T)$ have $T$-annihilator $m_v(x) = f(x)^k$ with $f$ irreducible of degree $d$, so $\\dim Z = kd$. For $i \\le k$, the image $f(T)^{k-i}(Z)$ is the cyclic subspace generated by $f(T)^{k-i}(v)$, with $T$-annihilator $f(x)^i$ and dimension $id$; and if $g(x)$ is coprime to $f(x)$, then $g(T)(Z) = Z$.",
+          "prerequisites": [
+            "12.4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "title": "The dual space",
+      "results": [
+        {
+          "number": "13.4",
+          "kind": "Proposition",
+          "name": "",
+          "description": "If $B = \\{v_1, \\dots, v_n\\}$ is a basis of $V$ and $\\phi_i \\in V^*$ is defined by $\\phi_i(v_j) = \\delta_{ij}$, then $\\{\\phi_1, \\dots, \\phi_n\\}$ is a basis of the dual space $V^*$, the dual basis of $B$; hence $\\dim V^* = \\dim V$.",
+          "prerequisites": []
+        },
+        {
+          "number": "13.7",
+          "kind": "Proposition",
+          "name": "",
+          "description": "If $W$ is a subspace of $V$, its annihilator $W^0$ in the dual space has dimension $\\dim W^0 = \\dim V - \\dim W$.",
+          "prerequisites": [
+            "13.4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Inner Product Spaces",
+      "results": [
+        {
+          "number": "14.4",
+          "kind": "Proposition",
+          "name": "Cauchy-Schwarz and triangle inequalities",
+          "description": "In an inner product space, for $u, v, w \\in V$: $|(u, v)| \\le \\|u\\|\\, \\|v\\|$ (the Cauchy-Schwarz inequality), $\\|u + v\\| \\le \\|u\\| + \\|v\\|$, and $\\|u - v\\| \\le \\|u - w\\| + \\|w - v\\|$ (the triangle inequality).",
+          "prerequisites": []
+        },
+        {
+          "number": "14.7",
+          "kind": "Theorem",
+          "name": "",
+          "description": "A finite-dimensional inner product space $V$ has an orthonormal basis, and any orthonormal set $\\{w_1, \\dots, w_r\\}$ can be extended to an orthonormal basis of $V$ (by the Gram-Schmidt process).",
+          "prerequisites": []
+        },
+        {
+          "number": "14.10",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For every subspace $W$ of a finite-dimensional inner product space $V$, the space is the direct sum $V = W \\oplus W^\\perp$ of $W$ and its orthogonal complement.",
+          "prerequisites": [
+            "14.7"
+          ]
+        },
+        {
+          "number": "14.11",
+          "kind": "Proposition",
+          "name": "",
+          "description": "If $u_1, \\dots, u_n$ is an orthonormal basis, then every $v \\in V$ is $v = \\sum_{i=1}^n \\lambda_i u_i$ with Fourier coefficients $\\lambda_i = (v, u_i)$, and $\\|v\\|^2 = \\sum_{i=1}^n |\\lambda_i|^2$.",
+          "prerequisites": []
+        },
+        {
+          "number": "14.13",
+          "kind": "Proposition",
+          "name": "",
+          "description": "The orthogonal projection $\\pi_W(v)$ is the vector in $W$ closest to $v$, so the distance from $v$ to $W$ is $\\operatorname{dist}(v, W) = \\|v - \\pi_W(v)\\|$; and if $v_1, \\dots, v_r$ is an orthonormal basis of $W$, then $\\pi_W(v) = \\sum_{j=1}^r (v, v_j)\\, v_j$.",
+          "prerequisites": [
+            "14.10"
+          ]
+        },
+        {
+          "number": "14.14",
+          "kind": "Proposition",
+          "name": "",
+          "description": "On a finite-dimensional inner product space, every linear functional is $f_v(w) = (w, v)$ for a unique vector $v$: $V^* = \\{f_v : v \\in V\\}$, and $f_v = f_{v'}$ implies $v = v'$.",
+          "prerequisites": [
+            "14.7",
+            "14.11"
+          ]
+        },
+        {
+          "number": "14.15",
+          "kind": "Proposition",
+          "name": "",
+          "description": "If $P = (p_{ij})$ is the change-of-basis matrix between orthonormal bases $E$ and $F$ of an inner product space, then $P^T \\bar{P} = I$.",
+          "prerequisites": []
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Linear maps on inner product spaces",
+      "results": [
+        {
+          "number": "15.1",
+          "kind": "Proposition",
+          "name": "",
+          "description": "For a linear map $T : V \\to V$ on a finite-dimensional inner product space, there is a unique linear map $T^* : V \\to V$, the adjoint, with $(T(u), v) = (u, T^*(v))$ for all $u, v \\in V$.",
+          "prerequisites": [
+            "14.14"
+          ]
+        },
+        {
+          "number": "15.4",
+          "kind": "Proposition",
+          "name": "",
+          "description": "If $E$ is an orthonormal basis and $A = [T]_E$, then the adjoint has the conjugate transpose matrix $[T^*]_E = \\bar{A}^T$.",
+          "prerequisites": [
+            "14.11"
+          ]
+        },
+        {
+          "number": "15.5",
+          "kind": "Theorem",
+          "name": "Spectral Theorem",
+          "description": "If $T : V \\to V$ is a self-adjoint linear map on a finite-dimensional inner product space, then $V$ has an orthonormal basis of eigenvectors of $T$.",
+          "prerequisites": [
+            "2.5",
+            "14.10",
+            "15.7"
+          ]
+        },
+        {
+          "number": "15.6",
+          "kind": "Corollary",
+          "name": "",
+          "description": "If $A$ is a real symmetric matrix, there is an orthogonal matrix $P$ with $P^{-1} A P$ diagonal; if $A$ is a complex Hermitian matrix, there is a unitary matrix $P$ with $P^{-1} A P$ diagonal.",
+          "prerequisites": [
+            "14.15",
+            "15.4",
+            "15.5"
+          ]
+        },
+        {
+          "number": "15.7",
+          "kind": "Lemma",
+          "name": "",
+          "description": "If $T$ is self-adjoint, its eigenvalues are real, eigenvectors for distinct eigenvalues are orthogonal, and if $W \\subseteq V$ is $T$-invariant then so is its orthogonal complement $W^\\perp$.",
+          "prerequisites": [
+            "2.5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "title": "Bilinear and Quadratic Forms",
+      "results": [
+        {
+          "number": "16.4",
+          "kind": "Theorem",
+          "name": "",
+          "description": "A bilinear form satisfies $(v, w) = 0 \\iff (w, v) = 0$ for all $v, w \\in V$ if and only if it is symmetric or skew-symmetric.",
+          "prerequisites": []
+        },
+        {
+          "number": "16.6",
+          "kind": "Proposition",
+          "name": "",
+          "description": "If $W$ is a subspace of $V$ and the bilinear form on $V$ is non-degenerate, then $\\dim W^\\perp = \\dim V - \\dim W$.",
+          "prerequisites": [
+            "13.4",
+            "13.7"
+          ]
+        },
+        {
+          "number": "16.7",
+          "kind": "Proposition",
+          "name": "",
+          "description": "If $P$ is the change-of-basis matrix from $B_1$ to $B_2$, the matrices of a bilinear form $f$ are congruent: $f_{B_2} = P^T f_{B_1} P$.",
+          "prerequisites": []
+        },
+        {
+          "number": "16.9",
+          "kind": "Theorem",
+          "name": "",
+          "description": "Let $\\operatorname{char}(F) \\neq 2$ and let $f$ be a non-degenerate skew-symmetric bilinear form on a finite-dimensional space $V$. Then $\\dim V$ is even, and $V$ has a symplectic basis $B = \\{e_1, f_1, \\dots, e_m, f_m\\}$ in which $f_B = J_m$ is the direct sum of $m$ blocks $\\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$.",
+          "prerequisites": [
+            "4.2",
+            "4.3",
+            "16.6"
+          ]
+        },
+        {
+          "number": "16.10",
+          "kind": "Corollary",
+          "name": "",
+          "description": "If $A$ is an invertible skew-symmetric $n \\times n$ matrix over $F$ with $\\operatorname{char}(F) \\neq 2$, then $n = 2m$ is even and $A$ is congruent to the standard symplectic matrix $J_m$.",
+          "prerequisites": [
+            "16.9"
+          ]
+        },
+        {
+          "number": "16.12",
+          "kind": "Theorem",
+          "name": "",
+          "description": "Let $\\operatorname{char}(F) \\neq 2$ and let $f$ be a non-degenerate symmetric bilinear form on a finite-dimensional space $V$. Then $V$ has an orthogonal basis $B = \\{v_1, \\dots, v_n\\}$, with $(v_i, v_j) = 0$ for $i \\neq j$ and $(v_i, v_i) = \\lambda_i \\neq 0$, so that $f_B = \\operatorname{diag}(\\lambda_1, \\dots, \\lambda_n)$.",
+          "prerequisites": [
+            "4.2",
+            "4.3",
+            "16.6"
+          ]
+        },
+        {
+          "number": "16.13",
+          "kind": "Corollary",
+          "name": "",
+          "description": "If $A$ is an invertible symmetric $n \\times n$ matrix over $F$ with $\\operatorname{char}(F) \\neq 2$, then $A$ is congruent to a diagonal matrix.",
+          "prerequisites": [
+            "16.7",
+            "16.12"
+          ]
+        },
+        {
+          "number": "16.21",
+          "kind": "Proposition",
+          "name": "",
+          "description": "Every non-degenerate quadratic form $Q$ on $F^n$, with $\\operatorname{char}(F) \\neq 2$, is equivalent to a diagonal quadratic form $Q_D(x) = \\lambda_1 x_1^2 + \\dots + \\lambda_n x_n^2$.",
+          "prerequisites": [
+            "16.13"
+          ]
+        },
+        {
+          "number": "16.23",
+          "kind": "Theorem",
+          "name": "",
+          "description": "Classification of non-degenerate quadratic forms $Q$ on $F^n$: over $\\mathbb{C}$, $Q$ is equivalent to the sum of squares $x_1^2 + \\dots + x_n^2$; over $\\mathbb{R}$, there are unique integers $p, q \\ge 0$ with $p + q = n$ such that $Q$ is equivalent to $x_1^2 + \\dots + x_p^2 - x_{p+1}^2 - \\dots - x_{p+q}^2$ (Sylvester's law of inertia); over $\\mathbb{Q}$, there are infinitely many inequivalent forms.",
+          "prerequisites": [
+            "16.21"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,57 +1,67 @@
 # Mathematics module result catalogs
 
 This repository stores numbered theorem-like results separately from the
-Python code that loads, validates, lists, and queries them. The shared code is
-in `maths_modules/`; each module has its own folder and `catalog.json`.
+Python code that loads, validates, looks up and searches them. The shared code
+is in `maths_modules/`; each module has its own folder and `catalog.json` in
+`catalogs/`.
 
-## Use a catalog
+Requires Python 3.9 or newer. The command line has no dependencies.
 
-From the repository root, list available modules:
+## Command line
+
+Run from the repository root. `python query_statement.py` and
+`python -m maths_modules` are the same command.
+
+List the available modules:
 
 ```powershell
 python -m maths_modules
 ```
 
-Query a result using its five-digit module number and result number:
+Name a module by its five-digit number (or another code listed in its
+`aliases`, such as `50012` for the linear algebra catalog) or by its folder
+name, then give result numbers (`12.10`) or chapter numbers (`12`). Results
+are printed in the order requested, even across chapters. With no numbers, the
+whole module is printed.
 
 ```powershell
 python query_statement.py 50001 1.59
-python query_statement.py 50003 12.10
-```
-
-Query multiple results from the same module by listing their numbers after the
-module number. Results are returned in the order requested, including when the
-numbers come from different chapters:
-
-```powershell
 python query_statement.py 50003 12.15 12.4
-```
-
-Query a whole chapter by using its number without a dot:
-
-```powershell
 python query_statement.py 50003 12
-```
-
-List a module's results or look up one result:
-
-```powershell
-python -m maths_modules MATH50001_Analysis_II
-python -m maths_modules MATH50001_Analysis_II 1.59
-python -m maths_modules MATH50003_Lin_Alg
+python query_statement.py 50003
 python -m maths_modules MATH50003_Lin_Alg 12.10
-python -m maths_modules MATH50003_Lin_Alg 12
 ```
 
-The module-specific commands remain available:
+Search a module by a natural-language phrase with `-m`. Results are ranked by
+TF-IDF similarity over each result's name, description and chapter title, and
+the top 10 are shown (change this with `-n`). A phrase search cannot be
+combined with result or chapter numbers.
 
 ```powershell
-python MATH50001_Analysis_II\theorem_tree.py
-python MATH50001_Analysis_II\theorem_tree.py 1.59
-python MATH50003_Lin_Alg\theorem_tree.py
-python MATH50003_Lin_Alg\theorem_tree.py 12.10
-python MATH50003_Lin_Alg\theorem_tree.py 12
+python query_statement.py 50003 -m "cyclic decomposition"
+python query_statement.py 50001 -m "continuous maps" -n 3
 ```
+
+Search treats British and American spellings alike (`diagonalisable`
+finds `diagonalizable`), corrects a few common misspellings (`schwartz`),
+and understands common abbreviations and alternative names, such as `ivt`,
+`clt`, `mgf`, `jnf` and "Jordan normal form". The lists are in
+`maths_modules/synonyms.py`; add to them as needed.
+
+### Anki export
+
+`--anki FILE` writes a module, or the chapters and results given, as an
+Anki import file, one note per result (statement on the back). Import it in
+Anki 2.1.54 or newer with File > Import; the file tells Anki how to read it.
+Importing an updated file again updates the existing notes, keeping their
+review history, instead of adding duplicates. Use `-` to print the file.
+
+```powershell
+python query_statement.py 50003 --anki linear-algebra.txt
+python query_statement.py 50003 11 12 --anki canonical-forms.txt
+```
+
+The web app's flashcard mode has the same export for the current round.
 
 ## Streamlit interface
 
@@ -62,35 +72,117 @@ python -m pip install -r requirements.txt
 python -m streamlit run app/streamlit.py
 ```
 
-Enter a module number alone to list its results, or add one or more chapter or
-result numbers separated by spaces. Multiple results are returned in the order
-requested, even if they are from different chapters. For example, enter
-`50003 12.15 12.4` to retrieve those two results in that order.
+Pick a module in the sidebar, then a mode: **Explore** or **Flashcards**.
+
+In Explore, an empty search box shows one chapter of results at a time,
+with LaTeX rendered; choose another chapter from the list, step to the next
+one, or pick "All chapters" (slower, as it draws the whole module). Type in
+the search box to narrow it down:
+
+- words search names and statements (`spectral theorem`); turn on
+  **All modules** to search every module, grouped by module;
+- numbers jump to results or chapters, in the order typed (`12.6 12.4`, `12`);
+- a command-line query switches module too (`50001 1.59`,
+  `50003 -m cyclic decomposition`).
+
+The buttons above the results show only some kinds (Theorems, Lemmas and
+so on). Each result card links to the results it uses, and its copy icon
+gives the result as a LaTeX theorem environment. **Details** opens a result
+with what it depends on, what depends on it, and everything it depends on
+indirectly. Search results are shown without similarity scores.
+
+Flashcards show one result at a time with its statement hidden. Reveal it,
+say whether you knew it, and at the end of the round go through the ones you
+missed again. A round can cover one chapter or all of them, some kinds only,
+or only named results.
+
+Keyboard shortcuts: **←** and **→** step through chapters, or through
+results on a details page, and **Esc** goes back. In flashcards, **Space**
+shows the statement and **Y** or **N** answers.
+
+The address bar keeps the module, mode, search and open result
+(`?module=50001&result=2.142`), so any view can be bookmarked or shared.
+
+The app has a light and a dark theme and follows the system setting. To
+choose one, open the menu at the top right (⋮) and pick Light, Dark or
+System. Both themes are set in `.streamlit/config.toml`.
+
+## Python
+
+```python
+from maths_modules import Query, find_module, run_query, search_catalog
+
+catalog = find_module("50003")            # or find_module("MATH50003_Lin_Alg")
+catalog.get_result("12.10")               # a Result
+catalog.get_chapter(12)                   # a Chapter
+search_catalog(catalog, "jordan form")    # [(similarity, Result), ...]
+
+print(run_query(Query("50003", ("12.6", "12.4"))))
+print(run_query(Query("50003", phrase="spectral theorem"), markdown=True))
+```
+
+Errors a user can cause (an unknown number, a malformed catalog, an empty
+phrase) are subclasses of `maths_modules.QueryError`.
+
+## Code layout
+
+- `maths_modules/catalog.py`: data classes, loading and validation, finding
+  modules.
+- `maths_modules/query.py`: the `Query` type, parsing a one-line query, and
+  running it.
+- `maths_modules/search.py`: the in-memory TF-IDF search index.
+- `maths_modules/synonyms.py`: spellings, abbreviations and alternative names for search.
+- `maths_modules/anki.py`: Anki deck export.
+- `maths_modules/formatting.py`: plain-text and Markdown output.
+- `maths_modules/latex.py`: finding and checking `$...$` math in catalog text.
+- `maths_modules/cli.py`: the command line.
+- `catalogs/`: one folder per module, each holding its `catalog.json`.
+- `app/streamlit.py`: the web interface; `.streamlit/config.toml` is its theme.
 
 ## Add a mathematics module
 
-Create a folder named for the module (the folder name is its command-line ID),
-then add a `catalog.json` file. Copy the structure of
-`MATH50003_Lin_Alg\catalog.json` and replace its module name, chapters, and
-results. Keep chapters and results in the order they should be printed.
+Create a folder in `catalogs/` named `MATH<five-digit number>_<short name>` (the folder name
+is also accepted as the module on the command line), then add a
+`catalog.json` file. Copy the structure of `catalogs/MATH50003_Lin_Alg/catalog.json`
+and replace its module name, chapters and results. Keep chapters and results
+in the order they should be printed.
 
 The catalog format is versioned and uses these fields:
 
-- Top level: `schema_version` (currently `1`), `name`, and `chapters`.
+- Top level: `schema_version` (currently `1`), `name`, and `chapters`, plus
+  an optional `aliases` object (see below).
 - Chapter: integer `number`, `title`, and a `results` array.
 - Result: string `number`, `kind`, `name`, and `description`, plus an optional
   `prerequisites` array of result-number strings.
 
+Result names and descriptions may contain inline LaTeX between single dollar
+signs, for example `$\\nabla\\cdot\\mathbf{A} = 0$` (backslashes are doubled
+inside JSON strings). The web interface renders it with KaTeX; the command
+line prints the LaTeX source. Every `$` opens or closes math, so a catalog
+cannot contain a literal dollar sign, and the loader rejects one left
+unmatched. Keep words outside the math where you can ("the divergence
+theorem states $...$"): search only sees text, and ignores LaTeX commands
+such as `\frac`.
+
+When another module shares a catalog's content, list its code under
+`aliases`, mapping each five-digit code to that module's name. The code then
+finds the catalog too, and `python -m maths_modules` lists it under the
+catalog. For example, MATH50003 Linear Algebra and Numerical Analysis contains
+MATH50012 Linear Algebra for JMC:
+
+```json
+"aliases": {"50012": "Linear Algebra for JMC"}
+```
+
+A code that finds more than one catalog is rejected as ambiguous. That is
+deliberate for a module split across catalogs: once Numerical Analysis has
+its own catalog with `"aliases": {"50003": ...}`, the code `50003` will
+ask the user to choose between `50012` and `50016`.
+
 Prerequisites must refer to results in the same catalog. They represent direct
 numbered-result dependencies; include definitions or other unnumbered
 background only in the description if useful. The loader rejects duplicate
-result numbers and unresolved prerequisite references.
+chapter or result numbers and unresolved prerequisite references.
 
-For example, after creating `MATH60001_Real_Analysis\catalog.json`, use:
-
-```powershell
-python -m maths_modules MATH60001_Real_Analysis 3.2
-```
-
-Python callers can use `load_module("MATH50003_Lin_Alg")` and then call
-`catalog.get_result("12.10")` or `print_all_results(catalog)`.
+New and edited catalogs are searchable immediately: the search index is built
+from `catalog.json` when it is first needed.

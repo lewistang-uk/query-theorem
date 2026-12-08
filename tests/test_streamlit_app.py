@@ -1,0 +1,186 @@
+"""The web app, driven headlessly with Streamlit's AppTest.
+
+Skipped when Streamlit is not installed, since the command line and the
+library do not need it.
+"""
+
+import unittest
+from pathlib import Path
+
+try:
+    from streamlit.testing.v1 import AppTest
+except ImportError:  # pragma: no cover - depends on the environment
+    AppTest = None
+
+
+APP = str(Path(__file__).resolve().parents[1] / "app" / "streamlit.py")
+
+
+@unittest.skipIf(AppTest is None, "Streamlit is not installed")
+class StreamlitAppTests(unittest.TestCase):
+    def start(self, **params):
+        """Run the app, opened at a URL with these query parameters."""
+        app = AppTest.from_file(APP, default_timeout=30)
+        for name, value in params.items():
+            app.query_params[name] = value
+        app.run()
+        self.assertFalse(app.exception)
+        return app
+
+    def search(self, app, text):
+        app.text_input(key="query").set_value(text).run()
+        self.assertFalse(app.exception)
+
+    def test_opens_on_the_first_chapter(self):
+        app = self.start(module="50003")
+
+        self.assertEqual(app.title[0].value, "Linear Algebra")
+        self.assertEqual(
+            [header.value for header in app.subheader],
+            ["Chapter 2 · Some revision from 1st Year Linear Algebra"],
+        )
+
+    def test_chapters_can_be_stepped_through_or_shown_together(self):
+        app = self.start(module="50003")
+        next_chapter = [b for b in app.button if b.label.startswith("Chapter 3 ·")][0]
+        next_chapter.click().run()
+        self.assertEqual(
+            app.subheader[0].value,
+            "Chapter 3 · Algebraic and geometric multiplicities of eigenvalues",
+        )
+
+        app.selectbox(key="chapter-MATH50003_Lin_Alg").set_value("all").run()
+        self.assertEqual(len(app.subheader), 15)
+
+    def test_phrase_search_puts_the_named_theorem_first(self):
+        app = self.start(module="50003")
+        self.search(app, "spectral theorem")
+
+        self.assertEqual(app.markdown[0].value, ":blue-badge[Theorem 15.5]")
+        self.assertEqual(app.query_params["q"], "spectral theorem")
+
+    def test_numbers_are_looked_up_in_order(self):
+        app = self.start(module="50001")
+        self.search(app, "2.142 1.59")
+
+        badges = [m.value for m in app.markdown if "badge[" in m.value]
+        self.assertEqual(badges[:2], [":blue-badge[Theorem 2.142]", ":blue-badge[Theorem 1.59]"])
+
+    def test_command_line_query_switches_module(self):
+        app = self.start(module="50001")
+        self.search(app, '50003 -m "cyclic decomposition"')
+
+        self.assertEqual(app.session_state.module, "MATH50003_Lin_Alg")
+        self.assertEqual(app.session_state.query, "cyclic decomposition")
+        self.assertEqual(app.title[0].value, "Linear Algebra")
+
+    def test_unknown_numbers_and_modules_are_reported(self):
+        app = self.start(module="50003")
+        self.search(app, "99.9")
+        self.assertIn("numbered 99.9", app.warning[0].value)
+
+        self.search(app, "12345 1.2")
+        self.assertIn("12345", app.error[0].value)
+
+    def test_details_show_both_directions_of_the_dependency_graph(self):
+        app = self.start(module="50001")
+        self.search(app, "heine borel")
+        app.button(key="search-MATH50001_Analysis_II-2.142-open").click().run()
+
+        self.assertEqual(app.query_params["result"], "2.142")
+        labels = [button.label for button in app.button]
+        self.assertIn("Lemma 2.141 · Compact metric spaces are bounded", labels)
+        self.assertIn("Theorem 2.159 · Extreme Value Theorem", labels)
+
+        # Following a "used by" link opens that result.
+        app.button(key="detail-used-by-2.159").click().run()
+        self.assertEqual(app.session_state.selected, "2.159")
+
+    def test_a_shared_link_opens_the_result_through_an_alias(self):
+        app = self.start(module="50012", result="12.6")
+
+        self.assertEqual(app.session_state.module, "MATH50003_Lin_Alg")
+        self.assertIn("### Cyclic Decomposition Theorem", [m.value for m in app.markdown])
+
+
+    def badges(self, app):
+        return [m.value for m in app.markdown if "badge[" in m.value]
+
+    def test_kind_filter_hides_other_kinds(self):
+        app = self.start(module="50003")
+        app.selectbox(key="chapter-MATH50003_Lin_Alg").set_value(12).run()
+        app.pills(key="kinds-MATH50003_Lin_Alg").set_value(["Theorem"]).run()
+
+        self.assertEqual(
+            self.badges(app),
+            [":blue-badge[Theorem 12.6]", ":blue-badge[Theorem 12.10]"],
+        )
+
+    def test_chapter_choice_survives_opening_a_result(self):
+        app = self.start(module="50003")
+        app.selectbox(key="chapter-MATH50003_Lin_Alg").set_value(12).run()
+        app.button(key="browse-MATH50003_Lin_Alg-12.6-open").click().run()
+        app.button[0].click().run()  # Back
+
+        self.assertEqual(
+            app.subheader[0].value,
+            "Chapter 12 · Cyclic Decomposition and Rational Canonical Form",
+        )
+
+    def test_details_list_indirect_prerequisites_and_offer_latex(self):
+        app = self.start(module="50001", result="2.142")
+
+        # 2.135 uses 2.50, so Heine-Borel depends on it indirectly.
+        self.assertIn("Theorem 2.50", [button.label for button in app.button])
+        self.assertIn("\\begin{theorem}[Heine-Borel Theorem]", app.code[0].value)
+
+    def test_all_modules_search_groups_by_module(self):
+        app = self.start(module="50003")
+        self.search(app, "taylor")
+        app.toggle(key="everywhere").set_value(True).run()
+
+        self.assertIn("#### MATH 50001 - Analysis II", [m.value for m in app.markdown])
+        self.assertEqual(app.query_params["all"], "1")
+
+        # Opening a match from another module switches to that module, and
+        # going back returns to the same search.
+        app.button(key="everywhere-MATH50001_Analysis_II-1.56-open").click().run()
+        self.assertEqual(app.session_state.module, "MATH50001_Analysis_II")
+        app.button[0].click().run()
+        self.assertIn("#### MATH 50001 - Analysis II", [m.value for m in app.markdown])
+
+    def press(self, app, label):
+        [button for button in app.button if button.label == label][0].click().run()
+        self.assertFalse(app.exception)
+
+    def test_flashcards_run_a_round_and_repeat_the_missed_ones(self):
+        app = self.start(module="50003", mode="cards")
+        app.selectbox(key="cards-chapter-MATH50003_Lin_Alg").set_value(7).run()
+
+        # Chapter 7 has two results; miss one and know the other.
+        self.press(app, "Show statement")
+        self.press(app, "Missed it")
+        self.press(app, "Show statement")
+        self.press(app, "Knew it")
+        self.assertIn("1 known, 1 to review", app.warning[0].value)
+
+        self.press(app, "Review the 1 missed")
+        self.assertIn("Card 1 of 1", app.get("progress")[0].proto.text)
+
+    def test_flashcards_offer_the_round_as_an_anki_deck(self):
+        app = self.start(module="50003", mode="cards")
+        app.selectbox(key="cards-chapter-MATH50003_Lin_Alg").set_value(7).run()
+
+        button = app.get("download_button")[0]
+        self.assertEqual(button.proto.label, "Export these 2 to Anki")
+
+    def test_flashcards_keep_the_search_for_later(self):
+        app = self.start(module="50003")
+        self.search(app, "jordan")
+        app.segmented_control(key="mode").set_value("cards").run()
+        app.segmented_control(key="mode").set_value("explore").run()
+
+        self.assertEqual(app.session_state.query, "jordan")
+
+if __name__ == "__main__":
+    unittest.main()

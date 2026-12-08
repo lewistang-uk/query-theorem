@@ -3,8 +3,8 @@ name = "query-theorem"
 version = "0.1.0"
 description = "Browse and query numbered mathematics results from JSON catalogs."
 readme = "README.md"
-requires-python = ">=3.7"
+requires-python = ">=3.9"
 dependencies = []
 
 [project.optional-dependencies]
-app = ["streamlit>=1.0"]
+app = ["streamlit>=1.50"]
