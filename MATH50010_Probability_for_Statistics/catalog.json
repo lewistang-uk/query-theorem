@@ -1,0 +1,602 @@
+{
+  "schema_version": 1,
+  "name": "MATH 50010 - Probability for Statistics",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Probability Review",
+      "results": [
+        {
+          "number": "1.1",
+          "kind": "Definition",
+          "name": "Experiment and sample space",
+          "description": "An experiment is a fixed procedure with a variable outcome. Its sample space $\\Omega$ is the set of all possible outcomes."
+        },
+        {
+          "number": "1.4",
+          "kind": "Definition",
+          "name": "Algebra",
+          "description": "A collection $\\mathcal{F}$ of subsets of $\\Omega$ is an algebra if $\\varnothing\\in\\mathcal{F}$, $A\\in\\mathcal{F}$ implies $A^c\\in\\mathcal{F}$, and $A,B\\in\\mathcal{F}$ imply $A\\cup B\\in\\mathcal{F}$."
+        },
+        {
+          "number": "1.5",
+          "kind": "Definition",
+          "name": "Sigma algebra",
+          "description": "A sigma algebra is an algebra closed under countable unions: if $A_1,A_2,\\ldots\\in\\mathcal{F}$ then $\\bigcup_{i=1}^{\\infty}A_i\\in\\mathcal{F}$. Its elements are events."
+        },
+        {
+          "number": "1.7",
+          "kind": "Example",
+          "name": "Trivial and power-set sigma algebras",
+          "description": "The trivial sigma algebra is $\\{\\varnothing,\\Omega\\}$. For any $E\\subseteq\\Omega$, $\\{\\varnothing,E,E^c,\\Omega\\}$ is a sigma algebra. The power set $2^\\Omega$ is the discrete sigma algebra and is natural for finite or countably infinite $\\Omega$."
+        },
+        {
+          "number": "1.12",
+          "kind": "Proposition",
+          "name": "Intersection of sigma algebras",
+          "description": "For any non-empty collection $\\{\\mathcal{F}_i:i\\in I\\}$ of sigma algebras on $\\Omega$, the intersection $\\bigcap_{i\\in I}\\mathcal{F}_i$ is a sigma algebra."
+        },
+        {
+          "number": "1.13",
+          "kind": "Definition",
+          "name": "Borel sigma algebra",
+          "description": "The Borel sigma algebra $\\mathcal{B}$ on $\\mathbb R$ is the smallest sigma algebra containing all open intervals. Every open interval, closed interval, singleton and countable set is Borel."
+        },
+        {
+          "number": "1.16",
+          "kind": "Definition",
+          "name": "Kolmogorov probability axioms",
+          "description": "Given $(\\Omega,\\mathcal F)$, a probability measure $\\Pr:\\mathcal F\\to[0,1]$ satisfies $\\Pr(A)\\ge0$, $\\Pr(\\Omega)=1$, and countable additivity: for pairwise disjoint $A_1,A_2,\\ldots$, $\\Pr(\\bigcup_{i=1}^{\\infty}A_i)=\\sum_{i=1}^{\\infty}\\Pr(A_i)$. The triple $(\\Omega,\\mathcal F,\\Pr)$ is a probability space."
+        },
+        {
+          "number": "1.11",
+          "kind": "Remark",
+          "name": "Lebesgue sigma algebra and measure",
+          "description": "Lebesgue measure generalises interval length and is defined on the Lebesgue sigma algebra, which contains the Borel sigma algebra. It is a measure, not necessarily a probability measure, because $\\mu(\\Omega)$ need not equal $1$."
+        },
+        {
+          "number": "1.16a",
+          "kind": "Proposition",
+          "name": "Elementary probability rules",
+          "description": "For $A,B\\in\\mathcal F$: $\\Pr(\\varnothing)=0$, $\\Pr(A)\\le1$, $\\Pr(A^c)=1-\\Pr(A)$, $\\Pr(A\\cup B)=\\Pr(A)+\\Pr(B)-\\Pr(A\\cap B)$, $A\\subseteq B$ implies $\\Pr(A)\\le\\Pr(B)$, and $\\Pr(A)=\\sum_i\\Pr(A\\cap C_i)$ for a partition $\\{C_i\\}$.",
+          "prerequisites": ["1.16"]
+        },
+        {
+          "number": "1.18",
+          "kind": "Proposition",
+          "name": "Continuity property of probability",
+          "description": "For an increasing sequence $A_1\\subseteq A_2\\subseteq\\cdots$, $\\Pr(\\bigcup_{n=1}^{\\infty}A_n)=\\lim_{n\\to\\infty}\\Pr(A_n)$. For a decreasing sequence $B_1\\supseteq B_2\\supseteq\\cdots$, $\\Pr(\\bigcap_{n=1}^{\\infty}B_n)=\\lim_{n\\to\\infty}\\Pr(B_n)$.",
+          "prerequisites": ["1.16"]
+        },
+        {
+          "number": "1.20",
+          "kind": "Definition",
+          "name": "Conditional probability",
+          "description": "If $\\Pr(B)>0$, the conditional probability of $A$ given $B$ is $\\Pr(A\\mid B)=\\Pr(A\\cap B)/\\Pr(B)$."
+        },
+        {
+          "number": "1.21",
+          "kind": "Definition",
+          "name": "Independent events",
+          "description": "Events $A$ and $B$ are independent if $\\Pr(A\\cap B)=\\Pr(A)\\Pr(B)$. When $\\Pr(B)>0$, this is equivalent to $\\Pr(A\\mid B)=\\Pr(A)$."
+        },
+        {
+          "number": "1.22",
+          "kind": "Definition",
+          "name": "Mutual independence",
+          "description": "Events $A_1,\\ldots,A_n$ are mutually independent if, for every subcollection $A_{i_1},\\ldots,A_{i_k}$, $\\Pr(\\bigcap_{j=1}^kA_{i_j})=\\prod_{j=1}^k\\Pr(A_{i_j})$. Pairwise independence does not imply mutual independence."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Random Variables",
+      "results": [
+        {
+          "number": "2.1",
+          "kind": "Definition",
+          "name": "Random variable",
+          "description": "A random variable on $(\\Omega,\\mathcal F,\\Pr)$ is an $\\mathcal F$-measurable function $X:\\Omega\\to\\mathbb R$: $X^{-1}(B)=\\{\\omega:X(\\omega)\\in B\\}\\in\\mathcal F$ for every Borel set $B\\in\\mathcal B$."
+        },
+        {
+          "number": "2.3",
+          "kind": "Definition",
+          "name": "Distribution of a random variable",
+          "description": "The induced distribution is $\\Pr_X(B)=\\Pr(X^{-1}(B))=\\Pr(X\\in B)$ for $B\\in\\mathcal B$. Random variables $X$ and $Y$ are identically distributed if $\\Pr(X\\in B)=\\Pr(Y\\in B)$ for every Borel set $B$."
+        },
+        {
+          "number": "2.6",
+          "kind": "Proposition",
+          "name": "Functions of random variables",
+          "description": "If $X,Y$ are random variables, then $X+a$, $aX$, $X^2$, $X+Y$ and $XY$ are random variables for $a\\in\\mathbb R$. Pointwise limits of sequences of random variables are also random variables."
+        },
+        {
+          "number": "2.9",
+          "kind": "Proposition",
+          "name": "Measurability criterion",
+          "description": "A function $X:\\Omega\\to\\mathbb R$ is a random variable if and only if $\\{\\omega:X(\\omega)\\le x\\}\\in\\mathcal F$ for every $x\\in\\mathbb R$."
+        },
+        {
+          "number": "2.10",
+          "kind": "Definition",
+          "name": "Cumulative distribution function",
+          "description": "The CDF of $X$ is $F_X(x)=\\Pr(X\\le x)$."
+        },
+        {
+          "number": "2.11",
+          "kind": "Theorem",
+          "name": "CDFs characterize distributions",
+          "description": "$X$ and $Y$ are identically distributed if and only if $F_X(x)=F_Y(x)$ for every $x\\in\\mathbb R$."
+        },
+        {
+          "number": "2.13",
+          "kind": "Proposition",
+          "name": "Properties of a CDF",
+          "description": "A CDF is non-decreasing, $\\lim_{x\\to-\\infty}F_X(x)=0$, $\\lim_{x\\to\\infty}F_X(x)=1$, and is continuous from the right: $\\lim_{x\\downarrow x_0}F_X(x)=F_X(x_0)$."
+        },
+        {
+          "number": "2.14",
+          "kind": "Definition",
+          "name": "Point-mass and discrete distributions",
+          "description": "The point mass at $a$ has CDF $\\delta_a(x)=0$ for $x<a$ and $1$ for $x\\ge a$. A discrete random variable has CDF $F_X(x)=\\sum_i b_i\\delta_{a_i}(x)$ with $b_i>0$ and $\\sum_i b_i=1$; its PMF is $f_X(x)=\\Pr(X=x)$."
+        },
+        {
+          "number": "2.14b",
+          "kind": "Definition",
+          "name": "Continuous and absolutely continuous distributions",
+          "description": "If $F_X$ is continuous, $X$ is continuous. If $F_X(x)=\\int_{-\\infty}^x f_X(t)\\,dt$ for a function $f_X$, then $X$ is absolutely continuous and $f_X$ is a probability density function."
+        },
+        {
+          "number": "2.18",
+          "kind": "Proposition",
+          "name": "Point probabilities for continuous variables",
+          "description": "If $F_X$ is continuous, then $\\Pr(X=x)=0$ for every $x\\in\\mathbb R$. Hence interval probabilities are unchanged by including or excluding endpoints."
+        },
+        {
+          "number": "2.21",
+          "kind": "Proposition",
+          "name": "Change of variables for monotone transformations",
+          "description": "If $X$ has density $f_X$ and $g$ is strictly monotone and differentiable, then $Y=g(X)$ has density $f_Y(y)=f_X(g^{-1}(y))\\left|\\frac{d}{dy}g^{-1}(y)\\right|$."
+        },
+        {
+          "number": "2.23",
+          "kind": "Proposition",
+          "name": "Measurable transformations",
+          "description": "If $X$ is a random variable and $g:\\mathbb R\\to\\mathbb R$ is Borel measurable, then $Y=g(X)$ is a random variable."
+        },
+        {
+          "number": "2.31",
+          "kind": "Proposition",
+          "name": "Probability integral transform",
+          "description": "If $U\\sim\\operatorname{Unif}[0,1]$ and $F$ is a strictly increasing CDF, then $X=F^{-1}(U)$ has CDF $F$ and $F^{-1}(U)$ can be used to generate samples from $F$."
+        },
+        {
+          "number": "2.34",
+          "kind": "Definition",
+          "name": "Expectation",
+          "description": "For a discrete random variable $E(X)=\\sum_xx\\Pr(X=x)$. For an absolutely continuous variable $E(X)=\\int_{-\\infty}^{\\infty}xf_X(x)\\,dx$. In general $X$ is integrable when $E|X|<\\infty$, and $E(X)=E(X^+)-E(X^-)$."
+        },
+        {
+          "number": "2.34a",
+          "kind": "Proposition",
+          "name": "Properties of expectation",
+          "description": "Expectation is linear: $E(aX+bY)=aE(X)+bE(Y)$. If $X\\ge0$ with probability $1$, then $E(X)\\ge0$. For an event $A$, $E(1_A)=\\Pr(A)$."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Multivariate Random Variables",
+      "results": [
+        {
+          "number": "3.1",
+          "kind": "Definition",
+          "name": "Joint CDF",
+          "description": "The joint CDF of $X,Y$ is $F_{XY}(x,y)=\\Pr(X\\le x,Y\\le y)=\\int_{-\\infty}^y\\int_{-\\infty}^x f_{XY}(s,t)\\,ds\\,dt$ when a joint density exists."
+        },
+        {
+          "number": "3.1a",
+          "kind": "Formula",
+          "name": "Marginal density",
+          "description": "The marginal density of $X$ is $f_X(x)=\\int_{-\\infty}^{\\infty}f_{XY}(x,y)\\,dy$."
+        },
+        {
+          "number": "3.2",
+          "kind": "Definition",
+          "name": "Independence of random variables",
+          "description": "$X_1,\\ldots,X_n$ are independent if $\\Pr(X_1\\in B_1,\\ldots,X_n\\in B_n)=\\prod_{i=1}^n\\Pr(X_i\\in B_i)$ for all Borel sets $B_i$. An arbitrary collection is independent if every finite subcollection is independent."
+        },
+        {
+          "number": "3.3",
+          "kind": "Proposition",
+          "name": "Functions of independent variables",
+          "description": "If $X_1,\\ldots,X_n$ are independent and $f_1,\\ldots,f_n$ are Borel functions, then $f_1(X_1),\\ldots,f_n(X_n)$ are independent."
+        },
+        {
+          "number": "3.4",
+          "kind": "Definition",
+          "name": "Covariance and correlation",
+          "description": "For $E(X)=\\mu_X$ and $E(Y)=\\mu_Y$, $\\Cov(X,Y)=E[(X-\\mu_X)(Y-\\mu_Y)]=E(XY)-E(X)E(Y)$ and $\\Cor(X,Y)=\\Cov(X,Y)/\\sqrt{\\Var(X)\\Var(Y)}$."
+        },
+        {
+          "number": "3.5",
+          "kind": "Remark",
+          "name": "Covariance and independence",
+          "description": "Independent variables have covariance zero, but zero covariance does not imply independence. Correlation is dimensionless and lies in $[-1,1]$."
+        },
+        {
+          "number": "3.6",
+          "kind": "Proposition",
+          "name": "Cauchy-Schwarz inequality",
+          "description": "For random variables $X,Y$, $|E(XY)|\\le E|XY|\\le\\sqrt{E(X^2)E(Y^2)}$."
+        },
+        {
+          "number": "3.7",
+          "kind": "Proposition",
+          "name": "Correlation bound",
+          "description": "$-1\\le\\Cor(X,Y)\\le1$. Equality means $X-\\mu_X=c(Y-\\mu_Y)$ with probability $1$, so the variables are perfectly linearly related."
+        },
+        {
+          "number": "3.8",
+          "kind": "Proposition",
+          "name": "Change of variables in two dimensions",
+          "description": "For an invertible differentiable map $(U,V)=T(X,Y)$, $f_{UV}(u,v)=f_{XY}(x(u,v),y(u,v))|J(u,v)|$, where $J(u,v)=\\det\\begin{pmatrix}\\partial x/\\partial u&\\partial x/\\partial v\\\\\\partial y/\\partial u&\\partial y/\\partial v\\end{pmatrix}$."
+        },
+        {
+          "number": "3.10",
+          "kind": "Remark",
+          "name": "Factorisation criterion for independence",
+          "description": "Continuous or discrete variables $X,Y$ are independent if and only if their joint mass/density factorizes as $f_{XY}(x,y)=g(x)h(y)$. Factorisation must hold throughout $\\mathbb R^2$; restricted support destroys independence."
+        },
+        {
+          "number": "3.11",
+          "kind": "Definition",
+          "name": "Conditional density",
+          "description": "For jointly absolutely continuous $(X,Y)$, $f_{Y\\mid X}(y\\mid x)=f_{XY}(x,y)/f_X(x)$ when $f_X(x)>0$, and $F_{Y\\mid X}(y\\mid x)=\\int_{-\\infty}^yf_{Y\\mid X}(v\\mid x)\\,dv$."
+        },
+        {
+          "number": "3.15",
+          "kind": "Definition",
+          "name": "Multivariate normal distribution",
+          "description": "A random vector $X$ has density $f_X(x\\mid\\mu,\\Sigma)=((2\\pi)^{d/2}(\\det\\Sigma)^{1/2})^{-1}\\exp[-\\tfrac12(x-\\mu)^t\\Sigma^{-1}(x-\\mu)]$, $x\\in\\mathbb R^d$, where $\\Sigma$ is positive definite."
+        },
+        {
+          "number": "3.16",
+          "kind": "Definition",
+          "name": "Variance-covariance matrix",
+          "description": "For $X=(X_1,\\ldots,X_d)^t$, $\\Sigma_{ij}=\\Cov(X_i,X_j)$, so $\\Sigma$ is symmetric with $\\Var(X_i)$ on its diagonal. It is positive semidefinite since $a^t\\Sigma a=\\Var(a^tX)\\ge0$."
+        },
+        {
+          "number": "3.18",
+          "kind": "Proposition",
+          "name": "Linear transformation of multivariate normal",
+          "description": "If $X\\sim N_d(\\mu,\\Sigma)$ and $A$ is invertible, then $Y=AX\\sim N_d(A\\mu,A\\Sigma A^t)$."
+        },
+        {
+          "number": "3.19",
+          "kind": "Proposition",
+          "name": "Principal-axis decorrelation",
+          "description": "For a positive definite covariance matrix $\\Sigma$, an orthogonal matrix $Q$ exists with $Q^t\\Sigma Q=\\operatorname{diag}(\\lambda_1,\\ldots,\\lambda_d)$. Then $Z=Q^t(X-\\mu)$ has independent $N(0,\\lambda_i)$ components."
+        },
+        {
+          "number": "3.20",
+          "kind": "Formula",
+          "name": "Order-statistic densities",
+          "description": "For a random sample $X_1,\\ldots,X_n$ from continuous CDF $F_X$ and density $f_X$, the joint density of $Y_1<\\cdots<Y_n$ is $n!\\prod_{i=1}^nf_X(y_i)$ on the ordered region. The marginal density of $Y_k=X_{(k)}$ is $f_k(y)=k\\binom nk f_X(y)F_X(y)^{k-1}(1-F_X(y))^{n-k}$."
+        },
+        {
+          "number": "3.20a",
+          "kind": "Formula",
+          "name": "CDFs of minimum and maximum",
+          "description": "$F_{Y_1}(y)=1-[1-F_X(y)]^n$ and $F_{Y_n}(y)=F_X(y)^n$. If $X_i\\sim\\operatorname{Exp}(\\lambda)$, then $Y_1\\sim\\operatorname{Exp}(n\\lambda)$."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Convergence of Random Variables",
+      "results": [
+        {
+          "number": "4.1",
+          "kind": "Definition",
+          "name": "Convergence in probability",
+          "description": "$X_n\\xrightarrow{P}X$ if $\\lim_{n\\to\\infty}\\Pr(|X_n-X|\\ge\\epsilon)=0$ for every $\\epsilon>0$."
+        },
+        {
+          "number": "4.4",
+          "kind": "Proposition",
+          "name": "Markov inequality",
+          "description": "If $X\\ge0$ and $a>0$, then $\\Pr(X\\ge a)\\le E(X)/a$."
+        },
+        {
+          "number": "4.5",
+          "kind": "Proposition",
+          "name": "Chebyshev inequality",
+          "description": "If $E(X)=\\mu$ and $\\Var(X)=\\sigma^2$, then $\\Pr(|X-\\mu|\\ge\\epsilon)\\le\\sigma^2/\\epsilon^2$."
+        },
+        {
+          "number": "4.7",
+          "kind": "Theorem",
+          "name": "Weak law of large numbers",
+          "description": "For i.i.d. $X_i$ with finite mean $\\mu$ and variance $\\sigma^2$, $\\bar X_n=n^{-1}\\sum_{i=1}^nX_i\\xrightarrow{P}\\mu$, since $E(\\bar X_n)=\\mu$ and $\\Var(\\bar X_n)=\\sigma^2/n$."
+        },
+        {
+          "number": "4.9",
+          "kind": "Definition",
+          "name": "Convergence in distribution",
+          "description": "$X_n\\xrightarrow{D}X$ if $F_n(x)\\to F_X(x)$ at every continuity point $x$ of $F_X$."
+        },
+        {
+          "number": "4.12",
+          "kind": "Proposition",
+          "name": "Convergence in probability implies distribution",
+          "description": "If $X_n\\xrightarrow{P}X$, then $X_n\\xrightarrow{D}X$."
+        },
+        {
+          "number": "4.14",
+          "kind": "Proposition",
+          "name": "Convergence to a constant",
+          "description": "If $X_n\\xrightarrow{D}c$ for a constant $c$, then $X_n\\xrightarrow{P}c$. Thus convergence in distribution and in probability coincide for degenerate limits."
+        },
+        {
+          "number": "4.15",
+          "kind": "Definition",
+          "name": "Limit events",
+          "description": "$\\{A_n\\text{ i.o.}\\}=\\bigcap_{N=1}^{\\infty}\\bigcup_{n=N}^{\\infty}A_n$ and $\\{A_n\\text{ a.a.}\\}=\\bigcup_{N=1}^{\\infty}\\bigcap_{n=N}^{\\infty}A_n$. Their complements satisfy $\\{A_n\\text{ i.o.}\\}^c=\\{A_n^c\\text{ a.a.}\\}$."
+        },
+        {
+          "number": "4.17",
+          "kind": "Theorem",
+          "name": "Borel-Cantelli lemmas",
+          "description": "If $\\sum_n\\Pr(A_n)<\\infty$, then $\\Pr(A_n\\text{ i.o.})=0$. If $A_1,A_2,\\ldots$ are independent and $\\sum_n\\Pr(A_n)=\\infty$, then $\\Pr(A_n\\text{ i.o.})=1$."
+        },
+        {
+          "number": "4.19",
+          "kind": "Definition",
+          "name": "Almost sure convergence",
+          "description": "$X_n\\xrightarrow{a.s.}X$ if $\\Pr(\\{\\omega:X_n(\\omega)\\to X(\\omega)\\})=1$, meaning convergence of real sample paths with probability one."
+        },
+        {
+          "number": "4.21",
+          "kind": "Proposition",
+          "name": "Almost sure implies probability convergence",
+          "description": "If $X_n\\xrightarrow{a.s.}X$, then $X_n\\xrightarrow{P}X$."
+        },
+        {
+          "number": "4.22",
+          "kind": "Theorem",
+          "name": "Strong law of large numbers",
+          "description": "For i.i.d. $X_n$ with $E(X_i)=\\mu$ and $E(X_i^4)<\\infty$, $\\Pr(\\bar X_n\\to\\mu)=1$, so $\\bar X_n\\xrightarrow{a.s.}\\mu$."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Central Limit Theorem",
+      "results": [
+        {
+          "number": "5.1",
+          "kind": "Definition",
+          "name": "Moment generating function",
+          "description": "The MGF of $X$ is $M_X(t)=E(e^{tX})$, provided the expectation exists in a neighbourhood of $0$. If $Y=aX+b$, then $M_Y(t)=e^{bt}M_X(at)$."
+        },
+        {
+          "number": "5.3",
+          "kind": "Proposition",
+          "name": "MGF of independent sums",
+          "description": "If $X,Y$ are independent and $Z=X+Y$, then $M_Z(t)=M_X(t)M_Y(t)$."
+        },
+        {
+          "number": "5.4",
+          "kind": "Proposition",
+          "name": "MGFs generate moments",
+          "description": "If $M_X(t)$ is finite near zero, then $M_X(t)=\\sum_{k=0}^{\\infty}E(X^k)t^k/k!$ and $M_X^{(k)}(0)=E(X^k)$. A finite MGF determines the distribution uniquely."
+        },
+        {
+          "number": "5.5",
+          "kind": "Theorem",
+          "name": "Continuity theorem for MGFs",
+          "description": "If MGFs $M_{X_n}(t)$ converge to $M_X(t)<\\infty$ for $|t|<t_0$, then $X_n\\xrightarrow{D}X$."
+        },
+        {
+          "number": "5.8",
+          "kind": "Example",
+          "name": "Normal moment generating function",
+          "description": "If $Z\\sim N(0,1)$, then $M_Z(t)=e^{t^2/2}$."
+        },
+        {
+          "number": "5.12",
+          "kind": "Proposition",
+          "name": "MGF proof of the weak law",
+          "description": "For i.i.d. variables with MGF finite near zero, $M_{\\bar X_n}(t)=M(t/n)^n\\to e^{\\mu t}$, the MGF of the degenerate variable $\\mu$. Hence $\\bar X_n\\xrightarrow{D}\\mu$, and therefore $\\bar X_n\\xrightarrow{P}\\mu$."
+        },
+        {
+          "number": "5.13",
+          "kind": "Theorem",
+          "name": "Central limit theorem with MGFs",
+          "description": "For i.i.d. $X_i$ with finite mean $\\mu$, finite variance $\\sigma^2$, and MGF finite near zero, $\\sqrt n(\\bar X_n-\\mu)/\\sigma\\xrightarrow{D}N(0,1)$."
+        },
+        {
+          "number": "5.15",
+          "kind": "Theorem",
+          "name": "Lindeberg-Levy central limit theorem",
+          "description": "For i.i.d. $X_i$ with $E(X_i)=\\mu$ and $0<\\Var(X_i)=\\sigma^2<\\infty$, $\\sqrt n(\\bar X_n-\\mu)/\\sigma\\xrightarrow{D}N(0,1)$; finiteness of an MGF is not required."
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Stochastic Processes",
+      "results": [
+        {
+          "number": "6.1",
+          "kind": "Definition",
+          "name": "Stochastic process",
+          "description": "A stochastic process is a collection $(X_t)_{t\\in T}$ of random variables on a common probability space. For discrete time, $T=\\mathbb N_0$."
+        },
+        {
+          "number": "6.2",
+          "kind": "Definition",
+          "name": "Markov chain",
+          "description": "A process $(X_n)$ on state space $E$ is a Markov chain if $\\Pr(X_n=x_n\\mid X_{n-1}=x_{n-1},\\ldots,X_0=x_0)=\\Pr(X_n=x_n\\mid X_{n-1}=x_{n-1})$. The future is conditionally independent of the past given the present."
+        },
+        {
+          "number": "6.3",
+          "kind": "Definition",
+          "name": "Time homogeneity",
+          "description": "A Markov chain is time homogeneous if $\\Pr(X_{n+1}=j\\mid X_n=i)=\\Pr(X_1=j\\mid X_0=i)$ for all $n$ and all states $i,j$."
+        },
+        {
+          "number": "6.4",
+          "kind": "Definition",
+          "name": "Transition matrix",
+          "description": "The transition matrix is $P=(p_{ij})$, where $p_{ij}=\\Pr(X_1=j\\mid X_0=i)$. It is stochastic: $p_{ij}\\ge0$ and $\\sum_jp_{ij}=1$."
+        },
+        {
+          "number": "6.4a",
+          "kind": "Formula",
+          "name": "Initial and future distributions",
+          "description": "If $\\lambda$ is the initial row distribution and $P$ is the transition matrix, then $\\lambda P$ is the distribution after one step and $\\lambda P^n$ is the distribution after $n$ steps."
+        },
+        {
+          "number": "6.7",
+          "kind": "Definition",
+          "name": "N-step transition probabilities",
+          "description": "$P^{(n)}=(p_{ij}^{(n)})$, where $p_{ij}^{(n)}=\\Pr(X_n=j\\mid X_0=i)$, with $P^{(0)}=I$ and $P^{(1)}=P$."
+        },
+        {
+          "number": "6.9",
+          "kind": "Theorem",
+          "name": "Chapman-Kolmogorov equations",
+          "description": "$p_{ij}^{(m+n)}=\\sum_{k\\in E}p_{ik}^{(m)}p_{kj}^{(n)}$, or in matrix form $P^{(m+n)}=P^{(m)}P^{(n)}$. Consequently $P^{(n)}=P^n$."
+        },
+        {
+          "number": "6.11",
+          "kind": "Definition",
+          "name": "Accessibility",
+          "description": "State $j$ is accessible from $i$, written $i\\to j$, if $p_{ij}^{(n)}>0$ for some $n\\ge0$."
+        },
+        {
+          "number": "6.13",
+          "kind": "Definition",
+          "name": "Communication",
+          "description": "States $i,j$ communicate, written $i\\leftrightarrow j$, if $i\\to j$ and $j\\to i$. Communication is an equivalence relation and partitions $E$ into communicating classes."
+        },
+        {
+          "number": "6.17",
+          "kind": "Definition",
+          "name": "Closed and irreducible classes",
+          "description": "A set $C$ is closed if $p_{ij}=0$ whenever $i\\in C$ and $j\\notin C$. A set $C$ is irreducible if every pair of states in $C$ communicates. The chain is irreducible if $E$ is irreducible."
+        },
+        {
+          "number": "6.20",
+          "kind": "Definition",
+          "name": "Period of a state",
+          "description": "The period of $i$ is $d(i)=\\gcd\\{n>0:p_{ii}^{(n)}>0\\}$, with $d(i)=0$ if the set is empty. State $i$ is aperiodic if $d(i)=1$."
+        },
+        {
+          "number": "6.22",
+          "kind": "Proposition",
+          "name": "Periodicity within classes",
+          "description": "All states in the same communicating class have the same period."
+        },
+        {
+          "number": "6.24",
+          "kind": "Definition",
+          "name": "Recurrent and transient states",
+          "description": "State $i$ is recurrent if $\\Pr(T_i<\\infty\\mid X_0=i)=1$, and transient if $\\Pr(T_i<\\infty\\mid X_0=i)<1$, where $T_i=\\min\\{n\\ge1:X_n=i\\}$."
+        },
+        {
+          "number": "6.27",
+          "kind": "Definition",
+          "name": "First-passage probabilities",
+          "description": "$f_{ij}^{(n)}=\\Pr(T_j=n\\mid X_0=i)$ and $f_{ij}=\\Pr(T_j<\\infty\\mid X_0=i)=\\sum_{n\\ge1}f_{ij}^{(n)}$. State $i$ is recurrent if and only if $f_{ii}=1$."
+        },
+        {
+          "number": "6.29",
+          "kind": "Proposition",
+          "name": "Renewal identity",
+          "description": "$p_{ij}^{(n)}=\\sum_{l=1}^n f_{ij}^{(l)}p_{jj}^{(n-l)}$."
+        },
+        {
+          "number": "6.30",
+          "kind": "Proposition",
+          "name": "Criterion for recurrence",
+          "description": "State $i$ is recurrent if and only if $\\sum_{n=1}^{\\infty}p_{ii}^{(n)}=\\infty$, and transient if and only if $\\sum_{n=1}^{\\infty}p_{ii}^{(n)}<\\infty$."
+        },
+        {
+          "number": "6.32",
+          "kind": "Proposition",
+          "name": "Recurrence within communicating classes",
+          "description": "If $i\\leftrightarrow j$, then $i$ and $j$ are both recurrent or both transient."
+        },
+        {
+          "number": "6.33",
+          "kind": "Proposition",
+          "name": "Recurrent communicating classes are closed",
+          "description": "If $C$ is a recurrent communicating class, then no transition has positive probability from $C$ to $E\\setminus C$."
+        },
+        {
+          "number": "6.34",
+          "kind": "Corollary",
+          "name": "State-space decomposition",
+          "description": "The state space decomposes uniquely as $E=T\\cup C_1\\cup C_2\\cup\\cdots$, where $T$ contains transient states and the $C_i$ are irreducible closed recurrent classes."
+        },
+        {
+          "number": "6.36",
+          "kind": "Definition",
+          "name": "Mean recurrence time",
+          "description": "The mean recurrence time of state $i$ is $\\mu_i=E(T_i\\mid X_0=i)=\\sum_{n=1}^{\\infty}n f_{ii}^{(n)}$. It is infinite for transient states."
+        },
+        {
+          "number": "6.38",
+          "kind": "Definition",
+          "name": "Null and positive recurrence",
+          "description": "A recurrent state $i$ is positive recurrent if $\\mu_i<\\infty$ and null recurrent if $\\mu_i=\\infty$."
+        },
+        {
+          "number": "6.39",
+          "kind": "Definition",
+          "name": "Hitting time",
+          "description": "The hitting time of $A\\subseteq E$ is $H_A=\\min\\{n\\ge0:X_n\\in A\\}$, with $H_A=\\infty$ if $A$ is never reached."
+        },
+        {
+          "number": "6.39a",
+          "kind": "Definition",
+          "name": "Hitting probability",
+          "description": "$h_i^A=\\Pr(H_A<\\infty\\mid X_0=i)$. For a singleton $A=\\{j\\}$ this is written $h_i^j$."
+        },
+        {
+          "number": "6.43",
+          "kind": "Proposition",
+          "name": "Hitting-probability equations",
+          "description": "The vector $h^A=(h_i^A)$ satisfies $h_i^A=1$ for $i\\in A$ and $h_i^A=\\sum_{j\\in E}p_{ij}h_j^A$ for $i\\notin A$. It is the minimal non-negative solution of this linear system."
+        },
+        {
+          "number": "6.44",
+          "kind": "Definition",
+          "name": "Stationary distribution",
+          "description": "A row vector $\\pi=(\\pi_j)$ is stationary for $P$ if $\\pi_j\\ge0$, $\\sum_j\\pi_j=1$, and $\\pi P=\\pi$."
+        },
+        {
+          "number": "6.45",
+          "kind": "Proposition",
+          "name": "Stationarity preserves distribution",
+          "description": "If $X_n$ has distribution $\\pi$ and $\\pi P=\\pi$, then $X_{n+1}$ has distribution $\\pi$. More generally $\\lambda P^n$ gives the distribution at time $n$."
+        },
+        {
+          "number": "6.46",
+          "kind": "Example",
+          "name": "Stationary distribution of a two-state chain",
+          "description": "For $P=\\begin{pmatrix}1-\\alpha&\\alpha\\\\\\beta&1-\\beta\\end{pmatrix}$, the stationary distribution is $\\pi=(\\beta/(\\alpha+\\beta),\\alpha/(\\alpha+\\beta))$, up to the degenerate cases."
+        },
+        {
+          "number": "6.48",
+          "kind": "Formula",
+          "name": "Symmetric random walk on a graph",
+          "description": "For a symmetric random walk on a finite graph, if state $i$ has degree $d_i$, a stationary distribution is $\\pi_i=d_i/\\sum_{j\\in E}d_j$."
+        }
+      ]
+    }
+  ]
+}
