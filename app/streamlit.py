@@ -42,6 +42,7 @@ from maths_modules import (  # noqa: E402  (needs the path set up above)
     ModuleCatalog,
     QueryError,
     Result,
+    anki_deck,
     discover_modules,
     find_module,
     format_latex,
@@ -682,6 +683,18 @@ def flashcards_view(catalog: ModuleCatalog) -> None:
     if not results:
         st.info("No results match these settings.", icon=":material/filter_alt_off:")
         return
+
+    st.download_button(
+        "Export these {} to Anki".format(len(results)),
+        anki_deck(catalog, results),
+        file_name="{}-anki.txt".format(catalog.slug),
+        mime="text/plain",
+        icon=":material/download:",
+        type="tertiary",
+        on_click="ignore",
+        help="Import the file in Anki with File > Import. Importing it again "
+        "after the catalog changes updates the cards instead of duplicating them.",
+    )
 
     settings = (catalog.slug, chapter, tuple(kinds), named_only, shuffle)
     deck = st.session_state.get("deck")

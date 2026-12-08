@@ -6,11 +6,14 @@ directly. Submodules:
 - ``catalog``: data classes, loading and validation, finding modules.
 - ``query``: the ``Query`` type, parsing one-line queries, running them.
 - ``search``: the in-memory TF-IDF search index.
+- ``synonyms``: spelling variants and abbreviations for search.
+- ``anki``: Anki deck export.
 - ``formatting``: plain-text and Markdown output.
 - ``errors``: the exceptions users can trigger.
 - ``cli``: the command line.
 """
 
+from .anki import anki_deck
 from .catalog import (
     Chapter,
     ModuleCatalog,
@@ -32,6 +35,7 @@ from .query import Query, lookup, parse_query, run_query
 from .search import search_catalog, search_modules
 
 __all__ = [
+    "anki_deck",
     "CatalogError",
     "Chapter",
     "InvalidQueryError",

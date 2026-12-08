@@ -167,6 +167,13 @@ class StreamlitAppTests(unittest.TestCase):
         self.press(app, "Review the 1 missed")
         self.assertIn("Card 1 of 1", app.get("progress")[0].proto.text)
 
+    def test_flashcards_offer_the_round_as_an_anki_deck(self):
+        app = self.start(module="50003", mode="cards")
+        app.selectbox(key="cards-chapter-MATH50003_Lin_Alg").set_value(7).run()
+
+        button = app.get("download_button")[0]
+        self.assertEqual(button.proto.label, "Export these 2 to Anki")
+
     def test_flashcards_keep_the_search_for_later(self):
         app = self.start(module="50003")
         self.search(app, "jordan")

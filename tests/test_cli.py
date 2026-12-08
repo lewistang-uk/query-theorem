@@ -6,6 +6,7 @@ import sys
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from maths_modules.cli import main
 
@@ -85,6 +86,39 @@ class CliTests(unittest.TestCase):
             ).stdout
 
         self.assertEqual(run("query_statement.py"), run("-m", "maths_modules"))
+
+
+class AnkiCliTests(unittest.TestCase):
+    def test_writes_the_given_chapters_and_results(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "deck.txt"
+            output = run_main("50003", "7", "7.1", "15.5", "--anki", str(path))
+            deck = path.read_text(encoding="utf-8")
+
+        self.assertIn("Wrote 3 notes", output)
+        ids = [line.split("\t")[0] for line in deck.splitlines() if not line.startswith("#")]
+        # 7.1 appears once although chapter 7 includes it.
+        self.assertEqual(
+            ids,
+            [
+                "query-theorem:MATH50003_Lin_Alg:7.1",
+                "query-theorem:MATH50003_Lin_Alg:7.2",
+                "query-theorem:MATH50003_Lin_Alg:15.5",
+            ],
+        )
+
+    def test_dash_prints_the_deck(self):
+        output = run_main("50001", "2.142", "--anki", "-")
+
+        self.assertTrue(output.startswith("#separator:tab\n"))
+        self.assertIn("Heine-Borel Theorem", output)
+
+    def test_cannot_be_combined_with_phrase_search(self):
+        error_output = io.StringIO()
+        with redirect_stderr(error_output):
+            with self.assertRaises(SystemExit):
+                main(["50003", "-m", "jordan", "--anki", "-"])
+        self.assertIn("cannot be combined with -m", error_output.getvalue())
 
 
 if __name__ == "__main__":

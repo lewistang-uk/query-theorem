@@ -41,6 +41,27 @@ python query_statement.py 50003 -m "cyclic decomposition"
 python query_statement.py 50001 -m "continuous maps" -n 3
 ```
 
+Search treats British and American spellings alike (`diagonalisable`
+finds `diagonalizable`), corrects a few common misspellings (`schwartz`),
+and understands common abbreviations and alternative names, such as `ivt`,
+`clt`, `mgf`, `jnf` and "Jordan normal form". The lists are in
+`maths_modules/synonyms.py`; add to them as needed.
+
+### Anki export
+
+`--anki FILE` writes a module, or the chapters and results given, as an
+Anki import file, one note per result (statement on the back). Import it in
+Anki 2.1.54 or newer with File > Import; the file tells Anki how to read it.
+Importing an updated file again updates the existing notes, keeping their
+review history, instead of adding duplicates. Use `-` to print the file.
+
+```powershell
+python query_statement.py 50003 --anki linear-algebra.txt
+python query_statement.py 50003 11 12 --anki canonical-forms.txt
+```
+
+The web app's flashcard mode has the same export for the current round.
+
 ## Streamlit interface
 
 Install the requirements and start the app from the repository root:
@@ -109,6 +130,8 @@ phrase) are subclasses of `maths_modules.QueryError`.
 - `maths_modules/query.py`: the `Query` type, parsing a one-line query, and
   running it.
 - `maths_modules/search.py`: the in-memory TF-IDF search index.
+- `maths_modules/synonyms.py`: spellings, abbreviations and alternative names for search.
+- `maths_modules/anki.py`: Anki deck export.
 - `maths_modules/formatting.py`: plain-text and Markdown output.
 - `maths_modules/latex.py`: finding and checking `$...$` math in catalog text.
 - `maths_modules/cli.py`: the command line.
