@@ -21,7 +21,9 @@ How ranking works, in brief:
    abbreviation itself or every word it stands for. So "spectral theorem" finds only results
    about spectra, with the theorems among them first, rather than every
    theorem in the module.
-6. A result whose kind and name contain every word of the query (as typed, before
+6. Among the results shown, those of a kind the query names ("theorem")
+   come first.
+7. A result whose kind and name contain every word of the query (as typed, before
    abbreviations are expanded) comes before all the others, so typing a
    result's name finds it first.
 """
@@ -62,6 +64,11 @@ GENERIC_WORDS = """
     law rule principle formula statement fact
 """
 GENERIC_QUERY_WEIGHT = 0.5
+
+# Added to the score of a result of a kind the query names ("theorem"), so
+# among the results about the topic, those of that kind come first. Most
+# topic matches score between 0.2 and 0.7, so this usually lifts them all.
+KIND_MATCH_BONUS = 0.5
 
 # Added to the score of a result whose name contains every query word. Cosine
 # similarity is at most 1, so these results always come first.
@@ -218,6 +225,24 @@ def _required_words(typed: List[str]) -> List[List[frozenset]]:
     return topics
 
 
+def _kinds_asked(typed: List[str]) -> frozenset:
+    """Return the generic words a query names: typed, or as a shorthand.
+
+    The words in an abbreviation of a name ("ivt" for "intermediate value
+    theorem") are not counted, as they name one result, not a kind.
+    """
+    generic = generic_terms()
+    abbreviations, _ = _query_synonyms()
+    kinds = set()
+    for term in typed:
+        if term in generic:
+            kinds.add(term)
+        meanings = abbreviations.get(term, [])
+        if meanings and all(word in generic for meaning in meanings for word in meaning):
+            kinds.update(word for meaning in meanings for word in meaning)
+    return frozenset(kinds)
+
+
 def _weighted_terms(fields: Iterable[Tuple[str, int]]) -> Counter:
     """Count the terms in several (text, weight) fields.
 
@@ -277,6 +302,7 @@ class SearchIndex:
         self._name_terms = [
             frozenset(tokenize(result.kind + " " + result.name)) for result in self._results
         ]
+        self._kind_terms = [frozenset(tokenize(result.kind)) for result in self._results]
         documents = [
             _weighted_terms(
                 (
@@ -313,6 +339,7 @@ class SearchIndex:
         terms = Counter(expand_query(typed))
         generic = generic_terms()
         topics = _required_words(typed)
+        kinds_asked = _kinds_asked(typed)
         # Generic words only weigh less when there is something else to match.
         scale = {term: GENERIC_QUERY_WEIGHT for term in terms if term in generic} if topics else {}
         query = _unit_vector(terms, self._idf_weights, scale)
@@ -320,8 +347,8 @@ class SearchIndex:
         if not query:
             return []
         scored = []
-        for result, vector, name_terms in zip(
-            self._results, self._vectors, self._name_terms
+        for result, vector, name_terms, kind_terms in zip(
+            self._results, self._vectors, self._name_terms, self._kind_terms
         ):
             # A result must match one of the topics asked for: matching only
             # "theorem", or "function" from "moment generating function",
@@ -341,6 +368,8 @@ class SearchIndex:
             # Results sharing no terms with the query are not shown at all.
             if similarity > 0 and typed and name_terms.issuperset(typed):
                 similarity += NAME_MATCH_BONUS
+            if similarity > 0 and kind_terms & kinds_asked:
+                similarity += KIND_MATCH_BONUS
             if similarity > 0:
                 scored.append((similarity, result))
         # Stable sort keeps catalog order among equal scores.

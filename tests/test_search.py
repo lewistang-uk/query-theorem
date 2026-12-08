@@ -93,6 +93,16 @@ class GenericWordTests(unittest.TestCase):
 
         self.assertEqual(kinds, ["Theorem"] * 4)
 
+    def test_the_kind_named_comes_first_even_against_names(self):
+        # Definition 11.5 is named "Jordan canonical form", but the query
+        # asks for theorems.
+        catalog = find_module("50003")
+        kinds = [r.kind for _, r in search_catalog(catalog, "jordan theorem", 5)]
+        self.assertEqual(kinds, ["Theorem"] * 4 + ["Definition"])
+
+        definitions = [r.kind for _, r in search_catalog(catalog, "eigenvalue definition", 2)]
+        self.assertEqual(definitions, ["Definition"] * 2)
+
     def test_a_result_named_by_the_query_comes_first(self):
         # Formulas about divergence use the word more often than the theorem.
         self.assertEqual(self.numbers("50004", "divergence theorem")[0], "1.8.6")
