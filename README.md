@@ -96,7 +96,9 @@ indirectly. Search results are shown without similarity scores.
 Flashcards show one result at a time with its statement hidden. Reveal it,
 say whether you knew it, and at the end of the round go through the ones you
 missed again. A round can cover one chapter or all of them, some kinds only,
-or only named results.
+or only named results, or your own selection: in Explore, the checkbox on a
+card adds it, and **Select all** adds a whole chapter, search or list of typed
+numbers. **Study as flashcards** then starts a round on what you selected.
 
 Keyboard shortcuts: **←** and **→** step through chapters, or through
 results on a details page, and **Esc** goes back. In flashcards, **Space**

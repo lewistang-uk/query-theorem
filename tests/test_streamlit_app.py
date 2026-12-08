@@ -9,6 +9,7 @@ AppTest does not run JavaScript, so the scrolling (loading more cards and
 keeping the position) is only tested through the "Show more" button.
 """
 
+import json
 import os
 import unittest
 from pathlib import Path
@@ -242,6 +243,47 @@ class StreamlitAppTests(unittest.TestCase):
         app.segmented_control(key="mode").set_value("explore").run()
 
         self.assertEqual(app.session_state.query, "jordan")
+
+    def test_a_chapter_can_be_selected_and_studied_as_flashcards(self):
+        app = self.start(module="50003")
+        app.selectbox(key="chapter-MATH50003_Lin_Alg").set_value(7).run()
+        self.press(app, "Select all 3")
+
+        self.assertTrue(any("**3 selected**" in m.value for m in app.markdown))
+        self.press(app, "Study as flashcards")
+        self.assertEqual(app.session_state.mode, "cards")
+        self.assertEqual(app.selectbox(key="cards-chapter-MATH50003_Lin_Alg").value, "selection")
+        self.assertIn("Card 1 of 3", app.get("progress")[0].proto.text)
+
+    def test_search_matches_can_be_selected_and_their_boxes_ticked(self):
+        app = self.start(module="50003")
+        self.search(app, "jordan")
+        caption = [c.value for c in app.caption if "most relevant first" in c.value][0]
+        total = int(caption.split()[0])
+
+        # Select all covers every match, not only the cards drawn so far.
+        self.press(app, "Select all {}".format(total))
+        self.assertEqual(len(app.session_state.picked["MATH50003_Lin_Alg"]), total)
+        # Each card's box (drawn in the browser, so AppTest cannot click it)
+        # is told that its result is selected.
+        boxes = [e for e in app.get("bidi_component") if e.proto.component_name.endswith("pick_box")]
+        self.assertTrue(boxes)
+        self.assertTrue(all(json.loads(box.proto.json)["chosen"] for box in boxes))
+        self.press(app, "Deselect all {}".format(total))
+        self.assertEqual(app.session_state.picked["MATH50003_Lin_Alg"], [])
+
+    def test_flashcards_fall_back_to_a_chapter_when_the_selection_is_cleared(self):
+        app = self.start(module="50003")
+        app.selectbox(key="chapter-MATH50003_Lin_Alg").set_value(7).run()
+        self.press(app, "Select all 3")
+        self.press(app, "Study as flashcards")
+        app.segmented_control(key="mode").set_value("explore").run()
+        self.press(app, "Clear")
+        app.segmented_control(key="mode").set_value("cards").run()
+
+        self.assertFalse(app.exception)
+        self.assertEqual(app.selectbox(key="cards-chapter-MATH50003_Lin_Alg").value, 1)
+
 
 if __name__ == "__main__":
     unittest.main()
