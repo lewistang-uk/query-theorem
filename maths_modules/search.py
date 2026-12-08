@@ -221,3 +221,21 @@ def search_catalog(
     if limit < 1:
         raise InvalidQueryError("The result limit must be at least 1.")
     return build_index(catalog).search(phrase, limit)
+
+
+def search_modules(
+    catalogs: Iterable[ModuleCatalog], phrase: str, limit: int = DEFAULT_LIMIT
+) -> List[Tuple[ModuleCatalog, List[Tuple[float, Result]]]]:
+    """Search several catalogs, grouping the matches by catalog.
+
+    Returns (catalog, matches) pairs for the catalogs with any match, each
+    with up to ``limit`` matches as ``search_catalog`` returns them. The
+    groups are ordered by their best similarity. Scores are only compared
+    that loosely because each catalog has its own IDF weights, so the same
+    score means slightly different things in different catalogs.
+    """
+    groups = [(catalog, search_catalog(catalog, phrase, limit)) for catalog in catalogs]
+    groups = [(catalog, matches) for catalog, matches in groups if matches]
+    # Stable sort keeps catalog order among equal best scores.
+    groups.sort(key=lambda group: group[1][0][0], reverse=True)
+    return groups

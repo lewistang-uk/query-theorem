@@ -2,8 +2,8 @@
 
 import unittest
 
-from maths_modules.catalog import load_module
-from maths_modules.search import search_catalog, tokenize
+from maths_modules.catalog import discover_modules, load_module
+from maths_modules.search import search_catalog, search_modules, tokenize
 
 
 class SearchTests(unittest.TestCase):
@@ -33,6 +33,20 @@ class SearchTests(unittest.TestCase):
         catalog = load_module("MATH50003_Lin_Alg")
         with self.assertRaisesRegex(ValueError, "at least 1"):
             search_catalog(catalog, "matrix", limit=0)
+
+
+class SearchModulesTests(unittest.TestCase):
+    def test_groups_matches_by_module_strongest_first(self):
+        groups = search_modules(discover_modules(), "heine borel", 2)
+
+        self.assertEqual(groups[0][0].slug, "MATH50001_Analysis_II")
+        self.assertEqual(groups[0][1][0][1].number, "2.142")
+        self.assertTrue(all(len(matches) <= 2 for _, matches in groups))
+
+    def test_modules_without_matches_are_left_out(self):
+        groups = search_modules(discover_modules(), "brachistochrone")
+
+        self.assertEqual([catalog.slug for catalog, _ in groups], ["MATH50004_Multivariable_Calculus"])
 
 
 if __name__ == "__main__":

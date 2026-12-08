@@ -213,3 +213,18 @@ def format_module_list(catalogs: Sequence[ModuleCatalog]) -> str:
             "    also MATH {} - {}".format(code, name) for code, name in catalog.aliases
         )
     return "\n".join(lines)
+
+
+def format_latex(result: Result) -> str:
+    """Return a result as a LaTeX theorem environment, ready to paste.
+
+    The environment is named after the kind (``theorem``, ``lemma`` and so
+    on, as amsthm documents usually define them) and takes the result's name
+    as its optional title. Descriptions already write math as ``$...$``, so
+    they go in unchanged.
+    """
+    environment = result.kind.lower()
+    title = "[{}]".format(result.name) if result.name else ""
+    return "% {}\n\\begin{{{env}}}{title}\n{body}\n\\end{{{env}}}".format(
+        result.label, env=environment, title=title, body=result.description
+    )

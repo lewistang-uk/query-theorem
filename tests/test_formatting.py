@@ -4,7 +4,7 @@ import unittest
 
 from maths_modules import find_module, format_catalog, format_result
 from maths_modules.catalog import Result
-from maths_modules.formatting import format_module_list, format_search
+from maths_modules.formatting import format_latex, format_module_list, format_search
 
 
 class FormattingTests(unittest.TestCase):
@@ -57,6 +57,24 @@ class FormattingTests(unittest.TestCase):
             "  MATH50013_",
             listing,
         )
+
+
+class LatexExportTests(unittest.TestCase):
+    def test_named_result_becomes_a_titled_environment(self):
+        result = find_module("50003").get_result("15.5")
+
+        self.assertEqual(
+            format_latex(result),
+            "% Theorem 15.5\n\\begin{theorem}[Spectral Theorem]\n"
+            + result.description
+            + "\n\\end{theorem}",
+        )
+
+    def test_unnamed_result_has_no_title(self):
+        latex = format_latex(find_module("50003").get_result("9.3"))
+
+        self.assertIn("\\begin{proposition}\n", latex)
+        self.assertTrue(latex.endswith("\\end{proposition}"))
 
 
 if __name__ == "__main__":
