@@ -73,7 +73,7 @@ class AnkiExportTests(unittest.TestCase):
         deck = anki_deck(self.catalog, results, deck="Revision::Linear Algebra")
 
         self.assertIn("#deck:Revision::Linear Algebra\n", deck)
-        self.assertEqual(deck.count("query-theorem:"), 2)
+        self.assertEqual(deck.count("query-theorem:"), 3)
 
 
 if __name__ == "__main__":

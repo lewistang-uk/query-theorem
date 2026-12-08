@@ -37,11 +37,12 @@ class StreamlitAppTests(unittest.TestCase):
         self.assertEqual(app.title[0].value, "Linear Algebra")
         self.assertEqual(
             [header.value for header in app.subheader],
-            ["Chapter 2 · Some revision from 1st Year Linear Algebra"],
+            ["Chapter 1 · Course Overview"],
         )
 
     def test_chapters_can_be_stepped_through_or_shown_together(self):
         app = self.start(module="50003")
+        app.selectbox(key="chapter-MATH50003_Lin_Alg").set_value(2).run()
         next_chapter = [b for b in app.button if b.label.startswith("Chapter 3 ·")][0]
         next_chapter.click().run()
         self.assertEqual(
@@ -50,7 +51,7 @@ class StreamlitAppTests(unittest.TestCase):
         )
 
         app.selectbox(key="chapter-MATH50003_Lin_Alg").set_value("all").run()
-        self.assertEqual(len(app.subheader), 15)
+        self.assertEqual(len(app.subheader), 16)
 
     def test_phrase_search_puts_the_named_theorem_first(self):
         app = self.start(module="50003")
@@ -157,12 +158,14 @@ class StreamlitAppTests(unittest.TestCase):
         app = self.start(module="50003", mode="cards")
         app.selectbox(key="cards-chapter-MATH50003_Lin_Alg").set_value(7).run()
 
-        # Chapter 7 has two results; miss one and know the other.
+        # Chapter 7 has three results; miss one and know the other two.
         self.press(app, "Show statement")
         self.press(app, "Missed it")
         self.press(app, "Show statement")
         self.press(app, "Knew it")
-        self.assertIn("1 known, 1 to review", app.warning[0].value)
+        self.press(app, "Show statement")
+        self.press(app, "Knew it")
+        self.assertIn("2 known, 1 to review", app.warning[0].value)
 
         self.press(app, "Review the 1 missed")
         self.assertIn("Card 1 of 1", app.get("progress")[0].proto.text)
@@ -172,7 +175,7 @@ class StreamlitAppTests(unittest.TestCase):
         app.selectbox(key="cards-chapter-MATH50003_Lin_Alg").set_value(7).run()
 
         button = app.get("download_button")[0]
-        self.assertEqual(button.proto.label, "Export these 2 to Anki")
+        self.assertEqual(button.proto.label, "Export these 3 to Anki")
 
     def test_flashcards_keep_the_search_for_later(self):
         app = self.start(module="50003")
