@@ -207,7 +207,7 @@
           "number": "2.5",
           "kind": "Example",
           "name": "Matrix multiplication is not commutative",
-          "description": "In general $AB \\neq BA$: for $A = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}$ and $B = \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix}$ we get $AB = \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix}$ but $BA = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}$.",
+          "description": "In general $AB \\neq BA$: for $A = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}$ and $B = \\begin{pmatrix} 0 & 0 \\\\ 0 & 1 \\end{pmatrix}$ we get $AB = \\begin{pmatrix} 0 & 0 \\\\ 0 & 0 \\end{pmatrix}$ but $BA = \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix}$.",
           "prerequisites": [
             "2.2"
           ]
@@ -1027,7 +1027,7 @@
           "number": "3.58",
           "kind": "Corollary",
           "name": "Computing the determinant by Gauss-Jordan elimination",
-          "description": "Let $A$ be reduced to $R = \\mathrm{rref}(A)$ by Gauss-Jordan elimination. Then $\\det A = 0$ if $R \\neq I_n$, and $\\det A = (-1)^k \\lambda_1 \\cdots \\lambda_m$ if $R = I_n$, where $k$ is the number of row swaps performed and $\\lambda_1, \\ldots, \\lambda_m$ are the scalars used in row rescalings.",
+          "description": "Let $A$ be reduced to $R = \\mathrm{rref}(A)$ by Gauss-Jordan elimination. Then $\\det A = 0$ if $R \\neq I_n$, and $\\det A = (-1)^k (\\lambda_1 \\cdots \\lambda_m)^{-1}$ if $R = I_n$, where $k$ is the number of row swaps performed and $\\lambda_1, \\ldots, \\lambda_m$ are the scalars used in row rescalings.",
           "prerequisites": [
             "3.57"
           ]

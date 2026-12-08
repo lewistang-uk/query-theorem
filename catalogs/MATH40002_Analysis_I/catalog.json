@@ -797,7 +797,7 @@
           "number": "5.12",
           "kind": "Proposition",
           "name": "Algebra of limits for functions",
-          "description": "Let $I \\subset \\mathbb{R}$ be an open interval, $a \\in I$, and $f, g : I \\setminus \\{a\\} \\to \\mathbb{R}$ with $\\lim_{x\\to a} f(x) = L_1$ and $\\lim_{x\\to a} g(x) = L_2$. Then 1. $\\lim_{x\\to a} (f(x) + g(x)) = L_1 + L_2$; 2. $\\lim_{x\\to a} f(x) g(x) = L_1 L_2$; 3. if $f(x) \\neq 0$ for all $x$, then $\\lim_{x\\to a} 1/f(x) = 1/L_1$.",
+          "description": "Let $I \\subset \\mathbb{R}$ be an open interval, $a \\in I$, and $f, g : I \\setminus \\{a\\} \\to \\mathbb{R}$ with $\\lim_{x\\to a} f(x) = L_1$ and $\\lim_{x\\to a} g(x) = L_2$. Then 1. $\\lim_{x\\to a} (f(x) + g(x)) = L_1 + L_2$; 2. $\\lim_{x\\to a} f(x) g(x) = L_1 L_2$; 3. if $L_1 \\neq 0$ (and $f(x) \\neq 0$ for all $x$), then $\\lim_{x\\to a} 1/f(x) = 1/L_1$.",
           "prerequisites": [
             "5.10"
           ]
@@ -1156,7 +1156,7 @@
           "number": "T1.0.5",
           "kind": "Proposition",
           "name": "Limits of polynomials, reciprocals and monotone functions",
-          "description": "(1) If $P : \\mathbb{R} \\to \\mathbb{R}$ is a polynomial then $\\lim_{x\\to x_0} P(x) = P(x_0)$. (2) If $\\lim_{x\\to x_0} f(x) = +\\infty$ then $1/f(x)$ is well defined on an open interval $J'$ around $x_0$ and $\\lim_{x\\to x_0} 1/f(x) = 0$. (3) If $f : (a,b) \\to \\mathbb{R}$ is bounded above and monotone increasing then $\\lim_{x\\to x_0} f(x)$ exists for all $x_0 \\in (a,b)$. (4) $\\lim_{x\\to 0}\\sin(1/x)$ does not exist, while $\\lim_{x\\to 0} x\\sin(1/x) = 0$. (5) For $m \\in \\mathbb{N}$, $\\lim_{x\\to a}\\frac{x^m - a^m}{x - a} = m a^{m-1}$."
+          "description": "(1) If $P : \\mathbb{R} \\to \\mathbb{R}$ is a polynomial then $\\lim_{x\\to x_0} P(x) = P(x_0)$. (2) If $\\lim_{x\\to x_0} f(x) = +\\infty$ then $1/f(x)$ is well defined on an open interval $J'$ around $x_0$ and $\\lim_{x\\to x_0} 1/f(x) = 0$. (3) If $f : (a,b) \\to \\mathbb{R}$ is bounded above and monotone increasing then $\\lim_{x\\to x_0^-} f(x)$ and $\\lim_{x\\to x_0^+} f(x)$ exist for all $x_0 \\in (a,b)$, and $\\lim_{x\\to b^-} f(x)$ exists. (4) $\\lim_{x\\to 0}\\sin(1/x)$ does not exist, while $\\lim_{x\\to 0} x\\sin(1/x) = 0$. (5) For $m \\in \\mathbb{N}$, $\\lim_{x\\to a}\\frac{x^m - a^m}{x - a} = m a^{m-1}$."
         },
         {
           "number": "T1.0.6",

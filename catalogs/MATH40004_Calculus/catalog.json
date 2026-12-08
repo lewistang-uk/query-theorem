@@ -659,7 +659,7 @@
           "number": "8.2",
           "kind": "Theorem",
           "name": "Integral of a derivative",
-          "description": "(Theorem 1.) Suppose $g(x)$ is defined for all $x \\in [a, b]$ and is differentiable on $[a, b]$, with $g'$ integrable. Then $\\int_a^b g'(x)\\, dx = g(b) - g(a)$. Proof: with $x_i = a + ih$, $h = \\frac{b-a}{n}$, the Riemann sum $\\sum_{i=1}^n g'(x_i) h \\approx \\sum_{i=1}^n \\frac{g(x_i + h) - g(x_i)}{h} h$ telescopes; the result follows as $h \\to 0$.",
+          "description": "(Theorem 1.) Suppose $g(x)$ is defined for all $x \\in [a, b]$ and is differentiable on $[a, b]$, with $g'$ integrable. Then $\\int_a^b g'(x)\\, dx = g(b) - g(a)$. Proof: with $x_i = a + ih$, $h = \\frac{b-a}{n}$, the Riemann sum $\\sum_{i=1}^n g'(x_i) h \\approx \\sum_{i=1}^n \\frac{g(x_i) - g(x_i - h)}{h} h$ telescopes; the result follows as $h \\to 0$.",
           "prerequisites": [
             "7.1",
             "2.1"
@@ -704,7 +704,7 @@
           "number": "9.2",
           "kind": "Formula",
           "name": "Convergence of the integral of x^r to infinity",
-          "description": "$\\int_1^\\infty x^r\\, dx = \\lim_{b \\to \\infty}\\frac{b^{r+1} - 1}{r + 1}$ for $r \\ne -1$, so it converges if and only if $r + 1 < 0$, i.e. $r < -1$ (and diverges for $r = -1$). A necessary condition for convergence is that the integrand tends to $0$ as $x \\to \\infty$.",
+          "description": "$\\int_1^\\infty x^r\\, dx = \\lim_{b \\to \\infty}\\frac{b^{r+1} - 1}{r + 1}$ for $r \\ne -1$, so it converges if and only if $r + 1 < 0$, i.e. $r < -1$ (and diverges for $r = -1$). For this family, convergence requires the integrand to tend to $0$ as $x \\to \\infty$ (for general integrands this is not necessary).",
           "prerequisites": [
             "9.1"
           ]
@@ -1971,7 +1971,7 @@
           "number": "B5.6a",
           "kind": "Formula",
           "name": "Characteristic equation of a k-th order linear ODE with constant coefficients",
-          "description": "For $\\mathcal{L}[y] = \\sum_{i=0}^k\\alpha_i\\mathcal{D}^i[y]$ with $\\alpha_i\\in\\mathbb{R}$, the ansatz $e^{\\lambda x}$ gives the characteristic equation $\\sum_{i=0}^k\\alpha_i\\lambda^i = 0$, with $k$ roots. If the roots are distinct, $\\{e^{\\lambda_ix}\\}_{i=1}^k$ is linearly independent (the Wronskian is $e^{\\sum\\lambda_ix}\\prod_{1\\le i<j\\le k}(\\lambda_i-\\lambda_j)\\ne0$, a Vandermonde determinant) and $y_{CF} = \\sum_{i=1}^kc_ie^{\\lambda_ix}$. If a root $\\lambda_r$ is repeated $d$ times, it contributes the basis functions $e^{\\lambda_rx}, xe^{\\lambda_rx}, \\dots, x^{d-1}e^{\\lambda_rx}$.",
+          "description": "For $\\mathcal{L}[y] = \\sum_{i=0}^k\\alpha_i\\mathcal{D}^i[y]$ with $\\alpha_i\\in\\mathbb{R}$, the ansatz $e^{\\lambda x}$ gives the characteristic equation $\\sum_{i=0}^k\\alpha_i\\lambda^i = 0$, with $k$ roots. If the roots are distinct, $\\{e^{\\lambda_ix}\\}_{i=1}^k$ is linearly independent (the Wronskian is $e^{\\sum\\lambda_ix}\\prod_{1\\le i<j\\le k}(\\lambda_j-\\lambda_i)\\ne0$, a Vandermonde determinant) and $y_{CF} = \\sum_{i=1}^kc_ie^{\\lambda_ix}$. If a root $\\lambda_r$ is repeated $d$ times, it contributes the basis functions $e^{\\lambda_rx}, xe^{\\lambda_rx}, \\dots, x^{d-1}e^{\\lambda_rx}$.",
           "prerequisites": [
             "B5.1",
             "B5.2",
@@ -2239,7 +2239,7 @@
           "number": "B7.8a",
           "kind": "Formula",
           "name": "Stability of n-dimensional linear systems: eigenvalues with negative real part",
-          "description": "For a linear system $\\frac{d\\mathbf{y}}{dt} = A\\mathbf{y}$ in $n$ dimensions, solutions starting along an eigenvector stay on it and grow or decay according to the sign of the eigenvalue, and the system is stable if the real parts of all eigenvalues of $A$ are negative. In 2 dimensions this corresponds to $\\tau\\le0$ and $\\Delta\\ge0$.",
+          "description": "For a linear system $\\frac{d\\mathbf{y}}{dt} = A\\mathbf{y}$ in $n$ dimensions, solutions starting along an eigenvector stay on it and grow or decay according to the sign of the eigenvalue, and the system is stable if the real parts of all eigenvalues of $A$ are negative. In 2 dimensions this corresponds to $\\tau<0$ and $\\Delta>0$.",
           "prerequisites": [
             "B7.6a"
           ]

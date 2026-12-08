@@ -1464,7 +1464,7 @@
           "number": "A2.7.7",
           "kind": "Example",
           "name": "Rotation by pi/2 and reflection in y = -x are orthogonal",
-          "description": "The matrix $\\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$ is orthogonal and acts on $\\mathbb{R}^2$ as a rotation by $\\pi/2$; the matrix $\\begin{pmatrix} 0 & -1 \\\\ -1 & 0 \\end{pmatrix}$ is orthogonal and acts as a reflection in the line $y = -x$.",
+          "description": "The matrix $\\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$ is orthogonal and acts on $\\mathbb{R}^2$ as a clockwise rotation by $\\pi/2$; the matrix $\\begin{pmatrix} 0 & -1 \\\\ -1 & 0 \\end{pmatrix}$ is orthogonal and acts as a reflection in the line $y = -x$.",
           "prerequisites": [
             "A2.7.6"
           ]
@@ -1922,7 +1922,7 @@
           "number": "A4.1.4",
           "kind": "Proposition",
           "name": "Rotations of the plane are linear",
-          "description": "$T: \\mathbb{R}^3 \\to \\mathbb{R}^2$, $T(a_1, a_2, a_3)^T = (a_1 - 3a_2 + a_3, a_1 + a_2 - 2a_3)^T$ is linear, being given by a matrix. (b) The anticlockwise rotation $\\rho_\\theta$ of $\\mathbb{R}^2$ through angle $\\theta$ about the origin is given by $\\rho_\\theta(x) = \\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix} x$, so is linear.",
+          "description": "(a) $T: \\mathbb{R}^3 \\to \\mathbb{R}^2$, $T(a_1, a_2, a_3)^T = (a_1 - 3a_2 + a_3, a_1 + a_2 - 2a_3)^T$ is linear, being given by a matrix. (b) The anticlockwise rotation $\\rho_\\theta$ of $\\mathbb{R}^2$ through angle $\\theta$ about the origin is given by $\\rho_\\theta(x) = \\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix} x$, so is linear.",
           "prerequisites": [
             "A4.1.3"
           ]
@@ -1978,7 +1978,7 @@
           "number": "A4.2.4",
           "kind": "Example",
           "name": "Kernel and image of differentiation",
-          "description": "Let $V_n$ be the real polynomials of degree less than $n$ and $T: V_n \\to V_{n-1}$, $T(f) = f'$. Then $\\mathrm{Ker}(T) = V_0$ (constant polynomials) and $\\mathrm{Im}(T) = V_{n-1}$. The set of antiderivatives of $g$ is $\\{f + s : s \\in \\mathrm{Ker}(T)\\}$ for any one antiderivative $f$.",
+          "description": "Let $V_n$ be the real polynomials of degree less than $n$ and $T: V_n \\to V_{n-1}$, $T(f) = f'$. Then $\\mathrm{Ker}(T) = V_1$ (constant polynomials) and $\\mathrm{Im}(T) = V_{n-1}$. The set of antiderivatives of $g$ is $\\{f + s : s \\in \\mathrm{Ker}(T)\\}$ for any one antiderivative $f$.",
           "prerequisites": [
             "A4.2.1"
           ]

@@ -515,7 +515,7 @@
           "number": "7.4.4",
           "kind": "Definition",
           "name": "Hypergeometric distribution",
-          "description": "A discrete random variable $X$ has the hypergeometric distribution with parameters $N \\in \\mathbb{N}\\cup\\{0\\}$ and $K, n \\in \\{0, 1, \\dots, N\\}$, written $X \\sim \\mathrm{HGeom}(N, K, n)$, if $\\mathrm{Im} X = \\{0, 1, \\dots, \\min(n, K)\\}$ and $\\mathbb{P}(X = x) = \\frac{\\binom{K}{x}\\binom{N-K}{n-x}}{\\binom{N}{n}}$ for $x \\in \\{0, \\dots, K\\}$ and $n - x \\in \\{0, \\dots, N-K\\}$, and $0$ otherwise. It is the number of white balls when drawing $n$ balls without replacement from an urn of $N$ balls of which $K$ are white ($N$ is the population size, $K$ the number of success states, $n$ the number of draws).",
+          "description": "A discrete random variable $X$ has the hypergeometric distribution with parameters $N \\in \\mathbb{N}\\cup\\{0\\}$ and $K, n \\in \\{0, 1, \\dots, N\\}$, written $X \\sim \\mathrm{HGeom}(N, K, n)$, if $\\mathrm{Im} X = \\{\\max(0, n-(N-K)), \\dots, \\min(n, K)\\}$ and $\\mathbb{P}(X = x) = \\frac{\\binom{K}{x}\\binom{N-K}{n-x}}{\\binom{N}{n}}$ for $x \\in \\{0, \\dots, K\\}$ and $n - x \\in \\{0, \\dots, N-K\\}$, and $0$ otherwise. It is the number of white balls when drawing $n$ balls without replacement from an urn of $N$ balls of which $K$ are white ($N$ is the population size, $K$ the number of success states, $n$ the number of draws).",
           "prerequisites": [
             "3.3.10"
           ]
