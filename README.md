@@ -50,9 +50,27 @@ python -m pip install -r requirements.txt
 python -m streamlit run app/streamlit.py
 ```
 
-Type the same arguments as on the command line, for example `50003 12.15 12.4`
-or `50003 -m cyclic decomposition`. Quotes around the phrase are optional. The
-web interface shows search results without similarity scores.
+Pick a module in the sidebar. With an empty search box the page shows one
+chapter of results at a time, with LaTeX rendered; choose another chapter
+from the list, step to the next one, or pick "All chapters" (slower, as it
+draws the whole module). Type in the search box to
+narrow it down:
+
+- words search names and statements (`spectral theorem`);
+- numbers jump to results or chapters, in the order typed (`12.6 12.4`, `12`);
+- a command-line query switches module too (`50001 1.59`,
+  `50003 -m cyclic decomposition`).
+
+Each result card links to the results it uses. **Details** opens a result
+with what it depends on, what depends on it, and everything it depends on
+indirectly; the arrows step through the module in order. The address bar
+keeps the module, search and open result (`?module=50001&result=2.142`), so
+any view can be bookmarked or shared. Search results are shown without
+similarity scores.
+
+The app has a light and a dark theme and follows the system setting. To
+choose one, open the menu at the top right (⋮) and pick Light, Dark or
+System. Both themes are set in `.streamlit/config.toml`.
 
 ## Python
 
@@ -81,7 +99,7 @@ phrase) are subclasses of `maths_modules.QueryError`.
 - `maths_modules/formatting.py`: plain-text and Markdown output.
 - `maths_modules/latex.py`: finding and checking `$...$` math in catalog text.
 - `maths_modules/cli.py`: the command line.
-- `app/streamlit.py`: the web interface.
+- `app/streamlit.py`: the web interface; `.streamlit/config.toml` is its theme.
 
 ## Add a mathematics module
 

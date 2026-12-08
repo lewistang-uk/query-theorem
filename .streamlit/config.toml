@@ -1,0 +1,20 @@
+# Streamlit reads this when the app is started from the repository root.
+#
+# The app has a light and a dark theme. It follows the system setting until
+# the reader picks one under the menu (top right) > Settings > Theme.
+
+[theme]
+baseRadius = "medium"
+headingFont = "serif"
+
+[theme.light]
+primaryColor = "#3b5bdb"
+
+[theme.dark]
+# A lighter blue, readable on the dark background.
+primaryColor = "#7c94ff"
+
+[client]
+# "viewer" keeps the menu, which holds the theme switch, but hides the
+# developer options ("minimal" would hide the menu altogether).
+toolbarMode = "viewer"
