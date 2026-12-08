@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "name": "MATH 40002 - Analysis I",
+  "name": "MATH40002 - Analysis I",
   "chapters": [
     {
       "number": 1,
@@ -1118,6 +1118,1642 @@
             "5.56",
             "5.58"
           ]
+        }
+      ]
+    },
+    {
+      "number": "T1",
+      "title": "Limits of functions of a real variable",
+      "results": [
+        {
+          "number": "T1.0.1",
+          "kind": "Definition",
+          "name": "Limit of a function at a point (epsilon-delta)",
+          "description": "Let $f : J \\to \\mathbb{R}$ with $J \\subset \\mathbb{R}$ an open interval. Given $x_0 \\in J$ and $\\alpha \\in \\mathbb{R}$, we say that $\\lim_{x\\to x_0} f(x) = \\alpha$ if for all $\\varepsilon > 0$ there exists $\\delta = \\delta(\\varepsilon) > 0$ such that for all $x$ with $0 < |x - x_0| < \\delta(\\varepsilon)$ we have $|f(x) - \\alpha| < \\varepsilon$."
+        },
+        {
+          "number": "T1.0.2",
+          "kind": "Proposition",
+          "name": "Sequential characterisation of limits of functions",
+          "description": "$\\lim_{x\\to x_0} f(x) = \\alpha$ if and only if, for every sequence $\\{x_n\\}_{n\\in\\mathbb{N}} \\subset J$ with $x_n \\neq x_0$, $\\lim_{n\\to\\infty} x_n = x_0$ implies $\\lim_{n\\to\\infty} f(x_n) = \\alpha$.",
+          "prerequisites": [
+            "T1.0.1"
+          ]
+        },
+        {
+          "number": "T1.0.3",
+          "kind": "Theorem",
+          "name": "Squeeze Theorem and algebra of limits of functions",
+          "description": "Let $f, g : J \\to \\mathbb{R}$ with $x_0 \\in J$, $\\lim_{x\\to x_0} f(x) = \\alpha$ and $\\lim_{x\\to x_0} g(x) = \\beta$. Then: (1) $\\lim_{x\\to x_0}(f+g)(x) = \\alpha + \\beta$; (2) $\\lim_{x\\to x_0}(fg)(x) = \\alpha\\beta$; (3) if $\\beta \\neq 0$ there is an open interval $J' \\subset J$ with $x_0 \\in J'$ and $|g(x)| > |\\beta|/2$ for all $x \\in J'$; (4) if $\\beta \\neq 0$ then $\\lim_{x\\to x_0}(f/g)(x) = \\alpha/\\beta$; (5) if $\\lim_{x\\to x_0}|f(x) - g(x)| = 0$ then $\\alpha = \\beta$; (6) if $f \\le g$ then $\\alpha \\le \\beta$; (7) Squeeze Theorem: if $f \\le h \\le g$ and $\\alpha = \\beta$, then $\\lim_{x\\to x_0} h(x) = \\alpha = \\beta$."
+        },
+        {
+          "number": "T1.0.4",
+          "kind": "Proposition",
+          "name": "Limit of a composition of functions",
+          "description": "If $\\lim_{x\\to x_0} f(x) = y_0$ and $\\lim_{y\\to y_0} g(y) = \\beta$, then $\\lim_{x\\to x_0} g(f(x)) = \\beta$."
+        },
+        {
+          "number": "T1.0.5",
+          "kind": "Proposition",
+          "name": "Limits of polynomials, reciprocals and monotone functions",
+          "description": "(1) If $P : \\mathbb{R} \\to \\mathbb{R}$ is a polynomial then $\\lim_{x\\to x_0} P(x) = P(x_0)$. (2) If $\\lim_{x\\to x_0} f(x) = +\\infty$ then $1/f(x)$ is well defined on an open interval $J'$ around $x_0$ and $\\lim_{x\\to x_0} 1/f(x) = 0$. (3) If $f : (a,b) \\to \\mathbb{R}$ is bounded above and monotone increasing then $\\lim_{x\\to x_0} f(x)$ exists for all $x_0 \\in (a,b)$. (4) $\\lim_{x\\to 0}\\sin(1/x)$ does not exist, while $\\lim_{x\\to 0} x\\sin(1/x) = 0$. (5) For $m \\in \\mathbb{N}$, $\\lim_{x\\to a}\\frac{x^m - a^m}{x - a} = m a^{m-1}$."
+        },
+        {
+          "number": "T1.0.6",
+          "kind": "Definition",
+          "name": "Monotone functions (non-decreasing, non-increasing, strictly increasing, strictly decreasing)",
+          "description": "A real function $f : J \\to \\mathbb{R}$ is (monotone): (1) non-decreasing if $f(x) \\le f(y)$ for all $x < y \\in J$; (2) non-increasing if $f(x) \\ge f(y)$ for all $x < y \\in J$; (3) strictly increasing if $f(x) < f(y)$ for all $x < y \\in J$; (4) strictly decreasing if $f(x) > f(y)$ for all $x < y \\in J$."
+        },
+        {
+          "number": "T1.0.7",
+          "kind": "Proposition",
+          "name": "Strictly monotone functions are injective",
+          "description": "If $f$ is strictly monotone on $J$, then $f$ is injective."
+        }
+      ]
+    },
+    {
+      "number": "T2",
+      "title": "One-sided limits",
+      "results": [
+        {
+          "number": "T2.0.1",
+          "kind": "Definition",
+          "name": "Right-hand limit (limit from above)",
+          "description": "Given $x_0 \\in J$ and $\\alpha \\in \\mathbb{R}$, we say that $\\alpha$ is the limit of $f$ as $x$ converges to $x_0$ from the right (or from above), and write $\\lim_{x\\to x_0^+} f(x) = \\alpha$, if for all $\\varepsilon > 0$ there exists $\\delta > 0$ such that $x \\in (x_0, x_0 + \\delta)$ implies $|f(x) - \\alpha| < \\varepsilon$."
+        },
+        {
+          "number": "T2.0.2",
+          "kind": "Definition",
+          "name": "Left-hand limit (limit from below)",
+          "description": "Given $x_0 \\in J$ and $\\alpha \\in \\mathbb{R}$, we say that $\\alpha$ is the limit of $f$ as $x$ converges to $x_0$ from the left (or from below), and write $\\lim_{x\\to x_0^-} f(x) = \\alpha$, if for all $\\varepsilon > 0$ there exists $\\delta > 0$ such that $x \\in (x_0 - \\delta, x_0)$ implies $|f(x) - \\alpha| < \\varepsilon$."
+        },
+        {
+          "number": "T2.0.3",
+          "kind": "Proposition",
+          "name": "Limit exists iff both one-sided limits exist and agree",
+          "description": "$\\lim_{x\\to x_0} f(x)$ exists if and only if both $\\lim_{x\\to x_0^+} f(x)$ and $\\lim_{x\\to x_0^-} f(x)$ exist and coincide.",
+          "prerequisites": [
+            "T1.0.1",
+            "T2.0.1",
+            "T2.0.2"
+          ]
+        },
+        {
+          "number": "T2.0.4",
+          "kind": "Proposition",
+          "name": "One-sided limits of monotone functions exist",
+          "description": "Let $f : J \\to \\mathbb{R}$ be a monotone function. Then for all $x_0 \\in J$ both one-sided limits $\\lim_{x\\to x_0^+} f(x)$ and $\\lim_{x\\to x_0^-} f(x)$ exist (but they need not be equal)."
+        }
+      ]
+    },
+    {
+      "number": "T3",
+      "title": "Continuous Functions",
+      "results": [
+        {
+          "number": "T3.0.1",
+          "kind": "Definition",
+          "name": "Continuity at a point (via limits)",
+          "description": "We say that $f$ is continuous at the point $x_0$ if $\\lim_{x\\to x_0} f(x) = f(x_0)$."
+        },
+        {
+          "number": "T3.0.2",
+          "kind": "Definition",
+          "name": "Continuity at a point (epsilon-delta)",
+          "description": "We say that $f$ is continuous at the point $x_0$ if for all $\\varepsilon > 0$ there is $\\delta = \\delta(\\varepsilon) > 0$ such that $|x - x_0| < \\delta$ implies $|f(x) - f(x_0)| < \\varepsilon$."
+        },
+        {
+          "number": "T3.0.3",
+          "kind": "Proposition",
+          "name": "Equivalence of the two definitions of continuity",
+          "description": "The two definitions of continuity of $f$ at $x_0$ (via the limit $\\lim_{x\\to x_0} f(x) = f(x_0)$, and via $\\varepsilon$-$\\delta$) are equivalent.",
+          "prerequisites": [
+            "T3.0.1",
+            "T3.0.2"
+          ]
+        },
+        {
+          "number": "T3.0.4",
+          "kind": "Lemma",
+          "name": "Continuous functions stay in an open interval near a point",
+          "description": "If $f$ is continuous at $x_0 \\in J$ and $f(x_0) \\in (\\alpha, \\beta)$, then there is $\\delta > 0$ such that $f(x) \\in (\\alpha, \\beta)$ for all $x \\in (x_0 - \\delta, x_0 + \\delta)$."
+        },
+        {
+          "number": "T3.0.5",
+          "kind": "Definition",
+          "name": "Continuous function on an open interval",
+          "description": "We say that $f : J \\to \\mathbb{R}$ is continuous if $f$ is continuous at every point of $J$."
+        },
+        {
+          "number": "T3.0.6",
+          "kind": "Theorem",
+          "name": "Intermediate Value Theorem",
+          "description": "Let $f : [a,b] \\to \\mathbb{R}$ be continuous on $[a,b]$ with $f(a) < f(b)$. If $f(a) < \\eta < f(b)$, there exists $\\alpha \\in (a,b)$ such that $f(\\alpha) = \\eta$.",
+          "prerequisites": [
+            "T3.0.4"
+          ]
+        },
+        {
+          "number": "T3.0.7",
+          "kind": "Corollary",
+          "name": "Polynomials of odd degree have a real root",
+          "description": "Every polynomial of odd degree has a real root.",
+          "prerequisites": [
+            "T3.0.6"
+          ]
+        },
+        {
+          "number": "T3.0.8",
+          "kind": "Proposition",
+          "name": "Monic polynomials of even degree have a global minimum",
+          "description": "Every polynomial $P(x) = x^n + a_{n-1}x^{n-1} + \\cdots + a_1 x + a_0$ with $n$ even has a global minimum, i.e. there is $x_0 \\in \\mathbb{R}$ such that $P(x_0) \\le P(y)$ for all $y \\in \\mathbb{R}$."
+        },
+        {
+          "number": "T3.0.9",
+          "kind": "Proposition",
+          "name": "Continuous function changing sign near every neighbourhood of a point vanishes there",
+          "description": "If $f : \\mathbb{R} \\to \\mathbb{R}$ is continuous at $x_0$ and $f$ assumes both positive and negative values on every open interval containing $x_0$, then $f(x_0) = 0$."
+        },
+        {
+          "number": "T3.0.10",
+          "kind": "Theorem",
+          "name": "Continuous functions are bounded on closed intervals",
+          "description": "Let $f : J \\to \\mathbb{R}$ be continuous. If $[a,b] \\subset J$, then there is $M \\in \\mathbb{R}$ such that $f(x) \\le M$ for all $x \\in [a,b]$. (Proof via Bolzano-Weierstrass.)"
+        },
+        {
+          "number": "T3.0.12",
+          "kind": "Definition",
+          "name": "Maximum value of a function",
+          "description": "Given $f : A \\to \\mathbb{R}$, we say that $f$ has a maximum value in $A$ (or $f$ attains its maximum in $A$) if there is $a \\in A$ such that $f(a) \\ge f(a')$ for all $a' \\in A$."
+        },
+        {
+          "number": "T3.0.13",
+          "kind": "Theorem",
+          "name": "Extreme Value Theorem - continuous functions have a maximum value on closed intervals",
+          "description": "Let $f : J \\to \\mathbb{R}$ be continuous. Given $[a,b] \\subset J$, there exists $x \\in [a,b]$ such that $f(x) = \\max_{[a,b]} f$, i.e. $f(x) \\ge f(y)$ for all $y \\in [a,b]$."
+        },
+        {
+          "number": "T3.0.14",
+          "kind": "Proposition",
+          "name": "Algebra of continuous functions",
+          "description": "(1) The sum of two continuous functions is continuous. (2) The product of two continuous functions is continuous. (3) If a function is continuous at a point and its value there is not zero, then its multiplicative inverse is continuous at that point. (4) The composition of two continuous functions is continuous."
+        },
+        {
+          "number": "T3.0.15",
+          "kind": "Definition",
+          "name": "Continuity on a closed interval",
+          "description": "We say that $f : [a,b] \\to \\mathbb{R}$ is continuous on $[a,b]$ if it is continuous on $(a,b)$ and at the endpoints $\\lim_{x\\to a^+} f(x) = f(a)$ and $\\lim_{x\\to b^-} f(x) = f(b)$."
+        },
+        {
+          "number": "T3.0.16",
+          "kind": "Proposition",
+          "name": "Continuous injective functions are monotone",
+          "description": "If $f : [a,b] \\to \\mathbb{R}$ is continuous and injective, then $f$ is (strictly) monotone on $[a,b]$.",
+          "prerequisites": [
+            "T3.0.6"
+          ]
+        },
+        {
+          "number": "T3.0.17",
+          "kind": "Theorem",
+          "name": "Continuity of the inverse function",
+          "description": "Let $f : [a,b] \\to [f(a), f(b)]$ be continuous and bijective. Then its inverse $f^{-1} : [f(a), f(b)] \\to [a,b]$ is also continuous.",
+          "prerequisites": [
+            "T3.0.16"
+          ]
+        },
+        {
+          "number": "T3.0.18",
+          "kind": "Proposition",
+          "name": "Nonvanishing continuous functions have constant sign; crossing graphs meet",
+          "description": "(1) Let $f : (a,b) \\to \\mathbb{R}$ be continuous. If $f(x) \\neq 0$ for all $x \\in (a,b)$, then the values of $f$ are either all positive or all negative. (2) Let $f, g : [a,b] \\to \\mathbb{R}$ be continuous. If $g(a) < f(a)$ and $g(b) > f(b)$, then there is $x_0 \\in (a,b)$ such that $f(x_0) = g(x_0)$."
+        }
+      ]
+    },
+    {
+      "number": "T4",
+      "title": "Continuous functions and the topology of the Real Line",
+      "results": [
+        {
+          "number": "T4.0.1",
+          "kind": "Definition",
+          "name": "Open set",
+          "description": "A subset $A \\subset \\mathbb{R}$ is open if for all $a \\in A$ there exists $\\delta = \\delta(a) > 0$ such that $(a - \\delta, a + \\delta) \\subset A$."
+        },
+        {
+          "number": "T4.0.2",
+          "kind": "Proposition",
+          "name": "Open sets are unions of open intervals",
+          "description": "A set $A$ is open if and only if it is the union of a family of open intervals $\\{I_\\alpha\\}_{\\alpha\\in\\Gamma}$, i.e. $A = \\bigcup_{\\alpha\\in\\Gamma} I_\\alpha$ (the index set $\\Gamma$ may be uncountable).",
+          "prerequisites": [
+            "T4.0.1"
+          ]
+        },
+        {
+          "number": "T4.0.3",
+          "kind": "Proposition",
+          "name": "Every open set is a countable union of open intervals",
+          "description": "Every open subset of $\\mathbb{R}$ is the countable union of open intervals.",
+          "prerequisites": [
+            "T4.0.2"
+          ]
+        },
+        {
+          "number": "T4.0.4",
+          "kind": "Definition",
+          "name": "Closed set",
+          "description": "A subset $B \\subset \\mathbb{R}$ is closed if its complement is open, i.e. $B$ is closed if and only if $\\mathbb{R} \\setminus B$ is open."
+        },
+        {
+          "number": "T4.0.4a",
+          "kind": "Remark",
+          "name": "The empty set is both open and closed",
+          "description": "By convention the empty set is both open and closed."
+        },
+        {
+          "number": "T4.0.5",
+          "kind": "Example",
+          "name": "Examples of open and closed sets",
+          "description": "(1) An open interval $(a,b)$ is an open set. (2) A set containing exactly one point is closed. (3) A closed interval $[a,b]$ is a closed set. (4) An interval of the form $[a,b)$ is neither open nor closed. (5) $\\mathbb{R}$ is both open and closed."
+        },
+        {
+          "number": "T4.0.6",
+          "kind": "Theorem",
+          "name": "Preimages of open sets under continuous functions are open",
+          "description": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be continuous and $A \\subset \\mathbb{R}$ open. Then $f^{-1}(A)$ is open."
+        },
+        {
+          "number": "T4.0.7",
+          "kind": "Proposition",
+          "name": "Level sets of continuous functions are closed",
+          "description": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ be continuous and $p \\in \\mathbb{R}$. Then $f^{-1}(p)$ is closed."
+        }
+      ]
+    },
+    {
+      "number": "T5",
+      "title": "Differentiable Functions",
+      "results": [
+        {
+          "number": "T5.0.1",
+          "kind": "Definition",
+          "name": "Differentiable function, derivative at a point",
+          "description": "Let $f : J \\to \\mathbb{R}$, where $J$ is an open interval. We say that $f$ is differentiable at $x_0 \\in J$ if the limit $f'(x_0) = \\lim_{x\\to x_0}\\frac{f(x) - f(x_0)}{x - x_0}$ exists. In that case $f'(x_0)$ is called the derivative of $f$ at $x_0$."
+        },
+        {
+          "number": "T5.0.2",
+          "kind": "Proposition",
+          "name": "Derivative as a limit of difference quotients in h",
+          "description": "Equivalently, $f'(x_0) = \\lim_{h\\to 0}\\frac{f(x_0 + h) - f(x_0)}{h}$.",
+          "prerequisites": [
+            "T5.0.1"
+          ]
+        },
+        {
+          "number": "T5.0.3",
+          "kind": "Proposition",
+          "name": "Differentiable implies continuous",
+          "description": "If $f$ is differentiable at $x_0$, then $f$ is continuous at $x_0$.",
+          "prerequisites": [
+            "T5.0.1"
+          ]
+        },
+        {
+          "number": "T5.0.5",
+          "kind": "Formula",
+          "name": "Derivative of sine",
+          "description": "$\\sin(x)$ is differentiable at every $x \\in \\mathbb{R}$ and $\\frac{d}{dx}\\sin(x) = \\cos(x)$."
+        },
+        {
+          "number": "T5.0.6",
+          "kind": "Proposition",
+          "name": "Sum, product, reciprocal and quotient rules for derivatives",
+          "description": "Assume $f, g : J \\to \\mathbb{R}$ are differentiable at $x_0 \\in J$. Then: (1) $f + g$ is differentiable at $x_0$ and $(f+g)'(x_0) = f'(x_0) + g'(x_0)$; (2) (product rule) $fg$ is differentiable at $x_0$ and $(fg)'(x_0) = f'(x_0)g(x_0) + g'(x_0)f(x_0)$; (3) if $f(x_0) \\neq 0$, then $h = 1/f$ is differentiable at $x_0$ and $h'(x_0) = -\\frac{f'(x_0)}{f(x_0)^2}$; (4) (quotient rule) if $g(x_0) \\neq 0$, then $f/g$ is differentiable at $x_0$ and $\\left(\\frac{f}{g}\\right)'(x_0) = \\frac{f'(x_0)g(x_0) - f(x_0)g'(x_0)}{g(x_0)^2}$.",
+          "prerequisites": [
+            "T5.0.3"
+          ]
+        },
+        {
+          "number": "T5.0.7",
+          "kind": "Formula",
+          "name": "Derivatives of constants, the identity and polynomials",
+          "description": "Constant functions are differentiable with derivative zero; the identity $f(x) = x$ has $f'(x) = 1$ for all $x \\in \\mathbb{R}$; and a polynomial $p(x) = a_n x^n + \\cdots + a_1 x + a_0$ is differentiable with $p'(x) = n a_n x^{n-1} + \\cdots + k a_k x^{k-1} + \\cdots + a_1$."
+        },
+        {
+          "number": "T5.0.8",
+          "kind": "Theorem",
+          "name": "Chain Rule",
+          "description": "Let $f : J \\to \\mathbb{R}$ and $g : I \\to \\mathbb{R}$, and suppose $x_0 \\in J$ with $f(x_0) \\in I$. If $f$ is differentiable at $x_0$ and $g$ is differentiable at $f(x_0)$, then $g \\circ f$ is differentiable at $x_0$ and $(g\\circ f)'(x_0) = g'(f(x_0))\\,f'(x_0)$."
+        },
+        {
+          "number": "T5.0.9",
+          "kind": "Definition",
+          "name": "Inverse functions",
+          "description": "Let $J$ and $I$ be open intervals of $\\mathbb{R}$. Functions $f : J \\to I$ and $g : I \\to J$ are inverses of each other if $(f \\circ g)(x) = x$ and $(g \\circ f)(y) = y$."
+        },
+        {
+          "number": "T5.0.10",
+          "kind": "Proposition",
+          "name": "Derivative of an inverse function",
+          "description": "If $f$ and $g$ are differentiable everywhere and inverses of each other, then $f'$ and $g'$ are both nonzero, and $f' = 1/g'(f)$."
+        }
+      ]
+    },
+    {
+      "number": "T6",
+      "title": "The Growth of a Function and Its Derivative",
+      "results": [
+        {
+          "number": "T6.1.1",
+          "kind": "Lemma",
+          "name": "Local comparison lemma (f'(c) > 0)",
+          "description": "If $f'(c) > 0$, then there exists $\\delta > 0$ such that for every $x \\in (c - \\delta, c)$ and $y \\in (c, c + \\delta)$ we have $f(x) < f(c) < f(y)$."
+        },
+        {
+          "number": "T6.1.1a",
+          "kind": "Remark",
+          "name": "A positive derivative at a point does not imply local monotonicity",
+          "description": "$f'(c) > 0$ at a single point does NOT imply monotonicity on an interval $(c - \\delta, c + \\delta)$. It only gives a one-sided comparison: on a sufficiently small neighbourhood of $c$, values of $f$ to the left of $c$ lie below $f(c)$ and values to the right lie above $f(c)$, so $f$ \"tilts upward\" through $c$, without assuming differentiability elsewhere."
+        },
+        {
+          "number": "T6.2.1",
+          "kind": "Lemma",
+          "name": "Local comparison when f'(c) > 0 (repeated statement of Lemma T6.1.1)",
+          "description": "(Same statement as Lemma T6.1.1, repeated in the notes.) Let $f : I \\to \\mathbb{R}$ be differentiable at a point $c \\in I$ with $f'(c) > 0$. Then there exists $\\delta > 0$ such that for every $x \\in (c - \\delta, c)$ and $y \\in (c, c + \\delta)$ we have $f(x) < f(c) < f(y)$."
+        },
+        {
+          "number": "T6.2.1a",
+          "kind": "Remark",
+          "name": "Positive derivative at a point and monotonicity (repeat of Remark T6.1.1a)",
+          "description": "(Repeat of Remark T6.1.1a.) $f'(c) > 0$ forces the graph to tilt upward as it passes through $c$, but a positive derivative at a single point does NOT imply that $f$ is monotone on any interval around that point; we only get the one-sided comparison: close to $c$, values to the left lie below $f(c)$ and values to the right lie above $f(c)$."
+        },
+        {
+          "number": "T6.2.2",
+          "kind": "Example",
+          "name": "A function with f'(0) > 0 that is not monotone near 0",
+          "description": "Fix $1 < \\alpha < 2$ and define $f(x) = x + |x|^\\alpha \\sin(1/x)$ for $x \\neq 0$, $f(0) = 0$. Then $f$ is differentiable at $0$ with $f'(0) = 1 > 0$, but $f$ is NOT monotone increasing on any interval containing $0$."
+        },
+        {
+          "number": "T6.2.3",
+          "kind": "Lemma",
+          "name": "Analogue for a negative derivative at a point: f'(c) < 0 forces f to tilt downward",
+          "description": "If $f$ is differentiable at $c$ with $f'(c) < 0$, then there exists $\\delta > 0$ such that for every $x \\in (c - \\delta, c)$ and $y \\in (c, c + \\delta)$ we have $f(x) > f(c) > f(y)$."
+        },
+        {
+          "number": "T6.2.4",
+          "kind": "Proposition",
+          "name": "One-sided comparison gives a nonnegative one-sided derivative",
+          "description": "If $f(c) < f(y)$ for all $y \\in (c, c + \\delta)$, then $\\lim_{y\\to c^+}\\frac{f(y) - f(c)}{y - c} \\ge 0$ whenever the limit exists (the limit may fail to exist, or may equal $0$)."
+        },
+        {
+          "number": "T6.3.1",
+          "kind": "Proposition",
+          "name": "Positive derivative implies strictly increasing (via local comparison)",
+          "description": "Let $f : (a,b) \\to \\mathbb{R}$ be differentiable with $f'(t) > 0$ for all $t \\in (a,b)$. Then $f$ is strictly increasing on $(a,b)$.",
+          "prerequisites": [
+            "T6.1.1",
+            "T5.0.3"
+          ]
+        },
+        {
+          "number": "T6.3.2",
+          "kind": "Proposition",
+          "name": "Negative or nonnegative derivative and monotonicity",
+          "description": "Let $f : (a,b) \\to \\mathbb{R}$ be differentiable. If $f'(t) < 0$ for all $t \\in (a,b)$ then $f$ is strictly decreasing on $(a,b)$; if $f'(t) \\ge 0$ for all $t \\in (a,b)$ then $f$ is non-decreasing on $(a,b)$.",
+          "prerequisites": [
+            "T6.3.1"
+          ]
+        },
+        {
+          "number": "T6.3.4",
+          "kind": "Proposition",
+          "name": "Local injectivity criterion",
+          "description": "If $f$ is differentiable on a neighbourhood of $a \\in \\mathbb{R}$, $x \\mapsto f'(x)$ is continuous and $f'(a) \\neq 0$, then for some $\\delta > 0$ the function $f$ is injective on $(a - \\delta, a + \\delta)$."
+        },
+        {
+          "number": "T6.4.1",
+          "kind": "Definition",
+          "name": "Local maximum and local minimum (local extremum)",
+          "description": "$f$ attains a local maximum at $c$ if there exists $\\delta > 0$ such that $f(c) \\ge f(x)$ for all $x \\in (c - \\delta, c + \\delta)$. Similarly, $f$ attains a local minimum at $c$ if there exists $\\delta > 0$ such that $f(c) \\le f(x)$ for all $x \\in (c - \\delta, c + \\delta)$."
+        },
+        {
+          "number": "T6.4.2",
+          "kind": "Theorem",
+          "name": "Fermat's theorem (interior extrema are critical points)",
+          "description": "If $f$ attains a local maximum or a local minimum at $c$ and $f$ is differentiable at $c$, then $f'(c) = 0$.",
+          "prerequisites": [
+            "T6.4.1"
+          ]
+        },
+        {
+          "number": "T6.4.2a",
+          "kind": "Remark",
+          "name": "Critical points need not be extrema",
+          "description": "The converse of Fermat's theorem is false: for $f(x) = x^3$ we have $f'(0) = 0$, but $0$ is neither a local maximum nor a local minimum (it is a saddle point)."
+        },
+        {
+          "number": "T6.4.3",
+          "kind": "Definition",
+          "name": "Critical point",
+          "description": "A point $c$ is called a critical point of $f$ if $f'(c) = 0$."
+        },
+        {
+          "number": "T6.4.3a",
+          "kind": "Theorem",
+          "name": "Snell's law (law of refraction)",
+          "description": "Let $M_1$ and $M_2$ be two media separated by a straight line, with speed of light $v_1$ in $M_1$ and $v_2$ in $M_2$. If a light ray travels from a point $P \\in M_1$ to a point $Q \\in M_2$ and crosses the interface making angles $\\theta_1$ and $\\theta_2$ with the normal, then $\\frac{\\sin\\theta_1}{\\sin\\theta_2} = \\frac{v_1}{v_2}$."
+        },
+        {
+          "number": "T6.4.3b",
+          "kind": "Remark",
+          "name": "Principle of least time for light (optics)",
+          "description": "Fermat's principle: the path light takes to travel between two points $P$ and $Q$ is the path of least time. Fermat derived Snell's law from this variational principle."
+        },
+        {
+          "number": "T6.5.1",
+          "kind": "Example",
+          "name": "Deriving Snell's law from Fermat's principle",
+          "description": "Put the interface on $y = 0$ with $P = (0, h)$, $Q = (a, -b)$, $a, b, h > 0$, and let the ray cross at $(x, 0)$, $x \\in (0, a)$. The travel time is $T(x) = \\frac{\\sqrt{x^2 + h^2}}{v_1} + \\frac{\\sqrt{(a-x)^2 + b^2}}{v_2}$. Setting $T'(x) = 0$ gives $\\frac{\\sin\\theta_1}{v_1} = \\frac{\\sin\\theta_2}{v_2}$, i.e. Snell's law, and the critical point is a global minimum.",
+          "prerequisites": [
+            "T6.4.2",
+            "T6.4.3a",
+            "T6.4.3b"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "T7",
+      "title": "Existence of critical points",
+      "results": [
+        {
+          "number": "T7.0.1",
+          "kind": "Example",
+          "name": "A function on a closed interval with no interior critical point",
+          "description": "$f : [a,b] \\to \\mathbb{R}$, $f(x) = x$, has its minimum at $a$ and maximum at $b$, but there is no $t \\in (a,b)$ with $f'(t) = 0$ (in fact $f' = 1$ everywhere)."
+        },
+        {
+          "number": "T7.1.1",
+          "kind": "Theorem",
+          "name": "Rolle's Theorem",
+          "description": "Let $f : [a,b] \\to \\mathbb{R}$ be continuous on $[a,b]$ and differentiable on $(a,b)$. If $f(a) = f(b)$, then there exists $t \\in (a,b)$ such that $f'(t) = 0$.",
+          "prerequisites": [
+            "T3.0.13",
+            "T6.4.2"
+          ]
+        },
+        {
+          "number": "T7.2.1",
+          "kind": "Proposition",
+          "name": "Critical point between points where the derivative changes sign",
+          "description": "Let $f : (a,b) \\to \\mathbb{R}$ be differentiable on $(a,b)$. If $x < y$ in $(a,b)$ satisfy $f'(x) > 0 > f'(y)$, then there exists $t \\in (x,y)$ such that $f'(t) = 0$.",
+          "prerequisites": [
+            "T6.1.1",
+            "T6.2.3",
+            "T3.0.13",
+            "T6.4.2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "T8",
+      "title": "Two important applications",
+      "results": [
+        {
+          "number": "T8.1.1",
+          "kind": "Theorem",
+          "name": "Mean Value Theorem",
+          "description": "Let $f : [a,b] \\to \\mathbb{R}$ be continuous on $[a,b]$ and differentiable on $(a,b)$. Then there exists $t \\in (a,b)$ such that $f'(t) = \\frac{f(b) - f(a)}{b - a}$.",
+          "prerequisites": [
+            "T7.1.1"
+          ]
+        },
+        {
+          "number": "T8.1.2",
+          "kind": "Corollary",
+          "name": "Positive derivative implies strictly increasing (via the Mean Value Theorem)",
+          "description": "If $f'(t) > 0$ for all $t \\in (a,b)$, then $f$ is strictly increasing on $(a,b)$.",
+          "prerequisites": [
+            "T8.1.1"
+          ]
+        },
+        {
+          "number": "T8.1.3",
+          "kind": "Corollary",
+          "name": "Zero derivative implies constant",
+          "description": "Let $f : J \\to \\mathbb{R}$ be differentiable. If $f'(x) = 0$ for all $x \\in J$, then $f$ is constant on $J$ (the converse of Exercise T5.0.7 part (2)).",
+          "prerequisites": [
+            "T8.1.1"
+          ]
+        },
+        {
+          "number": "T8.2.1",
+          "kind": "Theorem",
+          "name": "Darboux's theorem (Intermediate Value Property for derivatives)",
+          "description": "Let $f : (a,b) \\to \\mathbb{R}$ be differentiable on $(a,b)$. Then $f'$ satisfies the intermediate value property: for every $x < y$ in $(a,b)$ and every real number $c$ between $f'(x)$ and $f'(y)$, there exists $t \\in (x,y)$ such that $f'(t) = c$. This holds even when $f'$ is not continuous.",
+          "prerequisites": [
+            "T7.2.1"
+          ]
+        },
+        {
+          "number": "T8.2.3",
+          "kind": "Corollary",
+          "name": "Nonvanishing derivative implies strict monotonicity",
+          "description": "If $f : (a,b) \\to \\mathbb{R}$ is differentiable and $f'(t) \\neq 0$ for all $t \\in (a,b)$, then $f$ is strictly monotone on $(a,b)$.",
+          "prerequisites": [
+            "T8.2.1",
+            "T8.1.2"
+          ]
+        },
+        {
+          "number": "T8.2.4",
+          "kind": "Proposition",
+          "name": "Functions with unit-speed derivative",
+          "description": "Let $J \\subset \\mathbb{R}$ be an interval and $f : J \\to \\mathbb{R}$ differentiable with $|f'(t)| = 1$ for all $t \\in J$. Then there is a constant $c \\in \\mathbb{R}$ such that either $f(t) = t + c$ for all $t \\in J$, or $f(t) = -t + c$ for all $t \\in J$. (Used to show arc-length parametrisations are unique up to translation and reversal.)"
+        }
+      ]
+    },
+    {
+      "number": "T9",
+      "title": "L'Hôpital's Rule",
+      "results": [
+        {
+          "number": "T9.0.1",
+          "kind": "Theorem",
+          "name": "L'Hopital's Rule (L'Hôpital, 0/0 form)",
+          "description": "Assume that $\\lim_{x\\to a} f(x) = \\lim_{x\\to a} g(x) = 0$. If the limit $\\lim_{x\\to a}\\frac{f'(x)}{g'(x)}$ exists, then the limit $\\lim_{x\\to a}\\frac{f(x)}{g(x)}$ also exists, and both limits are equal. (The existence of $\\lim f'/g'$ implicitly assumes that $f, g$ are differentiable and $g' \\neq 0$ on a punctured neighbourhood of $a$.)",
+          "prerequisites": [
+            "T7.1.1",
+            "T8.2.3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "T10",
+      "title": "Second derivatives",
+      "results": [
+        {
+          "number": "T10.2.1",
+          "kind": "Theorem",
+          "name": "Second derivative test",
+          "description": "Let $a$ be a critical point of $f$, i.e. $f'(a) = 0$. (1) If $f''(a) > 0$ then $f$ has a local minimum at $a$. (2) If $f''(a) < 0$ then $f$ has a local maximum at $a$.",
+          "prerequisites": [
+            "T6.1.1",
+            "T6.3.1"
+          ]
+        },
+        {
+          "number": "T10.3.1",
+          "kind": "Theorem",
+          "name": "Second derivative at a local minimum is nonnegative (converse of the second derivative test)",
+          "description": "Assume $f''(a)$ exists and $f$ has a local minimum at $a$. Then $f''(a) \\ge 0$.",
+          "prerequisites": [
+            "T6.4.2",
+            "T10.2.1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "T11",
+      "title": "Convexity",
+      "results": [
+        {
+          "number": "T11.1.1",
+          "kind": "Definition",
+          "name": "Convex set",
+          "description": "A set $U \\subset \\mathbb{R}^2$ is convex if for every two points $p, q \\in U$ the straight line segment joining $p$ and $q$ is contained in $U$; equivalently, $(1-t)p + tq \\in U$ for every $t \\in [0,1]$."
+        },
+        {
+          "number": "T11.1.2",
+          "kind": "Example",
+          "name": "The closed unit disk is convex; the punctured disk is not",
+          "description": "The closed unit disk $D = \\{x \\in \\mathbb{R}^2 : |x| \\le 1\\}$ is convex, but $D \\setminus \\{0\\}$ is not: $p = (1/2, 0)$ and $q = (-1/2, 0)$ lie in it but their midpoint $0$ does not."
+        },
+        {
+          "number": "T11.2.1",
+          "kind": "Definition",
+          "name": "Epigraph of a function",
+          "description": "The epigraph of $f : I \\to \\mathbb{R}$ is the set $\\mathrm{epi}(f) := \\{(x,y) \\in I \\times \\mathbb{R} : y \\ge f(x)\\} \\subset \\mathbb{R}^2$."
+        },
+        {
+          "number": "T11.2.2",
+          "kind": "Definition",
+          "name": "Convex function: geometric definition (convex epigraph)",
+          "description": "We say that $f$ is convex on $I$ if $\\mathrm{epi}(f)$ is a convex set in $\\mathbb{R}^2$.",
+          "prerequisites": [
+            "T11.1.1",
+            "T11.2.1"
+          ]
+        },
+        {
+          "number": "T11.2.3",
+          "kind": "Lemma",
+          "name": "Jensen inequality (characterisation of convex functions)",
+          "description": "Let $f : I \\to \\mathbb{R}$. The following are equivalent: (1) $f$ is convex on $I$ in the sense of Definition T11.2.2; (2) for every $a < b$ in $I$ and every $t \\in [0,1]$, $f((1-t)a + tb) \\le (1-t)f(a) + t f(b)$.",
+          "prerequisites": [
+            "T11.2.2"
+          ]
+        },
+        {
+          "number": "T11.2.4",
+          "kind": "Definition",
+          "name": "Chord line",
+          "description": "Given $a < b$ in $I$, $\\ell_{a,b}$ denotes the affine function whose graph is the straight line through $(a, f(a))$ and $(b, f(b))$: $\\ell_{a,b}(x) := \\frac{f(b) - f(a)}{b - a}(x - a) + f(a)$."
+        },
+        {
+          "number": "T11.2.5",
+          "kind": "Lemma",
+          "name": "Chord inequality (graph lies below chords)",
+          "description": "Let $f : I \\to \\mathbb{R}$. The following are equivalent: (1) $f$ is convex on $I$; (2) for every $a < b$ in $I$ and every $x \\in [a,b]$, $f(x) \\le \\ell_{a,b}(x)$.",
+          "prerequisites": [
+            "T11.2.3",
+            "T11.2.4"
+          ]
+        },
+        {
+          "number": "T11.2.6",
+          "kind": "Example",
+          "name": "Examples of convex functions: x^2, e^x, |x|",
+          "description": "The functions $x \\mapsto x^2$ and $x \\mapsto e^x$ are convex on $\\mathbb{R}$. The function $x \\mapsto |x|$ is also convex on $\\mathbb{R}$ (even though it is not differentiable at $0$)."
+        },
+        {
+          "number": "T11.2.7",
+          "kind": "Proposition",
+          "name": "Sums and nonnegative multiples of convex functions are convex",
+          "description": "If $f$ and $g$ are convex on $I$, then so is $f + g$; and if $\\lambda \\ge 0$, then $\\lambda f$ is convex.",
+          "prerequisites": [
+            "T11.2.3"
+          ]
+        },
+        {
+          "number": "T11.2.8",
+          "kind": "Proposition",
+          "name": "The maximum of two convex functions is convex",
+          "description": "If $f, g$ are convex on $I$, then $x \\mapsto \\max\\{f(x), g(x)\\}$ is convex on $I$."
+        },
+        {
+          "number": "T11.3.1",
+          "kind": "Definition",
+          "name": "Strictly convex function",
+          "description": "$f : I \\to \\mathbb{R}$ is strictly convex on $I$ if for every $a < b$ in $I$ and every $t \\in (0,1)$, $f((1-t)a + tb) < (1-t)f(a) + t f(b)$. Equivalently, $f(x) < \\ell_{a,b}(x)$ for every $a < b$ in $I$ and every $x \\in (a,b)$."
+        },
+        {
+          "number": "T11.4.1",
+          "kind": "Theorem",
+          "name": "Increasing derivative implies convexity",
+          "description": "Let $I$ be an interval and $f : I \\to \\mathbb{R}$ differentiable. (1) If $f'$ is increasing on $I$, then $f$ is convex on $I$. (2) If $f'$ is strictly increasing on $I$, then $f$ is strictly convex on $I$.",
+          "prerequisites": [
+            "T11.2.5",
+            "T3.0.13",
+            "T6.4.2"
+          ]
+        },
+        {
+          "number": "T11.4.1a",
+          "kind": "Remark",
+          "name": "Nonnegative second derivative implies convex",
+          "description": "If $f''$ exists and $f''(x) \\ge 0$ on $I$, then $f'$ is increasing, hence $f$ is convex by Theorem T11.4.1 (\"$f'' \\ge 0$ means convex\").",
+          "prerequisites": [
+            "T11.4.1",
+            "T6.3.2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "T12",
+      "title": "Some consequences of convexity",
+      "results": [
+        {
+          "number": "T12.1.1",
+          "kind": "Proposition",
+          "name": "Chord extension inequality",
+          "description": "Let $f : I \\to \\mathbb{R}$ be convex and fix $a < b$ in $I$. Then $\\ell_{a,b}(x) \\le f(x)$ for all $x \\in I \\setminus [a,b]$.",
+          "prerequisites": [
+            "T11.2.5"
+          ]
+        },
+        {
+          "number": "T12.1.3",
+          "kind": "Proposition",
+          "name": "Chord extension property implies convexity",
+          "description": "Let $I \\subset \\mathbb{R}$ be an interval and $f : I \\to \\mathbb{R}$. If for every $a < b$ in $I$ the chord line $\\ell_{a,b}$ satisfies the chord extension inequality $f(x) \\ge \\ell_{a,b}(x)$ for all $x \\in I \\setminus [a,b]$, then $f$ is convex on $I$."
+        },
+        {
+          "number": "T12.1.3a",
+          "kind": "Remark",
+          "name": "Convex functions are squeezed between chords",
+          "description": "For a convex function $f$ and any $a < b$ in $I$: $f(x) \\le \\ell_{a,b}(x)$ for $x \\in [a,b]$, and $f(x) \\ge \\ell_{a,b}(x)$ for $x \\in I \\setminus [a,b]$ (\"one chord, two inequalities\").",
+          "prerequisites": [
+            "T11.2.5",
+            "T12.1.1"
+          ]
+        },
+        {
+          "number": "T12.2.1",
+          "kind": "Theorem",
+          "name": "Convex functions are continuous at interior points",
+          "description": "Let $f : I \\to \\mathbb{R}$ be convex. Then $f$ is continuous at every interior point of $I$.",
+          "prerequisites": [
+            "T11.2.5",
+            "T12.1.1",
+            "T1.0.3"
+          ]
+        },
+        {
+          "number": "T12.2.2",
+          "kind": "Example",
+          "name": "A convex function discontinuous at an endpoint",
+          "description": "There are convex functions $f : [0,1] \\to \\mathbb{R}$ that are not continuous at an endpoint, e.g. $\\lim_{x\\to 0^+} f(x) \\neq f(0)$; so Theorem T12.2.1 fails at the boundary of an interval."
+        },
+        {
+          "number": "T12.3.1",
+          "kind": "Proposition",
+          "name": "Monotonicity of secant slopes for convex functions",
+          "description": "Let $f : I \\to \\mathbb{R}$ be convex. Then for any $a < b < c$ in $I$, $\\frac{f(b) - f(a)}{b - a} \\le \\frac{f(c) - f(b)}{c - b}$.",
+          "prerequisites": [
+            "T12.1.1",
+            "T11.2.5"
+          ]
+        },
+        {
+          "number": "T12.3.2",
+          "kind": "Corollary",
+          "name": "Secant slopes over four points",
+          "description": "Let $f : I \\to \\mathbb{R}$ be convex. Then for any $a < b < c < d$ in $I$, $\\frac{f(b) - f(a)}{b - a} \\le \\frac{f(d) - f(c)}{d - c}$.",
+          "prerequisites": [
+            "T12.3.1"
+          ]
+        },
+        {
+          "number": "T12.3.3",
+          "kind": "Example",
+          "name": "A convex function with a corner: |x|",
+          "description": "$f(x) = |x|$ is convex on $\\mathbb{R}$ and not differentiable at $0$, but Proposition T12.3.1 still applies: secant slopes increase as you move to the right."
+        },
+        {
+          "number": "T12.4.1",
+          "kind": "Corollary",
+          "name": "Derivatives of convex functions are increasing",
+          "description": "Let $f : I \\to \\mathbb{R}$ be convex. If $f$ is differentiable at two points $s < t$ in the interior of $I$, then $f'(s) \\le f'(t)$.",
+          "prerequisites": [
+            "T12.3.1"
+          ]
+        },
+        {
+          "number": "T12.4.2",
+          "kind": "Proposition",
+          "name": "Supporting line inequality (tangent lines lie below a convex function)",
+          "description": "Let $f : I \\to \\mathbb{R}$ be convex and differentiable at an interior point $x_0 \\in I$. Then for every $x \\in I$, $f(x) \\ge f(x_0) + f'(x_0)(x - x_0)$. That is, every tangent line (where it exists) is a global under-estimate for $f$.",
+          "prerequisites": [
+            "T12.3.1"
+          ]
+        },
+        {
+          "number": "T12.4.3",
+          "kind": "Proposition",
+          "name": "Strictly convex functions have at most one critical point, a global minimiser",
+          "description": "Let $f : I \\to \\mathbb{R}$ be strictly convex and differentiable. Then $f$ has at most one critical point on $I$. Moreover, if $f'(c) = 0$ for some $c \\in I$, then $c$ is the unique global minimiser of $f$ on $I$."
+        },
+        {
+          "number": "T12.4.4",
+          "kind": "Proposition",
+          "name": "Bounded convex functions on a half-line have a limit at infinity",
+          "description": "Let $f : [0, \\infty) \\to \\mathbb{R}$ be convex and bounded. Then $\\lim_{x\\to\\infty} f(x)$ exists and is finite."
+        },
+        {
+          "number": "T12.4.5",
+          "kind": "Proposition",
+          "name": "Derivative at infinity of a bounded convex function tends to zero",
+          "description": "Let $f : [0, \\infty) \\to \\mathbb{R}$ be convex and bounded, and differentiable on $(0, \\infty)$. Then $\\lim_{x\\to\\infty} f'(x) = 0$.",
+          "prerequisites": [
+            "T12.4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "T13",
+      "title": "The Inverse Function Theorem",
+      "results": [
+        {
+          "number": "T13.0.1",
+          "kind": "Definition",
+          "name": "Inverse of a bijection between intervals",
+          "description": "Let $f : (a,b) \\to (c,d)$ be a bijection. A function $g : (c,d) \\to (a,b)$ is its inverse if $f(g(x)) = x$ for all $x \\in (c,d)$ (equivalently $g(f(y)) = y$ for all $y \\in (a,b)$); we write $g = f^{-1}$. (Note $f^{-1}(u)$ does not mean $1/f(u)$.)"
+        },
+        {
+          "number": "T13.0.2",
+          "kind": "Proposition",
+          "name": "Continuous injective functions on an interval are strictly monotone",
+          "description": "If $f$ is continuous and injective on an interval $(x,y)$, then $f$ is either strictly increasing or strictly decreasing on that interval."
+        },
+        {
+          "number": "T13.0.3",
+          "kind": "Theorem",
+          "name": "Inverse of a continuous bijection is continuous",
+          "description": "Let $f : (a,b) \\to (c,d)$ be a continuous bijection. Then $f^{-1}$ is also continuous on $(c,d)$.",
+          "prerequisites": [
+            "T13.0.2"
+          ]
+        },
+        {
+          "number": "T13.0.4",
+          "kind": "Theorem",
+          "name": "Derivative of the inverse function",
+          "description": "Let $f$ be continuous and injective on an open interval $I$, and differentiable at $x_0 \\in I$ with $f'(x_0) \\neq 0$. Then $f^{-1}$ is differentiable at $f(x_0)$ and $(f^{-1})'(f(x_0)) = 1/f'(x_0)$.",
+          "prerequisites": [
+            "T13.0.3"
+          ]
+        },
+        {
+          "number": "T13.0.5",
+          "kind": "Theorem",
+          "name": "The Inverse Function Theorem",
+          "description": "Let $I$ be an open interval and $f : I \\to \\mathbb{R}$ a $C^1(I)$ function, i.e. $f$ is differentiable on $I$ with continuous derivative. If $f'(a) \\neq 0$ for some $a \\in I$, then there exists $\\delta > 0$ such that $f : (a - \\delta, a + \\delta) \\to \\mathbb{R}$ is invertible and its inverse $f^{-1}$ is differentiable with $(f^{-1})'(f(t)) = 1/f'(t)$."
+        }
+      ]
+    },
+    {
+      "number": "T14",
+      "title": "The Integral",
+      "results": [
+        {
+          "number": "T14.1.1",
+          "kind": "Definition",
+          "name": "Partition of an interval",
+          "description": "A partition of $[a,b]$ is a finite collection of points in $[a,b]$ containing both endpoints, written $P : a = t_0 < t_1 < \\cdots < t_n = b$, or $P = \\{t_0, t_1, \\dots, t_n\\}$."
+        },
+        {
+          "number": "T14.1.2",
+          "kind": "Definition",
+          "name": "Lower and upper sums",
+          "description": "Let $f : [a,b] \\to \\mathbb{R}$ be bounded and $P = \\{t_0, \\dots, t_n\\}$ a partition of $[a,b]$. Let $m_i := \\inf\\{f(x) : x \\in [t_{i-1}, t_i]\\}$ and $M_i := \\sup\\{f(x) : x \\in [t_{i-1}, t_i]\\}$. The lower sum is $L(f,P) := \\sum_{i=1}^n m_i (t_i - t_{i-1})$ and the upper sum is $U(f,P) := \\sum_{i=1}^n M_i (t_i - t_{i-1})$. Since $m_i \\le M_i$, $L(f,P) \\le U(f,P)$ for every partition $P$.",
+          "prerequisites": [
+            "T14.1.1"
+          ]
+        },
+        {
+          "number": "T14.1.3",
+          "kind": "Definition",
+          "name": "Refinement of a partition",
+          "description": "Given two partitions $P$ and $P'$ of $[a,b]$, $P'$ is a refinement of $P$ if $P \\subset P'$."
+        },
+        {
+          "number": "T14.1.4",
+          "kind": "Lemma",
+          "name": "Refinement lemma",
+          "description": "Let $P$ and $P'$ be partitions of $[a,b]$. If $P'$ is a refinement of $P$ then $L(f,P) \\le L(f,P')$ and $U(f,P') \\le U(f,P)$.",
+          "prerequisites": [
+            "T14.1.2",
+            "T14.1.3"
+          ]
+        },
+        {
+          "number": "T14.2.1",
+          "kind": "Lemma",
+          "name": "Lower sums are at most upper sums (key comparison lemma)",
+          "description": "Given any two partitions $P$ and $Q$ of $[a,b]$, $L(f,P) \\le U(f,Q)$.",
+          "prerequisites": [
+            "T14.1.4"
+          ]
+        },
+        {
+          "number": "T14.3.1",
+          "kind": "Example",
+          "name": "The Dirichlet function has lower integral less than upper integral",
+          "description": "For $f : [0,1] \\to \\mathbb{R}$ with $f(x) = 1$ for $x \\in \\mathbb{Q}$ and $f(x) = 0$ for $x \\notin \\mathbb{Q}$, $\\sup\\{L(f,P) : P\\} < \\inf\\{U(f,P) : P\\}$ (here $0 < 1$)."
+        },
+        {
+          "number": "T14.3.2",
+          "kind": "Definition",
+          "name": "Integrable function and the integral",
+          "description": "A bounded function $f : [a,b] \\to \\mathbb{R}$ is (Darboux) integrable if $\\sup\\{L(f,P) : P \\text{ partition of } [a,b]\\} = \\inf\\{U(f,P) : P \\text{ partition of } [a,b]\\}$. The common value is the integral of $f$ over $[a,b]$, denoted $\\int_a^b f(x)\\,dx$.",
+          "prerequisites": [
+            "T14.1.2"
+          ]
+        },
+        {
+          "number": "T14.4.1",
+          "kind": "Theorem",
+          "name": "Riemann's criterion for integrability (epsilon criterion)",
+          "description": "Let $f$ be bounded on $[a,b]$. Then $f$ is integrable on $[a,b]$ if and only if for every $\\varepsilon > 0$ there exists a partition $P$ of $[a,b]$ such that $U(f,P) - L(f,P) < \\varepsilon$.",
+          "prerequisites": [
+            "T14.1.4",
+            "T14.2.1"
+          ]
+        },
+        {
+          "number": "T14.5.1",
+          "kind": "Theorem",
+          "name": "Continuous functions are integrable",
+          "description": "If $f$ is continuous on $[a,b]$, then $f$ is integrable on $[a,b]$. (Proof uses uniform continuity of $f$ on $[a,b]$.)",
+          "prerequisites": [
+            "T14.4.1"
+          ]
+        },
+        {
+          "number": "T14.5.2",
+          "kind": "Proposition",
+          "name": "Functions continuous except at finitely many points are integrable",
+          "description": "If $f : [a,b] \\to \\mathbb{R}$ is (bounded and) continuous except perhaps at finitely many points, then it is integrable.",
+          "prerequisites": [
+            "T14.4.1"
+          ]
+        },
+        {
+          "number": "T14.5.3",
+          "kind": "Example",
+          "name": "Integrability of the Dirichlet function, a step function and sin(1/x)",
+          "description": "(1) The Dirichlet function ($1$ on $\\mathbb{Q}$, $0$ off $\\mathbb{Q}$) is not integrable. (2) A step function is integrable. (3) $f(x) = \\sin(1/x)$ for $x \\neq 0$, $f(0) = 0$, is integrable."
+        },
+        {
+          "number": "T14.5.4",
+          "kind": "Example",
+          "name": "Thomae's function is integrable with integral zero",
+          "description": "Thomae's function $T : [0,1] \\to \\mathbb{R}$, $T(x) = 0$ for $x \\notin \\mathbb{Q}$ and $T(p/q) = 1/q$ in lowest terms, satisfies: (1) for each $\\varepsilon > 0$ there are only finitely many $x \\in [0,1]$ with $T(x) \\ge \\varepsilon$; (2) $T$ is integrable on $[0,1]$ with $\\int_0^1 T(t)\\,dt = 0$; (3) there is an integrable $f : [-1,1] \\to \\mathbb{R}$ such that $f \\circ T$ is not integrable."
+        }
+      ]
+    },
+    {
+      "number": "T15",
+      "title": "Basic Properties of Integrable functions",
+      "results": [
+        {
+          "number": "T15.0.1",
+          "kind": "Theorem",
+          "name": "Additivity of the domain of integration",
+          "description": "Let $a < b < c$. Then $f$ is integrable on $[a,c]$ if and only if $f$ is integrable on $[a,b]$ and on $[b,c]$. Moreover, in that case $\\int_a^c f(x)\\,dx = \\int_a^b f(x)\\,dx + \\int_b^c f(x)\\,dx$.",
+          "prerequisites": [
+            "T14.4.1",
+            "T14.1.4"
+          ]
+        },
+        {
+          "number": "T15.0.2",
+          "kind": "Theorem",
+          "name": "Additivity of the integrand (integral of a sum)",
+          "description": "If $f$ and $g$ are integrable on $[a,b]$, then $f + g$ is integrable on $[a,b]$ and $\\int_a^b (f+g) = \\int_a^b f + \\int_a^b g$.",
+          "prerequisites": [
+            "T14.4.1"
+          ]
+        },
+        {
+          "number": "T15.0.3",
+          "kind": "Proposition",
+          "name": "Scaling of the integral",
+          "description": "If $f$ is integrable on $[a,b]$ and $c \\in \\mathbb{R}$, then $cf$ is integrable on $[a,b]$ and $\\int_a^b cf = c\\int_a^b f$."
+        },
+        {
+          "number": "T15.0.4",
+          "kind": "Proposition",
+          "name": "Products of integrable functions are integrable",
+          "description": "(1) If $f$ is integrable on $[a,b]$ then $f^2$ is integrable on $[a,b]$. (2) If $f$ and $g$ are integrable on $[a,b]$ then $fg$ is integrable on $[a,b]$ (use $2fg = (f+g)^2 - f^2 - g^2$)."
+        },
+        {
+          "number": "T15.0.5",
+          "kind": "Proposition",
+          "name": "Integral triangle inequality",
+          "description": "Let $f : [a,b] \\to \\mathbb{R}$ be integrable. (1) For any partition $P$ of $[a,b]$, $U(|f|,P) - L(|f|,P) \\le U(f,P) - L(f,P)$. (2) Hence $|f|$ is integrable on $[a,b]$. (3) $\\left|\\int_a^b f(t)\\,dt\\right| \\le \\int_a^b |f(t)|\\,dt$."
+        },
+        {
+          "number": "T15.0.6",
+          "kind": "Proposition",
+          "name": "Integral Cauchy-Schwarz inequality",
+          "description": "Let $f$ and $g$ be continuous on $[a,b]$. Then $\\left(\\int_a^b f(t)g(t)\\,dt\\right)^2 \\le \\left(\\int_a^b f(t)^2\\,dt\\right)\\left(\\int_a^b g(t)^2\\,dt\\right)$. (Hint: treat $\\int g^2 = 0$ first, then use $0 \\le \\int (f - tg)^2$ with $t = \\int fg / \\int g^2$.)"
+        },
+        {
+          "number": "T15.0.7",
+          "kind": "Theorem",
+          "name": "Bounds for the integral",
+          "description": "Let $f$ be integrable on $[a,b]$ with $m \\le f(x) \\le M$ for all $x \\in [a,b]$. Then $m(b-a) \\le \\int_a^b f(x)\\,dx \\le M(b-a)$.",
+          "prerequisites": [
+            "T14.3.2"
+          ]
+        },
+        {
+          "number": "T15.0.8",
+          "kind": "Proposition",
+          "name": "Monotonicity of the integral",
+          "description": "If $f$ and $g$ are integrable on $[a,b]$ and $f(x) \\le g(x)$ for all $x \\in [a,b]$, then $\\int_a^b f(x)\\,dx \\le \\int_a^b g(x)\\,dx$."
+        },
+        {
+          "number": "T15.0.9",
+          "kind": "Example",
+          "name": "A nonnegative function with zero integral need not vanish",
+          "description": "If $f \\ge 0$ is integrable and $\\int_a^b f = 0$, it does not follow that $f = 0$ everywhere: $f(0) = 1$, $f(x) = 0$ for $x \\neq 0$ has $\\int_{-1}^1 f(x)\\,dx = 0$."
+        },
+        {
+          "number": "T15.0.9a",
+          "kind": "Remark",
+          "name": "Changing a function at finitely many points does not change its integral",
+          "description": "If two bounded functions $f$ and $g$ agree except perhaps at finitely many points, then they have the same integral whenever either is integrable."
+        },
+        {
+          "number": "T15.0.10",
+          "kind": "Proposition",
+          "name": "A nonnegative continuous function with zero integral is identically zero",
+          "description": "Let $f \\ge 0$ be continuous on $[a,b]$. If $\\int_a^b f(x)\\,dx = 0$ then $f(x) = 0$ for all $x \\in [a,b]$."
+        }
+      ]
+    },
+    {
+      "number": "T16",
+      "title": "Functions defined using integrals",
+      "results": [
+        {
+          "number": "T16.0.1",
+          "kind": "Theorem",
+          "name": "The indefinite integral of an integrable function is continuous (Lipschitz)",
+          "description": "If $f$ is integrable on $[a,b]$, then $F(x) = \\int_a^x f(t)\\,dt$ is continuous on $[a,b]$; indeed $|F(y) - F(x)| \\le M|y - x|$ where $|f| \\le M$, so $F$ is Lipschitz.",
+          "prerequisites": [
+            "T15.0.1",
+            "T15.0.5",
+            "T15.0.7"
+          ]
+        },
+        {
+          "number": "T16.1.1",
+          "kind": "Theorem",
+          "name": "Fundamental Theorem of Calculus (first version)",
+          "description": "Let $f$ be integrable on $[a,b]$ and define $F(x) = \\int_a^x f(t)\\,dt$. If $f$ is continuous at $c \\in (a,b)$, then $F$ is differentiable at $c$ and $F'(c) = f(c)$.",
+          "prerequisites": [
+            "T15.0.1",
+            "T15.0.7",
+            "T1.0.3"
+          ]
+        },
+        {
+          "number": "T16.1.3",
+          "kind": "Corollary",
+          "name": "Integral of a continuous derivative (evaluation by antiderivatives)",
+          "description": "If $f$ is continuous on $[a,b]$ and $f = g'$ for some function $g$, then $\\int_a^b f(x)\\,dx = g(b) - g(a)$.",
+          "prerequisites": [
+            "T16.1.1",
+            "T8.1.3"
+          ]
+        },
+        {
+          "number": "T16.1.3a",
+          "kind": "Remark",
+          "name": "Varying the lower limit of integration",
+          "description": "If $H(x) := \\int_x^b f(t)\\,dt$, then by additivity $H(x) = \\int_a^b f - \\int_a^x f$, so $H'(x) = -f(x)$ whenever $f$ is continuous at $x$. For $x < b$ one defines $\\int_b^x f(t)\\,dt = -\\int_x^b f(t)\\,dt$.",
+          "prerequisites": [
+            "T15.0.1",
+            "T16.1.1"
+          ]
+        },
+        {
+          "number": "T16.2.1",
+          "kind": "Theorem",
+          "name": "Fundamental Theorem of Calculus (second version): integral of a derivative",
+          "description": "If $g$ is differentiable on $[a,b]$ and $g'$ is integrable on $[a,b]$, then $\\int_a^b g'(x)\\,dx = g(b) - g(a)$.",
+          "prerequisites": [
+            "T8.1.1",
+            "T14.4.1"
+          ]
+        },
+        {
+          "number": "T16.3.1",
+          "kind": "Formula",
+          "name": "Integration by parts",
+          "description": "Assume $f$ and $g$ are continuously differentiable on $[a,b]$. Then $\\int_a^b f(x)g'(x)\\,dx = f(b)g(b) - f(a)g(a) - \\int_a^b f'(x)g(x)\\,dx$.",
+          "prerequisites": [
+            "T5.0.6",
+            "T16.1.3"
+          ]
+        },
+        {
+          "number": "T16.3.2",
+          "kind": "Formula",
+          "name": "Change of variables (integration by substitution)",
+          "description": "Let $a < b$, let $\\varphi : [a,b] \\to \\mathbb{R}$ be differentiable with $\\varphi'$ continuous, and let $f : \\mathbb{R} \\to \\mathbb{R}$ be continuous. Then $\\int_a^b f(\\varphi(t))\\varphi'(t)\\,dt = \\int_{\\varphi(a)}^{\\varphi(b)} f(u)\\,du$.",
+          "prerequisites": [
+            "T16.1.1",
+            "T5.0.8",
+            "T8.1.3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "T17",
+      "title": "Defining log and exp via integrals",
+      "results": [
+        {
+          "number": "T17.0.1",
+          "kind": "Definition",
+          "name": "The function L(x) = integral of 1/t from 1 to x (the logarithm)",
+          "description": "Let $L : (0, +\\infty) \\to \\mathbb{R}$ be defined by $L(x) := \\int_1^x \\frac{1}{t}\\,dt$ for $x > 0$ (this will be the logarithm)."
+        },
+        {
+          "number": "T17.0.1a",
+          "kind": "Theorem",
+          "name": "L = log is differentiable and strictly increasing, with L'(x) = 1/x",
+          "description": "$L$ is differentiable on $(0, +\\infty)$ with $L'(x) = 1/x$, and $L$ is strictly increasing on $(0, +\\infty)$.",
+          "prerequisites": [
+            "T16.1.1",
+            "T17.0.1"
+          ]
+        },
+        {
+          "number": "T17.0.1b",
+          "kind": "Theorem",
+          "name": "Logarithm of a product: L(xy) = L(x) + L(y)",
+          "description": "For all $x, y > 0$, $L(xy) = L(x) + L(y)$. In particular $L(x^n) = nL(x)$ for every $n \\in \\mathbb{Z}$ and $x > 0$.",
+          "prerequisites": [
+            "T15.0.1",
+            "T16.3.2",
+            "T17.0.1"
+          ]
+        },
+        {
+          "number": "T17.0.1c",
+          "kind": "Theorem",
+          "name": "L(1) = 0 and L(1/x) = -L(x)",
+          "description": "$L(1) = 0$ and $L(1/x) = -L(x)$ for $x > 0$.",
+          "prerequisites": [
+            "T17.0.1b"
+          ]
+        },
+        {
+          "number": "T17.0.1d",
+          "kind": "Theorem",
+          "name": "L = log is a bijection onto the reals",
+          "description": "$L(x) \\to +\\infty$ as $x \\to \\infty$ and $L(x) \\to -\\infty$ as $x \\to 0^+$. In particular $L : (0, \\infty) \\to \\mathbb{R}$ is a bijection.",
+          "prerequisites": [
+            "T17.0.1a",
+            "T17.0.1b",
+            "T17.0.1c",
+            "T3.0.6"
+          ]
+        },
+        {
+          "number": "T17.0.2",
+          "kind": "Definition",
+          "name": "The function E, inverse of L (the exponential)",
+          "description": "Let $E : \\mathbb{R} \\to (0, \\infty)$ be the inverse of $L$.",
+          "prerequisites": [
+            "T17.0.1d"
+          ]
+        },
+        {
+          "number": "T17.0.3",
+          "kind": "Definition",
+          "name": "Logarithm and exponential",
+          "description": "For $x > 0$ define $\\log x := \\int_1^x \\frac{1}{t}\\,dt$, and define $\\exp : \\mathbb{R} \\to (0, \\infty)$ by $\\exp(y) := \\log^{-1}(y)$ for $y \\in \\mathbb{R}$."
+        }
+      ]
+    },
+    {
+      "number": "T18",
+      "title": "Taylor's Theorem",
+      "results": [
+        {
+          "number": "T18.2.2",
+          "kind": "Definition",
+          "name": "Taylor polynomial of order n at a",
+          "description": "Assume $f^{(k)}(a)$ exists for $k = 0, 1, \\dots, n$. The Taylor polynomial of order $n$ of $f$ at $a$ is $P_{n,a}(x) := \\sum_{k=0}^n \\frac{f^{(k)}(a)}{k!}(x - a)^k$. By construction $P_{n,a}^{(k)}(a) = f^{(k)}(a)$ for $k = 0, 1, \\dots, n$."
+        },
+        {
+          "number": "T18.2.3",
+          "kind": "Definition",
+          "name": "Remainder of the Taylor approximation",
+          "description": "The difference $R_{n,a}(x) := f(x) - P_{n,a}(x)$ is the remainder (or error term) of the Taylor approximation of order $n$ at $a$. Since $P_{n,a}^{(k)}(a) = f^{(k)}(a)$ for $k \\le n$, $R_{n,a}^{(k)}(a) = 0$ for $k = 0, 1, \\dots, n$: the remainder vanishes at $a$ to order $n$.",
+          "prerequisites": [
+            "T18.2.2"
+          ]
+        },
+        {
+          "number": "T18.3.1",
+          "kind": "Theorem",
+          "name": "Taylor's theorem with Lagrange remainder",
+          "description": "Assume $f^{(n+1)}$ exists on an interval between $a$ and $x$. Then there exists a point $\\theta$ between $a$ and $x$ such that $R_{n,a}(x) = \\frac{f^{(n+1)}(\\theta)}{(n+1)!}(x - a)^{n+1}$; equivalently $f(x) = P_{n,a}(x) + \\frac{f^{(n+1)}(\\theta)}{(n+1)!}(x - a)^{n+1}$. The point $\\theta = \\theta(x)$ depends on $x$; the theorem generalises the Mean Value Theorem. (The proof applies Cauchy's Mean Value Theorem $n+1$ times to $R_{n,a}$ and $(x-a)^{n+1}$.)",
+          "prerequisites": [
+            "T18.2.2",
+            "T18.2.3"
+          ]
+        },
+        {
+          "number": "T18.4.1",
+          "kind": "Definition",
+          "name": "Little-o notation",
+          "description": "Let $k \\in \\mathbb{N}$. We say that $h(x) = o(|x - a|^k)$ as $x \\to a$ if $\\lim_{x\\to a}\\frac{h(x)}{|x - a|^k} = 0$."
+        },
+        {
+          "number": "T18.4.1a",
+          "kind": "Remark",
+          "name": "Taylor remainder is little-o of |x-a|^n",
+          "description": "If $f^{(n+1)}$ is bounded near $a$, then Taylor's theorem implies $R_{n,a}(x) = o(|x - a|^n)$ as $x \\to a$; indeed $|R_{n,a}(x)| \\le C|x - a|^{n+1}$ for $x$ close to $a$.",
+          "prerequisites": [
+            "T18.3.1",
+            "T18.4.1"
+          ]
+        },
+        {
+          "number": "T18.5.1",
+          "kind": "Theorem",
+          "name": "Taylor's theorem with integral remainder",
+          "description": "Assume $f, f', \\dots, f^{(n+1)}$ are continuous on an interval between $a$ and $x$. Then $R_{n,a}(x) = \\int_a^x \\frac{f^{(n+1)}(t)}{n!}(x - t)^n\\,dt$, that is, $f(x) = P_{n,a}(x) + \\int_a^x \\frac{f^{(n+1)}(t)}{n!}(x - t)^n\\,dt$. For $n = 0$ this is the Fundamental Theorem of Calculus $f(x) = f(a) + \\int_a^x f'(t)\\,dt$.",
+          "prerequisites": [
+            "T16.2.1",
+            "T16.3.1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "T19",
+      "title": "Taylor Series",
+      "results": [
+        {
+          "number": "T19.1.1",
+          "kind": "Example",
+          "name": "A smooth function not equal to its Taylor series: e^{-1/x^2}",
+          "description": "Let $f(x) = e^{-1/x^2}$ for $x > 0$ and $f(x) = 0$ for $x \\le 0$. Then $f$ is $C^\\infty$ on $\\mathbb{R}$ with $f^{(k)}(0) = 0$ for every $k \\ge 0$, so its Taylor series at $0$ is identically $0$; but $f(x) > 0$ for every $x > 0$. Having derivatives of all orders does not guarantee that a function equals its Taylor series."
+        },
+        {
+          "number": "T19.2.1",
+          "kind": "Definition",
+          "name": "Real-analytic function",
+          "description": "$f$ is (real-)analytic at $a$ if there exists $r > 0$ such that for every $x$ with $|x - a| < r$ we have $\\lim_{n\\to\\infty} P_{n,a}(x) = f(x)$. In this case we write $f(x) = \\sum_{n=0}^\\infty \\frac{f^{(n)}(a)}{n!}(x - a)^n$.",
+          "prerequisites": [
+            "T18.2.2"
+          ]
+        },
+        {
+          "number": "T19.2.2",
+          "kind": "Theorem",
+          "name": "A sufficient condition for Taylor series convergence (analyticity criterion)",
+          "description": "Assume there exist constants $N, C, R > 0$ and $\\rho > 0$ such that $f$ has derivatives of all orders on $|x - a| < \\rho$ and for every $n \\ge N$ and every $|x - a| < \\rho$, $|f^{(n)}(x)| \\le C\\frac{n!}{R^n}$. Then $P_{n,a}(x) \\to f(x)$ as $n \\to \\infty$ for every $x$ with $|x - a| < \\min\\{\\rho, R\\}$. In particular $f$ is analytic on $|x - a| < \\min\\{\\rho, R\\}$.",
+          "prerequisites": [
+            "T18.3.1"
+          ]
+        },
+        {
+          "number": "T19.2.3",
+          "kind": "Example",
+          "name": "The exponential function is analytic on R",
+          "description": "For $f(x) = e^x$, $f^{(n)}(x) = e^x$ and $|f^{(n)}(x)| \\le e^{|a| + \\rho} \\le e^{|a|+\\rho}\\frac{n!}{R^n}$ for $n$ large, so Theorem T19.2.2 applies and $e^x$ is analytic on all of $\\mathbb{R}$.",
+          "prerequisites": [
+            "T19.2.2"
+          ]
+        },
+        {
+          "number": "T19.2.4",
+          "kind": "Example",
+          "name": "Sine and cosine are analytic on R",
+          "description": "For $f = \\sin$ or $\\cos$, every derivative is $\\pm\\sin$ or $\\pm\\cos$, so $|f^{(n)}(x)| \\le 1 \\le \\frac{n!}{R^n}$ for $n$ large; hence Theorem T19.2.2 applies on any interval and these functions are analytic on all of $\\mathbb{R}$.",
+          "prerequisites": [
+            "T19.2.2"
+          ]
+        },
+        {
+          "number": "T19.2.5",
+          "kind": "Example",
+          "name": "1/(1+x) is analytic on (-1,1)",
+          "description": "For $f(x) = \\frac{1}{1+x}$, $f^{(n)}(x) = (-1)^n\\frac{n!}{(1+x)^{n+1}}$; on $|x| < \\rho < 1$, $|f^{(n)}(x)| \\le \\frac{1}{1-\\rho}\\frac{n!}{(1-\\rho)^n}$, so Theorem T19.2.2 applies near $0$ (indeed $f$ is analytic on $(-1,1)$).",
+          "prerequisites": [
+            "T19.2.2"
+          ]
+        },
+        {
+          "number": "T19.2.6",
+          "kind": "Example",
+          "name": "log(1+x) is analytic near 0",
+          "description": "For $f(x) = \\log(1+x)$, $x > -1$, $f^{(n)}(x) = (-1)^{n-1}\\frac{(n-1)!}{(1+x)^n}$ for $n \\ge 1$; on $|x| < \\rho < 1$, $|f^{(n)}(x)| \\le \\frac{n!}{(1-\\rho)^n}$, so Theorem T19.2.2 applies and $\\log(1+x)$ is analytic near $0$.",
+          "prerequisites": [
+            "T19.2.2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "T20",
+      "title": "Convergence of functions",
+      "results": [
+        {
+          "number": "T20.1.1",
+          "kind": "Definition",
+          "name": "Pointwise convergence of a sequence of functions",
+          "description": "$f_n : I \\to \\mathbb{R}$ converges pointwise to $f : I \\to \\mathbb{R}$ if for every $x \\in I$, $\\lim_{n\\to\\infty} f_n(x) = f(x)$; i.e. for all $\\varepsilon > 0$ and all $x \\in I$ there is $N = N(\\varepsilon, x) \\in \\mathbb{N}$ such that $n > N$ implies $|f_n(x) - f(x)| < \\varepsilon$ ($N$ may depend on both $\\varepsilon$ and $x$)."
+        },
+        {
+          "number": "T20.1.2",
+          "kind": "Example",
+          "name": "Pointwise convergence does not preserve continuity: x^n on [0,1]",
+          "description": "$f_n(x) = x^n$ on $[0,1]$ are continuous, but their pointwise limit is $f(x) = 0$ for $x \\in [0,1)$ and $f(1) = 1$, which is discontinuous."
+        },
+        {
+          "number": "T20.1.3",
+          "kind": "Example",
+          "name": "Pointwise convergence does not preserve continuity: arctan(nx)",
+          "description": "On $\\mathbb{R}$, $f_n(x) = \\frac{2}{\\pi}\\arctan(nx)$ are continuous (in fact $C^\\infty$) and converge pointwise to the sign function ($1$ for $x > 0$, $0$ at $0$, $-1$ for $x < 0$), which is not continuous at $0$."
+        },
+        {
+          "number": "T20.1.4",
+          "kind": "Example",
+          "name": "Pointwise convergence does not preserve integrals",
+          "description": "Let $g \\ge 0$ be continuous, positive on $(1/3, 1/2)$ and zero outside $[1/3, 1/2]$, with $\\alpha_0 = \\int_0^1 g > 0$. For $f_n(x) = n\\,g(nx)$ we have $\\int_0^1 f_n = \\alpha_0$ for all $n$, but $f_n \\to 0$ pointwise, so $\\lim_{n\\to\\infty}\\int_0^1 f_n = \\alpha_0 \\neq 0 = \\int_0^1 \\lim f_n$."
+        },
+        {
+          "number": "T20.2.1",
+          "kind": "Definition",
+          "name": "Uniform convergence of a sequence of functions",
+          "description": "$f_n$ converges uniformly to $f$ on $I$ if for all $\\varepsilon > 0$ there exists $N \\in \\mathbb{N}$ such that for all $x \\in I$, $n > N$ implies $|f_n(x) - f(x)| < \\varepsilon$. Here $N = N(\\varepsilon)$ works simultaneously for all $x \\in I$; uniform convergence implies pointwise convergence but not conversely."
+        },
+        {
+          "number": "T20.3.1",
+          "kind": "Proposition",
+          "name": "Uniform limits of continuous functions are continuous",
+          "description": "If $f_n \\to f$ uniformly on $[a,b]$ and each $f_n$ is continuous on $[a,b]$, then $f$ is continuous on $[a,b]$.",
+          "prerequisites": [
+            "T20.2.1"
+          ]
+        },
+        {
+          "number": "T20.4.1",
+          "kind": "Proposition",
+          "name": "Integral of a uniform limit is the limit of the integrals",
+          "description": "If $f_n \\to f$ uniformly on $[a,b]$ and each $f_n$ is integrable on $[a,b]$, then $f$ is integrable and $\\int_a^b f(x)\\,dx = \\lim_{n\\to\\infty}\\int_a^b f_n(x)\\,dx$.",
+          "prerequisites": [
+            "T20.2.1",
+            "T14.4.1"
+          ]
+        },
+        {
+          "number": "T20.5.1",
+          "kind": "Example",
+          "name": "A uniform limit of differentiable functions need not be differentiable: sqrt(x^2 + 1/n) to |x|",
+          "description": "$f_n(x) = \\sqrt{x^2 + 1/n}$ on $[-1,1]$ are smooth and $\\sup_{[-1,1]}|f_n(x) - |x|| \\le 1/\\sqrt{n}$, so $f_n \\to |x|$ uniformly, but $|x|$ is not differentiable at $0$."
+        },
+        {
+          "number": "T20.5.2",
+          "kind": "Proposition",
+          "name": "Uniform convergence of derivatives (differentiating a limit)",
+          "description": "Let $f_n : [a,b] \\to \\mathbb{R}$ be continuously differentiable. Assume (1) $f_n' \\to g$ uniformly on $[a,b]$, and (2) there is $x_0 \\in [a,b]$ such that $f_n(x_0)$ converges in $\\mathbb{R}$. Then there is a function $f$ with $f_n \\to f$ uniformly on $[a,b]$ and $f'(x) = g(x)$ for all $x \\in (a,b)$; in particular $f$ is differentiable and $f'(x) = \\lim_{n\\to\\infty} f_n'(x)$ for $x \\in (a,b)$.",
+          "prerequisites": [
+            "T20.4.1",
+            "T16.1.1",
+            "T16.2.1"
+          ]
+        },
+        {
+          "number": "T20.5.3",
+          "kind": "Proposition",
+          "name": "Products of uniformly convergent sequences",
+          "description": "If $f_n \\to f$ and $g_n \\to g$ uniformly on $[a,b]$ (with bounded limits $f$, $g$), then $f_n g_n \\to fg$ uniformly on $[a,b]$ (add and subtract $f_n g$)."
+        }
+      ]
+    },
+    {
+      "number": "T21",
+      "title": "Series of functions",
+      "results": [
+        {
+          "number": "T21.1.1",
+          "kind": "Definition",
+          "name": "Uniform convergence of a series of functions",
+          "description": "The series $\\sum_{n=1}^\\infty \\phi_n$ converges uniformly on $[a,b]$ to $f$ if the sequence of partial sums $f_n = \\sum_{k=1}^n \\phi_k$ converges uniformly on $[a,b]$ to $f$; we then write $f(x) = \\sum_{n=1}^\\infty \\phi_n(x)$.",
+          "prerequisites": [
+            "T20.2.1"
+          ]
+        },
+        {
+          "number": "T21.1.2",
+          "kind": "Theorem",
+          "name": "Term-by-term integration of a uniformly convergent series",
+          "description": "Assume each $\\phi_n$ is integrable on $[a,b]$ and $f_n = \\sum_{k=1}^n \\phi_k$ converges uniformly on $[a,b]$ to $f$. Then $\\int_a^b f(x)\\,dx = \\sum_{n=1}^\\infty \\int_a^b \\phi_n(x)\\,dx$.",
+          "prerequisites": [
+            "T20.4.1",
+            "T15.0.2"
+          ]
+        },
+        {
+          "number": "T21.1.3",
+          "kind": "Theorem",
+          "name": "Term-by-term differentiation of a series of functions",
+          "description": "Assume each $\\phi_n \\in C^1([a,b])$, that (1) for some $x_0 \\in [a,b]$ the series $\\sum_{n=1}^\\infty \\phi_n(x_0)$ converges, and (2) the series of derivatives $\\sum_{n=1}^\\infty \\phi_n'$ converges uniformly on $[a,b]$. Then the partial sums $f_n = \\sum_{k=1}^n \\phi_k$ converge uniformly on $[a,b]$ to a function $f$ that is differentiable on $(a,b)$ with $f'(x) = \\sum_{n=1}^\\infty \\phi_n'(x)$ for all $x \\in (a,b)$.",
+          "prerequisites": [
+            "T20.5.2"
+          ]
+        },
+        {
+          "number": "T21.2.1",
+          "kind": "Theorem",
+          "name": "Weierstrass M-test",
+          "description": "Let $f_n = \\sum_{k=1}^n \\phi_k$. If there exist numbers $M_n \\ge 0$ with $|\\phi_n(x)| \\le M_n$ for all $x \\in [a,b]$ and $\\sum_{n=1}^\\infty M_n < \\infty$, then $f_n$ converges uniformly on $[a,b]$.",
+          "prerequisites": [
+            "T21.1.1"
+          ]
+        },
+        {
+          "number": "T21.2.2",
+          "kind": "Theorem",
+          "name": "Weierstrass M-test for term-by-term integration and differentiation",
+          "description": "Let $f_n = \\sum_{k=1}^n \\phi_k$. (a) (Integration) If each $\\phi_n$ is integrable and there are $M_n \\ge 0$ with $|\\phi_n(x)| \\le M_n$ on $[a,b]$ and $\\sum M_n < \\infty$, then $f_n$ converges uniformly on $[a,b]$ and $\\int_a^b \\sum_{n=1}^\\infty \\phi_n(x)\\,dx = \\sum_{n=1}^\\infty \\int_a^b \\phi_n(x)\\,dx$. (b) (Differentiation) If each $\\phi_n \\in C^1([a,b])$, $\\sum \\phi_n(x_0)$ converges for some $x_0 \\in [a,b]$, and there are $N_n \\ge 0$ with $|\\phi_n'(x)| \\le N_n$ on $[a,b]$ and $\\sum N_n < \\infty$, then $f_n$ converges uniformly on $[a,b]$, $f = \\sum \\phi_n$ is differentiable on $(a,b)$ and $\\left(\\sum_{n=1}^\\infty \\phi_n(x)\\right)' = \\sum_{n=1}^\\infty \\phi_n'(x)$ for $x \\in (a,b)$.",
+          "prerequisites": [
+            "T21.2.1",
+            "T21.1.2",
+            "T21.1.3"
+          ]
+        },
+        {
+          "number": "T21.2.3",
+          "kind": "Example",
+          "name": "Disjoint supports: uniformly convergent derivative series without a summable bound",
+          "description": "On $[0,1]$, with the tent $\\tau(t) = \\mathrm{dist}(t, \\{1,2\\})$ on $[1,2]$ (zero elsewhere), $\\psi_n(x) = \\frac{2}{n}\\tau(2^{n+1}x)$ and $\\phi_n(x) = \\int_0^x \\psi_n$: the $\\psi_n = \\phi_n'$ have disjoint supports, so $\\sum \\phi_n'$ converges uniformly, and $\\sup|\\phi_n| = \\frac{2^{-(n+2)}}{n}$ so $\\sum \\phi_n$ converges uniformly; but $\\sum \\sup|\\phi_n'| = \\sum \\frac{1}{n} = \\infty$, so Theorem T21.2.2(b) does not apply."
+        },
+        {
+          "number": "T21.2.4",
+          "kind": "Example",
+          "name": "Cancellation: uniform convergence although the M-test fails",
+          "description": "On $[0,1]$, $\\phi_n(x) = (-1)^{n-1}\\frac{x}{n+x}$ has $\\phi_n'(x) = (-1)^{n-1}\\frac{n}{(n+x)^2}$. By the alternating series estimate both $\\sum \\phi_n$ and $\\sum \\phi_n'$ converge uniformly on $[0,1]$, although $\\sum \\sup|\\phi_n| = \\sum \\sup|\\phi_n'| = \\infty$; so Theorem T21.2.2 does not apply but Theorem T21.1.3 still gives term-by-term differentiation."
+        },
+        {
+          "number": "T21.2.5",
+          "kind": "Example",
+          "name": "Term-by-term differentiation of the geometric series",
+          "description": "For $A \\in (0,1)$ and $\\phi_n(x) = x^n$ on $[-A,A]$, the series $\\sum_{n\\ge 0} x^n$ and its derivative series converge uniformly on $[-A,A]$ by the M-test, so $\\sum_{n=0}^\\infty x^n$ is differentiable on $(-A,A)$ with derivative $\\sum_{n=1}^\\infty n x^{n-1}$.",
+          "prerequisites": [
+            "T21.2.2"
+          ]
+        },
+        {
+          "number": "T21.2.6",
+          "kind": "Formula",
+          "name": "Power series for the logarithm log(1+x)",
+          "description": "For $|x| < 1$, $\\log(1+x) = \\sum_{n=1}^\\infty (-1)^{n-1}\\frac{x^n}{n}$; the series and its derivative series converge uniformly on each $[-A,A]$, $A \\in (0,1)$, the sum $f$ satisfies $f'(x) = \\frac{1}{1+x}$ and $f(0) = 0$. The series also converges at $x = 1$ and diverges for $x > 1$.",
+          "prerequisites": [
+            "T21.2.2"
+          ]
+        },
+        {
+          "number": "T21.2.7",
+          "kind": "Example",
+          "name": "Term-by-term integration works but differentiation fails: sin(nx)/n^2",
+          "description": "$\\phi_n(x) = \\frac{\\sin(nx)}{n^2}$ on $[0, 2\\pi]$: $\\sum \\phi_n$ converges uniformly, but the derivative series $\\sum \\frac{1}{n}\\cos(nx)$ diverges at $x = 0$, so term-by-term differentiation does not hold."
+        }
+      ]
+    },
+    {
+      "number": "T22",
+      "title": "The Trigonometric Functions",
+      "results": [
+        {
+          "number": "T22.1.1",
+          "kind": "Definition",
+          "name": "Cosine and sine via power series",
+          "description": "Define $C, S : \\mathbb{R} \\to \\mathbb{R}$ by $C(x) := \\sum_{n=0}^\\infty (-1)^n\\frac{x^{2n}}{(2n)!}$ and $S(x) := \\sum_{n=0}^\\infty (-1)^n\\frac{x^{2n+1}}{(2n+1)!}$; later $\\cos x := C(x)$ and $\\sin x := S(x)$."
+        },
+        {
+          "number": "T22.1.2",
+          "kind": "Theorem",
+          "name": "Derivatives of sine and cosine (sin' = cos, cos' = -sin), sin^2 + cos^2 = 1, and uniqueness",
+          "description": "Let $C, S$ be as in Definition T22.1.1. (a) Both series converge for every $x \\in \\mathbb{R}$, uniformly on each $[-A,A]$. (b) The term-by-term derivative series also converge uniformly on $[-A,A]$, so $C$ and $S$ are differentiable with $S'(x) = C(x)$ and $C'(x) = -S(x)$ for all $x \\in \\mathbb{R}$. (c) $C(0) = 1$, $S(0) = 0$. (d) $C(x)^2 + S(x)^2 = 1$ for all $x \\in \\mathbb{R}$. (e) (Uniqueness) If $\\widetilde C, \\widetilde S : \\mathbb{R} \\to \\mathbb{R}$ are differentiable with $\\widetilde S' = \\widetilde C$, $\\widetilde C' = -\\widetilde S$, $\\widetilde C(0) = 1$ and $\\widetilde S(0) = 0$, then $\\widetilde C = C$ and $\\widetilde S = S$.",
+          "prerequisites": [
+            "T22.1.1",
+            "T21.2.1",
+            "T21.2.2",
+            "T8.1.3"
+          ]
+        },
+        {
+          "number": "T22.1.3",
+          "kind": "Theorem",
+          "name": "Addition formulas for sine and cosine, definition of pi, and periodicity",
+          "description": "(a) (Addition formulas) $C(x+y) = C(x)C(y) - S(x)S(y)$ and $S(x+y) = S(x)C(y) + C(x)S(y)$ for all $x, y \\in \\mathbb{R}$. (b) $C(2) < 0$, so $C$ has a smallest positive zero $r \\in (0,2)$. (c) (Definition of $\\pi$) $\\pi := 2r$, so $C(\\pi/2) = 0$. (d) $C > 0$ on $(0, \\pi/2)$, $S$ is strictly increasing on $[0, \\pi/2]$ and $S(\\pi/2) = 1$; this determines $C(\\pi) = -1$, $S(\\pi) = 0$, $C(2\\pi) = 1$, $S(2\\pi) = 0$. (e) (Periodicity) $C(x + 2\\pi) = C(x)$ and $S(x + 2\\pi) = S(x)$ for all $x \\in \\mathbb{R}$.",
+          "prerequisites": [
+            "T22.1.2",
+            "T3.0.6"
+          ]
+        },
+        {
+          "number": "T22.1.4",
+          "kind": "Definition",
+          "name": "Trigonometric notation: cos, sin and pi",
+          "description": "From now on $\\cos x := C(x)$, $\\sin x := S(x)$, and $\\pi$ is the constant defined in Exercise T22.1.3 ($\\pi/2$ is the smallest positive zero of $\\cos$).",
+          "prerequisites": [
+            "T22.1.1",
+            "T22.1.3"
+          ]
+        },
+        {
+          "number": "T22.2.1",
+          "kind": "Definition",
+          "name": "Tangent",
+          "description": "Define $\\tan : (-\\pi/2, \\pi/2) \\to \\mathbb{R}$ by $\\tan x := \\frac{\\sin x}{\\cos x}$."
+        },
+        {
+          "number": "T22.2.2",
+          "kind": "Formula",
+          "name": "Derivative of tan: tan' = 1 + tan^2",
+          "description": "$\\tan$ is differentiable on $(-\\pi/2, \\pi/2)$ and $(\\tan x)' = 1 + \\tan^2 x$; hence $\\tan$ is strictly increasing on $(-\\pi/2, \\pi/2)$.",
+          "prerequisites": [
+            "T22.1.2",
+            "T5.0.6"
+          ]
+        },
+        {
+          "number": "T22.2.3",
+          "kind": "Formula",
+          "name": "Power series for tan near 0",
+          "description": "If $\\tan x = \\sum_{n=0}^\\infty a_n x^{2n+1}$ for $|x| < \\rho$, then $T' = 1 + T^2$ and $T(0) = 0$ give a recurrence for the coefficients $a_n$ (compare coefficients using a Cauchy product), and $\\tan x = x + \\frac{x^3}{3} + \\frac{2x^5}{15} + \\frac{17x^7}{315} + \\cdots$ for small $|x|$.",
+          "prerequisites": [
+            "T22.2.2"
+          ]
+        },
+        {
+          "number": "T22.3.1",
+          "kind": "Definition",
+          "name": "Inverse trigonometric functions: arcsin, arctan, arccos",
+          "description": "$\\arcsin : [-1,1] \\to [-\\pi/2, \\pi/2]$ is the inverse of $\\sin$ restricted to $[-\\pi/2, \\pi/2]$; $\\arctan : \\mathbb{R} \\to (-\\pi/2, \\pi/2)$ is the inverse of $\\tan$ on $(-\\pi/2, \\pi/2)$; $\\arccos : [-1,1] \\to [0, \\pi]$ is the inverse of $\\cos$ restricted to $[0, \\pi]$."
+        },
+        {
+          "number": "T22.3.2",
+          "kind": "Formula",
+          "name": "Derivatives of inverse trig functions (arcsin, arctan, arccos)",
+          "description": "(a) $\\arcsin$ is differentiable on $(-1,1)$ with $(\\arcsin x)' = \\frac{1}{\\sqrt{1 - x^2}}$. (b) $\\arctan$ is differentiable on $\\mathbb{R}$ with $(\\arctan x)' = \\frac{1}{1 + x^2}$. (c) $\\arccos$ is differentiable on $(-1,1)$ with $(\\arccos x)' = -\\frac{1}{\\sqrt{1 - x^2}}$.",
+          "prerequisites": [
+            "T13.0.5",
+            "T22.1.2",
+            "T22.2.2"
+          ]
+        },
+        {
+          "number": "T22.3.3",
+          "kind": "Formula",
+          "name": "Power series for arctan",
+          "description": "For $A \\in (0,1)$, $\\frac{1}{1+x^2} = \\sum_{n=0}^\\infty (-1)^n x^{2n}$ uniformly on $[-A,A]$, and for $|x| < 1$, $\\arctan x = \\sum_{n=0}^\\infty (-1)^n\\frac{x^{2n+1}}{2n+1}$ (integrate term by term, using $\\arctan x = \\int_0^x \\frac{dt}{1+t^2}$).",
+          "prerequisites": [
+            "T22.3.2",
+            "T21.2.2",
+            "T16.1.3"
+          ]
+        },
+        {
+          "number": "T22.3.4",
+          "kind": "Formula",
+          "name": "Power series for arcsin and arccos",
+          "description": "For $A \\in (0,1)$, $\\frac{1}{\\sqrt{1 - x^2}} = \\sum_{n=0}^\\infty \\frac{\\binom{2n}{n}}{4^n}x^{2n}$ uniformly on $[-A,A]$, and for $|x| < 1$, $\\arcsin x = \\sum_{n=0}^\\infty \\frac{\\binom{2n}{n}}{4^n}\\frac{x^{2n+1}}{2n+1}$; the series for $\\arccos x$ follows from $\\arccos x = \\frac{\\pi}{2} - \\arcsin x$.",
+          "prerequisites": [
+            "T22.3.2",
+            "T21.2.2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "T23",
+      "title": "A nowhere differentiable function",
+      "results": [
+        {
+          "number": "T23.1.1",
+          "kind": "Proposition",
+          "name": "The Takagi function is continuous",
+          "description": "Let $\\psi(x) := \\mathrm{dist}(x, \\mathbb{Z}) = \\inf_{k\\in\\mathbb{Z}}|x - k|$ (a 1-periodic tent function with $0 \\le \\psi \\le \\frac12$) and define the Takagi function $T(x) := \\sum_{n=0}^\\infty 2^{-n}\\psi(2^n x)$. The series converges uniformly on $\\mathbb{R}$; in particular $T$ is continuous on $\\mathbb{R}$.",
+          "prerequisites": [
+            "T21.2.1",
+            "T20.3.1"
+          ]
+        },
+        {
+          "number": "T23.1.2",
+          "kind": "Lemma",
+          "name": "Partial sums of the Takagi function are piecewise linear with integer slopes",
+          "description": "Fix $N \\ge 1$ and let $T_N(x) = \\sum_{n=0}^{N-1} 2^{-n}\\psi(2^n x)$. On every dyadic interval $[\\frac{k}{2^N}, \\frac{k+1}{2^N}]$ ($k \\in \\mathbb{Z}$), $T_N$ is linear, with integer slope."
+        },
+        {
+          "number": "T23.1.3",
+          "kind": "Lemma",
+          "name": "Tail cancellation for the Takagi function at dyadic endpoints",
+          "description": "Let $N \\ge 1$ and let $a, b$ be the endpoints of a dyadic interval of length $2^{-N}$, i.e. $b - a = 2^{-N}$ and $2^N a, 2^N b \\in \\mathbb{Z}$. Then $T(b) - T(a) = T_N(b) - T_N(a)$."
+        },
+        {
+          "number": "T23.1.4",
+          "kind": "Theorem",
+          "name": "The Takagi function is nowhere differentiable",
+          "description": "The Takagi function $T$ is nowhere differentiable on $\\mathbb{R}$: a continuous function that is differentiable at no point.",
+          "prerequisites": [
+            "T23.1.2",
+            "T23.1.3"
+          ]
+        },
+        {
+          "number": "T23.1.5",
+          "kind": "Lemma",
+          "name": "Straddling secant slopes converge to the derivative",
+          "description": "Let $f$ be differentiable at $x$ and let $a_n, b_n > 0$ with $a_n \\to 0$ and $b_n \\to 0$. Then $\\frac{f(x + b_n) - f(x - a_n)}{b_n + a_n} \\to f'(x)$."
+        },
+        {
+          "number": "T23.2.1",
+          "kind": "Proposition",
+          "name": "The Takagi function is Hölder continuous of every exponent less than 1",
+          "description": "With $\\psi(x) = \\mathrm{dist}(x, \\mathbb{Z})$ and $T(x) = \\sum_{n\\ge 0} 2^{-n}\\psi(2^n x)$: $\\psi$ is 1-Lipschitz; there is $C > 0$ such that $|T(x) - T(y)| \\le C h\\log(1/h)$ for $h = |x - y| \\in (0, \\frac12]$ (a logarithmic modulus of continuity); and for every $\\alpha \\in (0,1)$ there is $C_\\alpha > 0$ with $|T(x) - T(y)| \\le C_\\alpha |x - y|^\\alpha$ for all $x, y \\in \\mathbb{R}$."
         }
       ]
     }
