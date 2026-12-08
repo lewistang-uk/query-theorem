@@ -1,4 +1,4 @@
-"""Checks on the real MATH 50013 Probability and Statistics for JMC catalog data."""
+"""Checks on the real MATH50013 Probability and Statistics for JMC catalog data."""
 
 import unittest
 from pathlib import Path
@@ -18,7 +18,7 @@ class ProbabilityStatisticsTests(unittest.TestCase):
 
     def test_catalog_follows_the_chapters_of_the_notes(self):
         self.assertEqual(
-            self.catalog.name, "MATH 50013 - Probability and Statistics for JMC"
+            self.catalog.name, "MATH50013 - Probability and Statistics for JMC"
         )
         # Chapter 1 of the notes is an introduction with no results.
         self.assertEqual(

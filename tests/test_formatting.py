@@ -52,8 +52,8 @@ class FormattingTests(unittest.TestCase):
         listing = format_module_list([find_module("50003"), find_module("50013")])
 
         self.assertIn(
-            "  MATH50003_Lin_Alg: MATH 50003 - Linear Algebra\n"
-            "    also MATH 50012 - Linear Algebra for JMC\n"
+            "  MATH50003_Lin_Alg: MATH50003 - Linear Algebra\n"
+            "    also MATH50012 - Linear Algebra for JMC\n"
             "  MATH50013_",
             listing,
         )

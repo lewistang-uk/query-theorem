@@ -1,4 +1,4 @@
-"""Checks on the real MATH 50001 Analysis II catalog data."""
+"""Checks on the real MATH50001 Analysis II catalog data."""
 
 import unittest
 from pathlib import Path
@@ -15,7 +15,7 @@ class AnalysisIITests(unittest.TestCase):
         self.catalog = load_module("MATH50001_Analysis_II", ROOT)
 
     def test_catalog_contains_both_chapters_in_note_order(self):
-        self.assertEqual(self.catalog.name, "MATH 50001 - Analysis II")
+        self.assertEqual(self.catalog.name, "MATH50001 - Analysis II")
         self.assertEqual([chapter.number for chapter in self.catalog.chapters], [1, 2])
         self.assertEqual(len(self.catalog.results), 115)
         # Compare numbers as (chapter, result) integer pairs, so that 1.10

@@ -1,4 +1,4 @@
-"""Checks on the real MATH 40004 Calculus and Applications catalog data.
+"""Checks on the real MATH40004 Calculus and Applications catalog data.
 
 The module's notes come in two parts that each start their own numbering,
 so Part II's numbers carry the letter "B". The typed Part I notes stop
@@ -24,7 +24,7 @@ class CalculusTests(unittest.TestCase):
         self.catalog = load_module(SLUG, ROOT)
 
     def test_catalog_follows_the_chapters_of_each_part(self):
-        self.assertEqual(self.catalog.name, "MATH 40004 - Calculus and Applications")
+        self.assertEqual(self.catalog.name, "MATH40004 - Calculus and Applications")
         self.assertEqual(
             [chapter.number for chapter in self.catalog.chapters],
             list(range(1, 21)) + ["B{}".format(number) for number in range(1, 11)],

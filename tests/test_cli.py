@@ -34,8 +34,8 @@ class CliTests(unittest.TestCase):
     def test_no_arguments_lists_modules(self):
         output = run_main()
 
-        self.assertIn("MATH50001_Analysis_II: MATH 50001 - Analysis II", output)
-        self.assertIn("MATH50003_Lin_Alg: MATH 50003 - Linear Algebra", output)
+        self.assertIn("MATH50001_Analysis_II: MATH50001 - Analysis II", output)
+        self.assertIn("MATH50003_Lin_Alg: MATH50003 - Linear Algebra", output)
 
     def test_prints_results_in_requested_order(self):
         output = run_main("50003", "12.4", "9.2", "12.15")

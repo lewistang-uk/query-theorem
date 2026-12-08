@@ -1,4 +1,4 @@
-"""Checks on the real MATH 40012 Linear Algebra and Groups for JMC catalog data.
+"""Checks on the real MATH40012 Linear Algebra and Groups for JMC catalog data.
 
 The catalog holds two sets of notes. The main notes keep their own numbers.
 The 2019-20 notes (Kestner and Evans) come in a linear algebra part and a
@@ -24,7 +24,7 @@ class LinAlgGroupsJMCTests(unittest.TestCase):
         self.catalog = load_module(SLUG, ROOT)
 
     def test_catalog_follows_the_chapters_of_the_notes(self):
-        self.assertEqual(self.catalog.name, "MATH 40012 - Linear Algebra and Groups for JMC")
+        self.assertEqual(self.catalog.name, "MATH40012 - Linear Algebra and Groups for JMC")
         self.assertEqual(
             [chapter.number for chapter in self.catalog.chapters],
             [1, 2, 3, 4, 5, "A2", "A3", "A4", "A5", "A6", "G1", "G2", "G3"],

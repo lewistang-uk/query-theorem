@@ -210,7 +210,7 @@ def format_module_list(catalogs: Sequence[ModuleCatalog]) -> str:
     for catalog in catalogs:
         lines.append("  {}: {}".format(catalog.slug, catalog.name))
         lines.extend(
-            "    also MATH {} - {}".format(code, name) for code, name in catalog.aliases
+            "    also {} - {}".format(code, name) for code, name in catalog.alias_codes
         )
     return "\n".join(lines)
 

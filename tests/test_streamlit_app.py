@@ -39,6 +39,33 @@ class StreamlitAppTests(unittest.TestCase):
         app.text_input(key="query").set_value(text).run()
         self.assertFalse(app.exception)
 
+    def test_home_page_shows_the_modules_by_year(self):
+        app = self.start()
+
+        self.assertEqual(app.title[0].value, "Theorem finder")
+        self.assertEqual([header.value for header in app.subheader], ["Year 1", "Year 2"])
+        self.assertEqual(len(app.sidebar.button), 0)
+
+        app.button(key="open-MATH40004_Calculus").click().run()
+        self.assertEqual(app.title[0].value, "Calculus and Applications")
+        app.button(key="nav-MATH50003_Lin_Alg").click().run()
+        self.assertEqual(app.title[0].value, "Linear Algebra")
+        self.assertEqual(app.query_params["module"], "MATH50003")
+        app.button(key="nav-home").click().run()
+        self.assertEqual(app.title[0].value, "Theorem finder")
+        self.assertNotIn("module", app.query_params)
+
+    def test_home_search_covers_every_module_and_back_returns_to_it(self):
+        app = self.start()
+        self.search(app, "taylor")
+
+        self.assertIn("#### MATH50001 - Analysis II", [m.value for m in app.markdown])
+        app.button(key="everywhere-MATH50001_Analysis_II-1.56-open").click().run()
+        self.assertEqual(app.session_state.module, "MATH50001_Analysis_II")
+        [b for b in app.button if b.label == "Back"][0].click().run()
+        self.assertIsNone(app.session_state.module)
+        self.assertIn("#### MATH50001 - Analysis II", [m.value for m in app.markdown])
+
     def test_opens_on_the_first_chapter(self):
         app = self.start(module="50003")
 
@@ -171,7 +198,7 @@ class StreamlitAppTests(unittest.TestCase):
         self.search(app, "taylor")
         app.toggle(key="everywhere").set_value(True).run()
 
-        self.assertIn("#### MATH 50001 - Analysis II", [m.value for m in app.markdown])
+        self.assertIn("#### MATH50001 - Analysis II", [m.value for m in app.markdown])
         self.assertEqual(app.query_params["all"], "1")
 
         # Opening a match from another module switches to that module, and
@@ -179,7 +206,7 @@ class StreamlitAppTests(unittest.TestCase):
         app.button(key="everywhere-MATH50001_Analysis_II-1.56-open").click().run()
         self.assertEqual(app.session_state.module, "MATH50001_Analysis_II")
         app.button[0].click().run()
-        self.assertIn("#### MATH 50001 - Analysis II", [m.value for m in app.markdown])
+        self.assertIn("#### MATH50001 - Analysis II", [m.value for m in app.markdown])
 
     def press(self, app, label):
         [button for button in app.button if button.label == label][0].click().run()

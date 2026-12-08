@@ -1,4 +1,4 @@
-"""Checks on the real MATH 40003 Linear Algebra and Groups catalog data.
+"""Checks on the real MATH40003 Linear Algebra and Groups catalog data.
 
 The module's notes come in three parts that each start their own numbering,
 so the catalog keeps each part's numbers and puts a letter before those of
@@ -24,7 +24,7 @@ class LinearAlgebraAndGroupsTests(unittest.TestCase):
         self.catalog = load_module(SLUG, ROOT)
 
     def test_catalog_follows_the_chapters_of_each_part(self):
-        self.assertEqual(self.catalog.name, "MATH 40003 - Linear Algebra and Groups")
+        self.assertEqual(self.catalog.name, "MATH40003 - Linear Algebra and Groups")
         self.assertEqual(
             [chapter.number for chapter in self.catalog.chapters],
             [1, 2, 3, 4, "L4", "L5", "L6", "G1", "G2", "G3", "G4"],

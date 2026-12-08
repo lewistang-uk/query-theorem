@@ -1,4 +1,4 @@
-"""Checks on the real MATH 50003 Linear Algebra catalog data."""
+"""Checks on the real MATH50003 Linear Algebra catalog data."""
 
 import unittest
 from pathlib import Path
@@ -15,7 +15,7 @@ class LinearAlgebraTests(unittest.TestCase):
         self.catalog = load_module("MATH50003_Lin_Alg", ROOT)
 
     def test_catalog_loads_with_resolvable_prerequisites(self):
-        self.assertEqual(self.catalog.name, "MATH 50003 - Linear Algebra")
+        self.assertEqual(self.catalog.name, "MATH50003 - Linear Algebra")
         self.assertEqual(len(self.catalog.results), 106)
         self.assertEqual(self.catalog.get_result("12.10").prerequisites, ("10.1", "12.7"))
         self.assertTrue(

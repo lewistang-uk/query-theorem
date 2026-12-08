@@ -18,14 +18,14 @@ List the available modules:
 python -m maths_modules
 ```
 
-Name a module by its five-digit number (or another code listed in its
-`aliases`, such as `50012` for the linear algebra catalog) or by its folder
-name, then give result numbers (`12.10`) or chapter numbers (`12`). Results
+Name a module by its full code, such as `MATH50001` (or another code listed
+in its `aliases`, such as `MATH50012` for the linear algebra catalog), by the
+five-digit number alone (`50001`), or by its folder name, then give result numbers (`12.10`) or chapter numbers (`12`). Results
 are printed in the order requested, even across chapters. With no numbers, the
 whole module is printed.
 
 ```powershell
-python query_statement.py 50001 1.59
+python query_statement.py MATH50001 1.59
 python query_statement.py 50003 12.15 12.4
 python query_statement.py 50003 12
 python query_statement.py 50003
@@ -72,7 +72,9 @@ python -m pip install -r requirements.txt
 python -m streamlit run app/streamlit.py
 ```
 
-Pick a module in the sidebar, then a mode: **Explore** or **Flashcards**.
+The home page searches every module and shows each one as a card, by year.
+On a module's page the sidebar lists the modules by year, under a link back
+home, and the page has two modes: **Explore** or **Flashcards**.
 
 In Explore, an empty search box shows one chapter of results at a time,
 with LaTeX rendered; choose another chapter from the list, step to the next
@@ -180,8 +182,9 @@ theorem states $...$"): search only sees text, and ignores LaTeX commands
 such as `\frac`.
 
 When another module shares a catalog's content, list its code under
-`aliases`, mapping each five-digit code to that module's name. The code then
-finds the catalog too, and `python -m maths_modules` lists it under the
+`aliases`, mapping each five-digit number to that module's name; it is read
+in the catalog's own department, so `50012` in a MATH catalog means
+MATH50012. The code then finds the catalog too, and `python -m maths_modules` lists it under the
 catalog. For example, MATH50003 Linear Algebra and Numerical Analysis contains
 MATH50012 Linear Algebra for JMC:
 

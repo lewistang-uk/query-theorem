@@ -1,4 +1,4 @@
-"""Checks on the real MATH 40005 Probability and Statistics catalog data.
+"""Checks on the real MATH40005 Probability and Statistics catalog data.
 
 The module's notes come in two parts that each start their own numbering,
 so the Statistics numbers carry the letter "S". The Probability notes begin
@@ -23,7 +23,7 @@ class ProbabilityAndStatisticsTests(unittest.TestCase):
         self.catalog = load_module(SLUG, ROOT)
 
     def test_catalog_follows_the_chapters_of_each_part(self):
-        self.assertEqual(self.catalog.name, "MATH 40005 - Probability and Statistics")
+        self.assertEqual(self.catalog.name, "MATH40005 - Probability and Statistics")
         self.assertEqual(
             [chapter.number for chapter in self.catalog.chapters],
             list(range(2, 15)) + ["S{}".format(number) for number in range(1, 11)],

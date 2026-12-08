@@ -24,7 +24,7 @@ class AnkiExportTests(unittest.TestCase):
                 "#separator:tab",
                 "#html:true",
                 "#notetype:Basic",
-                "#deck:MATH 50003 - Linear Algebra",
+                "#deck:MATH50003 - Linear Algebra",
                 "#guid column:1",
                 "#tags column:4",
                 "#columns:ID\tFront\tBack\tTags",
