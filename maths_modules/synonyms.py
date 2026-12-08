@@ -32,13 +32,22 @@ MISSPELLINGS = {
 }
 
 # Query words and what they stand for. Keys are single search terms (after
-# lowercasing and plural folding, so "mgfs" finds "mgf").
+# lowercasing and plural folding, so "mgfs" finds "mgf"). "|" separates the
+# meanings of an abbreviation with several. A result must contain every word
+# of one meaning (or the abbreviation itself) to match it.
 ABBREVIATIONS: Dict[str, str] = {
+    # Kinds of result
+    "thm": "theorem",
+    "prop": "proposition",
+    "defn": "definition",
+    "def": "definition",
+    "lem": "lemma",
+    "cor": "corollary",
     # Analysis
     "ivt": "intermediate value theorem",
     "evt": "extreme value theorem",
     "mvt": "mean value theorem",
-    "ift": "inverse function theorem implicit function theorem",
+    "ift": "inverse function theorem | implicit function theorem",
     "bw": "bolzano weierstrass",
     "hb": "heine borel",
     "ftc": "fundamental theorem calculus",
