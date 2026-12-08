@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable, List, Optional, Tuple
 
-from .catalog import REPOSITORY_ROOT, ModuleCatalog, find_module
+from .catalog import CATALOGS_ROOT, ModuleCatalog, find_module
 from .errors import InvalidQueryError
 from .formatting import Item, format_catalog, format_items, format_search
 from .search import DEFAULT_LIMIT, search_catalog
@@ -70,7 +70,7 @@ def run_query(
     query: Query,
     markdown: bool = False,
     show_similarity: bool = True,
-    modules_root: Path = REPOSITORY_ROOT,
+    modules_root: Path = CATALOGS_ROOT,
 ) -> str:
     """Run a query and return its formatted output.
 

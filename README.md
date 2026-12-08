@@ -2,7 +2,8 @@
 
 This repository stores numbered theorem-like results separately from the
 Python code that loads, validates, looks up and searches them. The shared code
-is in `maths_modules/`; each module has its own folder and `catalog.json`.
+is in `maths_modules/`; each module has its own folder and `catalog.json` in
+`catalogs/`.
 
 Requires Python 3.9 or newer. The command line has no dependencies.
 
@@ -135,13 +136,14 @@ phrase) are subclasses of `maths_modules.QueryError`.
 - `maths_modules/formatting.py`: plain-text and Markdown output.
 - `maths_modules/latex.py`: finding and checking `$...$` math in catalog text.
 - `maths_modules/cli.py`: the command line.
+- `catalogs/`: one folder per module, each holding its `catalog.json`.
 - `app/streamlit.py`: the web interface; `.streamlit/config.toml` is its theme.
 
 ## Add a mathematics module
 
-Create a folder named `MATH<five-digit number>_<short name>` (the folder name
+Create a folder in `catalogs/` named `MATH<five-digit number>_<short name>` (the folder name
 is also accepted as the module on the command line), then add a
-`catalog.json` file. Copy the structure of `MATH50003_Lin_Alg/catalog.json`
+`catalog.json` file. Copy the structure of `catalogs/MATH50003_Lin_Alg/catalog.json`
 and replace its module name, chapters and results. Keep chapters and results
 in the order they should be printed.
 

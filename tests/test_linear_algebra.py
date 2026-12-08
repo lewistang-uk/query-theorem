@@ -7,7 +7,7 @@ from maths_modules.catalog import load_module
 from maths_modules.formatting import format_result
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "catalogs"
 
 
 class LinearAlgebraTests(unittest.TestCase):

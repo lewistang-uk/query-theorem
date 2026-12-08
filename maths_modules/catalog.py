@@ -1,7 +1,7 @@
 """Load, validate and locate data-driven theorem catalogs.
 
-Each mathematics module is a folder in the repository root (for example
-``MATH50003_Lin_Alg``) containing a ``catalog.json`` file. This module turns
+Each mathematics module is a folder in ``catalogs/`` (for example
+``catalogs/MATH50003_Lin_Alg``) containing a ``catalog.json`` file. This module turns
 that JSON into immutable ``ModuleCatalog`` objects, rejects malformed or
 inconsistent data with a ``CatalogError``, and finds a module from a
 five-digit code or a folder name.
@@ -23,9 +23,10 @@ from .errors import CatalogError, InvalidQueryError, NotFoundError
 from .latex import check_math
 
 
-# Module folders sit directly in the repository root, one level above this
-# package.
+# The repository root is one level above this package, and every module's
+# folder is in its catalogs/ folder.
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+CATALOGS_ROOT = REPOSITORY_ROOT / "catalogs"
 CATALOG_FILENAME = "catalog.json"
 # Increase this when the JSON format changes in a way older code cannot read.
 SUPPORTED_SCHEMA_VERSION = 1
@@ -292,7 +293,7 @@ def load_catalog(path: Path) -> ModuleCatalog:
     return catalog
 
 
-def module_slugs(modules_root: Path = REPOSITORY_ROOT) -> List[str]:
+def module_slugs(modules_root: Path = CATALOGS_ROOT) -> List[str]:
     """Return the names of folders under ``modules_root`` that hold a catalog.
 
     Only folder names are read; no catalog is loaded, so this stays cheap
@@ -311,7 +312,7 @@ def module_slugs(modules_root: Path = REPOSITORY_ROOT) -> List[str]:
     )
 
 
-def load_module(slug: str, modules_root: Path = REPOSITORY_ROOT) -> ModuleCatalog:
+def load_module(slug: str, modules_root: Path = CATALOGS_ROOT) -> ModuleCatalog:
     """Load the catalog at ``<modules_root>/<slug>/catalog.json``."""
     catalog_path = Path(modules_root) / slug / CATALOG_FILENAME
     if not catalog_path.is_file():
@@ -321,7 +322,7 @@ def load_module(slug: str, modules_root: Path = REPOSITORY_ROOT) -> ModuleCatalo
     return load_catalog(catalog_path)
 
 
-def find_module(identifier: str, modules_root: Path = REPOSITORY_ROOT) -> ModuleCatalog:
+def find_module(identifier: str, modules_root: Path = CATALOGS_ROOT) -> ModuleCatalog:
     """Load a module by five-digit code (``50003``) or folder name.
 
     Folder names match case-insensitively. A code matches the folder
@@ -370,6 +371,6 @@ def find_module(identifier: str, modules_root: Path = REPOSITORY_ROOT) -> Module
     return load_module(matches[0], modules_root)
 
 
-def discover_modules(modules_root: Path = REPOSITORY_ROOT) -> Tuple[ModuleCatalog, ...]:
+def discover_modules(modules_root: Path = CATALOGS_ROOT) -> Tuple[ModuleCatalog, ...]:
     """Load every catalog under ``modules_root``, sorted by folder name."""
     return tuple(load_module(slug, modules_root) for slug in module_slugs(modules_root))

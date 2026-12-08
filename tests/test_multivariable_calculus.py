@@ -9,7 +9,7 @@ from maths_modules.formatting import format_result
 from maths_modules.search import search_catalog
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "catalogs"
 
 
 class MultivariableCalculusTests(unittest.TestCase):
