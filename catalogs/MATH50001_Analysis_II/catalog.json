@@ -10,16 +10,40 @@
       "title": "Differentiation in higher dimensions",
       "results": [
         {
+          "number": "1.4",
+          "kind": "Definition",
+          "name": "Convergence in Euclidean space",
+          "description": "A sequence $(x_i)$ in $\\mathbb{R}^n$ converges to $x$ if for every $\\epsilon > 0$ there is $N$ such that $\\|x_i - x\\| < \\epsilon$ for all $i \\ge N$."
+        },
+        {
           "number": "1.5",
           "kind": "Proposition",
           "name": "Componentwise convergence",
           "description": "A sequence $(x_i)_{i \\ge 0}$ in $\\mathbb{R}^n$ converges to $x$ if and only if each coordinate converges: $x_i \\to x$ exactly when $x^k_i \\to x^k$ for every $k = 1, \\dots, n$."
         },
         {
+          "number": "1.7",
+          "kind": "Definition",
+          "name": "Open sets in Euclidean space",
+          "description": "A set $U \\subseteq \\mathbb{R}^n$ is open if for every $x \\in U$ there is $r > 0$ such that the ball $B_r(x)$ is contained in $U$."
+        },
+        {
+          "number": "1.14",
+          "kind": "Definition",
+          "name": "Continuity in Euclidean space",
+          "description": "For an open $A \\subseteq \\mathbb{R}^n$ and $f : A \\to \\mathbb{R}^m$, $f$ is continuous at $p$ if for every $\\epsilon > 0$ there is $\\delta > 0$ such that $\\|f(x) - f(p)\\| < \\epsilon$ whenever $x \\in A$ and $\\|x-p\\| < \\delta$. It is continuous on $A$ if it is continuous at every point of $A$."
+        },
+        {
           "number": "1.19",
           "kind": "Theorem",
           "name": "Composition of continuous maps",
           "description": "Let $A \\subseteq \\mathbb{R}^n$ and $B \\subseteq \\mathbb{R}^m$ be open. If $f : A \\to B$ is continuous at $p$ and $g : B \\to \\mathbb{R}^l$ is continuous at $f(p)$, then the composition $g \\circ f$ is continuous at $p$."
+        },
+        {
+          "number": "1.20",
+          "kind": "Definition",
+          "name": "Limit of a map",
+          "description": "For an open $A \\subseteq \\mathbb{R}^n$, $f : A \\to \\mathbb{R}^m$, and $p \\in A$, the limit of $f(x)$ as $x$ tends to $p$ is $q$ if for every $\\epsilon > 0$ there is $\\delta > 0$ such that $\\|f(x)-q\\| < \\epsilon$ whenever $x \\in A$ and $0 < \\|x-p\\| < \\delta$."
         },
         {
           "number": "1.21",
@@ -41,6 +65,12 @@
           "description": "A function $f : (a, b) \\to \\mathbb{R}$ is differentiable at $p$ if and only if it has an affine linear approximation $A_\\lambda(x) = \\lambda(x - p) + f(p)$ with $\\displaystyle\\lim_{x \\to p} \\frac{|f(x) - A_\\lambda(x)|}{|x - p|} = 0$."
         },
         {
+          "number": "1.27",
+          "kind": "Definition",
+          "name": "Differentiability in higher dimensions",
+          "description": "For an open $\\Omega \\subseteq \\mathbb{R}^n$ and $f : \\Omega \\to \\mathbb{R}^m$, $f$ is differentiable at $p$ if there is a linear map $\\Lambda$ such that $\\displaystyle\\lim_{x \\to p} \\frac{\\|f(x)-\\Lambda[x-p]-f(p)\\|}{\\|x-p\\|}=0$. This linear map is the derivative $Df(p)$."
+        },
+        {
           "number": "1.28",
           "kind": "Lemma",
           "name": "Differentiability implies continuity",
@@ -57,6 +87,12 @@
           "kind": "Theorem",
           "name": "Chain Rule",
           "description": "If $g : \\Omega \\to \\Omega'$ is differentiable at $p$ and $f : \\Omega' \\to \\mathbb{R}^l$ is differentiable at $g(p)$, then $h = f \\circ g$ is differentiable at $p$ with derivative $Dh(p) = Df(g(p)) \\circ Dg(p)$."
+        },
+        {
+          "number": "1.42",
+          "kind": "Definition",
+          "name": "Directional and partial derivatives",
+          "description": "For differentiable $f : \\Omega \\to \\mathbb{R}^m$ at $p$, the directional derivative in a unit direction $v$ is $Df(p)[v]$, equivalently $\\displaystyle\\lim_{t\\to 0}\\frac{f(p+tv)-f(p)}{t}$. The partial derivative $D_i f(p)$ is the directional derivative in the $i$th coordinate direction."
         },
         {
           "number": "1.43",
@@ -120,16 +156,58 @@
       "title": "Metric and topological spaces",
       "results": [
         {
+          "number": "2.1",
+          "kind": "Definition",
+          "name": "Metric",
+          "description": "A metric on a set $X$ is a function $d : X \\times X \\to \\mathbb{R}$ that is non-negative and vanishes exactly when its arguments agree, is symmetric, and satisfies the triangle inequality."
+        },
+        {
+          "number": "2.3",
+          "kind": "Definition",
+          "name": "Metric space",
+          "description": "A metric space is a pair $(X,d)$ consisting of a set $X$ and a metric $d$ on $X$. Elements of $X$ are points, and $d(x,y)$ is the distance between $x$ and $y$."
+        },
+        {
           "number": "2.10",
           "kind": "Lemma",
           "name": "Positivity of the integral",
           "description": "If $f : [a, b] \\to \\mathbb{R}$ is continuous, $f \\ge 0$ on $[a, b]$, and $f$ is not identically zero, then $\\displaystyle\\int_a^b f(t)\\,dt > 0$."
         },
         {
+          "number": "2.20",
+          "kind": "Definition",
+          "name": "Metric subspace and induced metric",
+          "description": "For a metric space $(X,d)$ and subset $Y \\subseteq X$, the restriction of $d$ to $Y \\times Y$ is the induced metric on $Y$, and $(Y,d|_Y)$ is a metric subspace of $(X,d)$."
+        },
+        {
+          "number": "2.22",
+          "kind": "Definition",
+          "name": "Product metrics",
+          "description": "For metric spaces $(X_1,d_1)$ and $(X_2,d_2)$, metrics on $X_1 \\times X_2$ include $d((x_1,x_2),(y_1,y_2))=\\max\\{d_1(x_1,y_1),d_2(x_2,y_2)\\}$ and the sum of the two component distances; these are product metrics."
+        },
+        {
+          "number": "2.23",
+          "kind": "Definition",
+          "name": "Norm and normed vector space",
+          "description": "A norm on a real vector space $V$ is a function $\\|\\cdot\\|:V\\to\\mathbb{R}$ that is positive and zero only at $0$, satisfies $\\|\\lambda v\\|=|\\lambda|\\|v\\|$, and satisfies $\\|u+v\\|\\leq\\|u\\|+\\|v\\|$. A vector space with a norm is a normed vector space."
+        },
+        {
           "number": "2.24",
           "kind": "Lemma",
           "name": "A norm induces a metric",
           "description": "If $\\|\\cdot\\|$ is a norm on a vector space $V$, then $d(u, v) = \\|u - v\\|$ is a metric on $V$."
+        },
+        {
+          "number": "2.30",
+          "kind": "Definition",
+          "name": "Metric ball",
+          "description": "For a point $x$ in a metric space $(X,d)$ and $\\epsilon>0$, the ball $B_\\epsilon(x)=\\{x'\\in X:d(x,x')<\\epsilon\\}$ is the set of points at distance less than $\\epsilon$ from $x$."
+        },
+        {
+          "number": "2.33",
+          "kind": "Definition",
+          "name": "Open set in a metric space",
+          "description": "A subset $U$ of a metric space $(X,d)$ is open if for every $u\\in U$ there is $\\delta>0$ such that $B_\\delta(u)\\subseteq U$."
         },
         {
           "number": "2.34",
@@ -156,6 +234,18 @@
           "description": "In a metric space, the intersection $G_1 \\cap \\dots \\cap G_m$ of finitely many open sets is open."
         },
         {
+          "number": "2.39",
+          "kind": "Definition",
+          "name": "Topologically equivalent metrics",
+          "description": "Two metrics $d_1$ and $d_2$ on $X$ are topologically equivalent if they give the same open subsets of $X$."
+        },
+        {
+          "number": "2.41",
+          "kind": "Definition",
+          "name": "Convergence in a metric space",
+          "description": "A sequence $(x_n)$ in a metric space $(X,d)$ converges to $x\\in X$ if for every $\\epsilon>0$ there is $N$ such that $d(x_n,x)<\\epsilon$ for all $n\\geq N$."
+        },
+        {
           "number": "2.44",
           "kind": "Lemma",
           "name": "Uniqueness of metric limits",
@@ -166,6 +256,12 @@
           "kind": "Corollary",
           "name": "Equivalent metrics preserve convergence",
           "description": "If $d_1$ and $d_2$ are topologically equivalent metrics on $X$, a sequence converges in $(X, d_1)$ if and only if it converges in $(X, d_2)$."
+        },
+        {
+          "number": "2.47",
+          "kind": "Definition",
+          "name": "Closed set in a metric space",
+          "description": "A subset $V$ of a metric space is closed if every convergent sequence in $V$ has its limit in $V$."
         },
         {
           "number": "2.50",
@@ -181,10 +277,34 @@
           "prerequisites": ["2.50", "2.37", "2.38"]
         },
         {
+          "number": "2.52",
+          "kind": "Definition",
+          "name": "Interior, isolated, limit, and boundary points",
+          "description": "For $V\\subseteq X$ in a metric space, $x$ is an interior point if some ball about it is contained in $V$; isolated if some ball meets $V$ only at $x$; a limit point if every ball meets $V\\setminus\\{x\\}$; and a boundary point if every ball meets both $V$ and its complement."
+        },
+        {
+          "number": "2.55",
+          "kind": "Definition",
+          "name": "Interior, closure, and boundary",
+          "description": "The interior of $V$ is its set of interior points; its closure is $V$ together with its limit points; and its boundary is the set of boundary points."
+        },
+        {
           "number": "2.61",
           "kind": "Lemma",
           "name": "Sequential characterization of limit points",
           "description": "In a metric space, $x$ is a limit point of $V$ if and only if some sequence of points in $V \\setminus \\{x\\}$ converges to $x$."
+        },
+        {
+          "number": "2.62",
+          "kind": "Definition",
+          "name": "Dense and separable metric spaces",
+          "description": "A subset $V$ of a metric space $X$ is dense if its closure is $X$. The space is separable if it has a countable dense subset."
+        },
+        {
+          "number": "2.66",
+          "kind": "Definition",
+          "name": "Continuity and uniform continuity between metric spaces",
+          "description": "A map $f:(X,d_X)\\to(Y,d_Y)$ is continuous at $x$ if for every $\\epsilon>0$ some $\\delta>0$ ensures $d_Y(f(x'),f(x))<\\epsilon$ whenever $d_X(x',x)<\\delta$. It is continuous if so at every point, and uniformly continuous if one $\\delta$ works for all pairs $x,y$."
         },
         {
           "number": "2.67",
@@ -200,16 +320,64 @@
           "prerequisites": ["2.67", "2.35", "2.37", "2.38"]
         },
         {
+          "number": "2.74",
+          "kind": "Definition",
+          "name": "Homeomorphism of metric spaces",
+          "description": "A homeomorphism between metric spaces is a continuous bijection whose inverse is continuous. Two spaces are homeomorphic if there is a homeomorphism between them."
+        },
+        {
+          "number": "2.76",
+          "kind": "Definition",
+          "name": "Lipschitz maps, isometries, and bi-Lipschitz maps",
+          "description": "A map is Lipschitz if distances between images are bounded above by a positive constant times the original distances. It is bi-Lipschitz if distances are bounded above and below by positive constant multiples; it is an isometry if it preserves distances."
+        },
+        {
+          "number": "2.80",
+          "kind": "Definition",
+          "name": "Topology",
+          "description": "A topology $\\tau$ on a set $A$ is a collection of subsets containing $\\emptyset$ and $A$, closed under arbitrary unions and finite intersections. The pair $(A,\\tau)$ is a topological space."
+        },
+        {
+          "number": "2.93",
+          "kind": "Definition",
+          "name": "Stronger and finer topologies",
+          "description": "For topologies $\\tau_1$ and $\\tau_2$ on $A$, $\\tau_1$ is stronger (or finer) than $\\tau_2$ if $\\tau_2\\subseteq\\tau_1$."
+        },
+        {
           "number": "2.95",
           "kind": "Lemma",
           "name": "Neighborhood characterization of open sets",
           "description": "In a topological space $(A, \\tau)$, a set $G$ is open if and only if every $x \\in G$ has a neighbourhood contained in $G$."
         },
         {
+          "number": "2.96",
+          "kind": "Definition",
+          "name": "Interior in a topological space",
+          "description": "For a subset $\\Omega$ of a topological space $(A,\\tau)$, $z\\in\\Omega$ is an interior point if some open set $U$ satisfies $z\\in U\\subseteq\\Omega$. The interior is the set of all such points."
+        },
+        {
+          "number": "2.98",
+          "kind": "Definition",
+          "name": "Convergence in a topological space",
+          "description": "A sequence in $(A,\\tau)$ converges to $x$ if every open set containing $x$ contains all but finitely many terms of the sequence."
+        },
+        {
+          "number": "2.100",
+          "kind": "Definition",
+          "name": "Hausdorff topological space",
+          "description": "A topological space is Hausdorff if every two distinct points have disjoint open neighborhoods."
+        },
+        {
           "number": "2.103",
           "kind": "Theorem",
           "name": "Uniqueness of limits in Hausdorff spaces",
           "description": "In a Hausdorff topological space $(A, \\tau)$, a convergent sequence has a unique limit."
+        },
+        {
+          "number": "2.105",
+          "kind": "Definition",
+          "name": "Closed set in a topological space",
+          "description": "A subset $V$ of a topological space $(A,\\tau)$ is closed if its complement $A\\setminus V$ is open."
         },
         {
           "number": "2.106",
@@ -225,10 +393,22 @@
           "description": "In a Hausdorff topological space $(A, \\tau)$, every singleton $\\{a\\}$ is closed."
         },
         {
+          "number": "2.108",
+          "kind": "Definition",
+          "name": "Limit points and closure in a topology",
+          "description": "A point $x$ is a limit point of $S$ if every neighborhood of $x$ contains a point of $S$ other than $x$. The closure of $S$ consists of $S$ and all its limit points."
+        },
+        {
           "number": "2.110",
           "kind": "Lemma",
           "name": "Properties of closure",
           "description": "For subsets $S$ and $T$ of a topological space, closure is monotone, so $S \\subseteq T$ implies $\\overline{S} \\subseteq \\overline{T}$; and $S$ is closed if and only if $S = \\overline{S}$."
+        },
+        {
+          "number": "2.112",
+          "kind": "Definition",
+          "name": "Continuity between topological spaces",
+          "description": "A map $f:X\\to Y$ between topological spaces is continuous if the preimage of every open subset of $Y$ is open in $X$."
         },
         {
           "number": "2.114",
@@ -247,6 +427,42 @@
           "kind": "Lemma",
           "name": "Constant maps are continuous",
           "description": "For topological spaces $X$ and $Y$ and a point $y \\in Y$, the constant map $f(x) = y$ is continuous."
+        },
+        {
+          "number": "2.117",
+          "kind": "Definition",
+          "name": "Homeomorphism of topological spaces",
+          "description": "A homeomorphism between topological spaces is a continuous bijection whose inverse is continuous. Spaces are topologically equivalent (homeomorphic) if there is such a map between them."
+        },
+        {
+          "number": "2.120",
+          "kind": "Definition",
+          "name": "Basis for a topology",
+          "description": "A basis for a topological space $(A,\\tau)$ is a collection of open sets such that every open set is a union of basis elements; equivalently, each point in an open set lies in a basis element contained in it."
+        },
+        {
+          "number": "2.122",
+          "kind": "Definition",
+          "name": "Second-countable topological space",
+          "description": "A topological space is second countable if its topology has a countable basis."
+        },
+        {
+          "number": "2.123",
+          "kind": "Definition",
+          "name": "Separable topological space",
+          "description": "A topological space is separable if it has a countable dense subset."
+        },
+        {
+          "number": "2.124",
+          "kind": "Definition",
+          "name": "Open cover, subcover, and finite cover",
+          "description": "An open cover of $Y$ in a metric space $X$ is a collection of open subsets of $X$ whose union contains $Y$. A subcover is a subcollection that still covers $Y$, and a finite cover has finitely many members."
+        },
+        {
+          "number": "2.126",
+          "kind": "Definition",
+          "name": "Compact metric space",
+          "description": "A subset $Y$ of a metric space is compact if every open cover of $Y$ has a finite subcover."
         },
         {
           "number": "2.133",
@@ -281,6 +497,12 @@
           "prerequisites": ["2.133", "2.136"]
         },
         {
+          "number": "2.138",
+          "kind": "Definition",
+          "name": "Bounded sets and maps",
+          "description": "A subset $Z$ of a metric space $(X,d)$ is bounded if some $M\\in\\mathbb{R}$ satisfies $d(x,y)\\leq M$ for all $x,y\\in Z$. A map is bounded if its image is bounded."
+        },
+        {
           "number": "2.141",
           "kind": "Lemma",
           "name": "Compact metric spaces are bounded",
@@ -292,6 +514,12 @@
           "name": "Heine-Borel Theorem",
           "description": "A subset $X$ of the Euclidean space $(\\mathbb{R}^n, d_2)$ is compact if and only if it is closed and bounded.",
           "prerequisites": ["2.141", "2.135", "2.137", "2.134"]
+        },
+        {
+          "number": "2.145",
+          "kind": "Definition",
+          "name": "Sequentially compact metric space",
+          "description": "A metric space is sequentially compact if every sequence in it has a subsequence converging to a point in the space."
         },
         {
           "number": "2.147",
@@ -354,6 +582,12 @@
           "prerequisites": ["2.155", "2.142"]
         },
         {
+          "number": "2.161",
+          "kind": "Definition",
+          "name": "Cauchy sequence",
+          "description": "A sequence $(x_n)$ in a metric space $(X,d)$ is Cauchy if for every $\\epsilon>0$ there is $N$ such that $d(x_n,x_m)<\\epsilon$ whenever $n,m\\geq N$."
+        },
+        {
           "number": "2.166",
           "kind": "Lemma",
           "name": "Completeness of Euclidean space",
@@ -386,6 +620,12 @@
           "prerequisites": ["2.149"]
         },
         {
+          "number": "2.174",
+          "kind": "Definition",
+          "name": "Uniform boundedness and equicontinuity",
+          "description": "A family of functions on $[a,b]$ is uniformly bounded if all its values are bounded by one constant. It is uniformly equicontinuous if for every $\\epsilon>0$ one $\\delta>0$ works for every function and every pair of points within $\\delta$."
+        },
+        {
           "number": "2.176",
           "kind": "Theorem",
           "name": "Arzela-Ascoli Theorem",
@@ -393,10 +633,28 @@
           "prerequisites": ["2.150", "2.172"]
         },
         {
+          "number": "2.177",
+          "kind": "Definition",
+          "name": "Contracting map and fixed point",
+          "description": "A map between metric spaces is contracting if some $K\\in(0,1)$ satisfies $d_2(f(a),f(b))\\leq Kd_1(a,b)$ for all $a,b$. A point $x$ is a fixed point of $f:X\\to X$ if $f(x)=x$."
+        },
+        {
           "number": "2.178",
           "kind": "Theorem",
           "name": "Banach Fixed Point Theorem",
           "description": "If $(X, d)$ is a non-empty complete metric space and $f : X \\to X$ is a contraction, then $f$ has a unique fixed point in $X$."
+        },
+        {
+          "number": "2.182",
+          "kind": "Definition",
+          "name": "Disconnected subset",
+          "description": "A subset $T$ of a metric space is disconnected if it is covered by two disjoint open sets, each of which intersects $T$."
+        },
+        {
+          "number": "2.185",
+          "kind": "Definition",
+          "name": "Connected subset",
+          "description": "A subset of a metric space is connected if it is not disconnected; equivalently, it cannot be separated into two nonempty parts by disjoint open sets."
         },
         {
           "number": "2.189",
@@ -449,6 +707,18 @@
           "name": "Intermediate Value Theorem on an interval",
           "description": "If $f : [a, b] \\to \\mathbb{R}$ is continuous and $f(x) < 0 < f(y)$ for some $x, y \\in [a, b]$, then $f(z) = 0$ for some $z \\in [a, b]$.",
           "prerequisites": ["2.196", "2.192"]
+        },
+        {
+          "number": "2.199",
+          "kind": "Definition",
+          "name": "Path",
+          "description": "A path from $a$ to $b$ in a metric space $X$ is a continuous map $f:[0,1]\\to X$ such that $f(0)=a$ and $f(1)=b$."
+        },
+        {
+          "number": "2.201",
+          "kind": "Definition",
+          "name": "Path-connected metric space",
+          "description": "A metric space is path-connected if for every pair of points $a,b$ there is a path from $a$ to $b$."
         },
         {
           "number": "2.203",

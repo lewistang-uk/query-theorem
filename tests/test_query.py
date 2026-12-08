@@ -62,7 +62,7 @@ class RunQueryTests(unittest.TestCase):
     def test_phrase_search_respects_limit(self):
         result = run_query(Query("50003", phrase="jordan normal form", limit=1))
 
-        self.assertIn("Theorem 11.4 (Jordan Canonical Form)", result)
+        self.assertIn("Definition 11.5 (Jordan canonical form)", result)
         self.assertEqual(1, result.count("Prerequisites:"))
 
     def test_phrase_search_works_for_every_module(self):

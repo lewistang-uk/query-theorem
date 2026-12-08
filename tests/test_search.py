@@ -128,8 +128,8 @@ class SynonymTests(unittest.TestCase):
             ("50001", "ivt", "2.197"),
             ("50001", "hb", "2.142"),
             ("50001", "bw", "2.150"),
-            ("50003", "jnf", "11.4"),
-            ("50003", "rcf", "12.10"),
+            ("50003", "jnf", "11.5"),
+            ("50003", "rcf", "12.12"),
             ("50013", "clt", "8.1"),
             ("50013", "wlln", "8.14"),
         ]:
@@ -137,7 +137,7 @@ class SynonymTests(unittest.TestCase):
                 self.assertEqual(self.top(module, phrase), number)
 
     def test_alternative_names_are_searched_too(self):
-        self.assertEqual(self.top("50003", "jordan normal form"), "11.4")
+        self.assertEqual(self.top("50003", "jordan normal form"), "11.5")
         self.assertEqual(self.top("50003", "schur decomposition"), "6.2")
 
     def test_expansion_keeps_the_original_terms(self):
