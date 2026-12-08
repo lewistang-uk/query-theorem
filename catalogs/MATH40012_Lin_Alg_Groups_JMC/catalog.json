@@ -1,0 +1,1231 @@
+{
+  "schema_version": 1,
+  "name": "MATH 40012 - Linear Algebra and Groups for JMC",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Space R^n: Introduction to matrices and vectors",
+      "results": [
+        {
+          "number": "D1",
+          "kind": "Definition",
+          "name": "The space R^n of column vectors",
+          "description": "$\\mathbb{R}^n$ is the set of all column vectors of height $n$ whose entries are real numbers: $\\mathbb{R}^n = \\{ (a_1, a_2, \\dots, a_n)^T : a_1, \\dots, a_n \\in \\mathbb{R} \\}$. The set $\\mathbb{C}^n$ of column vectors of height $n$ with complex entries is defined the same way."
+        },
+        {
+          "number": "D2",
+          "kind": "Definition",
+          "name": "Zero vector",
+          "description": "The zero vector $0_n$ is the height $n$ column vector all of whose entries are $0$. When the height is clear from context it is written $0$."
+        },
+        {
+          "number": "D3",
+          "kind": "Definition",
+          "name": "Standard basis vectors",
+          "description": "The standard basis vectors for $\\mathbb{R}^n$ are $e_1, e_2, \\dots, e_n$, where $e_k$ is the vector with $k$th entry equal to $1$ and all other entries equal to $0$."
+        },
+        {
+          "number": "D4",
+          "kind": "Definition",
+          "name": "Vector addition, scalar multiplication and dot product",
+          "description": "Let $v = (v_1, \\dots, v_n)^T$ and $u = (u_1, \\dots, u_n)^T$ be column vectors in $\\mathbb{R}^n$ and $\\lambda$ a number. (1) The sum $v + u$ is the column vector with entries $v_i + u_i$. (2) The scalar multiple $\\lambda v$ is the column vector with entries $\\lambda v_i$ (scalar multiplication). (3) The dot product of $v$ and $u$ is the number $v \\cdot u = v_1 u_1 + v_2 u_2 + \\dots + v_n u_n$."
+        },
+        {
+          "number": "R1",
+          "kind": "Remark",
+          "name": "Properties of the zero vector and the dot product",
+          "description": "For any $v \\in \\mathbb{R}^n$: $v + 0_n = 0_n + v = v$, so $0_n$ is the identity of $(\\mathbb{R}^n, +)$, which is an abelian group; $0v = 0_n$ and $\\lambda 0_n = 0_n$ for any real $\\lambda$; vectors can only be added or dotted if they have the same height, and $v \\cdot 0_n = 0$; and the dot product with a standard basis vector picks out an entry: $v \\cdot e_k = v_k$.",
+          "prerequisites": [
+            "D2",
+            "D3",
+            "D4"
+          ]
+        },
+        {
+          "number": "D5",
+          "kind": "Definition",
+          "name": "Linear combination of vectors",
+          "description": "Let $v_1, \\dots, v_n$ be vectors in $\\mathbb{R}^n$. Any expression of the form $c_1 v_1 + c_2 v_2 + \\dots + c_n v_n$ with numbers $c_i$ is called a linear combination of the vectors $v_1, \\dots, v_n$.",
+          "prerequisites": [
+            "D4"
+          ]
+        },
+        {
+          "number": "D6",
+          "kind": "Definition",
+          "name": "Span of vectors",
+          "description": "The set of all linear combinations of a collection of vectors $v_1, v_2, \\dots, v_n$ is called the span of these vectors, written $\\operatorname{span}\\{v_1, v_2, \\dots, v_n\\}$. Every vector in $\\mathbb{R}^n$ is in the span of the standard basis vectors.",
+          "prerequisites": [
+            "D5"
+          ]
+        },
+        {
+          "number": "D7",
+          "kind": "Definition",
+          "name": "Length (norm) of a vector",
+          "description": "Let $v \\in \\mathbb{R}^n$. The length or norm of $v$ is the non-negative real number $\\|v\\| = \\sqrt{v \\cdot v}$. We have $\\|0\\| = 0$, and $\\|v\\| > 0$ if $v \\neq 0$.",
+          "prerequisites": [
+            "D4"
+          ]
+        },
+        {
+          "number": "D8",
+          "kind": "Definition",
+          "name": "Unit vector",
+          "description": "A vector $v \\in \\mathbb{R}^n$ is called a unit vector if $\\|v\\| = 1$. Any non-zero vector $v$ can be normalized to the unit vector $u := v / \\|v\\|$, and the standard basis vectors are unit vectors.",
+          "prerequisites": [
+            "D7"
+          ]
+        },
+        {
+          "number": "D9",
+          "kind": "Definition",
+          "name": "Distance between vectors",
+          "description": "Let $u$ and $v$ be vectors in $\\mathbb{R}^n$. The distance between $u$ and $v$ is $\\operatorname{dist}(u, v) := \\|u - v\\|$, the length of the vector $u - v$.",
+          "prerequisites": [
+            "D7"
+          ]
+        },
+        {
+          "number": "D10",
+          "kind": "Definition",
+          "name": "Matrix",
+          "description": "An $n \\times m$ matrix is a rectangular grid of numbers (its entries) with $n$ rows and $m$ columns. A real matrix has real entries and a complex matrix has complex entries. Column vectors of height $n$ are identified with $n \\times 1$ matrices, and row vectors of length $n$ with $1 \\times n$ matrices."
+        },
+        {
+          "number": "D11",
+          "kind": "Definition",
+          "name": "Entry of a matrix",
+          "description": "The $(i, j)$ entry of a matrix is the entry in row $i$ and column $j$. We write $M = (a_{ij})$ for the matrix whose $(i, j)$ entry is $a_{ij}$.",
+          "prerequisites": [
+            "D10"
+          ]
+        },
+        {
+          "number": "D12",
+          "kind": "Definition",
+          "name": "Zero matrix",
+          "description": "The $n \\times m$ zero matrix $0_{n \\times m}$ is the $n \\times m$ matrix all of whose entries are zero.",
+          "prerequisites": [
+            "D10"
+          ]
+        },
+        {
+          "number": "D13",
+          "kind": "Definition",
+          "name": "Matrix addition and scalar multiplication",
+          "description": "If $A = (a_{ij})$ and $B = (b_{ij})$ are $n \\times m$ matrices and $\\lambda$ is a real number, then $A + B$ is the $n \\times m$ matrix with $(i, j)$ entry $a_{ij} + b_{ij}$, and $\\lambda A$ is the $n \\times m$ matrix with $(i, j)$ entry $\\lambda a_{ij}$. Then $A + 0_{n \\times m} = A$, $\\lambda 0_{n \\times m} = 0_{n \\times m}$ and $0A = 0_{n \\times m}$.",
+          "prerequisites": [
+            "D11",
+            "D12"
+          ]
+        },
+        {
+          "number": "D14",
+          "kind": "Definition",
+          "name": "Transpose of a matrix",
+          "description": "The transpose of an $n \\times m$ matrix $A = (a_{ij})$ is the $m \\times n$ matrix $A^T$ whose $(i, j)$ entry is $a_{ji}$; it is the reflection of $A$ in the leading diagonal. The $i$th row of $A$ is the $i$th column of $A^T$, and $(A^T)^T = A$.",
+          "prerequisites": [
+            "D11"
+          ]
+        },
+        {
+          "number": "D15",
+          "kind": "Definition",
+          "name": "Square matrix",
+          "description": "A square matrix is an $n \\times n$ matrix, i.e. a matrix with the same number of rows and columns.",
+          "prerequisites": [
+            "D10"
+          ]
+        },
+        {
+          "number": "D16",
+          "kind": "Definition",
+          "name": "Identity matrix",
+          "description": "The identity matrix $I_n = (a_{ij})$ is the $n \\times n$ square matrix with $a_{ij} = 0$ for all $i \\neq j$ and $a_{ii} = 1$, for $0 < i, j \\le n$.",
+          "prerequisites": [
+            "D15"
+          ]
+        },
+        {
+          "number": "D17",
+          "kind": "Definition",
+          "name": "Matrix-vector product",
+          "description": "Let $A = (a_{ij})$ be an $n \\times m$ matrix and $v$ a column vector in $\\mathbb{R}^m$. Then $Av$ is the height $n$ column vector whose $k$th entry is $\\sum_{j=1}^{m} a_{kj} v_j$, the dot product of $v$ with the transpose of the $k$th row of $A$. The product $Av$ is defined only when the number of rows of $v$ equals the number of columns of $A$.",
+          "prerequisites": [
+            "D4",
+            "D11"
+          ]
+        },
+        {
+          "number": "L1",
+          "kind": "Lemma",
+          "name": "Multiplying a matrix by a standard basis vector gives a column",
+          "description": "Let $A$ be an $n \\times m$ matrix and let $e_k \\in \\mathbb{R}^m$ be the $k$th standard basis vector. Then $Ae_k$ is the column vector of height $n$ given by the $k$th column of $A$.",
+          "prerequisites": [
+            "D3",
+            "D17"
+          ]
+        },
+        {
+          "number": "E8",
+          "kind": "Example",
+          "name": "Identity matrix fixes every vector",
+          "description": "For any vector $v$ in $\\mathbb{R}^n$, $I_n v = v$: the $i$th row of $I_n$ is the transpose of $e_i$, so the $i$th entry of $I_n v$ is $e_i \\cdot v = v_i$.",
+          "prerequisites": [
+            "D16",
+            "D17",
+            "R1"
+          ]
+        },
+        {
+          "number": "E9",
+          "kind": "Example",
+          "name": "Linear combination as a matrix-vector product",
+          "description": "If $A = (u_1 \\; u_2 \\; \\cdots \\; u_m)$ is the matrix whose columns are the vectors $u_1, \\dots, u_m$ and $x = (x_1, \\dots, x_m)^T$, then $Ax = x_1 u_1 + x_2 u_2 + \\dots + x_m u_m$. So any linear combination of the columns of $A$ can be written as $Ax$ (the notes treat three vectors in $\\mathbb{R}^3$).",
+          "prerequisites": [
+            "D5",
+            "D17"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Systems of linear equations",
+      "results": [
+        {
+          "number": "D18",
+          "kind": "Definition",
+          "name": "Linear equation",
+          "description": "A linear equation in the variables $x_1, \\dots, x_n$ in $\\mathbb{R}$ is an equation that can be written in the form $a_1 x_1 + a_2 x_2 + \\dots + a_n x_n = b$ with $a_1, \\dots, a_n, b$ fixed real numbers and $n$ a positive integer. The numbers $a_1, \\dots, a_n$ are the coefficients of the equation. The terms cannot contain products or powers other than $1$ of variables, nor any other function of a variable."
+        },
+        {
+          "number": "D19",
+          "kind": "Definition",
+          "name": "System of linear equations",
+          "description": "A system of $n$ linear equations in $m$ variables $x_1, \\dots, x_m$ in $\\mathbb{R}$ is a list of simultaneous equations $a_{i1} x_1 + a_{i2} x_2 + \\dots + a_{im} x_m = b_i$ for $i = 1, \\dots, n$, where the $a_{ij}$ and $b_i$ are fixed numbers.",
+          "prerequisites": [
+            "D18"
+          ]
+        },
+        {
+          "number": "D20",
+          "kind": "Definition",
+          "name": "Solution of a linear system; consistent and inconsistent systems",
+          "description": "A solution of a system of linear equations is a list $(s_1, \\dots, s_m)$ of numbers satisfying each equation when substituted for $(x_1, \\dots, x_m)$. A system is called consistent if it has solutions, and inconsistent otherwise.",
+          "prerequisites": [
+            "D19"
+          ]
+        },
+        {
+          "number": "L2",
+          "kind": "Lemma",
+          "name": "Matrix form of a linear system",
+          "description": "Let $A$ be the $n \\times m$ matrix whose $(i, j)$ entry is $a_{ij}$ and $b$ the height $n$ column vector whose $i$th entry is $b_i$. Then a list of numbers is a solution of the system $a_{i1} x_1 + \\dots + a_{im} x_m = b_i$ ($i = 1, \\dots, n$) if and only if the vector $v \\in \\mathbb{R}^m$ with those entries is a solution of $Av = b$.",
+          "prerequisites": [
+            "D17",
+            "D19",
+            "D20"
+          ]
+        },
+        {
+          "number": "D21",
+          "kind": "Definition",
+          "name": "Coefficient matrix and augmented matrix",
+          "description": "For a system of linear equations written as $Ax = b$, the matrix $A$ is called the coefficient matrix of the system. The augmented matrix of the system, written $(A|b)$, is the matrix obtained by adding $b$ as an extra column to $A$.",
+          "prerequisites": [
+            "L2"
+          ]
+        },
+        {
+          "number": "D22",
+          "kind": "Definition",
+          "name": "Row operations",
+          "description": "A row operation is one of the following procedures applied to a matrix: (1) $r_i(\\lambda)$: multiply each entry in the $i$th row by a real number $\\lambda \\neq 0$; (2) $r_{ij}$: swap row $i$ and row $j$; (3) $r_{ij}(\\lambda)$: add $\\lambda$ times row $i$ to row $j$. Every row operation can be undone by a row operation of the same type: replace $\\lambda$ by $\\lambda^{-1}$ for type 1, repeat the swap for type 2, and replace $\\lambda$ by $-\\lambda$ for type 3."
+        },
+        {
+          "number": "P1",
+          "kind": "Proposition",
+          "name": "Row operations do not change the solutions of a linear system",
+          "description": "Let $Ax = b$ be a system of linear equations in matrix form, let $r$ be a row operation, and let $(A'|b')$ be the result of applying $r$ to the augmented matrix $(A|b)$. Then a vector $v$ is a solution of $Ax = b$ if and only if it is a solution of $A'x = b'$.",
+          "prerequisites": [
+            "D21",
+            "D22"
+          ]
+        },
+        {
+          "number": "D23",
+          "kind": "Definition",
+          "name": "Leading entry of a row",
+          "description": "The left-most non-zero entry in a non-zero row of a matrix is called the leading entry of that row."
+        },
+        {
+          "number": "D24",
+          "kind": "Definition",
+          "name": "Echelon form",
+          "description": "A matrix is in echelon form if (1) the leading entry in each non-zero row equals $1$, (2) the leading $1$ in each non-zero row is to the right of the leading $1$ in any row above it, and (3) the zero rows are below any non-zero rows.",
+          "prerequisites": [
+            "D23"
+          ]
+        },
+        {
+          "number": "D25",
+          "kind": "Definition",
+          "name": "Row reduced echelon form (RRE form)",
+          "description": "A matrix is in row reduced echelon form (RRE form) if it is in echelon form and the leading entry in each non-zero row is the only non-zero entry in its column.",
+          "prerequisites": [
+            "D24"
+          ]
+        },
+        {
+          "number": "D25b",
+          "kind": "Remark",
+          "name": "Reading off the solutions of a system in RRE form",
+          "description": "Suppose $Ax = b$ with $A$ in RRE form. (1) If every column of $A$ contains a leading $1$ and there are no zero rows, then $A = I_n$ and there is a unique solution $x_i = b_i$. (2) If every column contains a leading $1$ and there are $k$ zero rows, then $A$ is $I_n$ above a block $0_{k \\times n}$; the system is inconsistent if any of the last $k$ entries of $b$ is non-zero, and otherwise has the unique solution $x_i = b_i$ for $i \\in [1, n]$. (3) If some columns contain no leading $1$ and there are no zero rows, the variables of those columns are free variables (free parameters) that can take any values, each remaining basic variable $x_j$ is determined by one equation $x_j + (\\dots) = b_j$ involving only free parameters, and the system is underdetermined with infinitely many solutions.",
+          "prerequisites": [
+            "D25",
+            "D20"
+          ]
+        },
+        {
+          "number": "D26",
+          "kind": "Definition",
+          "name": "Pivot position and pivot column",
+          "description": "A leading entry in a matrix in RRE form is also called a pivot position, and a pivot column is a column containing a pivot position. A variable is a basic variable if it corresponds to a pivot column.",
+          "prerequisites": [
+            "D25"
+          ]
+        },
+        {
+          "number": "P2",
+          "kind": "Proposition",
+          "name": "Every matrix can be row reduced to RRE form (Gaussian elimination)",
+          "description": "Any matrix can be put into RRE form by performing a sequence of row operations. The proof is an algorithm: a forward phase (choose the left-most non-zero column, swap a row with a non-zero entry there to the top and scale it to get a leading $1$, subtract multiples of it to create zeros below, then repeat on the remaining rows) brings the matrix into echelon form, and a backward phase (subtract multiples of each pivot row to create zeros above every leading $1$) brings it into RRE form.",
+          "prerequisites": [
+            "D22",
+            "D24",
+            "D25",
+            "D26"
+          ]
+        },
+        {
+          "number": "P2b",
+          "kind": "Remark",
+          "name": "Uniqueness of RRE form and solving linear systems by row reduction",
+          "description": "The RRE form of a matrix is unique: any sequence of row operations putting the matrix into RRE form gives the same result (stated without proof). To solve $Ax = b$: form the augmented matrix $(A|b)$, apply row operations to put it into RRE form $(A'|b')$ (it suffices that $A'$ is in RRE form), and read off the solutions of $A'x = b'$.",
+          "prerequisites": [
+            "P1",
+            "P2",
+            "D25b"
+          ]
+        },
+        {
+          "number": "P3",
+          "kind": "Proposition",
+          "name": "A linear system has 0, 1 or infinitely many solutions",
+          "description": "The number of solutions of a system of linear equations $Ax = b$ is always either $0$, $1$ or $\\infty$. Indeed, if $u \\neq v$ are solutions then $k = u - v \\neq 0$ satisfies $Ak = 0$, and $u + \\lambda k$ is a solution for every number $\\lambda$.",
+          "prerequisites": [
+            "L2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Matrix multiplication",
+      "results": [
+        {
+          "number": "D27",
+          "kind": "Definition",
+          "name": "Matrix multiplication",
+          "description": "Let $A = (a_{ij})$ be an $n \\times m$ matrix and $B = (b_{ij})$ an $m \\times l$ matrix. The product $AB$ is the $n \\times l$ matrix whose $(i, j)$ entry is $\\sum_{k=1}^{m} a_{ik} b_{kj}$. If the number of rows of $B$ is not equal to the number of columns of $A$, then $AB$ is not defined."
+        },
+        {
+          "number": "R3",
+          "kind": "Remark",
+          "name": "Entries and columns of a matrix product",
+          "description": "Let $A$ be an $n \\times m$ matrix with rows $r_1, \\dots, r_n$ and $B$ an $m \\times l$ matrix with columns $c_1, \\dots, c_l \\in \\mathbb{R}^m$. Then the $(i, j)$ entry of $AB$ is the dot product $r_i^T \\cdot c_j$, and the $j$th column of $AB$ is $Ac_j$. Multiplying a column vector by a matrix is the special case of a matrix with one column.",
+          "prerequisites": [
+            "D27",
+            "D17"
+          ]
+        },
+        {
+          "number": "L3",
+          "kind": "Lemma",
+          "name": "Matrix multiplication corresponds to composition of maps",
+          "description": "An $n \\times m$ matrix $A$ defines the function $T_A : \\mathbb{R}^m \\to \\mathbb{R}^n$, $v \\mapsto Av$. If $B$ is an $m \\times l$ matrix, then $T_A \\circ T_B = T_{AB}$, i.e. $A(Bv) = (AB)v$ for every $v \\in \\mathbb{R}^l$.",
+          "prerequisites": [
+            "D17",
+            "D27"
+          ]
+        },
+        {
+          "number": "P4",
+          "kind": "Proposition",
+          "name": "Rules of matrix multiplication (associativity and distributivity)",
+          "description": "Let $A$ and $A'$ be $m \\times n$ matrices, $B$ and $B'$ be $n \\times p$ matrices, and $C$ a $p \\times q$ matrix. (1) Matrix multiplication is associative: $A(BC) = (AB)C$. (2) It distributes over addition: $A(B + B') = AB + AB'$ and $(A + A')B = AB + A'B$. (3) For any $\\lambda \\in \\mathbb{R}$, $(\\lambda A)B = \\lambda(AB) = A(\\lambda B)$.",
+          "prerequisites": [
+            "D27",
+            "L3",
+            "R3"
+          ]
+        },
+        {
+          "number": "L4",
+          "kind": "Lemma",
+          "name": "Multiplying by the zero matrix and the identity matrix",
+          "description": "Let $A$ be an $n \\times m$ matrix. (1) For any $k$, $0_{k \\times n} A = 0_{k \\times m}$ and $A 0_{m \\times k} = 0_{n \\times k}$. (2) $I_n A = A = A I_m$.",
+          "prerequisites": [
+            "D12",
+            "D16",
+            "D27"
+          ]
+        },
+        {
+          "number": "E18",
+          "kind": "Example",
+          "name": "Matrix multiplication is not commutative",
+          "description": "If $A$ is $n \\times m$ and $B$ is $m \\times n$ then both $AB$ and $BA$ are defined, but in general $AB \\neq BA$; this is obvious if $n \\neq m$, and also happens for $n = m$, for example $\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix} \\begin{pmatrix} 2 & 3 \\\\ 4 & 5 \\end{pmatrix} = \\begin{pmatrix} 10 & 13 \\\\ 22 & 29 \\end{pmatrix} \\neq \\begin{pmatrix} 11 & 16 \\\\ 19 & 28 \\end{pmatrix} = \\begin{pmatrix} 2 & 3 \\\\ 4 & 5 \\end{pmatrix} \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$.",
+          "prerequisites": [
+            "D27"
+          ]
+        },
+        {
+          "number": "E19",
+          "kind": "Example",
+          "name": "A product of non-zero matrices can be zero",
+          "description": "Unlike for numbers, $AB = 0$ does not imply $A = 0$ or $B = 0$ for matrices: $\\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix} \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix} = 0_{2 \\times 2}$.",
+          "prerequisites": [
+            "D27"
+          ]
+        },
+        {
+          "number": "D28",
+          "kind": "Definition",
+          "name": "Diagonal matrix",
+          "description": "A diagonal matrix is a square matrix $D = (d_{ij})$ such that $d_{ij} = 0$ if $i \\neq j$. We write $\\operatorname{diag}(d_1, \\dots, d_n)$ for the $n \\times n$ diagonal matrix with diagonal entries $d_1, \\dots, d_n$. For example $I_n$ and $0_{n \\times n}$ are diagonal.",
+          "prerequisites": [
+            "D15"
+          ]
+        },
+        {
+          "number": "D28b",
+          "kind": "Remark",
+          "name": "Product of diagonal matrices",
+          "description": "The product of two diagonal matrices is diagonal: $\\operatorname{diag}(d_1, \\dots, d_n) \\operatorname{diag}(d'_1, \\dots, d'_n) = \\operatorname{diag}(d_1 d'_1, \\dots, d_n d'_n)$.",
+          "prerequisites": [
+            "D27",
+            "D28"
+          ]
+        },
+        {
+          "number": "D29",
+          "kind": "Definition",
+          "name": "Upper and lower triangular matrices",
+          "description": "A square matrix $A = (a_{ij})$ is called upper triangular if $a_{ij} = 0$ when $i > j$; strictly upper triangular if $a_{ij} = 0$ when $i \\ge j$; lower triangular if $a_{ij} = 0$ when $i < j$; strictly lower triangular if $a_{ij} = 0$ when $i \\le j$. A matrix is both upper and lower triangular if and only if it is diagonal, and $0_{n \\times n}$ is the only $n \\times n$ matrix that is both strictly upper and strictly lower triangular.",
+          "prerequisites": [
+            "D28"
+          ]
+        },
+        {
+          "number": "D29b",
+          "kind": "Remark",
+          "name": "Products of triangular matrices are triangular",
+          "description": "The product of two upper triangular matrices is upper triangular, and the product of two lower triangular matrices is lower triangular (left as an exercise in the notes).",
+          "prerequisites": [
+            "D27",
+            "D29"
+          ]
+        },
+        {
+          "number": "D30",
+          "kind": "Definition",
+          "name": "Inverse of a matrix; invertible and singular matrices",
+          "description": "Let $A$ be an $n \\times n$ matrix. An $n \\times n$ matrix $A^{-1}$ such that $AA^{-1} = A^{-1}A = I_n$ is called an inverse of $A$. The matrix $A$ is called invertible if $A^{-1}$ exists, and singular if not.",
+          "prerequisites": [
+            "D16",
+            "D27"
+          ]
+        },
+        {
+          "number": "L5",
+          "kind": "Lemma",
+          "name": "Invertible matrices have unique inverses",
+          "description": "(1) If an $n \\times n$ matrix $A$ is invertible, then its inverse is unique. (2) If $A$ is invertible and either $AB = I_n$ or $BA = I_n$ for some $n \\times n$ matrix $B$, then $B = A^{-1}$.",
+          "prerequisites": [
+            "D30",
+            "P4"
+          ]
+        },
+        {
+          "number": "L6",
+          "kind": "Lemma",
+          "name": "Inverse of a product of matrices",
+          "description": "Suppose $A$ and $B$ are invertible $n \\times n$ matrices. Then $AB$ is invertible and $(AB)^{-1} = B^{-1}A^{-1}$.",
+          "prerequisites": [
+            "D30",
+            "P4"
+          ]
+        },
+        {
+          "number": "L7",
+          "kind": "Lemma",
+          "name": "Matrices with a non-trivial null vector or zero divisor are not invertible",
+          "description": "Let $A$ be an $n \\times n$ matrix. (1) If there exists $v \\neq 0$ in $\\mathbb{R}^n$ such that $Av = 0$, then $A$ is not invertible. (2) If there exists a non-zero $n \\times n$ matrix $B$ such that $AB = 0_{n \\times n}$ or $BA = 0_{n \\times n}$, then $A$ is not invertible.",
+          "prerequisites": [
+            "D30",
+            "L3",
+            "P4"
+          ]
+        },
+        {
+          "number": "C1",
+          "kind": "Corollary",
+          "name": "A matrix with a column of zeros is not invertible",
+          "description": "If an $n \\times n$ matrix $A$ has a column of zeros, then $A$ is not invertible. (If the $k$th column is zero then $Ae_k = 0$ with $e_k \\neq 0$.)",
+          "prerequisites": [
+            "L1",
+            "L7"
+          ]
+        },
+        {
+          "number": "C2",
+          "kind": "Corollary",
+          "name": "A matrix with a row of zeros is not invertible",
+          "description": "If an $n \\times n$ matrix $A$ has a row of zeros, then $A$ is not invertible.",
+          "prerequisites": [
+            "L7"
+          ]
+        },
+        {
+          "number": "E23",
+          "kind": "Example",
+          "name": "Inverse of a 2x2 matrix and its determinant",
+          "description": "For a $2 \\times 2$ matrix $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ one computes $A^{-1} = \\frac{1}{ad - bc} \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$. Hence $A$ is invertible if and only if $ad - bc \\neq 0$; this number is called the determinant of $A$, written $\\det A$.",
+          "prerequisites": [
+            "D30"
+          ]
+        },
+        {
+          "number": "D31",
+          "kind": "Definition",
+          "name": "Elementary matrices",
+          "description": "An elementary matrix is a matrix which differs from the identity matrix $I_n$ by one row operation. There are three kinds: $R_i(\\lambda) = \\operatorname{diag}(1, \\dots, 1, \\lambda, 1, \\dots, 1)$ with $\\lambda$ in the $i$th diagonal entry; $R_{ij}$, the identity with rows $i$ and $j$ swapped; and $R_{ij}(\\lambda)$, the identity with an additional $(j, i)$ entry $\\lambda$. Multiplying a matrix $A$ on the left by $R_i(\\lambda)$, $R_{ij}$ or $R_{ij}(\\lambda)$ performs on $A$ the row operation multiply row $i$ by $\\lambda$, swap rows $i$ and $j$, or add $\\lambda$ times row $i$ to row $j$, respectively.",
+          "prerequisites": [
+            "D22",
+            "D16"
+          ]
+        },
+        {
+          "number": "R4",
+          "kind": "Remark",
+          "name": "Inverses of elementary matrices",
+          "description": "All elementary matrices are invertible, since all row operations are reversible: $R_i(\\lambda)^{-1} = R_i(\\lambda^{-1})$, $R_{ij}^{-1} = R_{ij}$ and $R_{ij}(\\lambda)^{-1} = R_{ij}(-\\lambda)$.",
+          "prerequisites": [
+            "D31",
+            "D30"
+          ]
+        },
+        {
+          "number": "L8",
+          "kind": "Lemma",
+          "name": "Row operations preserve invertibility",
+          "description": "If $A$ is an $n \\times n$ matrix and $A'$ is obtained from $A$ by a row operation, then $A'$ is invertible if and only if $A$ is. (Here $A' = RA$ for an elementary matrix $R$.)",
+          "prerequisites": [
+            "D31",
+            "R4",
+            "L6"
+          ]
+        },
+        {
+          "number": "L9",
+          "kind": "Lemma",
+          "name": "An RRE form is invertible if and only if it has no zero rows",
+          "description": "If $A$ is an $n \\times n$ matrix and $A'$ is the RRE form of $A$, then $A'$ is invertible if and only if it has no zero rows.",
+          "prerequisites": [
+            "C2",
+            "D25"
+          ]
+        },
+        {
+          "number": "L10",
+          "kind": "Lemma",
+          "name": "A square matrix is invertible if and only if its RRE form is the identity",
+          "description": "An $n \\times n$ matrix $A$ is invertible if and only if its RRE form is the identity matrix $I_n$.",
+          "prerequisites": [
+            "L8",
+            "L9"
+          ]
+        },
+        {
+          "number": "P5",
+          "kind": "Proposition",
+          "name": "Invertibility and the equation Av = 0",
+          "description": "An $n \\times n$ matrix $A$ is invertible if and only if there is no non-zero vector $v \\in \\mathbb{R}^n$ such that $Av = 0$.",
+          "prerequisites": [
+            "L7",
+            "L10",
+            "D25b"
+          ]
+        },
+        {
+          "number": "P5b",
+          "kind": "Remark",
+          "name": "Computing the inverse of a matrix by row reduction",
+          "description": "To compute the inverse of an $n \\times n$ matrix $A$: write the augmented matrix $(A|I_n)$ and row reduce it into RRE form. If $A$ is invertible, the left block becomes $I_n$ and the right block becomes $A^{-1}$: if $R_1, \\dots, R_k$ are the elementary matrices applied, then $R_k \\cdots R_1 A = I_n$, so $R_k \\cdots R_1 = A^{-1}$. If the left block acquires a row or column of zeros, $A$ is not invertible.",
+          "prerequisites": [
+            "D31",
+            "L10",
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "number": "R5",
+          "kind": "Remark",
+          "name": "Solving linear systems with the inverse matrix",
+          "description": "Finding $A^{-1}$ amounts to solving the $n$ linear systems $Av_i = e_i$ simultaneously, the columns $v_i$ of $A^{-1}$. If $A$ is invertible, the system $Ax = b$ has the unique solution $x = A^{-1}b$; this works only if $A$ is invertible.",
+          "prerequisites": [
+            "P5b",
+            "L1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Vector spaces",
+      "results": [
+        {
+          "number": "D4.1",
+          "kind": "Definition",
+          "name": "Vector space",
+          "description": "A (real) vector space is a set $V$ of vectors with a binary operation $+ : V \\times V \\to V$ (addition) and a function $\\mathbb{R} \\times V \\to V$, $(\\lambda, v) \\mapsto \\lambda v$ (scalar multiplication), such that: (1) $(V, +)$ is an abelian group, with identity element written $0_V$; (2) $1v = v$ for all $v \\in V$; (3) $\\lambda(\\mu v) = (\\lambda\\mu)v$ for all $\\lambda, \\mu \\in \\mathbb{R}$, $v \\in V$; (4) $\\lambda(u + v) = \\lambda u + \\lambda v$ for all $\\lambda \\in \\mathbb{R}$, $u, v \\in V$; (5) $(\\lambda + \\mu)v = \\lambda v + \\mu v$ for all $\\lambda, \\mu \\in \\mathbb{R}$, $v \\in V$. Replacing $\\mathbb{R}$ by $\\mathbb{C}$ gives a complex vector space, and in general one can define a vector space over any field."
+        },
+        {
+          "number": "E4.1",
+          "kind": "Example",
+          "name": "Examples of vector spaces",
+          "description": "The following are vector spaces: $\\mathbb{R}^n$ for any $n$ (including $\\mathbb{R}$); the space $\\mathbb{R}[X]_{\\le d}$ of polynomials of degree at most $d$; the space $\\mathbb{R}[X]$ of all polynomials; the space $\\mathbb{R}^{\\mathbb{R}}$ of all functions $\\mathbb{R} \\to \\mathbb{R}$ with point-wise addition and scalar multiplication; the space $\\operatorname{Mat}_{n \\times m}(\\mathbb{R})$ of real $n \\times m$ matrices; and the zero vector space $\\{0_V\\}$, sometimes written $\\mathbb{R}^0$.",
+          "prerequisites": [
+            "D4.1"
+          ]
+        },
+        {
+          "number": "4.1",
+          "kind": "Lemma",
+          "name": "Basic consequences of the vector space axioms",
+          "description": "Let $V$ be a vector space and $x \\in V$. (a) For any positive integer $n$, $nx = x + x + \\dots + x$ with $n$ terms. (b) $0x = 0_V$. (c) $(-1)x$ is the additive inverse of $x$, i.e. $x + (-1)x = 0_V$, so $(-1)x = -x$.",
+          "prerequisites": [
+            "D4.1"
+          ]
+        },
+        {
+          "number": "D4.2",
+          "kind": "Definition",
+          "name": "Subspace",
+          "description": "Let $V$ be a vector space. A subset $U \\subset V$ is called a subspace of $V$ if (1) $x + y \\in U$ whenever $x, y \\in U$; (2) $0_V \\in U$; (3) $\\lambda x \\in U$ for all $x \\in U$ and $\\lambda \\in \\mathbb{R}$. Every vector space $V$ has the subspaces $V$ and $\\{0_V\\}$; a proper subspace is a subspace that is neither of these.",
+          "prerequisites": [
+            "D4.1"
+          ]
+        },
+        {
+          "number": "D4.2b",
+          "kind": "Remark",
+          "name": "A subspace is a vector space in its own right",
+          "description": "A subspace $U$ of a vector space $V$ is non-empty and is an abelian subgroup of $(V, +)$ (inverses lie in $U$ because $-x = (-1)x$); all vector space axioms hold in $U$ because they hold in $V$, so $U$ is a vector space in its own right. If $U$ is assumed non-empty, condition (2) $0_V \\in U$ can be dropped.",
+          "prerequisites": [
+            "D4.2",
+            "4.1"
+          ]
+        },
+        {
+          "number": "4.2",
+          "kind": "Lemma",
+          "name": "Intersection and union of subspaces",
+          "description": "Let $V$ be a vector space and $U, W \\subset V$ two subspaces. Then (a) the intersection $U \\cap W$ is a subspace of $V$; (b) the union $U \\cup W$ is not a subspace of $V$ unless $U \\subseteq W$ or $W \\subseteq U$.",
+          "prerequisites": [
+            "D4.2"
+          ]
+        },
+        {
+          "number": "4.2b",
+          "kind": "Definition",
+          "name": "Sum of subspaces",
+          "description": "For subspaces $U, W$ of a vector space $V$, their sum is the subset $U + W = \\{x + y : x \\in U, y \\in W\\} \\subset V$. It contains $U \\cup W$ and is a subspace of $V$ (exercise).",
+          "prerequisites": [
+            "4.2"
+          ]
+        },
+        {
+          "number": "D4.3",
+          "kind": "Definition",
+          "name": "Linear combination",
+          "description": "Let $V$ be a vector space and $S \\subset V$ any subset. A linear combination of elements of $S$ is a vector $x \\in V$ which can be written as $x = \\lambda_1 v_1 + \\lambda_2 v_2 + \\dots + \\lambda_n v_n$ with $v_1, \\dots, v_n \\in S$ and real numbers $\\lambda_1, \\dots, \\lambda_n$. Even if $S$ is infinite, a linear combination involves only finitely many elements.",
+          "prerequisites": [
+            "D4.1"
+          ]
+        },
+        {
+          "number": "4.3",
+          "kind": "Lemma",
+          "name": "Subspaces are closed under linear combinations",
+          "description": "A non-empty subset $U$ of a vector space $V$ is a subspace if and only if every linear combination of elements of $U$ is again in $U$.",
+          "prerequisites": [
+            "D4.2",
+            "D4.3"
+          ]
+        },
+        {
+          "number": "D4.4",
+          "kind": "Definition",
+          "name": "Span of a set",
+          "description": "Let $V$ be a vector space and $S \\subset V$ a non-empty subset. The span of $S$, written $\\operatorname{span} S \\subset V$, is the set of all linear combinations of elements of $S$. If $S = \\emptyset$ we define $\\operatorname{span} S = \\{0_V\\}$.",
+          "prerequisites": [
+            "D4.3"
+          ]
+        },
+        {
+          "number": "4.4",
+          "kind": "Lemma",
+          "name": "The span of a set is a subspace",
+          "description": "Let $V$ be a vector space and $S \\subset V$ any subset. Then $\\operatorname{span} S$ is a subspace of $V$.",
+          "prerequisites": [
+            "D4.4",
+            "D4.2"
+          ]
+        },
+        {
+          "number": "D4.5",
+          "kind": "Definition",
+          "name": "Spanning set",
+          "description": "Let $V$ be a vector space. A subset $S \\subset V$ is called a spanning set if $\\operatorname{span} S = V$, i.e. every element of $V$ can be written as a linear combination of elements of $S$.",
+          "prerequisites": [
+            "D4.4"
+          ]
+        },
+        {
+          "number": "4.5",
+          "kind": "Lemma",
+          "name": "A subspace containing a set contains its span",
+          "description": "Let $V$ be a vector space and $S \\subset V$ any subset. If $S \\subset U$ for some subspace $U \\subset V$, then $\\operatorname{span} S \\subset U$. So a spanning set for $V$ cannot be contained in any proper subspace $U \\subsetneq V$.",
+          "prerequisites": [
+            "4.3",
+            "D4.4"
+          ]
+        },
+        {
+          "number": "D4.6",
+          "kind": "Definition",
+          "name": "Finite-dimensional vector space",
+          "description": "A vector space is called finite-dimensional if it has a finite spanning set, i.e. a finite set $\\{v_1, \\dots, v_n\\}$ of elements of $V$ such that every element of $V$ is a linear combination of the $v_i$. For example $\\mathbb{R}^n$ and $\\mathbb{R}[X]_{\\le d}$ are finite-dimensional.",
+          "prerequisites": [
+            "D4.5"
+          ]
+        },
+        {
+          "number": "E4.7",
+          "kind": "Example",
+          "name": "The space of all polynomials is not finite-dimensional",
+          "description": "The vector space $\\mathbb{R}[X]$ of all polynomials is not finite-dimensional: any finite set $S = \\{P_1, \\dots, P_n\\}$ of polynomials, with $d$ the largest of their degrees, lies in the proper subspace $\\mathbb{R}[X]_{\\le d}$, so it is not a spanning set.",
+          "prerequisites": [
+            "D4.6",
+            "4.5"
+          ]
+        },
+        {
+          "number": "D4.7",
+          "kind": "Definition",
+          "name": "Dimension",
+          "description": "Let $V$ be a finite-dimensional vector space. The dimension of $V$, written $\\dim V$, is the smallest $n \\in \\mathbb{N}$ such that $V$ has a spanning set of size $n$. The zero vector space is the only vector space of dimension $0$ (the empty set spans it).",
+          "prerequisites": [
+            "D4.6"
+          ]
+        },
+        {
+          "number": "D4.8",
+          "kind": "Definition",
+          "name": "Linearly dependent and linearly independent sets",
+          "description": "A subset $L$ of a vector space $V$ is called linearly dependent if there are distinct vectors $v_1, \\dots, v_n \\in L$ and non-zero scalars $\\lambda_1, \\dots, \\lambda_n$ such that $\\lambda_1 v_1 + \\dots + \\lambda_n v_n = 0_V$; otherwise $L$ is linearly independent. A finite set $\\{u_1, \\dots, u_k\\}$ is linearly dependent if and only if $\\lambda_1 u_1 + \\dots + \\lambda_k u_k = 0_V$ for some scalars not all zero. The empty set is linearly independent, and every subset of a linearly independent set is linearly independent.",
+          "prerequisites": [
+            "D4.3"
+          ]
+        },
+        {
+          "number": "E4.10",
+          "kind": "Example",
+          "name": "Examples of linearly dependent and independent sets",
+          "description": "If a subset $L$ of a vector space contains two distinct vectors $x, y$ with $x = \\lambda y$ for some $\\lambda \\in \\mathbb{R}$, then $L$ is linearly dependent; if $0_V \\in L$ then $L$ is linearly dependent; and the standard basis vectors $\\{e_1, \\dots, e_n\\}$ in $\\mathbb{R}^n$ are linearly independent.",
+          "prerequisites": [
+            "D4.8"
+          ]
+        },
+        {
+          "number": "D4.9",
+          "kind": "Definition",
+          "name": "Basis",
+          "description": "A basis of a vector space is a linearly independent spanning set. The plural of basis is bases.",
+          "prerequisites": [
+            "D4.5",
+            "D4.8"
+          ]
+        },
+        {
+          "number": "E4.11",
+          "kind": "Example",
+          "name": "Standard basis and other examples of bases",
+          "description": "$\\{e_1, \\dots, e_n\\}$ is a basis of $\\mathbb{R}^n$, called the standard basis. The empty set is a basis of the zero vector space. $\\{1, X, X^2, \\dots, X^d\\}$ is a basis of $\\mathbb{R}[X]_{\\le d}$ and $\\{1, X, X^2, \\dots\\}$ is a basis of $\\mathbb{R}[X]$. The four matrices with a single entry $1$ and all other entries $0$ form a basis of $\\operatorname{Mat}_{2 \\times 2}(\\mathbb{R})$.",
+          "prerequisites": [
+            "D4.9",
+            "E4.10"
+          ]
+        },
+        {
+          "number": "4.6",
+          "kind": "Proposition",
+          "name": "Unique expansion in a basis",
+          "description": "Let $B = \\{v_1, \\dots, v_n\\}$ be a finite basis of a vector space $V$. Then every vector in $V$ can be written as a linear combination of elements of $B$ in a unique way. Conversely, any finite subset $B$ with this property is a basis.",
+          "prerequisites": [
+            "D4.9"
+          ]
+        },
+        {
+          "number": "4.6b",
+          "kind": "Remark",
+          "name": "Coefficients with respect to a basis",
+          "description": "If $B = \\{v_1, \\dots, v_n\\}$ is a basis of $V$, every $x \\in V$ is uniquely $x = \\lambda_1 v_1 + \\dots + \\lambda_n v_n$, and the scalars $\\lambda_i$ are called the coefficients of $x$ with respect to $B$. Choosing an ordering of $B$, the map $F_B : \\mathbb{R}^n \\to V$, $(\\lambda_1, \\dots, \\lambda_n)^T \\mapsto \\lambda_1 v_1 + \\dots + \\lambda_n v_n$ is a bijection that preserves addition and scalar multiplication (an isomorphism of vector spaces), and $F_B^{-1}$ sends a vector to its coefficients.",
+          "prerequisites": [
+            "4.6"
+          ]
+        },
+        {
+          "number": "4.7",
+          "kind": "Lemma",
+          "name": "Removing a vector from a dependent spanning set",
+          "description": "Let $S \\subset V$ be a spanning set, and suppose that $S$ is not linearly independent. Then there exists a vector $x \\in S$ such that $S' = S \\setminus \\{x\\}$ is still a spanning set.",
+          "prerequisites": [
+            "D4.5",
+            "D4.8",
+            "4.5"
+          ]
+        },
+        {
+          "number": "4.8",
+          "kind": "Corollary",
+          "name": "Every finite spanning set contains a basis",
+          "description": "Any finite spanning set of a vector space contains a basis.",
+          "prerequisites": [
+            "4.7"
+          ]
+        },
+        {
+          "number": "4.9",
+          "kind": "Corollary",
+          "name": "Every finite-dimensional vector space has a basis",
+          "description": "Any finite-dimensional vector space $V$ has a basis.",
+          "prerequisites": [
+            "4.8",
+            "D4.6"
+          ]
+        },
+        {
+          "number": "4.10",
+          "kind": "Proposition",
+          "name": "Steinitz exchange lemma (easy version)",
+          "description": "Let $S \\subset V$ be a spanning set, and let $x \\in V$ be any non-zero vector. Then there exists a vector $y \\in S$ such that $S' = (S \\setminus \\{y\\}) \\cup \\{x\\}$ is still a spanning set.",
+          "prerequisites": [
+            "D4.5",
+            "4.5"
+          ]
+        },
+        {
+          "number": "4.11",
+          "kind": "Proposition",
+          "name": "Steinitz exchange lemma (full version)",
+          "description": "Let $S \\subset V$ be a spanning set of $V$, and let $L = \\{x_1, \\dots, x_n\\}$ be a finite linearly independent subset of $V$. Then there is a subset $T = \\{y_1, \\dots, y_n\\} \\subset S$ of the same size as $L$ such that $S' = (S \\setminus T) \\cup L$ is a spanning set.",
+          "prerequisites": [
+            "4.10",
+            "D4.8"
+          ]
+        },
+        {
+          "number": "4.12",
+          "kind": "Corollary",
+          "name": "Linearly independent sets are no larger than spanning sets",
+          "description": "Let $V$ be a finite-dimensional vector space, let $S \\subset V$ be a finite spanning set and let $L \\subset V$ be a linearly independent subset. Then $L$ is finite and $\\#L \\le \\#S$.",
+          "prerequisites": [
+            "4.11"
+          ]
+        },
+        {
+          "number": "4.13",
+          "kind": "Theorem",
+          "name": "All bases have size equal to the dimension",
+          "description": "Let $V$ be a finite-dimensional vector space with $\\dim V = n$. Then any basis of $V$ is finite and has size $n$. So the dimension of $V$ can equivalently be defined as the size of any basis of $V$.",
+          "prerequisites": [
+            "D4.7",
+            "D4.9",
+            "4.12"
+          ]
+        },
+        {
+          "number": "E4.13",
+          "kind": "Example",
+          "name": "Dimensions of standard vector spaces",
+          "description": "$\\dim \\mathbb{R}^n = n$, because the standard basis has $n$ vectors; $\\dim \\operatorname{Mat}_{2 \\times 2}(\\mathbb{R}) = 4$ and more generally $\\dim \\operatorname{Mat}_{n \\times m}(\\mathbb{R}) = nm$; and the subspace $\\{(x, y, z)^T : x + y + z = 0\\}$ of $\\mathbb{R}^3$ has dimension $2$.",
+          "prerequisites": [
+            "4.13",
+            "E4.11"
+          ]
+        },
+        {
+          "number": "4.14",
+          "kind": "Lemma",
+          "name": "Adding a vector outside the span keeps a set linearly independent",
+          "description": "Suppose $L \\subset V$ is a linearly independent subset and $v \\in V$ is a vector which does not lie in $\\operatorname{span} L$. Then $L \\cup \\{v\\}$ is linearly independent.",
+          "prerequisites": [
+            "D4.8",
+            "D4.4"
+          ]
+        },
+        {
+          "number": "4.15",
+          "kind": "Lemma",
+          "name": "Infinite-dimensional spaces have arbitrarily large independent sets",
+          "description": "If a vector space $V$ is not finite-dimensional, then for any $n \\in \\mathbb{N}$ there is a linearly independent subset $L \\subset V$ of size $n$.",
+          "prerequisites": [
+            "4.14",
+            "D4.6"
+          ]
+        },
+        {
+          "number": "4.16",
+          "kind": "Lemma",
+          "name": "A linearly independent set of size dim V is a basis",
+          "description": "If $V$ is finite-dimensional and $\\dim V = n$, then any linearly independent subset $L \\subset V$ of size $n$ is a basis.",
+          "prerequisites": [
+            "4.14",
+            "4.12"
+          ]
+        },
+        {
+          "number": "4.17",
+          "kind": "Lemma",
+          "name": "Extending a linearly independent set to a basis",
+          "description": "If $V$ is finite-dimensional, then any linearly independent subset $L = \\{x_1, \\dots, x_k\\}$ of $V$ is contained in a basis $\\{x_1, \\dots, x_k, x_{k+1}, \\dots, x_n\\}$ of $V$ (extending to a basis).",
+          "prerequisites": [
+            "4.14",
+            "4.16"
+          ]
+        },
+        {
+          "number": "4.18",
+          "kind": "Proposition",
+          "name": "Dimension of a subspace",
+          "description": "Let $V$ be a finite-dimensional vector space and $U \\subset V$ a subspace. Then (a) $U$ is finite-dimensional; (b) $\\dim U \\le \\dim V$; (c) if $\\dim U = \\dim V$ then $U = V$.",
+          "prerequisites": [
+            "4.15",
+            "4.12",
+            "4.17",
+            "4.16"
+          ]
+        },
+        {
+          "number": "E4.15",
+          "kind": "Example",
+          "name": "Subspaces of R^2 and R^3",
+          "description": "The subspaces of $\\mathbb{R}^2$ are $\\{0\\}$, $\\mathbb{R}^2$, and the lines through the origin $\\{\\lambda v : \\lambda \\in \\mathbb{R}\\}$ with $v \\neq 0$ (the subspaces of dimension $1$). The subspaces of $\\mathbb{R}^3$ are $\\{0\\}$, $\\mathbb{R}^3$, the lines through the origin, and the planes through the origin $\\{\\lambda u + \\mu v : \\lambda, \\mu \\in \\mathbb{R}\\}$ spanned by two linearly independent vectors $u, v$ (the subspaces of dimension $2$).",
+          "prerequisites": [
+            "4.18"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Linear maps",
+      "results": [
+        {
+          "number": "D5.1",
+          "kind": "Definition",
+          "name": "Linear map",
+          "description": "Let $U$ and $V$ be vector spaces. A function $f : U \\to V$ is called a linear map if $f(x + y) = f(x) + f(y)$ for all $x, y \\in U$, and $f(\\lambda x) = \\lambda f(x)$ for all $x \\in U$ and all $\\lambda \\in \\mathbb{R}$.",
+          "prerequisites": [
+            "D4.1"
+          ]
+        },
+        {
+          "number": "E5.1",
+          "kind": "Example",
+          "name": "Examples of linear maps",
+          "description": "For an $n \\times k$ matrix $A \\in \\operatorname{Mat}_{n \\times k}(\\mathbb{R})$, the map $T_A : \\mathbb{R}^k \\to \\mathbb{R}^n$, $v \\mapsto Av$ is linear (the most important example). The identity map $\\operatorname{id}_V$, the zero map $U \\to V$, $x \\mapsto 0_V$, and differentiation $D : \\mathbb{R}[X] \\to \\mathbb{R}[X]$, $P \\mapsto dP/dX$ are linear. The map $\\mathbb{R}^2 \\to \\mathbb{R}$, $(x, y)^T \\mapsto x^2 + y^2$ is not linear.",
+          "prerequisites": [
+            "D5.1",
+            "P4"
+          ]
+        },
+        {
+          "number": "5.1",
+          "kind": "Lemma",
+          "name": "A linear map sends zero to zero",
+          "description": "If $f : U \\to V$ is linear then $f(0_U) = 0_V$.",
+          "prerequisites": [
+            "D5.1"
+          ]
+        },
+        {
+          "number": "5.2",
+          "kind": "Lemma",
+          "name": "Composition of linear maps is linear",
+          "description": "Let $f : U \\to V$ and $g : V \\to W$ be linear maps. Then $g \\circ f : U \\to W$ is a linear map.",
+          "prerequisites": [
+            "D5.1"
+          ]
+        },
+        {
+          "number": "D5.2",
+          "kind": "Definition",
+          "name": "Image and kernel of a linear map",
+          "description": "Let $f : U \\to V$ be a linear map between vector spaces. The image of $f$ is $\\operatorname{Im} f = \\{f(u) : u \\in U\\} \\subset V$, and the kernel of $f$ is $\\operatorname{Ker} f = \\{u \\in U : f(u) = 0_V\\} \\subset U$.",
+          "prerequisites": [
+            "D5.1"
+          ]
+        },
+        {
+          "number": "5.3",
+          "kind": "Lemma",
+          "name": "Kernel and image are subspaces",
+          "description": "Let $f : U \\to V$ be a linear map between vector spaces. Then $\\operatorname{Ker} f$ is a subspace of $U$ and $\\operatorname{Im} f$ is a subspace of $V$.",
+          "prerequisites": [
+            "D5.2",
+            "5.1",
+            "D4.2"
+          ]
+        },
+        {
+          "number": "5.4",
+          "kind": "Lemma",
+          "name": "A linear map is injective if and only if its kernel is zero",
+          "description": "A linear map $f : U \\to V$ is injective if and only if $\\operatorname{Ker} f = \\{0_U\\}$. (It is surjective if and only if $\\operatorname{Im} f = V$.)",
+          "prerequisites": [
+            "D5.2",
+            "5.1"
+          ]
+        },
+        {
+          "number": "5.5",
+          "kind": "Lemma",
+          "name": "Preimage of a point is a translate of the kernel",
+          "description": "Let $f : U \\to V$ be linear and fix $y \\in V$. Suppose $x \\in U$ satisfies $f(x) = y$. Then the pre-image of $y$ is $f^{-1}(y) = \\{x + v : v \\in \\operatorname{Ker} f\\}$.",
+          "prerequisites": [
+            "D5.2"
+          ]
+        },
+        {
+          "number": "E5.4",
+          "kind": "Example",
+          "name": "Structure of the solutions of a linear system Ax = b",
+          "description": "Let $A \\in \\operatorname{Mat}_{n \\times k}(\\mathbb{R})$ and $b \\in \\mathbb{R}^n$. The solutions of $Ax = b$ are the $x$ with $T_A(x) = b$, so given one solution all others are obtained by adding vectors $v$ with $Av = 0$. Either $b \\notin \\operatorname{Im} T_A$ and there are no solutions; or $b \\in \\operatorname{Im} T_A$ and $\\operatorname{Ker} T_A = \\{0\\}$, and there is a unique solution; or $b \\in \\operatorname{Im} T_A$ and $\\dim \\operatorname{Ker} T_A > 0$, and there are infinitely many solutions, with $\\dim \\operatorname{Ker} T_A$ free parameters.",
+          "prerequisites": [
+            "5.5",
+            "E5.1"
+          ]
+        },
+        {
+          "number": "5.6",
+          "kind": "Proposition",
+          "name": "Linear maps from R^k to R^n are given by matrices",
+          "description": "Let $f : \\mathbb{R}^k \\to \\mathbb{R}^n$ be linear. Then $f = T_A$ for some matrix $A \\in \\operatorname{Mat}_{n \\times k}(\\mathbb{R})$; namely $A$ is the matrix whose $i$th column is $f(e_i)$.",
+          "prerequisites": [
+            "E5.1",
+            "L1"
+          ]
+        },
+        {
+          "number": "5.7",
+          "kind": "Proposition",
+          "name": "Linear maps that agree on a basis are equal",
+          "description": "Let $f : U \\to V$ and $g : U \\to V$ be two linear maps and let $B = \\{b_1, \\dots, b_k\\}$ be a basis for $U$. If $f(b_i) = g(b_i)$ for each $i = 1, \\dots, k$, then $f = g$.",
+          "prerequisites": [
+            "D5.1",
+            "D4.9"
+          ]
+        },
+        {
+          "number": "5.8",
+          "kind": "Proposition",
+          "name": "Extending linearly: a linear map is determined by its values on a basis",
+          "description": "Let $U$ and $V$ be vector spaces, let $B = \\{b_1, \\dots, b_k\\}$ be a basis for $U$, and let $v_1, \\dots, v_k$ be any $k$ vectors in $V$. Then there is a unique linear map $f : U \\to V$ such that $f(b_i) = v_i$ for each $i$, namely $f(\\lambda_1 b_1 + \\dots + \\lambda_k b_k) = \\lambda_1 v_1 + \\dots + \\lambda_k v_k$.",
+          "prerequisites": [
+            "4.6",
+            "5.7"
+          ]
+        },
+        {
+          "number": "D5.3",
+          "kind": "Definition",
+          "name": "Isomorphism of vector spaces",
+          "description": "A linear map $f : U \\to V$ between two vector spaces is called an isomorphism if $f$ is bijective. If there exists an isomorphism from $U$ to $V$, we say that $U$ is isomorphic to $V$ and write $U \\cong V$.",
+          "prerequisites": [
+            "D5.1"
+          ]
+        },
+        {
+          "number": "D5.3b",
+          "kind": "Remark",
+          "name": "The inverse of an isomorphism is an isomorphism",
+          "description": "If $f : U \\to V$ is an isomorphism then its inverse function $f^{-1} : V \\to U$ is linear (exercise), so it is also an isomorphism, and $U \\cong V$ implies $V \\cong U$. A linear map $f : U \\to V$ is an isomorphism if and only if $\\operatorname{Im} f = V$ and $\\operatorname{Ker} f = \\{0_U\\}$.",
+          "prerequisites": [
+            "D5.3",
+            "5.4"
+          ]
+        },
+        {
+          "number": "5.9",
+          "kind": "Proposition",
+          "name": "Every n-dimensional vector space is isomorphic to R^n",
+          "description": "Let $V$ be a vector space with $\\dim V = n$. Then $V$ is isomorphic to $\\mathbb{R}^n$: for an ordered basis $B = \\{b_1, \\dots, b_n\\}$ of $V$, the map $F_B : \\mathbb{R}^n \\to V$, $(\\lambda_1, \\dots, \\lambda_n)^T \\mapsto \\lambda_1 b_1 + \\dots + \\lambda_n b_n$ is an isomorphism, and $F_B^{-1}$ sends a vector to its coefficients with respect to $B$.",
+          "prerequisites": [
+            "5.8",
+            "4.6",
+            "4.9",
+            "D5.3"
+          ]
+        },
+        {
+          "number": "5.10",
+          "kind": "Lemma",
+          "name": "Images of a basis under a linear map",
+          "description": "Let $f : U \\to V$ be a linear map, let $B = \\{b_1, \\dots, b_k\\}$ be a basis for $U$, and let $C = \\{f(b_1), \\dots, f(b_k)\\} \\subset V$. Then (i) $C$ is a spanning set if and only if $f$ is surjective; (ii) $C$ is linearly independent if and only if $f$ is injective; (iii) $C$ is a basis if and only if $f$ is an isomorphism.",
+          "prerequisites": [
+            "5.4",
+            "4.6"
+          ]
+        },
+        {
+          "number": "5.11",
+          "kind": "Corollary",
+          "name": "Isomorphic vector spaces have the same dimension",
+          "description": "If $U \\cong V$ then $\\dim U = \\dim V$.",
+          "prerequisites": [
+            "5.10",
+            "4.13"
+          ]
+        },
+        {
+          "number": "5.12",
+          "kind": "Corollary",
+          "name": "Injective, surjective and isomorphism are equivalent when dimensions agree",
+          "description": "Let $f : U \\to V$ be a linear map, and suppose that $\\dim U = \\dim V$. Then the following are equivalent: (i) $f$ is injective; (ii) $f$ is surjective; (iii) $f$ is an isomorphism.",
+          "prerequisites": [
+            "5.10",
+            "4.7",
+            "4.16"
+          ]
+        },
+        {
+          "number": "5.13",
+          "kind": "Corollary",
+          "name": "An isomorphism from R^n gives a basis",
+          "description": "If $f : \\mathbb{R}^n \\to V$ is an isomorphism, then $C = \\{f(e_1), \\dots, f(e_n)\\}$ is a basis for $V$. So choosing a basis of $V$ is the same thing as choosing an isomorphism from $\\mathbb{R}^n$ to $V$.",
+          "prerequisites": [
+            "5.10",
+            "E4.11"
+          ]
+        },
+        {
+          "number": "D5.4",
+          "kind": "Definition",
+          "name": "Rank and nullity of a linear map",
+          "description": "Let $U$ and $V$ be vector spaces and $f : U \\to V$ a linear map. The rank of $f$, written $\\operatorname{rank} f$, is the dimension of $\\operatorname{Im} f$, and the nullity of $f$, written $\\operatorname{null} f$, is the dimension of $\\operatorname{Ker} f$.",
+          "prerequisites": [
+            "D5.2",
+            "5.3"
+          ]
+        },
+        {
+          "number": "5.14",
+          "kind": "Theorem",
+          "name": "Rank-Nullity theorem",
+          "description": "Let $U$ and $V$ be (finite-dimensional) vector spaces and let $f : U \\to V$ be a linear map. Then $\\operatorname{rank} f + \\operatorname{null} f = \\dim U$.",
+          "prerequisites": [
+            "D5.4",
+            "4.17",
+            "4.13"
+          ]
+        },
+        {
+          "number": "E5.10",
+          "kind": "Example",
+          "name": "Rank of the linear map of a matrix in RRE form",
+          "description": "Let $A \\in \\operatorname{Mat}_{n \\times k}(\\mathbb{R})$ be in RRE form with $r$ columns containing a leading $1$, and $T_A : \\mathbb{R}^k \\to \\mathbb{R}^n$ the associated linear map. Then $\\operatorname{Im} T_A$ is spanned by $e_1, \\dots, e_r$, so $\\operatorname{rank} T_A = r$, and by the Rank-Nullity theorem $\\operatorname{null} T_A = \\dim \\{u \\in \\mathbb{R}^k : Au = 0\\} = k - r$, the number of free parameters of the linear system.",
+          "prerequisites": [
+            "5.14",
+            "D25"
+          ]
+        },
+        {
+          "number": "5.14b",
+          "kind": "Definition",
+          "name": "Matrix of a linear map with respect to bases",
+          "description": "Let $f : U \\to V$ be a linear map and $B = \\{b_1, \\dots, b_k\\} \\subset U$, $C = \\{c_1, \\dots, c_n\\} \\subset V$ bases, with isomorphisms $F_B : \\mathbb{R}^k \\to U$ and $F_C : \\mathbb{R}^n \\to V$. The matrix representing $f$ with respect to $B$ and $C$, written ${}_C[f]_B$, is the matrix $A \\in \\operatorname{Mat}_{n \\times k}(\\mathbb{R})$ with $F_C^{-1} \\circ f \\circ F_B(v) = Av$ for all $v \\in \\mathbb{R}^k$. Its $j$th column holds the coefficients of $f(b_j)$ with respect to $C$: if $f(b_j) = a_{1j} c_1 + \\dots + a_{nj} c_n$ then ${}_C[f]_B = (a_{ij})$. If $B$ and $C$ are the standard bases then ${}_C[T_M]_B = M$.",
+          "prerequisites": [
+            "5.6",
+            "5.9",
+            "L1"
+          ]
+        },
+        {
+          "number": "D5.5",
+          "kind": "Definition",
+          "name": "Change-of-basis matrix",
+          "description": "Let $V$ be a vector space and $B = \\{b_1, \\dots, b_n\\}$, $C = \\{c_1, \\dots, c_n\\}$ two bases for $V$. The change-of-basis matrix from $B$ to $C$ is ${}_C P_B = {}_C[\\operatorname{id}_V]_B$, the matrix representing the identity map with respect to $B$ and $C$. Its $j$th column holds the coefficients of $b_j$ with respect to $C$.",
+          "prerequisites": [
+            "5.14b"
+          ]
+        },
+        {
+          "number": "5.15",
+          "kind": "Lemma",
+          "name": "Change-of-basis matrix converts coefficients",
+          "description": "Let $V$ be a vector space, $B, C \\subset V$ two bases, and $P = {}_C[\\operatorname{id}_V]_B$ the change-of-basis matrix. Pick any $x \\in V$. If the coefficients of $x$ with respect to $B$ are the vector $v \\in \\mathbb{R}^n$, then the coefficients of $x$ with respect to $C$ are the vector $Pv$.",
+          "prerequisites": [
+            "D5.5"
+          ]
+        },
+        {
+          "number": "5.15b",
+          "kind": "Remark",
+          "name": "Inverse of a change-of-basis matrix",
+          "description": "The change-of-basis matrix is always invertible, and its inverse changes bases in the other direction: $({}_C P_B)^{-1} = {}_B P_C$ (exercise).",
+          "prerequisites": [
+            "D5.5"
+          ]
+        },
+        {
+          "number": "5.16",
+          "kind": "Proposition",
+          "name": "Change-of-basis formula",
+          "description": "Let $f : U \\to V$ be a linear map. Let $B$ and $B'$ be two bases for $U$ with change-of-basis matrix ${}_B P_{B'}$, and let $C$ and $C'$ be two bases for $V$ with change-of-basis matrix ${}_{C'} P_C$. Then ${}_{C'}[f]_{B'} = {}_{C'} P_C \\, {}_C[f]_B \\, {}_B P_{B'}$.",
+          "prerequisites": [
+            "5.14b",
+            "D5.5",
+            "L3"
+          ]
+        },
+        {
+          "number": "5.16b",
+          "kind": "Remark",
+          "name": "Matrices of a linear map from a space to itself are similar",
+          "description": "Let $f : V \\to V$ be linear, $B$ and $B'$ two bases of $V$, and $P = {}_B[\\operatorname{id}_V]_{B'}$ the change-of-basis matrix from $B'$ to $B$. Then ${}_{B'}[f]_{B'} = P^{-1} \\, {}_B[f]_B \\, P$, so the two matrices are similar (matrices $M$ and $N$ are similar if $M = P^{-1}NP$ for some invertible $P$). A matrix can be diagonalized if and only if there is a basis consisting of eigenvectors for it.",
+          "prerequisites": [
+            "5.16",
+            "5.15b"
+          ]
+        }
+      ]
+    }
+  ]
+}

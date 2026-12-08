@@ -1,0 +1,1125 @@
+{
+  "schema_version": 1,
+  "name": "MATH 40002 - Analysis I",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Numbers: a few more results",
+      "results": [
+        {
+          "number": "1.1",
+          "kind": "Definition",
+          "name": "Countably infinite set",
+          "description": "A set $S$ is countably infinite if and only if there exists a bijection $f : \\mathbb{N} \\to S$; then $S$ can be listed as $S = \\{s_0, s_1, s_2, \\dots\\}$ with $s_n := f(n)$ and $s_i \\neq s_j$ for $i \\neq j$."
+        },
+        {
+          "number": "1.2",
+          "kind": "Proposition",
+          "name": "Infinite subsets of the natural numbers are countable",
+          "description": "If $S \\subseteq \\mathbb{N}$ is infinite, then $S$ is countably infinite.",
+          "prerequisites": [
+            "1.1"
+          ]
+        },
+        {
+          "number": "1.3",
+          "kind": "Proposition",
+          "name": "Characterisations for infinite sets",
+          "description": "Let $S$ be infinite. Then the following are equivalent: (1) $S$ is countably infinite, i.e. there exists a bijection $\\mathbb{N} \\to S$; (2) there exists an injection $i : S \\to \\mathbb{N}$.",
+          "prerequisites": [
+            "1.1"
+          ]
+        },
+        {
+          "number": "1.4",
+          "kind": "Proposition",
+          "name": "The integers are countable",
+          "description": "$\\mathbb{Z}$ is countably infinite, for example via the bijection $f : \\mathbb{N} \\to \\mathbb{Z}$ with $f(0) = 0$, $f(2k-1) = k$ and $f(2k) = -k$ for $k \\ge 1$.",
+          "prerequisites": [
+            "1.1"
+          ]
+        },
+        {
+          "number": "1.5",
+          "kind": "Proposition",
+          "name": "The nonnegative rationals are countable",
+          "description": "The set of nonnegative rationals $\\mathbb{Q}_{\\ge 0}$ is countably infinite. (Proof: $\\mathbb{N}^2$ is countable by a diagonal listing, and $\\mathbb{Q}_{\\ge 0}$ is in bijection with the set of reduced pairs $(p, q)$ with $q \\ge 1$.)",
+          "prerequisites": [
+            "1.1"
+          ]
+        },
+        {
+          "number": "1.6",
+          "kind": "Remark",
+          "name": "The rationals are countable",
+          "description": "$\\mathbb{Q}$ is countably infinite (account for signs in Proposition 1.5).",
+          "prerequisites": [
+            "1.5"
+          ]
+        },
+        {
+          "number": "1.7",
+          "kind": "Proposition",
+          "name": "Cantor's diagonal argument: (0,1) is uncountable",
+          "description": "The open interval $(0, 1)$ is uncountable. Proof by Cantor's diagonal argument: given any list $x_1, x_2, \\dots$ of elements of $(0,1)$ with decimal digits $d_{nk}$ (not ending in infinitely many 9's), the number $y = 0.a_1 a_2 a_3 \\dots$ with $a_k = 1$ if $d_{kk} \\neq 1$ and $a_k = 2$ if $d_{kk} = 1$ differs from every $x_n$."
+        },
+        {
+          "number": "1.8",
+          "kind": "Remark",
+          "name": "The real numbers are uncountable",
+          "description": "The same proof as Cantor's diagonal argument shows that $\\mathbb{R}$ is uncountable.",
+          "prerequisites": [
+            "1.7"
+          ]
+        },
+        {
+          "number": "1.9",
+          "kind": "Definition",
+          "name": "Upper and lower bounds",
+          "description": "Let $X$ be an ordered set. A nonempty set $S \\subseteq X$ is bounded above (resp. bounded below) if there exists $B \\in X$ such that $x \\le B$ (resp. $x \\ge B$) for all $x \\in S$. Any such $B$ is called an upper bound (resp. lower bound) for $S$."
+        },
+        {
+          "number": "1.11",
+          "kind": "Definition",
+          "name": "Supremum and infimum",
+          "description": "Let $X$ be an ordered set and $S \\subseteq X$ nonempty. An element $s \\in X$ is a least upper bound or supremum of $S$ (resp. a greatest lower bound or infimum) if (i) $s$ is an upper bound (resp. lower bound) for $S$, and (ii) for every $B < s$ (resp. every $B > s$), $B$ is not an upper bound (resp. not a lower bound) for $S$. When it exists, the supremum (and infimum) is unique.",
+          "prerequisites": [
+            "1.9"
+          ]
+        },
+        {
+          "number": "1.12",
+          "kind": "Definition",
+          "name": "Completeness of an ordered field",
+          "description": "An ordered field $F$ is complete if every nonempty subset $S \\subseteq F$ that is bounded above has a supremum $\\sup S$ lying in $F$. For example $\\{x \\in \\mathbb{Q} : x^2 < 2\\}$ is bounded above in $\\mathbb{Q}$ but has no supremum in $\\mathbb{Q}$.",
+          "prerequisites": [
+            "1.11"
+          ]
+        },
+        {
+          "number": "1.13",
+          "kind": "Proposition",
+          "name": "Archimedean property",
+          "description": "For all $x, y \\in \\mathbb{R}$ with $x > 0$, there exists $n \\in \\mathbb{N}$ such that $nx > y$."
+        },
+        {
+          "number": "1.14",
+          "kind": "Corollary",
+          "name": "Equivalent forms of the Archimedean property",
+          "description": "The following are equivalent to the Archimedean property: (a) for every $x \\in \\mathbb{R}$ there exists $n \\in \\mathbb{N}$ such that $n > x$; (b) for every $x \\in \\mathbb{R}$ with $x > 0$ there exists $n \\in \\mathbb{N}$ such that $0 < \\frac{1}{n} < x$.",
+          "prerequisites": [
+            "1.13"
+          ]
+        },
+        {
+          "number": "1.15",
+          "kind": "Proposition",
+          "name": "Density of the rationals in the reals",
+          "description": "$\\mathbb{Q}$ is dense in $\\mathbb{R}$: for all $x, y \\in \\mathbb{R}$ with $x < y$, there exists $r \\in \\mathbb{Q}$ such that $x < r < y$."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Sequences",
+      "results": [
+        {
+          "number": "2.1",
+          "kind": "Definition",
+          "name": "Sequence",
+          "description": "A sequence is a map $f : \\mathbb{N} \\to \\mathbb{R}$; equivalently an infinite list $a_1, a_2, a_3, \\dots$ of real numbers, denoted $(a_n)$."
+        },
+        {
+          "number": "2.3",
+          "kind": "Proposition",
+          "name": "Triangle inequality",
+          "description": "For all real numbers $x, y, z$ we have $|x - y| \\le |x - z| + |z - y|$; equivalently $|x + y| \\le |x| + |y|$."
+        },
+        {
+          "number": "2.4",
+          "kind": "Corollary",
+          "name": "Reverse triangle inequality",
+          "description": "For all $x, y \\in \\mathbb{R}$ we have $|x| - |y| \\le |x - y|$.",
+          "prerequisites": [
+            "2.3"
+          ]
+        },
+        {
+          "number": "2.5",
+          "kind": "Definition",
+          "name": "Convergence of a sequence",
+          "description": "Let $(a_n)$ be a sequence and $L \\in \\mathbb{R}$. Then $(a_n)$ converges to $L$ if for every $\\varepsilon > 0$ there exists $N \\in \\mathbb{N}$ such that $|a_n - L| < \\varepsilon$ for all $n \\ge N$. We write $a_n \\to L$ or $\\lim_{n\\to\\infty} a_n = L$; $L$ is the limit. A sequence with a limit in $\\mathbb{R}$ is convergent, otherwise divergent.",
+          "prerequisites": [
+            "2.1"
+          ]
+        },
+        {
+          "number": "2.6",
+          "kind": "Example",
+          "name": "1/n tends to zero",
+          "description": "$a_n = \\frac{1}{n} \\to 0$ (given $\\varepsilon > 0$ choose $N > \\frac{1}{\\varepsilon}$). Constant sequences converge to their value, $a_n = n$ does not converge in $\\mathbb{R}$, and $a_n = (-1)^n$ diverges.",
+          "prerequisites": [
+            "2.5"
+          ]
+        },
+        {
+          "number": "2.7",
+          "kind": "Definition",
+          "name": "Shift of a sequence",
+          "description": "Let $(a_n)$ be a sequence and $S \\in \\mathbb{N}$. The shift of $(a_n)$ by $S$ is the sequence $b_n := a_{n+S}$."
+        },
+        {
+          "number": "2.8",
+          "kind": "Lemma",
+          "name": "Shifting a sequence does not change its limit",
+          "description": "Let $(a_n)$ be a sequence, $L \\in \\mathbb{R}$ and $S \\in \\mathbb{N}$. Then $a_n \\to L$ if and only if $a_{n+S} \\to L$.",
+          "prerequisites": [
+            "2.5",
+            "2.7"
+          ]
+        },
+        {
+          "number": "2.9",
+          "kind": "Definition",
+          "name": "Sequence tending to infinity",
+          "description": "For $R \\in \\mathbb{R}$, $(a_n)$ is eventually bigger than $R$ if there exists $N$ such that $a_n > R$ for all $n \\ge N$. We say $a_n \\to \\infty$ if for every $R \\in \\mathbb{R}$, $(a_n)$ is eventually bigger than $R$. Similarly $a_n \\to -\\infty$ if for every $R \\in \\mathbb{R}$, $(a_n)$ is eventually less than $R$."
+        },
+        {
+          "number": "2.11",
+          "kind": "Definition",
+          "name": "Bounded sequence",
+          "description": "A sequence $(a_n)$ is bounded above if there exists $B \\in \\mathbb{R}$ with $a_n \\le B$ for all $n$; bounded below if there exists $C \\in \\mathbb{R}$ with $a_n \\ge C$ for all $n$; and bounded if there exists $D \\in \\mathbb{R}$ with $|a_n| \\le D$ for all $n$. Bounded is equivalent to bounded above and below."
+        },
+        {
+          "number": "2.13",
+          "kind": "Proposition",
+          "name": "Uniqueness of limits",
+          "description": "If $a_n \\to L$ and $a_n \\to M$, then $L = M$.",
+          "prerequisites": [
+            "2.5",
+            "2.3"
+          ]
+        },
+        {
+          "number": "2.14",
+          "kind": "Proposition",
+          "name": "Convergent sequences are bounded",
+          "description": "If $(a_n)$ is convergent, then it is bounded.",
+          "prerequisites": [
+            "2.5",
+            "2.11"
+          ]
+        },
+        {
+          "number": "2.15",
+          "kind": "Proposition",
+          "name": "Limits preserve lower bounds",
+          "description": "Suppose $a_n \\ge B$ for all $n$ and $a_n \\to L$. Then $L \\ge B$.",
+          "prerequisites": [
+            "2.5"
+          ]
+        },
+        {
+          "number": "2.16",
+          "kind": "Proposition",
+          "name": "Limits preserve inequalities",
+          "description": "1. If $a_n \\ge b_n$ for all $n$, with $a_n \\to L$ and $b_n \\to M$, then $L \\ge M$. 2. If $a_n \\ge b_n$ for all $n$ and $b_n \\to \\infty$, then $a_n \\to \\infty$.",
+          "prerequisites": [
+            "2.5",
+            "2.9"
+          ]
+        },
+        {
+          "number": "2.17",
+          "kind": "Proposition",
+          "name": "Sandwich rule",
+          "description": "If $a_n \\le b_n \\le c_n$ for all $n$, with $a_n \\to L$ and $c_n \\to L$, then $b_n \\to L$.",
+          "prerequisites": [
+            "2.5"
+          ]
+        },
+        {
+          "number": "2.18",
+          "kind": "Example",
+          "name": "sin(n)/n tends to zero",
+          "description": "Let $a_n = \\sin(n)/n$. Then $-1/n \\le a_n \\le 1/n$ and both bounds tend to $0$, so $a_n \\to 0$ by the sandwich rule.",
+          "prerequisites": [
+            "2.17"
+          ]
+        },
+        {
+          "number": "2.19",
+          "kind": "Theorem",
+          "name": "Algebra of limits for sequences",
+          "description": "Let $(a_n)$ and $(b_n)$ be sequences with $a_n \\to L$ and $b_n \\to M$. Then: 1. $a_n + b_n \\to L + M$; 2. $|a_n| \\to |L|$; 3. for any $\\lambda \\in \\mathbb{R}$, $\\lambda a_n \\to \\lambda L$; 4. $a_n b_n \\to LM$; 5. if $M \\neq 0$ and $b_n \\neq 0$ for all $n$, then $a_n / b_n \\to L/M$.",
+          "prerequisites": [
+            "2.4",
+            "2.14"
+          ]
+        },
+        {
+          "number": "2.21",
+          "kind": "Theorem",
+          "name": "Algebra of limits for sequences tending to infinity",
+          "description": "Let $(a_n)$ and $(b_n)$ be sequences. 1. If $a_n \\to \\infty$ and $(b_n)$ is bounded below, then $a_n + b_n \\to \\infty$. 2. If $a_n \\to \\infty$ and $\\lambda \\in \\mathbb{R}$, then $\\lambda a_n \\to \\infty$ if $\\lambda > 0$, $\\lambda a_n \\to 0$ if $\\lambda = 0$, and $\\lambda a_n \\to -\\infty$ if $\\lambda < 0$. 3. If $(a_n)$ is bounded and $b_n \\to \\infty$ with $b_n \\neq 0$ for all $n$, then $a_n / b_n \\to 0$. 4. If $a_n \\to \\infty$ and there exists $C > 0$ such that $b_n$ is eventually $> C$, then $a_n b_n \\to \\infty$.",
+          "prerequisites": [
+            "2.9"
+          ]
+        },
+        {
+          "number": "2.23",
+          "kind": "Remark",
+          "name": "Cautions on limits involving infinity",
+          "description": "1. $a_n \\to 0$ does not imply $1/a_n \\to \\infty$ (e.g. $a_n = (-1)^n/n$); however if $a_n \\to 0$ and $a_n \\neq 0$ then $1/|a_n| \\to \\infty$. 2. If $a_n \\to \\infty$ and $(b_n)$ is bounded below, $a_n b_n$ need not tend to $\\infty$ (take $a_n = n$, $b_n = 1/n^2$). 3. If $a_n \\to \\infty$ and $b_n \\to 0$, the product $a_n b_n$ can do anything; it depends on the relative rates.",
+          "prerequisites": [
+            "2.21"
+          ]
+        },
+        {
+          "number": "2.24",
+          "kind": "Theorem",
+          "name": "Growth comparisons",
+          "description": "1. Let $m \\in \\mathbb{R}$. Then $\\lim_{n\\to\\infty} n^m = \\infty$ if $m > 0$ and $= 0$ if $m < 0$. 2. $\\lim_{n\\to\\infty} \\lambda^n = \\infty$ if $\\lambda > 1$ and $= 0$ if $-1 < \\lambda < 1$; if $\\lambda \\le -1$ then $(\\lambda^n)$ diverges. 3. If $m > 0$ and $\\lambda > 1$, then $\\lambda^n / n^m \\to \\infty$ (exponentials beat powers). 4. If $m > 0$, then $\\log n / n^m \\to 0$ (powers beat logs)."
+        },
+        {
+          "number": "2.25",
+          "kind": "Definition",
+          "name": "Monotonic sequence",
+          "description": "A sequence $(a_n)$ is strictly increasing if $a_n < a_{n+1}$ for all $n$; increasing if $a_n \\le a_{n+1}$ for all $n$; strictly decreasing if $a_n > a_{n+1}$ for all $n$; decreasing if $a_n \\ge a_{n+1}$ for all $n$; and monotonic if it is increasing or decreasing."
+        },
+        {
+          "number": "2.26",
+          "kind": "Proposition",
+          "name": "Increasing bounded sequences converge to their supremum",
+          "description": "Let $(a_n)$ be increasing and bounded above. Then $(a_n)$ is convergent and $a_n \\to \\sup\\{a_n \\mid n \\in \\mathbb{N}\\}$. Similarly a sequence which is decreasing and bounded below converges to its infimum.",
+          "prerequisites": [
+            "1.12",
+            "2.25"
+          ]
+        },
+        {
+          "number": "2.27",
+          "kind": "Theorem",
+          "name": "Monotone convergence theorem",
+          "description": "Any bounded monotonic sequence is convergent.",
+          "prerequisites": [
+            "2.26"
+          ]
+        },
+        {
+          "number": "2.29",
+          "kind": "Definition",
+          "name": "Subsequence",
+          "description": "Let $(a_n)$ be a sequence. A subsequence of $(a_n)$ is a sequence $a_{f(1)}, a_{f(2)}, a_{f(3)}, \\dots$ where $f : \\mathbb{N} \\to \\mathbb{N}$ is strictly increasing, i.e. $f(n) > f(m)$ whenever $n > m$. One also writes $n_i = f(i)$ and $(a_{n_i})$."
+        },
+        {
+          "number": "2.31",
+          "kind": "Proposition",
+          "name": "Subsequences of a convergent sequence converge to the same limit",
+          "description": "Suppose $a_n \\to L$. Then any subsequence of $(a_n)$ tends to $L$ too.",
+          "prerequisites": [
+            "2.29"
+          ]
+        },
+        {
+          "number": "2.32",
+          "kind": "Corollary",
+          "name": "Subsequences with different limits imply divergence",
+          "description": "A sequence having subsequences converging to two different limits is not convergent (for example $a_n = (-1)^n$).",
+          "prerequisites": [
+            "2.31",
+            "2.13"
+          ]
+        },
+        {
+          "number": "2.34",
+          "kind": "Proposition",
+          "name": "Every sequence has a monotonic subsequence",
+          "description": "Any sequence has a monotonic subsequence.",
+          "prerequisites": [
+            "2.25",
+            "2.29"
+          ]
+        },
+        {
+          "number": "2.35",
+          "kind": "Theorem",
+          "name": "Bolzano-Weierstrass Theorem",
+          "description": "A bounded sequence of real numbers has a convergent subsequence.",
+          "prerequisites": [
+            "2.34",
+            "2.27"
+          ]
+        },
+        {
+          "number": "2.37",
+          "kind": "Definition",
+          "name": "Cauchy sequence",
+          "description": "A sequence $(a_n)$ is Cauchy if for any $\\varepsilon > 0$ there exists an $N$ such that $m, n \\ge N$ implies $|a_m - a_n| < \\varepsilon$."
+        },
+        {
+          "number": "2.38",
+          "kind": "Proposition",
+          "name": "Cauchy sequences are bounded",
+          "description": "A Cauchy sequence is bounded.",
+          "prerequisites": [
+            "2.37"
+          ]
+        },
+        {
+          "number": "2.39",
+          "kind": "Lemma",
+          "name": "Convergent sequences are Cauchy",
+          "description": "Let $(a_n)$ be a convergent sequence. Then $(a_n)$ is Cauchy.",
+          "prerequisites": [
+            "2.37",
+            "2.3"
+          ]
+        },
+        {
+          "number": "2.40",
+          "kind": "Theorem",
+          "name": "Cauchy sequences converge",
+          "description": "A Cauchy sequence of real numbers is convergent. Together with Lemma 2.39, a real sequence is Cauchy if and only if it converges.",
+          "prerequisites": [
+            "2.38",
+            "2.35"
+          ]
+        },
+        {
+          "number": "2.41",
+          "kind": "Example",
+          "name": "log n is not Cauchy although consecutive differences tend to zero",
+          "description": "Let $a_n = \\log(n)$. This sequence is not bounded above, so it is not Cauchy, yet $a_{n+1} - a_n = \\log\\left(\\frac{n+1}{n}\\right) \\to 0$. So it is not enough to look at consecutive terms $|a_{n+1} - a_n|$ to prove a sequence is Cauchy.",
+          "prerequisites": [
+            "2.38"
+          ]
+        },
+        {
+          "number": "2.42",
+          "kind": "Remark",
+          "name": "Cauchy sequences of rationals need not converge in the rationals",
+          "description": "In $\\mathbb{R}$ Cauchy sequences are the same as convergent sequences, but this fails for sequences of rational numbers: $a_n = \\left(1 + \\frac{1}{n}\\right)^n$ is a rational Cauchy sequence converging to the irrational number $e$, so it has no limit in $\\mathbb{Q}$.",
+          "prerequisites": [
+            "2.40"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Complex sequences",
+      "results": [
+        {
+          "number": "3.1",
+          "kind": "Definition",
+          "name": "Complex sequence",
+          "description": "A sequence of complex numbers is a map $f : \\mathbb{N} \\to \\mathbb{C}$; with $z_n = f(n)$ we write $(z_n)$. We write $z_n = x_n + i y_n$ with real sequences $x_n = \\operatorname{Re} z_n$, $y_n = \\operatorname{Im} z_n$, and $|z| = \\sqrt{(\\operatorname{Re} z)^2 + (\\operatorname{Im} z)^2}$."
+        },
+        {
+          "number": "3.2",
+          "kind": "Definition",
+          "name": "Convergence of a complex sequence",
+          "description": "A sequence $(z_n)$ in $\\mathbb{C}$ converges if there exists $z \\in \\mathbb{C}$ such that for all $\\varepsilon > 0$ there exists $N \\in \\mathbb{N}$ with $|z_n - z| < \\varepsilon$ for all $n \\ge N$. Then $z = \\lim_{n\\to\\infty} z_n$ is the limit of $(z_n)$.",
+          "prerequisites": [
+            "3.1"
+          ]
+        },
+        {
+          "number": "3.3",
+          "kind": "Theorem",
+          "name": "Parts criterion for complex convergence",
+          "description": "Let $(z_n)$ be a sequence in $\\mathbb{C}$ and set $x_n = \\operatorname{Re}(z_n)$, $y_n = \\operatorname{Im}(z_n)$. Then $(z_n)$ converges in $\\mathbb{C}$ if and only if $(x_n)$ and $(y_n)$ converge in $\\mathbb{R}$; in that case $z_n \\to x + iy$ where $x_n \\to x$ and $y_n \\to y$.",
+          "prerequisites": [
+            "3.2"
+          ]
+        },
+        {
+          "number": "3.5",
+          "kind": "Definition",
+          "name": "Bounded complex sequence",
+          "description": "A sequence $(z_n)$ in $\\mathbb{C}$ is bounded if there exists $C \\in \\mathbb{R}^+$ such that $|z_n| \\le C$ for all $n \\in \\mathbb{N}$."
+        },
+        {
+          "number": "3.6",
+          "kind": "Proposition",
+          "name": "Convergent complex sequences are bounded",
+          "description": "If $(z_n)$ is a convergent sequence in $\\mathbb{C}$, then $(z_n)$ is bounded.",
+          "prerequisites": [
+            "3.3",
+            "2.14",
+            "3.5"
+          ]
+        },
+        {
+          "number": "3.8",
+          "kind": "Theorem",
+          "name": "Bolzano-Weierstrass Theorem for complex sequences",
+          "description": "Every bounded sequence of complex numbers has a convergent subsequence.",
+          "prerequisites": [
+            "2.35",
+            "3.3"
+          ]
+        },
+        {
+          "number": "3.10",
+          "kind": "Definition",
+          "name": "Complex Cauchy sequence",
+          "description": "A sequence $(z_n)$ in $\\mathbb{C}$ is Cauchy if for every $\\varepsilon > 0$ there exists $N \\in \\mathbb{N}$ such that $m, n \\ge N$ implies $|z_n - z_m| < \\varepsilon$."
+        },
+        {
+          "number": "3.11",
+          "kind": "Theorem",
+          "name": "Cauchy criterion in C",
+          "description": "For $z_n = x_n + i y_n$ the following are equivalent: 1. $(z_n)$ is Cauchy in $\\mathbb{C}$; 2. $(x_n)$ and $(y_n)$ are Cauchy in $\\mathbb{R}$; 3. $(z_n)$ converges in $\\mathbb{C}$.",
+          "prerequisites": [
+            "3.10",
+            "2.40",
+            "3.3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Series",
+      "results": [
+        {
+          "number": "4.1",
+          "kind": "Definition",
+          "name": "Partial sums and series",
+          "description": "Let $(a_n)$ be a sequence. The $n$th partial sum of $(a_n)$ is $s_n = a_1 + \\dots + a_n = \\sum_{i=1}^n a_i$. The sequence of partial sums $(s_n)$ is called an (infinite) series."
+        },
+        {
+          "number": "4.3",
+          "kind": "Definition",
+          "name": "Summable sequence",
+          "description": "A sequence $(a_n)$ is summable if its sequence of partial sums $(s_n)$ is convergent. Then $\\sum_{i=1}^\\infty a_i$ denotes the limit of $s_n = \\sum_{i=1}^n a_i$, and we say the infinite series $\\sum_{i=1}^\\infty a_i$ converges.",
+          "prerequisites": [
+            "4.1"
+          ]
+        },
+        {
+          "number": "4.5",
+          "kind": "Lemma",
+          "name": "Algebra of limits for series",
+          "description": "Let $(a_n)$ and $(b_n)$ be summable with $\\sum_{i=1}^\\infty a_i = A$ and $\\sum_{i=1}^\\infty b_i = B$. Then: 1. $(a_n + b_n)$ is summable and $\\sum_{i=1}^\\infty (a_i + b_i) = A + B$; 2. for any $\\lambda \\in \\mathbb{R}$, $(\\lambda a_n)$ is summable and $\\sum_{i=1}^\\infty \\lambda a_i = \\lambda A$.",
+          "prerequisites": [
+            "4.3",
+            "2.19"
+          ]
+        },
+        {
+          "number": "4.6",
+          "kind": "Example",
+          "name": "Geometric series",
+          "description": "Let $a_n = r^{n-1}$. If $|r| \\ge 1$ then $(a_n)$ is not summable. If $|r| < 1$ then $(a_n)$ is summable and $\\sum_{n=1}^\\infty r^{n-1} = \\frac{1}{1-r}$, since the partial sums are $1 + r + \\dots + r^{n-1} = \\frac{1 - r^n}{1 - r}$.",
+          "prerequisites": [
+            "4.3"
+          ]
+        },
+        {
+          "number": "4.7",
+          "kind": "Lemma",
+          "name": "Shifting a series does not affect summability",
+          "description": "Let $(a_n)$ be a sequence and $b_n = a_{n+K}$ its shift by $K$. Then $(b_n)$ is summable if and only if $(a_n)$ is summable. So summability is not affected by modifying finitely many terms, although the value of the sum is.",
+          "prerequisites": [
+            "4.3"
+          ]
+        },
+        {
+          "number": "4.8",
+          "kind": "Proposition",
+          "name": "Terms of a summable sequence tend to zero",
+          "description": "Suppose $(a_n)$ is summable. Then $a_n \\to 0$. The converse is false: $a_n \\to 0$ does not imply $(a_n)$ is summable.",
+          "prerequisites": [
+            "4.3",
+            "2.19"
+          ]
+        },
+        {
+          "number": "4.9",
+          "kind": "Example",
+          "name": "Harmonic series diverges",
+          "description": "The sequence $a_n = \\frac{1}{n}$ tends to $0$ but is not summable: grouping terms gives $s_{2^n} \\ge 1 + \\frac{n}{2} \\to \\infty$, so the harmonic series $\\sum_{n=1}^\\infty \\frac{1}{n}$ diverges.",
+          "prerequisites": [
+            "4.8"
+          ]
+        },
+        {
+          "number": "4.10",
+          "kind": "Proposition",
+          "name": "Nonnegative sequences are summable iff partial sums are bounded",
+          "description": "Let $(a_n)$ be a sequence with $a_n \\ge 0$ for all $n$. Then $(a_n)$ is summable if and only if its sequence of partial sums is bounded above.",
+          "prerequisites": [
+            "2.26"
+          ]
+        },
+        {
+          "number": "4.11",
+          "kind": "Example",
+          "name": "Sum of 1/n^2 converges",
+          "description": "The sequence $a_n = \\frac{1}{n^2}$ is summable: since $\\frac{1}{n^2} \\le \\frac{1}{n-1} - \\frac{1}{n}$ for $n \\ge 2$, the partial sums satisfy $s_n \\le 2 - \\frac{1}{n}$, so they are bounded. (The limit is $\\frac{\\pi^2}{6}$, not shown in the notes.)",
+          "prerequisites": [
+            "4.10"
+          ]
+        },
+        {
+          "number": "4.12",
+          "kind": "Proposition",
+          "name": "Comparison test",
+          "description": "Let $(a_n)$ be a sequence with $a_n \\ge 0$ for all $n$, and let $(b_n)$ be another sequence with $a_n < b_n$ for all $n$. If $(b_n)$ is summable, then $(a_n)$ is summable. Equivalently, if $0 \\le a_n \\le b_n$ and $(a_n)$ is not summable, then $(b_n)$ is not summable. It suffices that the inequalities hold eventually.",
+          "prerequisites": [
+            "4.10"
+          ]
+        },
+        {
+          "number": "4.13",
+          "kind": "Example",
+          "name": "Summability of 1/n^k",
+          "description": "If $k \\ge 2$ is real, then $(1/n^k)$ is summable by comparison with $(1/n^2)$. If $0 \\le k \\le 1$, then $(1/n^k)$ is not summable by comparison with $(1/n)$. The condition $a_n \\ge 0$ in the comparison test cannot be dropped: $a_n = -1$, $b_n = 0$.",
+          "prerequisites": [
+            "4.12",
+            "4.11",
+            "4.9"
+          ]
+        },
+        {
+          "number": "4.14",
+          "kind": "Definition",
+          "name": "Absolutely summable sequence",
+          "description": "A sequence $(a_n)$ is called absolutely summable if $(|a_n|)$ is summable.",
+          "prerequisites": [
+            "4.3"
+          ]
+        },
+        {
+          "number": "4.15",
+          "kind": "Lemma",
+          "name": "Absolute summability implies summability",
+          "description": "If $(a_n)$ is absolutely summable, it is summable. The converse is not true.",
+          "prerequisites": [
+            "4.14",
+            "4.12",
+            "4.5"
+          ]
+        },
+        {
+          "number": "4.16",
+          "kind": "Proposition",
+          "name": "Leibniz test",
+          "description": "Suppose $(a_n)$ is a weakly decreasing sequence and $a_n \\to 0$. Then the sequence $b_n = (-1)^{n+1} a_n$ is summable (alternating series test).",
+          "prerequisites": [
+            "2.27",
+            "2.19"
+          ]
+        },
+        {
+          "number": "4.17",
+          "kind": "Example",
+          "name": "Alternating harmonic series: summable but not absolutely summable",
+          "description": "By the Leibniz test $a_n = \\frac{(-1)^n}{n}$ is summable, but $|a_n| = \\frac{1}{n}$ is not summable. So the alternating harmonic series is summable but not absolutely summable.",
+          "prerequisites": [
+            "4.16",
+            "4.9"
+          ]
+        },
+        {
+          "number": "4.18",
+          "kind": "Definition",
+          "name": "Conditionally summable sequence",
+          "description": "A sequence is called conditionally summable if it is summable but not absolutely summable.",
+          "prerequisites": [
+            "4.14"
+          ]
+        },
+        {
+          "number": "4.19",
+          "kind": "Proposition",
+          "name": "Ratio test",
+          "description": "Let $(a_n)$ be a complex sequence which is never zero, and let $r_n = \\left|\\frac{a_{n+1}}{a_n}\\right|$. 1. If $r_n \\to L$ with $L < 1$, then $(a_n)$ is absolutely summable (hence summable). 2. If $r_n \\to L$ with $L > 1$, or $r_n \\to \\infty$, then $(a_n)$ is not summable.",
+          "prerequisites": [
+            "4.6",
+            "4.12",
+            "4.8"
+          ]
+        },
+        {
+          "number": "4.21",
+          "kind": "Proposition",
+          "name": "Root test",
+          "description": "Let $(a_n)$ be a complex sequence and suppose $\\rho_n = \\sqrt[n]{|a_n|}$ converges to a limit $L$. 1. If $L < 1$ then $(a_n)$ is absolutely summable (hence summable). 2. If $L > 1$, or $\\rho_n \\to \\infty$, then $(a_n)$ is not summable.",
+          "prerequisites": [
+            "4.6",
+            "4.12",
+            "4.8"
+          ]
+        },
+        {
+          "number": "4.23",
+          "kind": "Definition",
+          "name": "Power series",
+          "description": "Let $(a_n)$ be any complex sequence. The power series associated to $(a_n)$ is the sequence of partial sums $\\sum_{k=0}^n a_k z^k = a_0 + a_1 z + \\dots + a_n z^n$ of the sequence $(a_n z^n)$, where $z \\in \\mathbb{C}$. It converges at $z$ when $(a_n z^n)$ is summable.",
+          "prerequisites": [
+            "4.1"
+          ]
+        },
+        {
+          "number": "4.24",
+          "kind": "Example",
+          "name": "Exponential power series",
+          "description": "The power series $\\sum_{k=0}^\\infty \\frac{z^k}{k!}$ is summable for every $z \\in \\mathbb{C}$ by the ratio test, and defines $\\exp(z) = \\sum_{k=0}^\\infty \\frac{z^k}{k!}$, with $\\exp(1) = e$. Also $\\sum_{k=0}^\\infty z^k = \\frac{1}{1-z}$ for $|z| < 1$, and every power series converges at $z = 0$.",
+          "prerequisites": [
+            "4.19",
+            "4.23"
+          ]
+        },
+        {
+          "number": "4.25",
+          "kind": "Proposition",
+          "name": "Convergence at a point gives absolute convergence on a smaller disc",
+          "description": "Let $(a_n)$ be a complex sequence and $P(z)$ the associated power series. Let $w \\neq 0$ be a complex number such that $P(w)$ is convergent. Then $P(z)$ is absolutely convergent for all $z \\in \\mathbb{C}$ with $|z| < |w|$.",
+          "prerequisites": [
+            "4.8",
+            "4.12",
+            "4.23"
+          ]
+        },
+        {
+          "number": "4.26",
+          "kind": "Definition",
+          "name": "Radius of convergence",
+          "description": "Let $P(z) = \\sum_{n=0}^\\infty a_n z^n$ be a power series. Then $R := \\sup\\{|z| \\in \\mathbb{R}_{\\ge 0} \\mid P(z) \\text{ is convergent}\\}$ is called the convergence radius of $P$. If the set is not bounded above, the power series has infinite radius of convergence (it converges for all $z \\in \\mathbb{C}$). Always $R \\ge 0$.",
+          "prerequisites": [
+            "4.23"
+          ]
+        },
+        {
+          "number": "4.27",
+          "kind": "Proposition",
+          "name": "Convergence inside and divergence outside the radius of convergence",
+          "description": "Let $P(z) = \\sum_{n=0}^\\infty a_n z^n$ be a power series with convergence radius $R$. Then 1) $P(z)$ is absolutely convergent if $|z| < R$; 2) $P(z)$ is divergent if $|z| > R$.",
+          "prerequisites": [
+            "4.25",
+            "4.26"
+          ]
+        },
+        {
+          "number": "4.28",
+          "kind": "Proposition",
+          "name": "Power series ratio test",
+          "description": "Let $(a_n)$ be a complex sequence with $a_n \\neq 0$ for all $n$, $P(z)$ the associated power series, and $R_n = \\left|\\frac{a_{n+1}}{a_n}\\right|$. 1) If $R_n \\to L \\neq 0$, then the radius of convergence of $P(z)$ is $R = \\frac{1}{L}$. 2) If $R_n \\to 0$, then $P(z)$ has infinite convergence radius. 3) If $R_n \\to \\infty$, then $P(z)$ has convergence radius $R = 0$.",
+          "prerequisites": [
+            "4.19",
+            "4.26"
+          ]
+        },
+        {
+          "number": "4.30",
+          "kind": "Proposition",
+          "name": "Dirichlet test",
+          "description": "Let $(a_n)$ and $(b_n)$ be sequences of real or complex numbers. Assume (i) the partial sums $A_N = \\sum_{n=1}^N a_n$ are bounded, i.e. there exists $M > 0$ with $|A_N| \\le M$ for all $N \\in \\mathbb{N}$, and (ii) $(b_n)$ is a real sequence, weakly decreasing, with $b_n \\to 0$. Then the series $\\sum_{n=1}^\\infty a_n b_n$ is convergent. The proof uses summation by parts: $\\sum_{n=1}^N a_n b_n = A_N b_N + \\sum_{n=1}^{N-1} A_n (b_n - b_{n+1})$.",
+          "prerequisites": [
+            "4.15"
+          ]
+        },
+        {
+          "number": "4.31",
+          "kind": "Example",
+          "name": "Convergence of the sum of e^{in theta}/n",
+          "description": "For real $\\theta \\not\\equiv 0 \\pmod{2\\pi}$, the series $\\sum_{n=1}^\\infty \\frac{e^{in\\theta}}{n}$ converges by the Dirichlet test, since $\\left|\\sum_{n=1}^N e^{in\\theta}\\right| \\le \\frac{2}{|1 - e^{i\\theta}|}$. If $\\theta \\equiv 0 \\pmod{2\\pi}$ it is the harmonic series, which diverges.",
+          "prerequisites": [
+            "4.30",
+            "4.9"
+          ]
+        },
+        {
+          "number": "4.32",
+          "kind": "Example",
+          "name": "Boundary behaviour of a power series",
+          "description": "The power series $\\sum_{n=1}^\\infty \\frac{z^n}{n}$ has radius of convergence $R = 1$. On $|z| = 1$: at $z = 1$ it diverges (harmonic series); at $z = -1$ it converges by the Leibniz test; at $z = e^{i\\theta}$ with $\\theta \\not\\equiv 0 \\pmod{2\\pi}$ it converges by the Dirichlet test. So it converges at many but not all boundary points.",
+          "prerequisites": [
+            "4.28",
+            "4.16",
+            "4.31"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Continuity",
+      "results": [
+        {
+          "number": "5.2",
+          "kind": "Definition",
+          "name": "Limit of a function at infinity",
+          "description": "Let $f : \\mathbb{R} \\to \\mathbb{R}$ (or $f$ defined on some $(b, \\infty)$) and $L \\in \\mathbb{R}$. Then $f(x)$ tends to $L$ as $x \\to \\infty$, written $\\lim_{x\\to\\infty} f(x) = L$, if for any $\\varepsilon > 0$ there is some $R \\in \\mathbb{R}$ such that $x > R$ implies $|f(x) - L| < \\varepsilon$."
+        },
+        {
+          "number": "5.3",
+          "kind": "Definition",
+          "name": "Function tending to infinity",
+          "description": "Let $f : \\mathbb{R} \\to \\mathbb{R}$. Then $f(x)$ tends to $\\infty$ as $x \\to \\infty$, written $\\lim_{x\\to\\infty} f(x) = \\infty$, if for any $M \\in \\mathbb{R}$ there is some $R \\in \\mathbb{R}$ such that $x > R$ implies $f(x) > M$."
+        },
+        {
+          "number": "5.6",
+          "kind": "Definition",
+          "name": "Right-hand limit of a function",
+          "description": "Take $a \\in \\mathbb{R}$ and $f : (a, \\infty) \\to \\mathbb{R}$ (or $f$ defined on some $(a, b)$). Then $f(x)$ tends to $L$ as $x \\to a^+$, written $\\lim_{x\\to a^+} f(x) = L$, if for any $\\varepsilon > 0$ there is some $\\delta > 0$ such that $x \\in (a, a + \\delta)$ implies $|f(x) - L| < \\varepsilon$. The value $f(a)$ need not be defined."
+        },
+        {
+          "number": "5.7",
+          "kind": "Definition",
+          "name": "Left-hand limit of a function",
+          "description": "Take $a \\in \\mathbb{R}$ and $f : (b, a) \\to \\mathbb{R}$ for some $b < a$. Then $\\lim_{x\\to a^-} f(x) = L$ if for any $\\varepsilon > 0$ there is some $\\delta > 0$ such that $x \\in (a - \\delta, a)$ implies $|f(x) - L| < \\varepsilon$."
+        },
+        {
+          "number": "5.9",
+          "kind": "Lemma",
+          "name": "Uniqueness of limits of functions",
+          "description": "Suppose $f : (a, b) \\to \\mathbb{R}$ satisfies $\\lim_{x\\to a^+} f(x) = L_1$ and $\\lim_{x\\to a^+} f(x) = L_2$. Then $L_1 = L_2$. The same holds for limits as $x \\to a^-$.",
+          "prerequisites": [
+            "5.6"
+          ]
+        },
+        {
+          "number": "5.10",
+          "kind": "Definition",
+          "name": "Limit of a function at a point",
+          "description": "Take $a \\in \\mathbb{R}$ and $f : (c, b) \\setminus \\{a\\} \\to \\mathbb{R}$ for some $c < a < b$. For $L \\in \\mathbb{R}$, $\\lim_{x\\to a} f(x) = L$ if both $\\lim_{x\\to a^+} f(x) = L$ and $\\lim_{x\\to a^-} f(x) = L$. Equivalently, for any $\\varepsilon > 0$ there is $\\delta > 0$ such that $0 < |x - a| < \\delta$ implies $|f(x) - L| < \\varepsilon$. The value $f(a)$ is irrelevant.",
+          "prerequisites": [
+            "5.6",
+            "5.7"
+          ]
+        },
+        {
+          "number": "5.12",
+          "kind": "Proposition",
+          "name": "Algebra of limits for functions",
+          "description": "Let $I \\subset \\mathbb{R}$ be an open interval, $a \\in I$, and $f, g : I \\setminus \\{a\\} \\to \\mathbb{R}$ with $\\lim_{x\\to a} f(x) = L_1$ and $\\lim_{x\\to a} g(x) = L_2$. Then 1. $\\lim_{x\\to a} (f(x) + g(x)) = L_1 + L_2$; 2. $\\lim_{x\\to a} f(x) g(x) = L_1 L_2$; 3. if $f(x) \\neq 0$ for all $x$, then $\\lim_{x\\to a} 1/f(x) = 1/L_1$.",
+          "prerequisites": [
+            "5.10"
+          ]
+        },
+        {
+          "number": "5.13",
+          "kind": "Definition",
+          "name": "Continuity at a point (limit version)",
+          "description": "Take $f : (b, c) \\to \\mathbb{R}$ and $a \\in (b, c)$. Then $f$ is continuous at $a$ if $\\lim_{x\\to a} f(x) = f(a)$.",
+          "prerequisites": [
+            "5.10"
+          ]
+        },
+        {
+          "number": "5.14",
+          "kind": "Definition",
+          "name": "Continuity at a point (epsilon-delta version)",
+          "description": "Take $f : (b, c) \\to \\mathbb{R}$ and $a \\in (b, c)$. Then $f$ is continuous at $a$ if for any $\\varepsilon > 0$ there exists $\\delta > 0$ such that $|x - a| < \\delta$ implies $|f(x) - f(a)| < \\varepsilon$. Equivalently, $f$ is discontinuous at $a$ if there exists $\\varepsilon > 0$ such that for all $\\delta > 0$ there is $x$ with $|x - a| < \\delta$ and $|f(x) - f(a)| \\ge \\varepsilon$.",
+          "prerequisites": [
+            "5.13"
+          ]
+        },
+        {
+          "number": "5.16",
+          "kind": "Definition",
+          "name": "Continuous function on an open interval",
+          "description": "Let $f : I \\to \\mathbb{R}$ where $I$ is an open interval: $(a, b)$, $(-\\infty, b)$, $(a, \\infty)$ or $\\mathbb{R}$. Then $f$ is continuous (everywhere) if $f$ is continuous at $a$ for all $a \\in I$.",
+          "prerequisites": [
+            "5.13"
+          ]
+        },
+        {
+          "number": "5.22",
+          "kind": "Proposition",
+          "name": "Sums, products and reciprocals of continuous functions",
+          "description": "Let $I \\subset \\mathbb{R}$ be an open interval and $f, g : I \\to \\mathbb{R}$ continuous. Then 1. $f + g$ is continuous; 2. $fg$ is continuous; 3. if $f(x) \\neq 0$ for all $x \\in I$, then $1/f$ is continuous on $I$. In particular polynomials are continuous on $\\mathbb{R}$ and rational functions $P/Q$ are continuous on any open interval where $Q$ is never zero.",
+          "prerequisites": [
+            "5.12",
+            "5.16"
+          ]
+        },
+        {
+          "number": "5.24",
+          "kind": "Proposition",
+          "name": "Composition of continuous functions",
+          "description": "Let $I, J \\subset \\mathbb{R}$ be open intervals, $f : I \\to \\mathbb{R}$ with $f(I) \\subset J$, and $g : J \\to \\mathbb{R}$. If both $f$ and $g$ are continuous then $g \\circ f : I \\to \\mathbb{R}$ is continuous.",
+          "prerequisites": [
+            "5.14"
+          ]
+        },
+        {
+          "number": "5.26",
+          "kind": "Proposition",
+          "name": "Sequential criterion for continuous functions",
+          "description": "Let $I \\subset \\mathbb{R}$ be an open interval and $f : I \\to \\mathbb{R}$. Then $f$ is continuous at $a \\in I$ if and only if $f(a_n) \\to f(a)$ for all sequences $(a_n)$ in $I$ with $a_n \\to a$.",
+          "prerequisites": [
+            "5.14",
+            "2.5"
+          ]
+        },
+        {
+          "number": "5.28",
+          "kind": "Example",
+          "name": "sin(1/x) is not continuous at 0",
+          "description": "The function $f(x) = \\sin\\frac{1}{x}$ for $x \\neq 0$, $f(0) = 0$, is not continuous at $0$: with $a_n = \\frac{1}{2\\pi n}$ and $b_n = \\frac{1}{2\\pi n + \\frac{\\pi}{2}}$, both tending to $0$, we have $f(a_n) = 0$ and $f(b_n) = 1$ for all $n$.",
+          "prerequisites": [
+            "5.26"
+          ]
+        },
+        {
+          "number": "5.29",
+          "kind": "Definition",
+          "name": "Continuity on a closed bounded interval",
+          "description": "Let $K = [b, c] \\subset \\mathbb{R}$ be a closed bounded interval and $f : K \\to \\mathbb{R}$. Then $f$ is continuous if $f$ is continuous at $a$ for all $b < a < c$, and also $\\lim_{x\\to b^+} f(x) = f(b)$ and $\\lim_{x\\to c^-} f(x) = f(c)$.",
+          "prerequisites": [
+            "5.13",
+            "5.6",
+            "5.7"
+          ]
+        },
+        {
+          "number": "5.30",
+          "kind": "Lemma",
+          "name": "Restriction of a continuous function to a closed interval",
+          "description": "Let $I \\subset \\mathbb{R}$ be an open interval and $K \\subset I$ a closed bounded interval. If $f : I \\to \\mathbb{R}$ is continuous then $f|_K : K \\to \\mathbb{R}$ is continuous.",
+          "prerequisites": [
+            "5.29"
+          ]
+        },
+        {
+          "number": "5.31",
+          "kind": "Definition",
+          "name": "Bounded function",
+          "description": "Let $S \\subset \\mathbb{R}$ and $f : S \\to \\mathbb{R}$. Then $f$ is bounded if the set of values $\\{f(x) : x \\in S\\}$ is bounded, i.e. there exists $B \\in \\mathbb{R}$ with $|f(x)| \\le B$ for all $x \\in S$."
+        },
+        {
+          "number": "5.32",
+          "kind": "Proposition",
+          "name": "Continuous functions on closed bounded intervals are bounded",
+          "description": "Let $K = [b, c]$ be a closed bounded interval and $f : K \\to \\mathbb{R}$ continuous. Then $f$ is bounded.",
+          "prerequisites": [
+            "2.35",
+            "5.26",
+            "5.31"
+          ]
+        },
+        {
+          "number": "5.33",
+          "kind": "Definition",
+          "name": "Supremum and infimum of a function",
+          "description": "If $S \\subset \\mathbb{R}$ and $f : S \\to \\mathbb{R}$ is bounded, then $\\sup(f) = \\sup\\{f(x) : x \\in S\\}$ and $\\inf(f) = \\inf\\{f(x) : x \\in S\\}$.",
+          "prerequisites": [
+            "1.11",
+            "5.31"
+          ]
+        },
+        {
+          "number": "5.35",
+          "kind": "Theorem",
+          "name": "Continuous functions on closed bounded intervals attain their bounds",
+          "description": "Let $K = [b, c]$ be a closed bounded interval and $f : K \\to \\mathbb{R}$ continuous. Then 1. there exists $x \\in K$ with $f(x) = \\sup(f)$, and 2. there exists $x \\in K$ with $f(x) = \\inf(f)$. So a continuous function on a closed bounded interval is bounded and attains its bounds.",
+          "prerequisites": [
+            "5.32",
+            "5.22",
+            "5.33"
+          ]
+        },
+        {
+          "number": "5.36",
+          "kind": "Theorem",
+          "name": "Intermediate Value Theorem",
+          "description": "Let $K = [b, c]$ be a closed bounded interval and $f : K \\to \\mathbb{R}$ continuous. 1. If $f(b) \\le f(c)$ and $A$ is any real number with $f(b) \\le A \\le f(c)$, then there exists $a \\in [b, c]$ with $f(a) = A$. 2. If $f(b) \\ge f(c)$ and $f(c) \\le A \\le f(b)$, then there exists $a \\in [b, c]$ with $f(a) = A$.",
+          "prerequisites": [
+            "1.12",
+            "5.29"
+          ]
+        },
+        {
+          "number": "5.37",
+          "kind": "Corollary",
+          "name": "Sign change gives a root",
+          "description": "If $f : [b, c] \\to \\mathbb{R}$ is continuous with $f(b) < 0$ and $f(c) > 0$ (or vice versa), then $f(a) = 0$ for some $a \\in (b, c)$.",
+          "prerequisites": [
+            "5.36"
+          ]
+        },
+        {
+          "number": "5.39",
+          "kind": "Corollary",
+          "name": "Polynomials of odd degree have a real root",
+          "description": "Let $P : \\mathbb{R} \\to \\mathbb{R}$ be any polynomial of odd degree. Then $P$ has at least one root.",
+          "prerequisites": [
+            "5.37",
+            "5.22"
+          ]
+        },
+        {
+          "number": "5.40",
+          "kind": "Corollary",
+          "name": "Fixed point theorem on a closed interval",
+          "description": "Let $K = [b, c]$ be a closed bounded interval and $f : K \\to K$ continuous. Then there is some $a \\in K$ with $f(a) = a$ (a fixed point of $f$).",
+          "prerequisites": [
+            "5.37",
+            "5.22"
+          ]
+        },
+        {
+          "number": "5.41",
+          "kind": "Definition",
+          "name": "Closed set",
+          "description": "A subset $A \\subset \\mathbb{C}$ is called closed if for every convergent sequence $(a_n)$ in $A$ we have $\\lim_{n\\to\\infty} a_n \\in A$. For example $[a, b]$, $\\mathbb{R}$, $\\{z \\in \\mathbb{C} : |z| \\le r\\}$ and $\\mathbb{C}$ are closed; $[a, b)$, $(a, b)$ and $\\{z \\in \\mathbb{C} : |z| < r\\}$ are not.",
+          "prerequisites": [
+            "3.2"
+          ]
+        },
+        {
+          "number": "5.43",
+          "kind": "Proposition",
+          "name": "Finite unions and arbitrary intersections of closed sets",
+          "description": "Let $A_1, \\dots, A_k \\subset \\mathbb{C}$ be closed. Then $\\bigcup_{j=1}^k A_j$ is closed. Moreover, the intersection of any family of closed sets is closed.",
+          "prerequisites": [
+            "5.41"
+          ]
+        },
+        {
+          "number": "5.44",
+          "kind": "Example",
+          "name": "An infinite union of closed sets need not be closed",
+          "description": "$\\bigcup_{n=1}^\\infty \\left[\\frac{1}{n}, 1\\right] = (0, 1]$ is not closed in $\\mathbb{R}$.",
+          "prerequisites": [
+            "5.41"
+          ]
+        },
+        {
+          "number": "5.45",
+          "kind": "Definition",
+          "name": "Compact set",
+          "description": "A subset $K \\subset \\mathbb{C}$ is called compact if 1. $K$ is closed, and 2. $K$ is bounded, i.e. there exists $R \\in \\mathbb{R}_{>0}$ with $K \\subset \\{z \\in \\mathbb{C} : |z| \\le R\\}$. For example $[a, b]$ is compact and $\\mathbb{R}$ is not.",
+          "prerequisites": [
+            "5.41"
+          ]
+        },
+        {
+          "number": "5.47",
+          "kind": "Proposition",
+          "name": "Finite unions and intersections of compact sets",
+          "description": "Let $K_1, \\dots, K_m \\subset \\mathbb{C}$ be compact. Then $\\bigcup_{j=1}^m K_j$ is compact. Moreover, the intersection of any family of compact subsets of $\\mathbb{C}$ is compact.",
+          "prerequisites": [
+            "5.43",
+            "5.45"
+          ]
+        },
+        {
+          "number": "5.48",
+          "kind": "Theorem",
+          "name": "Bolzano-Weierstrass characterisation of compact sets",
+          "description": "A subset $K \\subset \\mathbb{C}$ is compact if and only if for every sequence $(z_n)$ in $K$ there exist a subsequence $(z_{n_j})$ and a point $z \\in K$ with $\\lim_{j\\to\\infty} z_{n_j} = z$ (sequential compactness).",
+          "prerequisites": [
+            "5.45",
+            "2.35",
+            "3.8"
+          ]
+        },
+        {
+          "number": "5.49",
+          "kind": "Theorem",
+          "name": "Continuous image of a compact set is compact",
+          "description": "Let $K \\subset \\mathbb{C}$ be compact and $f : K \\to \\mathbb{C}$ continuous. Then the image $f(K) := \\{f(z) : z \\in K\\} \\subset \\mathbb{C}$ is compact.",
+          "prerequisites": [
+            "5.48"
+          ]
+        },
+        {
+          "number": "5.50",
+          "kind": "Theorem",
+          "name": "Extreme value theorem",
+          "description": "Let $D \\subset \\mathbb{C}$ be compact and $f : D \\to \\mathbb{R}$ continuous. Then there exist $z_1, z_2 \\in D$ such that $f(z_1) \\le f(z) \\le f(z_2)$ for all $z \\in D$, i.e. $f$ attains both its minimum and its maximum on $D$.",
+          "prerequisites": [
+            "5.49"
+          ]
+        },
+        {
+          "number": "5.51",
+          "kind": "Corollary",
+          "name": "Continuous functions on compact sets are bounded",
+          "description": "Let $D \\subset \\mathbb{C}$ be compact and $f : D \\to \\mathbb{C}$ continuous. Then $f$ is bounded: there exists $C > 0$ with $|f(z)| \\le C$ for all $z \\in D$.",
+          "prerequisites": [
+            "5.50"
+          ]
+        },
+        {
+          "number": "5.53",
+          "kind": "Example",
+          "name": "Compactness and continuity are essential for boundedness",
+          "description": "$f : [-1, 1] \\to \\mathbb{R}$ with $f(x) = \\frac{1}{x}$ for $x \\neq 0$, $f(0) = 0$, is on a compact domain but not continuous at $0$, and is unbounded. $f : (0, 1] \\to \\mathbb{R}$, $f(x) = \\frac{1}{x}$, is continuous but the domain is not compact, and $f$ is unbounded.",
+          "prerequisites": [
+            "5.51"
+          ]
+        },
+        {
+          "number": "5.54",
+          "kind": "Definition",
+          "name": "Uniform continuity",
+          "description": "Let $D \\subset \\mathbb{C}$ and $f : D \\to \\mathbb{C}$. Then $f$ is uniformly continuous on $D$ if for all $\\varepsilon > 0$ there exists $\\delta > 0$ such that for all $z, w \\in D$, $|z - w| < \\delta$ implies $|f(z) - f(w)| < \\varepsilon$; the single $\\delta$ works for all points of the domain."
+        },
+        {
+          "number": "5.55",
+          "kind": "Example",
+          "name": "1/x is not uniformly continuous on (0,1]",
+          "description": "The function $f(x) = \\frac{1}{x}$ on $(0, 1]$ is continuous but not uniformly continuous: with $\\varepsilon = \\frac{1}{4}$, the points $x_n = \\frac{1}{n}$ and $y_n = \\frac{1}{2n}$ satisfy $|x_n - y_n| < \\frac{1}{n}$ but $\\left|\\frac{1}{x_n} - \\frac{1}{y_n}\\right| = n \\ge 1$.",
+          "prerequisites": [
+            "5.54"
+          ]
+        },
+        {
+          "number": "5.56",
+          "kind": "Theorem",
+          "name": "Heine's theorem",
+          "description": "Let $D \\subset \\mathbb{C}$ be compact and $f : D \\to \\mathbb{C}$ continuous. Then $f$ is uniformly continuous on $D$. In particular every continuous function on a closed interval $[a, b] \\subset \\mathbb{R}$ is uniformly continuous.",
+          "prerequisites": [
+            "5.48",
+            "5.26",
+            "5.54"
+          ]
+        },
+        {
+          "number": "5.58",
+          "kind": "Definition",
+          "name": "Lipschitz continuous function",
+          "description": "Let $A \\subset \\mathbb{R}$. A function $f : A \\to \\mathbb{R}$ is Lipschitz continuous (or Lipschitz) if there exists a constant $L \\ge 0$ such that $|f(x) - f(y)| \\le L |x - y|$ for all $x, y \\in A$. Any such $L$ is called a Lipschitz constant for $f$."
+        },
+        {
+          "number": "5.59",
+          "kind": "Proposition",
+          "name": "Lipschitz functions are uniformly continuous",
+          "description": "If $f : A \\to \\mathbb{R}$ is Lipschitz, then $f$ is uniformly continuous on $A$ (take $\\delta = \\varepsilon / L$ if $L > 0$).",
+          "prerequisites": [
+            "5.58",
+            "5.54"
+          ]
+        },
+        {
+          "number": "5.60",
+          "kind": "Example",
+          "name": "x^2 is uniformly continuous on [-R,R] but not on R",
+          "description": "Let $f(x) = x^2$. On $K = [-R, R]$, $f$ is uniformly continuous by Heine's theorem. On all of $\\mathbb{R}$, $f$ is not uniformly continuous, since $|x^2 - y^2| = |x + y||x - y|$ becomes arbitrarily large for $|x - y| = \\delta/2$ and $|x|$ large.",
+          "prerequisites": [
+            "5.56",
+            "5.54"
+          ]
+        },
+        {
+          "number": "5.61",
+          "kind": "Example",
+          "name": "Square root is uniformly continuous but not Lipschitz",
+          "description": "$f(x) = \\sqrt{x}$ on $[0, 1]$ is uniformly continuous by Heine's theorem, but it is not Lipschitz: $|\\sqrt{x} - \\sqrt{0}| \\le L |x - 0|$ with $x = \\frac{1}{n^2}$ would give $n \\le L$ for all $n$. So uniform continuity is weaker than the Lipschitz condition.",
+          "prerequisites": [
+            "5.56",
+            "5.58"
+          ]
+        }
+      ]
+    }
+  ]
+}
