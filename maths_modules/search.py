@@ -25,6 +25,7 @@ from typing import Dict, Iterable, List, Tuple
 from .catalog import ModuleCatalog, Result
 from .errors import InvalidQueryError
 from .latex import strip_latex_commands
+from .synonyms import ABBREVIATIONS, ALTERNATIVE_PHRASES, fold_spelling
 
 
 # A token is a run of letters or digits; everything else (spaces, hyphens,
@@ -62,12 +63,18 @@ IRREGULAR_FORMS = {
 
 
 def _normalize(token: str) -> str:
-    """Map simple plural forms onto their singular so they match.
+    """Fold plurals and spelling variants so that they match.
 
-    This is deliberately crude; it only needs to map a word's singular and
-    plural to the same token, not to produce real English. For example,
-    "series" becomes "sery", but so does every other "series".
+    This is deliberately crude; it only needs to map a word's forms to the
+    same token, not to produce real English. For example, "series" becomes
+    "sery", but so does every other "series". British and American
+    spellings are folded together by ``synonyms.fold_spelling``.
     """
+    return fold_spelling(_singular(token))
+
+
+def _singular(token: str) -> str:
+    """Map simple plural forms onto their singular."""
     if token in IRREGULAR_FORMS:
         return IRREGULAR_FORMS[token]
     # "properties" -> "property". The length check stops short words such as
@@ -95,6 +102,43 @@ def tokenize(text: str) -> List[str]:
         for token in TOKEN_PATTERN.findall(strip_latex_commands(text).lower())
         if len(token) > 1 and token not in STOPWORDS
     ]
+
+
+@lru_cache(maxsize=None)
+def _query_synonyms() -> Tuple[Dict[str, List[str]], List[Tuple[Tuple[str, ...], List[str]]]]:
+    """Return the synonym tables with every word tokenized like a query.
+
+    Tokenizing them once means a key such as "orthogonalisation" is matched
+    in its folded form, exactly as it appears among a query's terms.
+    """
+    abbreviations = {
+        _normalize(short): tokenize(meaning) for short, meaning in ABBREVIATIONS.items()
+    }
+    phrases = [
+        (tuple(tokenize(" ".join(words))), tokenize(alternative))
+        for words, alternative in ALTERNATIVE_PHRASES.items()
+    ]
+    return abbreviations, phrases
+
+
+def expand_query(terms: List[str]) -> List[str]:
+    """Add what a query's abbreviations and alternative names stand for.
+
+    ``terms`` is a tokenized query. The original terms are kept and the
+    expansions appended, so "clt" becomes "clt central limit theorem".
+    """
+    abbreviations, phrases = _query_synonyms()
+    expanded = list(terms)
+    for term in terms:
+        expanded.extend(abbreviations.get(term, []))
+    for words, alternative in phrases:
+        length = len(words)
+        if any(
+            tuple(terms[start : start + length]) == words
+            for start in range(len(terms) - length + 1)
+        ):
+            expanded.extend(alternative)
+    return expanded
 
 
 def _weighted_terms(fields: Iterable[Tuple[str, int]]) -> Counter:
@@ -178,7 +222,7 @@ class SearchIndex:
         self, phrase: str, limit: int = DEFAULT_LIMIT
     ) -> List[Tuple[float, Result]]:
         """Return up to ``limit`` (similarity, result) pairs, best first."""
-        query = _unit_vector(Counter(tokenize(phrase)), self._idf_weights)
+        query = _unit_vector(Counter(expand_query(tokenize(phrase))), self._idf_weights)
         # Nothing to match on: the phrase was all stopwords or unknown words.
         if not query:
             return []
