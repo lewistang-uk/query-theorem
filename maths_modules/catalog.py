@@ -97,6 +97,43 @@ class ModuleCatalog:
         """Map each chapter number to its chapter."""
         return {chapter.number: chapter for chapter in self.chapters}
 
+    @cached_property
+    def chapters_by_result_number(self) -> Dict[str, Chapter]:
+        """Map each result number to the chapter containing it."""
+        return {
+            result.number: chapter
+            for chapter in self.chapters
+            for result in chapter.results
+        }
+
+    @cached_property
+    def dependents(self) -> Dict[str, Tuple[Result, ...]]:
+        """Map each result number to the results that list it as a prerequisite.
+
+        This is the reverse of ``Result.prerequisites``, in catalog order.
+        Results that nothing depends on map to an empty tuple.
+        """
+        users: Dict[str, List[Result]] = {result.number: [] for result in self.results}
+        for result in self.results:
+            for prerequisite in result.prerequisites:
+                users[prerequisite].append(result)
+        return {number: tuple(results) for number, results in users.items()}
+
+    def all_prerequisites(self, number: str) -> Tuple[Result, ...]:
+        """Return every result ``number`` depends on, directly or not.
+
+        The results are in catalog order, which is the order the notes
+        prove them in. Raises ``NotFoundError`` for an unknown number.
+        """
+        needed = set()
+        pending = list(self.get_result(number).prerequisites)
+        while pending:
+            prerequisite = pending.pop()
+            if prerequisite not in needed:
+                needed.add(prerequisite)
+                pending.extend(self.results_by_number[prerequisite].prerequisites)
+        return tuple(result for result in self.results if result.number in needed)
+
     def get_result(self, number: str) -> Result:
         """Return the result with this number, or raise ``NotFoundError``."""
         normalized_number = number.strip()

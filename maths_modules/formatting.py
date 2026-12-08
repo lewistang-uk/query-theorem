@@ -24,8 +24,11 @@ Item = Union[Chapter, Result]
 _MARKDOWN_SPECIAL = re.compile(r"([\\`*_\[\]<>#|~$])")
 
 
-def _escape_markdown(text: str) -> str:
+def markdown_text(text: str) -> str:
     """Escape Markdown outside math, and leave ``$...$`` math untouched.
+
+    Use it for any catalog text passed to a Markdown renderer, such as a
+    result's name or description in the web app.
 
     Inside math, characters such as ``_`` and ``|`` are LaTeX, not Markdown,
     and escaping them would break the formula.
@@ -64,8 +67,8 @@ _TEXT = _Style(
     chapter_separator="\n",
 )
 _MARKDOWN = _Style(
-    escape=_escape_markdown,
-    strong=lambda text: "**{}**".format(_escape_markdown(text)),
+    escape=markdown_text,
+    strong=lambda text: "**{}**".format(markdown_text(text)),
     # Markdown joins single newlines into one paragraph; two trailing spaces
     # force a line break instead.
     line_break="  \n",

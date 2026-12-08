@@ -81,6 +81,35 @@ class CatalogTests(unittest.TestCase):
                     load_catalog(path)
 
 
+class DependencyTests(unittest.TestCase):
+    """The reverse and transitive views of prerequisites, on real data."""
+
+    def setUp(self):
+        self.catalog = find_module("50001")
+
+    def test_dependents_reverse_prerequisites(self):
+        used_by = [result.number for result in self.catalog.dependents["2.142"]]
+
+        self.assertEqual(used_by, ["2.159"])
+        self.assertEqual(self.catalog.dependents["2.203"], ())
+
+    def test_all_prerequisites_follows_chains_in_catalog_order(self):
+        # Bolzano-Weierstrass uses 2.137 and 2.149, which use 2.133, 2.136
+        # and 2.147 in turn.
+        numbers = [result.number for result in self.catalog.all_prerequisites("2.150")]
+
+        self.assertEqual(numbers, ["2.133", "2.136", "2.137", "2.147", "2.149"])
+
+    def test_all_prerequisites_rejects_unknown_numbers(self):
+        with self.assertRaises(NotFoundError):
+            self.catalog.all_prerequisites("9.99")
+
+    def test_chapter_of_each_result(self):
+        chapter = self.catalog.chapters_by_result_number["1.59"]
+
+        self.assertEqual(chapter.title, "Differentiation in higher dimensions")
+
+
 class FindModuleTests(unittest.TestCase):
     def test_module_code_and_folder_name_find_the_same_catalog(self):
         self.assertEqual(find_module("50003"), find_module("MATH50003_Lin_Alg"))

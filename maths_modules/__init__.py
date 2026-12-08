@@ -21,7 +21,7 @@ from .catalog import (
     load_module,
 )
 from .errors import CatalogError, InvalidQueryError, NotFoundError, QueryError
-from .formatting import format_catalog, format_items, format_result
+from .formatting import format_catalog, format_items, format_result, markdown_text
 from .query import Query, lookup, parse_query, run_query
 from .search import search_catalog
 
@@ -42,6 +42,7 @@ __all__ = [
     "load_catalog",
     "load_module",
     "lookup",
+    "markdown_text",
     "parse_query",
     "run_query",
     "search_catalog",
