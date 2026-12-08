@@ -23,9 +23,9 @@ How ranking works, in brief:
    theorem in the module.
 6. Among the results shown, those of a kind the query names ("theorem")
    come first.
-7. A result whose kind and name contain every word of the query (as typed, before
-   abbreviations are expanded) comes before all the others, so typing a
-   result's name finds it first.
+7. A result whose kind and name contain every word of the query (as typed,
+   before abbreviations are expanded) comes before all the others, the
+   closest name first, so typing a result's name finds it first.
 """
 
 import math
@@ -73,6 +73,10 @@ KIND_MATCH_BONUS = 0.5
 # Added to the score of a result whose name contains every query word. Cosine
 # similarity is at most 1, so these results always come first.
 NAME_MATCH_BONUS = 1.0
+# Further added in proportion to how much of the name the query words make
+# up, so among those results the closest name comes first: "metric space"
+# finds "Metric space" before "Open set in a metric space".
+NAME_CLOSENESS_BONUS = 1.0
 
 # Common words that say nothing about a result's topic. Without this list,
 # words like "the" and "of" give almost every result a small positive score.
@@ -303,6 +307,7 @@ class SearchIndex:
             frozenset(tokenize(result.kind + " " + result.name)) for result in self._results
         ]
         self._kind_terms = [frozenset(tokenize(result.kind)) for result in self._results]
+        self._only_name_terms = [frozenset(tokenize(result.name)) for result in self._results]
         documents = [
             _weighted_terms(
                 (
@@ -347,8 +352,12 @@ class SearchIndex:
         if not query:
             return []
         scored = []
-        for result, vector, name_terms, kind_terms in zip(
-            self._results, self._vectors, self._name_terms, self._kind_terms
+        for result, vector, name_terms, kind_terms, only_name_terms in zip(
+            self._results,
+            self._vectors,
+            self._name_terms,
+            self._kind_terms,
+            self._only_name_terms,
         ):
             # A result must match one of the topics asked for: matching only
             # "theorem", or "function" from "moment generating function",
@@ -367,7 +376,12 @@ class SearchIndex:
             )
             # Results sharing no terms with the query are not shown at all.
             if similarity > 0 and typed and name_terms.issuperset(typed):
-                similarity += NAME_MATCH_BONUS
+                closeness = (
+                    len(only_name_terms.intersection(typed)) / len(only_name_terms)
+                    if only_name_terms
+                    else 0.0
+                )
+                similarity += NAME_MATCH_BONUS + NAME_CLOSENESS_BONUS * closeness
             if similarity > 0 and kind_terms & kinds_asked:
                 similarity += KIND_MATCH_BONUS
             if similarity > 0:

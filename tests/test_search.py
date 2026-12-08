@@ -103,6 +103,12 @@ class GenericWordTests(unittest.TestCase):
         definitions = [r.kind for _, r in search_catalog(catalog, "eigenvalue definition", 2)]
         self.assertEqual(definitions, ["Definition"] * 2)
 
+    def test_the_closest_name_comes_first(self):
+        # Many Analysis II names contain "metric space", such as "Open set
+        # in a metric space"; the one that is exactly that comes first.
+        self.assertEqual(self.numbers("50001", "metric space")[0], "2.3")
+        self.assertEqual(self.numbers("50001", "metric")[:2], ["2.1", "2.3"])
+
     def test_a_result_named_by_the_query_comes_first(self):
         # Formulas about divergence use the word more often than the theorem.
         self.assertEqual(self.numbers("50004", "divergence theorem")[0], "1.8.6")
