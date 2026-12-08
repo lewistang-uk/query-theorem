@@ -5,8 +5,9 @@ searchable and the index can never drift out of sync with its catalog.
 
 How ranking works, in brief:
 
-1. Each result becomes a "document": the words of its name, description and
-   chapter title, with stopwords removed and plurals folded to the singular.
+1. Each result becomes a "document": the words of its kind, name,
+   description and chapter title, with stopwords removed and plurals folded
+   to the singular.
 2. Each word gets an IDF (inverse document frequency) weight: words found in
    few results weigh more than words found in many.
 3. Each document becomes a vector of word weights, (1 + log count) * IDF,
@@ -14,13 +15,24 @@ How ranking works, in brief:
 4. The search phrase is turned into a vector the same way, and each result's
    score is the cosine similarity between the two vectors: 0 when they share
    no words, approaching 1 as they use the same rare words.
+5. Words that only say what kind of result something is ("theorem",
+   "lemma") weigh little in a query, and a result must match at least one
+   other query word to be shown; for an abbreviation, that means the
+   abbreviation itself or every word it stands for. So "spectral theorem" finds only results
+   about spectra, with the theorems among them first, rather than every
+   theorem in the module.
+6. Among the results shown, those of a kind the query names ("theorem")
+   come first.
+7. A result whose kind and name contain every word of the query (as typed, before
+   abbreviations are expanded) comes before all the others, so typing a
+   result's name finds it first.
 """
 
 import math
 import re
 from collections import Counter
 from functools import lru_cache
-from typing import Dict, Iterable, List, Tuple
+from typing import Dict, Iterable, List, Optional, Tuple
 
 from .catalog import ModuleCatalog, Result
 from .errors import InvalidQueryError
@@ -40,6 +52,27 @@ DEFAULT_LIMIT = 10
 NAME_WEIGHT = 3
 DESCRIPTION_WEIGHT = 1
 CHAPTER_TITLE_WEIGHT = 1
+KIND_WEIGHT = 1
+
+# Words that name a kind of result rather than a topic. In a query with
+# other words, they only break ties between results matching those words:
+# their weight is scaled by GENERIC_QUERY_WEIGHT, and a result matching
+# nothing but them is left out. A query made only of them ("lemma") is
+# ranked normally.
+GENERIC_WORDS = """
+    theorem lemma proposition corollary definition remark example result
+    law rule principle formula statement fact
+"""
+GENERIC_QUERY_WEIGHT = 0.5
+
+# Added to the score of a result of a kind the query names ("theorem"), so
+# among the results about the topic, those of that kind come first. Most
+# topic matches score between 0.2 and 0.7, so this usually lifts them all.
+KIND_MATCH_BONUS = 0.5
+
+# Added to the score of a result whose name contains every query word. Cosine
+# similarity is at most 1, so these results always come first.
+NAME_MATCH_BONUS = 1.0
 
 # Common words that say nothing about a result's topic. Without this list,
 # words like "the" and "of" give almost every result a small positive score.
@@ -56,6 +89,7 @@ STOPWORDS = frozenset(
 # otherwise become "matrice").
 IRREGULAR_FORMS = {
     "bases": "basis",
+    "formulae": "formula",
     "indices": "index",
     "matrices": "matrix",
     "vertices": "vertex",
@@ -105,20 +139,39 @@ def tokenize(text: str) -> List[str]:
 
 
 @lru_cache(maxsize=None)
-def _query_synonyms() -> Tuple[Dict[str, List[str]], List[Tuple[Tuple[str, ...], List[str]]]]:
+def generic_terms() -> frozenset:
+    """Return ``GENERIC_WORDS`` tokenized, as they appear among query terms."""
+    return frozenset(tokenize(GENERIC_WORDS))
+
+
+@lru_cache(maxsize=None)
+def _query_synonyms() -> Tuple[
+    Dict[str, List[List[str]]], List[Tuple[Tuple[str, ...], List[str]]]
+]:
     """Return the synonym tables with every word tokenized like a query.
 
     Tokenizing them once means a key such as "orthogonalisation" is matched
-    in its folded form, exactly as it appears among a query's terms.
+    in its folded form, exactly as it appears among a query's terms. Each
+    abbreviation maps to its meanings, each a list of terms.
     """
     abbreviations = {
-        _normalize(short): tokenize(meaning) for short, meaning in ABBREVIATIONS.items()
+        _normalize(short): [tokenize(part) for part in meaning.split("|")]
+        for short, meaning in ABBREVIATIONS.items()
     }
     phrases = [
         (tuple(tokenize(" ".join(words))), tokenize(alternative))
         for words, alternative in ALTERNATIVE_PHRASES.items()
     ]
     return abbreviations, phrases
+
+
+def _contains_phrase(terms: List[str], words: Tuple[str, ...]) -> bool:
+    """Whether ``words`` appear together, in order, among ``terms``."""
+    length = len(words)
+    return any(
+        tuple(terms[start : start + length]) == words
+        for start in range(len(terms) - length + 1)
+    )
 
 
 def expand_query(terms: List[str]) -> List[str]:
@@ -130,15 +183,64 @@ def expand_query(terms: List[str]) -> List[str]:
     abbreviations, phrases = _query_synonyms()
     expanded = list(terms)
     for term in terms:
-        expanded.extend(abbreviations.get(term, []))
+        for meaning in abbreviations.get(term, []):
+            expanded.extend(meaning)
     for words, alternative in phrases:
-        length = len(words)
-        if any(
-            tuple(terms[start : start + length]) == words
-            for start in range(len(terms) - length + 1)
-        ):
+        if _contains_phrase(terms, words):
             expanded.extend(alternative)
     return expanded
+
+
+def _required_words(typed: List[str]) -> List[List[frozenset]]:
+    """Return the topics a query asks for, which a result must match one of.
+
+    Each topic is a list of alternatives, and a result matches the topic if
+    it contains every word of one alternative. A typed word is a topic on
+    its own. An abbreviation is matched by itself or by every word of one of
+    its meanings, so "mgf" is not matched by "function" alone. Generic words
+    are no topic, and are left out of meanings: "clt" needs "central" and
+    "limit", not "theorem".
+    """
+    generic = generic_terms()
+    abbreviations, phrases = _query_synonyms()
+    topics = []
+    for term in typed:
+        if term in generic:
+            continue
+        if term not in abbreviations:
+            topics.append([frozenset([term])])
+            continue
+        meanings = [
+            frozenset(word for word in meaning if word not in generic)
+            for meaning in abbreviations[term]
+        ]
+        # An abbreviation for generic words alone ("thm") is generic too.
+        if all(meanings):
+            topics.append([frozenset([term])] + meanings)
+    # An alternative name for words typed together ("triangularisation" for
+    # "schur decomposition") is a topic too, matched by all of its words.
+    for words, alternative in phrases:
+        if _contains_phrase(typed, words):
+            topics.append([frozenset(word for word in alternative if word not in generic)])
+    return topics
+
+
+def _kinds_asked(typed: List[str]) -> frozenset:
+    """Return the generic words a query names: typed, or as a shorthand.
+
+    The words in an abbreviation of a name ("ivt" for "intermediate value
+    theorem") are not counted, as they name one result, not a kind.
+    """
+    generic = generic_terms()
+    abbreviations, _ = _query_synonyms()
+    kinds = set()
+    for term in typed:
+        if term in generic:
+            kinds.add(term)
+        meanings = abbreviations.get(term, [])
+        if meanings and all(word in generic for meaning in meanings for word in meaning):
+            kinds.update(word for meaning in meanings for word in meaning)
+    return frozenset(kinds)
 
 
 def _weighted_terms(fields: Iterable[Tuple[str, int]]) -> Counter:
@@ -156,18 +258,22 @@ def _weighted_terms(fields: Iterable[Tuple[str, int]]) -> Counter:
 
 
 def _unit_vector(
-    terms: Counter, idf_weights: Dict[str, float]
+    terms: Counter,
+    idf_weights: Dict[str, float],
+    scale: Optional[Dict[str, float]] = None,
 ) -> Dict[str, float]:
     """Return an L2-normalized TF-IDF vector with sublinear term frequency.
 
     The vector is a dict from term to weight. A term missing from ``idf_weights`` appears in no result, so it can
-    never contribute to a match and is dropped. Returns an empty dict when no
-    known terms remain.
+    never contribute to a match and is dropped. ``scale`` multiplies the
+    weights of the terms it names. Returns an empty dict when no known terms
+    remain.
     """
+    scale = scale or {}
     # 1 + log(count) is "sublinear" term frequency: a word used five times
     # counts for more than one used once, but not five times as much.
     vector = {
-        term: (1 + math.log(count)) * idf_weights[term]
+        term: (1 + math.log(count)) * idf_weights[term] * scale.get(term, 1.0)
         for term, count in terms.items()
         if term in idf_weights
     }
@@ -191,9 +297,16 @@ class SearchIndex:
     def __init__(self, catalog: ModuleCatalog) -> None:
         # ``_results[i]`` and ``_vectors[i]`` describe the same result.
         self._results = catalog.results
+        # A result's kind counts as part of its name here, so "jordan
+        # theorem" also finds a Theorem named just "Jordan canonical form".
+        self._name_terms = [
+            frozenset(tokenize(result.kind + " " + result.name)) for result in self._results
+        ]
+        self._kind_terms = [frozenset(tokenize(result.kind)) for result in self._results]
         documents = [
             _weighted_terms(
                 (
+                    (result.kind, KIND_WEIGHT),
                     (result.name, NAME_WEIGHT),
                     (result.description, DESCRIPTION_WEIGHT),
                     (chapter.title, CHAPTER_TITLE_WEIGHT),
@@ -222,18 +335,41 @@ class SearchIndex:
         self, phrase: str, limit: int = DEFAULT_LIMIT
     ) -> List[Tuple[float, Result]]:
         """Return up to ``limit`` (similarity, result) pairs, best first."""
-        query = _unit_vector(Counter(expand_query(tokenize(phrase))), self._idf_weights)
+        typed = tokenize(phrase)
+        terms = Counter(expand_query(typed))
+        generic = generic_terms()
+        topics = _required_words(typed)
+        kinds_asked = _kinds_asked(typed)
+        # Generic words only weigh less when there is something else to match.
+        scale = {term: GENERIC_QUERY_WEIGHT for term in terms if term in generic} if topics else {}
+        query = _unit_vector(terms, self._idf_weights, scale)
         # Nothing to match on: the phrase was all stopwords or unknown words.
         if not query:
             return []
         scored = []
-        for result, vector in zip(self._results, self._vectors):
+        for result, vector, name_terms, kind_terms in zip(
+            self._results, self._vectors, self._name_terms, self._kind_terms
+        ):
+            # A result must match one of the topics asked for: matching only
+            # "theorem", or "function" from "moment generating function",
+            # says nothing about the topic. In a module where no result has
+            # the topic's words, nothing matches.
+            if topics and not any(
+                all(word in vector for word in alternative)
+                for alternatives in topics
+                for alternative in alternatives
+            ):
+                continue
             # Cosine similarity: only terms in both vectors contribute, so
             # sum over the (short) query rather than the whole result vector.
             similarity = sum(
                 weight * vector.get(term, 0.0) for term, weight in query.items()
             )
             # Results sharing no terms with the query are not shown at all.
+            if similarity > 0 and typed and name_terms.issuperset(typed):
+                similarity += NAME_MATCH_BONUS
+            if similarity > 0 and kind_terms & kinds_asked:
+                similarity += KIND_MATCH_BONUS
             if similarity > 0:
                 scored.append((similarity, result))
         # Stable sort keeps catalog order among equal scores.

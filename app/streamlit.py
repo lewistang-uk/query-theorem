@@ -18,6 +18,10 @@ which also switches module.
 Flashcards shows one result at a time with its statement hidden, and keeps
 the ones the reader missed for another round.
 
+Long lists (all chapters, and search matches) load in batches: more cards
+are drawn when the reader scrolls near the end of the list, so a long list
+costs no more to draw than the part that has been read.
+
 The state is mirrored in the URL, so any view can be bookmarked or shared.
 """
 
@@ -52,7 +56,6 @@ from maths_modules import (  # noqa: E402  (needs the path set up above)
     search_catalog,
     search_modules,
 )
-from maths_modules.search import DEFAULT_LIMIT  # noqa: E402
 
 
 # Typed numbers: chapters ("12") and results ("12.10", "1.8.6", "2.7b").
@@ -60,8 +63,9 @@ NUMBER = re.compile(r"[0-9]+(?:\.[0-9A-Za-z]+)*")
 # The first word of a command-line query names a module: a five-digit code
 # or a folder name such as MATH50003_Lin_Alg.
 MODULE_CODE = re.compile(r"[0-9]{5}")
-# The command line shows the same number of matches.
-SEARCH_LIMIT = DEFAULT_LIMIT
+# How many cards a long list draws at first, and how many more each time the
+# reader scrolls to its end.
+BATCH_SIZE = 15
 # Matches shown per module when searching every module.
 MATCHES_PER_MODULE = 3
 ALL_CHAPTERS = "all"
@@ -89,6 +93,10 @@ KIND_COLOURS = {
 #   everywhere - whether a phrase searches every module (a toggle's key)
 #   selected   - the number of the result shown in detail, or None
 #   notice     - an error message from the last query, or None
+#   going_back, restoring - whether this run follows the Back button (see
+#                place_scroll)
+#   shown      - how many cards each long list draws, by list (see
+#                load_more_on_scroll)
 #   kinds-<module>, chapter-<module>, cards-* - per-module widget choices
 #   deck       - the flashcard round in progress (see Deck)
 # Callbacks below change it; the page is then drawn from it.
@@ -127,6 +135,7 @@ def initialise_state(catalogs: Dict[str, ModuleCatalog]) -> None:
         selected if selected in catalogs[slug].results_by_number else None
     )
     st.session_state.notice = None
+    st.session_state.shown = {}
     # Flashcards are shuffled unless the reader turns it off.
     st.session_state["cards-shuffle"] = True
 
@@ -174,6 +183,8 @@ def open_result(number: str, slug: Optional[str] = None) -> None:
 
 def close_result() -> None:
     st.session_state.selected = None
+    # The list shown next scrolls back to where the reader opened the result.
+    st.session_state.going_back = True
 
 
 def search_only(slug: str) -> None:
@@ -331,6 +342,169 @@ def keep_kinds(results: Sequence[Result], kinds: Sequence[str]) -> List[Result]:
 
 
 # ---------------------------------------------------------------------------
+# Loading long lists on scroll
+#
+# A list draws its first BATCH_SIZE cards and then a marker. When the marker
+# comes within a screen of the visible area, the marker's script tells
+# Python, which raises the list's count and reruns. A "Show more" button
+# under the marker does the same, for when the script cannot run.
+# ---------------------------------------------------------------------------
+
+SCROLL_MARKER_JS = """
+export default function (component) {
+  const { parentElement, setTriggerValue } = component;
+  const marker = document.createElement("div");
+  marker.style.height = "1px";
+  parentElement.appendChild(marker);
+
+  // Streamlit scrolls its main area, not the window, so watch that area
+  // (with a screen's margin, to load before the reader reaches the end).
+  let area = marker.parentElement;
+  while (area && !/(auto|scroll)/.test(getComputedStyle(area).overflowY)) {
+    area = area.parentElement;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        setTriggerValue("reached", true);
+      }
+    },
+    { root: area, rootMargin: "0px 0px 100% 0px" },
+  );
+  observer.observe(marker);
+  return () => {
+    observer.disconnect();
+    marker.remove();
+  };
+}
+"""
+
+scroll_marker = st.components.v2.component(
+    "query_theorem.scroll_marker", js=SCROLL_MARKER_JS, isolate_styles=False
+)
+
+
+# Streamlit keeps the scroll position when the page is redrawn, which is
+# wrong when the view changes. Each view draws a marker keyed by the view,
+# so the marker is mounted again (and its script runs) only when the view
+# changes: another chapter, search or result, not a changed filter.
+#
+# On mount, the marker scrolls to the top, or, on going back to a list, to
+# where the reader was. It records that position in the browser's
+# sessionStorage at every click or key press in the view, so it holds the
+# position at the moment a result was opened.
+SCROLL_POSITION_JS = """
+export default function (component) {
+  const { parentElement, data } = component;
+  let area = parentElement;
+  while (area && !/(auto|scroll)/.test(getComputedStyle(area).overflowY)) {
+    area = area.parentElement;
+  }
+  area = area || document.scrollingElement;
+  const key = "query-theorem-scroll:" + data.view;
+  const save = () => {
+    try {
+      sessionStorage.setItem(key, String(area.scrollTop));
+    } catch (error) {}
+  };
+  document.addEventListener("pointerdown", save, true);
+  document.addEventListener("keydown", save, true);
+  const listen = () => {
+    document.removeEventListener("pointerdown", save, true);
+    document.removeEventListener("keydown", save, true);
+  };
+
+  // Scroll once per mount, not again when Streamlit reruns the script for
+  // the same marker.
+  if (parentElement.queryTheoremView === data.view) return listen;
+  parentElement.queryTheoremView = data.view;
+
+  let target = 0;
+  if (data.restore) {
+    try {
+      target = Number(sessionStorage.getItem(key)) || 0;
+    } catch (error) {}
+  }
+  // The cards above the position may still be drawing, so keep trying for
+  // a moment, unless the reader starts scrolling.
+  let frame;
+  const started = performance.now();
+  const stop = () => cancelAnimationFrame(frame);
+  const step = () => {
+    area.scrollTop = target;
+    if (Math.abs(area.scrollTop - target) > 1 && performance.now() - started < 2000) {
+      frame = requestAnimationFrame(step);
+    }
+  };
+  area.addEventListener("wheel", stop, { once: true, passive: true });
+  area.addEventListener("touchmove", stop, { once: true, passive: true });
+  step();
+  return () => {
+    stop();
+    listen();
+  };
+}
+"""
+
+scroll_position = st.components.v2.component(
+    "query_theorem.scroll_position", js=SCROLL_POSITION_JS, isolate_styles=False
+)
+
+
+def place_scroll(view: str) -> None:
+    """Start ``view`` at the top, or where it was left when going back.
+
+    ``view`` names what is shown (say, a chapter or a search), and a new
+    name is a new view. Only lists restore their position; the flag that
+    asks for it is set by going back from a result.
+    """
+    scroll_position(
+        key="scroll-{}".format(view),
+        data={"view": view, "restore": st.session_state.get("restoring", False)},
+    )
+
+
+def shown_count(list_key: str) -> int:
+    """How many cards the list drawn under this key shows."""
+    return st.session_state.shown.get(list_key, BATCH_SIZE)
+
+
+def show_more(list_key: str, shown: int) -> None:
+    """Show another batch after the first ``shown`` cards.
+
+    Taking the count that was drawn, rather than adding to the current one,
+    means the marker and the button firing for the same batch load it once.
+    """
+    current = st.session_state.shown.get(list_key, BATCH_SIZE)
+    st.session_state.shown[list_key] = max(current, shown + BATCH_SIZE)
+
+
+def load_more_on_scroll(list_key: str, shown: int, total: int) -> None:
+    """Under a list showing ``shown`` of ``total`` cards, load more on scroll.
+
+    ``list_key`` names the list, including whatever chose its contents (the
+    module, the phrase, the kinds), so a different list starts again from
+    one batch.
+    """
+    if shown >= total:
+        return
+    # A new key for each batch mounts a fresh marker, watching again.
+    scroll_marker(
+        key="marker-{}-{}".format(list_key, shown),
+        on_reached_change=lambda: show_more(list_key, shown),
+    )
+    st.button(
+        "Show more ({} of {} shown)".format(shown, total),
+        key="more-{}-{}".format(list_key, shown),
+        icon=":material/expand_more:",
+        type="tertiary",
+        on_click=show_more,
+        args=(list_key, shown),
+    )
+
+
+# ---------------------------------------------------------------------------
 # Explore views
 # ---------------------------------------------------------------------------
 
@@ -360,23 +534,43 @@ def chapter_choices(catalog: ModuleCatalog) -> Dict[object, str]:
     return titles
 
 
+def all_chapters_view(catalog: ModuleCatalog, kinds: Sequence[str]) -> None:
+    """Show every chapter, loading more of them as the reader scrolls."""
+    sections = [(chapter, keep_kinds(chapter.results, kinds)) for chapter in catalog.chapters]
+    total = sum(len(results) for _, results in sections)
+    place_scroll("all-chapters-{}".format(catalog.slug))
+    list_key = "browse-{}-{}".format(catalog.slug, ",".join(kinds))
+    shown = shown_count(list_key)
+    remaining = shown
+    for chapter, results in sections:
+        if remaining <= 0:
+            break
+        st.subheader("Chapter {} · {}".format(chapter.number, markdown_text(chapter.title)))
+        if not results:
+            st.caption("Nothing of the chosen kinds in this chapter.")
+        for result in results[:remaining]:
+            result_card(result, catalog, "browse")
+        remaining -= len(results)
+    load_more_on_scroll(list_key, shown, total)
+
+
 def browse_view(catalog: ModuleCatalog, kinds: Sequence[str]) -> None:
     """Show one chapter, chosen in the chapter box, or every chapter.
 
     One chapter is the default because every click reruns the page, and
     redrawing a whole module (hundreds of formulas and buttons) makes each
-    click noticeably slow.
+    click noticeably slow. All chapters are loaded a batch at a time.
     """
     titles = chapter_choices(catalog)
     # One key per module, so each module remembers its own chapter.
     key = "chapter-{}".format(catalog.slug)
     choice = st.selectbox("Chapter", list(titles), format_func=titles.get, key=key)
     if choice == ALL_CHAPTERS:
-        for chapter in catalog.chapters:
-            chapter_section(chapter, catalog, "browse", kinds)
+        all_chapters_view(catalog, kinds)
         return
 
     chapter = catalog.get_chapter(choice)
+    place_scroll("chapter-{}-{}".format(catalog.slug, chapter.number))
     chapter_section(chapter, catalog, "browse", kinds)
     position = catalog.chapters.index(chapter)
     with st.container(horizontal=True, vertical_alignment="center"):
@@ -405,6 +599,7 @@ def browse_view(catalog: ModuleCatalog, kinds: Sequence[str]) -> None:
 
 def lookup_view(catalog: ModuleCatalog, numbers: Sequence[str]) -> None:
     """Show typed chapters and results in the order they were typed."""
+    place_scroll("lookup-{}-{}".format(catalog.slug, " ".join(numbers)))
     try:
         items = lookup(catalog, numbers)
     except QueryError as error:
@@ -426,25 +621,31 @@ def no_matches() -> None:
 
 
 def search_view(catalog: ModuleCatalog, phrase: str, kinds: Sequence[str]) -> None:
-    """Show the best matches for a phrase in one module, best first."""
+    """Show the matches for a phrase in one module, best first.
+
+    Every match is ranked, and they are drawn a batch at a time as the
+    reader scrolls.
+    """
     try:
-        # Rank everything, then filter, so a kind filter still gives a full
-        # page of matches.
         matches = search_catalog(catalog, strip_quotes(phrase), len(catalog.results))
     except QueryError as error:
         st.warning(str(error))
         return
-    results = keep_kinds([result for _, result in matches], kinds)[:SEARCH_LIMIT]
+    results = keep_kinds([result for _, result in matches], kinds)
     if not results:
         no_matches()
         return
     st.caption(
-        "{} best match{}, most relevant first".format(
+        "{} match{}, most relevant first".format(
             len(results), "" if len(results) == 1 else "es"
         )
     )
-    for result in results:
+    place_scroll("search-{}-{}".format(catalog.slug, phrase))
+    list_key = "search-{}-{}-{}".format(catalog.slug, phrase, ",".join(kinds))
+    shown = shown_count(list_key)
+    for result in results[:shown]:
         result_card(result, catalog, "search")
+    load_more_on_scroll(list_key, shown, len(results))
 
 
 def search_everywhere_view(catalogs: Dict[str, ModuleCatalog], phrase: str) -> None:
@@ -457,6 +658,7 @@ def search_everywhere_view(catalogs: Dict[str, ModuleCatalog], phrase: str) -> N
     if not groups:
         no_matches()
         return
+    place_scroll("everywhere-{}".format(phrase))
     st.caption(
         "Best matches in each module, the module with the strongest match first"
     )
@@ -516,6 +718,7 @@ def detail_view(catalog: ModuleCatalog, number: str) -> None:
     position = catalog.results.index(result)
     previous = catalog.results[position - 1] if position > 0 else None
     following = catalog.results[position + 1] if position + 1 < len(catalog.results) else None
+    place_scroll("result-{}-{}".format(catalog.slug, number))
 
     with st.container(horizontal=True, vertical_alignment="center"):
         st.button(
@@ -845,12 +1048,17 @@ def main() -> None:
         page_icon=":material/functions:",
         layout="centered",
     )
+    # The scroll markers draw nothing, but their containers would
+    # still add a gap to the layout. (A style-only st.html adds no element.)
+    st.html("<style>[class*='st-key-scroll-'] { display: none; }</style>")
     catalogs = {catalog.slug: catalog for catalog in discover_modules()}
     if not catalogs:
         st.error("No module catalogs found.")
         return
     initialise_state(catalogs)
     keep_widget_state()
+    # Set by the Back button's callback, so only for the run it starts.
+    st.session_state.restoring = st.session_state.pop("going_back", False)
     catalog = sidebar(catalogs)
 
     code, title = split_name(catalog)

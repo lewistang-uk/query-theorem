@@ -1,15 +1,23 @@
 """The web app, driven headlessly with Streamlit's AppTest.
 
 Skipped when Streamlit is not installed, since the command line and the
-library do not need it.
+library do not need it, unless the REQUIRE_STREAMLIT environment variable
+is set (as in the GitHub Actions job for the app), where a missing
+Streamlit is an error.
+
+AppTest does not run JavaScript, so the scrolling (loading more cards and
+keeping the position) is only tested through the "Show more" button.
 """
 
+import os
 import unittest
 from pathlib import Path
 
 try:
     from streamlit.testing.v1 import AppTest
 except ImportError:  # pragma: no cover - depends on the environment
+    if os.environ.get("REQUIRE_STREAMLIT"):
+        raise
     AppTest = None
 
 
@@ -37,11 +45,12 @@ class StreamlitAppTests(unittest.TestCase):
         self.assertEqual(app.title[0].value, "Linear Algebra")
         self.assertEqual(
             [header.value for header in app.subheader],
-            ["Chapter 2 · Some revision from 1st Year Linear Algebra"],
+            ["Chapter 1 · Course Overview"],
         )
 
     def test_chapters_can_be_stepped_through_or_shown_together(self):
         app = self.start(module="50003")
+        app.selectbox(key="chapter-MATH50003_Lin_Alg").set_value(2).run()
         next_chapter = [b for b in app.button if b.label.startswith("Chapter 3 ·")][0]
         next_chapter.click().run()
         self.assertEqual(
@@ -49,8 +58,31 @@ class StreamlitAppTests(unittest.TestCase):
             "Chapter 3 · Algebraic and geometric multiplicities of eigenvalues",
         )
 
+        # All chapters load a batch at a time, as the reader scrolls (or
+        # presses "Show more").
         app.selectbox(key="chapter-MATH50003_Lin_Alg").set_value("all").run()
-        self.assertEqual(len(app.subheader), 15)
+        self.assertLess(len(app.subheader), 16)
+        while self.more_buttons(app):
+            self.more_buttons(app)[0].click().run()
+        self.assertEqual(len(app.subheader), 16)
+
+    def more_buttons(self, app):
+        return [b for b in app.button if b.label.startswith("Show more")]
+
+    def test_search_shows_every_match_a_batch_at_a_time(self):
+        app = self.start(module="50003")
+        self.search(app, "linear map")
+
+        caption = [c.value for c in app.caption if "most relevant first" in c.value][0]
+        total = int(caption.split()[0])
+        self.assertGreater(total, 15)
+        self.assertEqual(len(self.badges(app)), 15)
+        self.more_buttons(app)[0].click().run()
+        self.assertEqual(len(self.badges(app)), min(total, 30))
+
+        # Another search starts again from one batch.
+        self.search(app, "eigenvalue")
+        self.assertLessEqual(len(self.badges(app)), 15)
 
     def test_phrase_search_puts_the_named_theorem_first(self):
         app = self.start(module="50003")
@@ -157,12 +189,14 @@ class StreamlitAppTests(unittest.TestCase):
         app = self.start(module="50003", mode="cards")
         app.selectbox(key="cards-chapter-MATH50003_Lin_Alg").set_value(7).run()
 
-        # Chapter 7 has two results; miss one and know the other.
+        # Chapter 7 has three results; miss one and know the other two.
         self.press(app, "Show statement")
         self.press(app, "Missed it")
         self.press(app, "Show statement")
         self.press(app, "Knew it")
-        self.assertIn("1 known, 1 to review", app.warning[0].value)
+        self.press(app, "Show statement")
+        self.press(app, "Knew it")
+        self.assertIn("2 known, 1 to review", app.warning[0].value)
 
         self.press(app, "Review the 1 missed")
         self.assertIn("Card 1 of 1", app.get("progress")[0].proto.text)
@@ -172,7 +206,7 @@ class StreamlitAppTests(unittest.TestCase):
         app.selectbox(key="cards-chapter-MATH50003_Lin_Alg").set_value(7).run()
 
         button = app.get("download_button")[0]
-        self.assertEqual(button.proto.label, "Export these 2 to Anki")
+        self.assertEqual(button.proto.label, "Export these 3 to Anki")
 
     def test_flashcards_keep_the_search_for_later(self):
         app = self.start(module="50003")

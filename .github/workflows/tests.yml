@@ -1,8 +1,12 @@
 name: Tests
 on:
   push:
+  pull_request:
 jobs:
-  test:
+  core:
+    # The command line and library have no dependencies, so test them with
+    # nothing installed. The web app tests are skipped here.
+    name: Library and command line
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -12,4 +16,26 @@ jobs:
         with:
           python-version: "3.11"
       - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+  app:
+    # Everything again, with Streamlit installed, so the web app tests run
+    # (headlessly, with Streamlit's AppTest).
+    name: Web app
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install requirements
+        run: python -m pip install -r requirements.txt
+      - name: Run tests
+        env:
+          # Fail, rather than skip, if Streamlit cannot be imported.
+          REQUIRE_STREAMLIT: "1"
         run: python -m unittest discover -s tests -v

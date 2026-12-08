@@ -6,6 +6,24 @@
   },
   "chapters": [
     {
+      "number": 1,
+      "title": "Course Overview",
+      "results": [
+        {
+          "number": "1.1",
+          "kind": "Definition",
+          "name": "Similar matrices",
+          "description": "Matrices $A$ and $B$ are similar if there is an invertible matrix $P$ such that $B=P^{-1}AP$."
+        },
+        {
+          "number": "1.5",
+          "kind": "Definition",
+          "name": "Companion matrix",
+          "description": "For a monic polynomial $p(x)=x^r+a_{r-1}x^{r-1}+\\dots+a_0$, its companion matrix $C(p)$ has ones immediately below the diagonal, last column $(-a_0,-a_1,\\dots,-a_{r-1})^T$, and zeros elsewhere."
+        }
+      ]
+    },
+    {
       "number": 2,
       "title": "Some revision from 1st Year Linear Algebra",
       "results": [
@@ -29,6 +47,12 @@
           "name": "",
           "description": "The eigenvalues of $T$ are the roots of its characteristic polynomial; the eigenvectors for an eigenvalue $\\lambda$ are the nonzero vectors in the eigenspace $E_\\lambda = \\ker(\\lambda I_V - T)$; and $[T]_B$ is diagonal if and only if $B$ consists of eigenvectors of $T$.",
           "prerequisites": []
+        },
+        {
+          "number": "2.4",
+          "kind": "Definition",
+          "name": "Eigenspace",
+          "description": "For an eigenvalue $\\lambda$ of $T$, the $\\lambda$-eigenspace is $E_\\lambda=\\ker(\\lambda I_V-T)$."
         },
         {
           "number": "2.5",
@@ -60,6 +84,12 @@
       "title": "Algebraic and geometric multiplicities of eigenvalues",
       "results": [
         {
+          "number": "3.1",
+          "kind": "Definition",
+          "name": "Algebraic and geometric multiplicity",
+          "description": "For an eigenvalue $\\lambda$ of $T$, its algebraic multiplicity $a(\\lambda)$ is its multiplicity as a root of the characteristic polynomial, and its geometric multiplicity is $g(\\lambda)=\\dim E_\\lambda$."
+        },
+        {
           "number": "3.3",
           "kind": "Proposition",
           "name": "",
@@ -83,6 +113,12 @@
       "title": "Direct sums",
       "results": [
         {
+          "number": "4.1",
+          "kind": "Definition",
+          "name": "Direct sum",
+          "description": "$V=V_1\\oplus\\dots\\oplus V_k$ if every $v\\in V$ can be expressed uniquely as a sum $v=v_1+\\dots+v_k$ with $v_i\\in V_i$."
+        },
+        {
           "number": "4.2",
           "kind": "Proposition",
           "name": "",
@@ -97,6 +133,12 @@
           "prerequisites": [
             "4.2"
           ]
+        },
+        {
+          "number": "4.5",
+          "kind": "Definition",
+          "name": "Invariant subspace and restriction",
+          "description": "A subspace $W$ is $T$-invariant if $T(W)\\subseteq W$. In this case, $T_W:W\\to W$ denotes the restriction of $T$ to $W$."
         },
         {
           "number": "4.6",
@@ -200,6 +242,12 @@
           "prerequisites": [
             "7.1"
           ]
+        },
+        {
+          "number": "7.4",
+          "kind": "Definition",
+          "name": "Companion matrix",
+          "description": "For a monic polynomial $p(x)=x^n+a_{n-1}x^{n-1}+\\dots+a_0$, its companion matrix $C(p)$ has ones immediately below the diagonal and last column $(-a_0,-a_1,\\dots,-a_{n-1})^T$."
         }
       ]
     },
@@ -215,6 +263,12 @@
           "prerequisites": []
         },
         {
+          "number": "8.2",
+          "kind": "Definition",
+          "name": "Greatest common divisor",
+          "description": "For nonzero polynomials $f,g\\in F[x]$, a polynomial $d$ is a greatest common divisor if $d$ divides both $f$ and $g$, and every common divisor of $f$ and $g$ divides $d$."
+        },
+        {
           "number": "8.3",
           "kind": "Proposition",
           "name": "",
@@ -222,6 +276,12 @@
           "prerequisites": [
             "8.1"
           ]
+        },
+        {
+          "number": "8.4",
+          "kind": "Definition",
+          "name": "Coprime polynomials",
+          "description": "Polynomials $f,g\\in F[x]$ are coprime if $\\gcd(f,g)=1$."
         },
         {
           "number": "8.5",
@@ -232,6 +292,12 @@
             "8.1",
             "8.3"
           ]
+        },
+        {
+          "number": "8.6",
+          "kind": "Definition",
+          "name": "Irreducible polynomial",
+          "description": "A polynomial $p(x)\\in F[x]$ is irreducible over $F$ if $\\deg(p)\\geq 1$ and it cannot be factored into polynomials of smaller degree over $F$."
         },
         {
           "number": "8.10",
@@ -266,6 +332,12 @@
       "number": 9,
       "title": "The minimal polynomial of a linear map",
       "results": [
+        {
+          "number": "9.1",
+          "kind": "Definition",
+          "name": "Minimal polynomial",
+          "description": "The minimal polynomial $m(x)$ of $T:V\\to V$ is the monic polynomial of smallest degree such that $m(T)=0$."
+        },
         {
           "number": "9.2",
           "kind": "Proposition",
@@ -322,6 +394,12 @@
           ]
         },
         {
+          "number": "10.2",
+          "kind": "Definition",
+          "name": "Primary decomposition",
+          "description": "The decomposition $V=V_1\\oplus\\dots\\oplus V_k$ in the Primary Decomposition Theorem is called the primary decomposition of $V$ with respect to $T$."
+        },
+        {
           "number": "10.4",
           "kind": "Corollary",
           "name": "",
@@ -348,6 +426,12 @@
       "number": 11,
       "title": "Jordan Canonical Form",
       "results": [
+        {
+          "number": "11.1",
+          "kind": "Definition",
+          "name": "Jordan block",
+          "description": "For $\\lambda\\in F$, the Jordan block $J_n(\\lambda)$ is the $n\\times n$ matrix with $\\lambda$ on the diagonal, ones immediately above the diagonal, and zeros elsewhere."
+        },
         {
           "number": "11.2",
           "kind": "Proposition",
@@ -376,6 +460,12 @@
             "11.9",
             "11.10"
           ]
+        },
+        {
+          "number": "11.5",
+          "kind": "Definition",
+          "name": "Jordan canonical form",
+          "description": "The block-diagonal matrix $J$ in the Jordan Canonical Form Theorem is called the Jordan canonical form (JCF) of $A$."
         },
         {
           "number": "11.7",
@@ -426,6 +516,12 @@
           "prerequisites": [
             "11.11"
           ]
+        },
+        {
+          "number": "11.13",
+          "kind": "Definition",
+          "name": "Basis modulo a subspace",
+          "description": "For a subspace $U$ of $V$, vectors $v_1,\\dots,v_s$ form a basis of $V$ modulo $U$ if the cosets $U+v_1,\\dots,U+v_s$ form a basis of $V/U$."
         }
       ]
     },
@@ -433,6 +529,18 @@
       "number": 12,
       "title": "Cyclic Decomposition and Rational Canonical Form",
       "results": [
+        {
+          "number": "12.1",
+          "kind": "Definition",
+          "name": "Cyclic subspace",
+          "description": "For $v\\neq 0$, the $T$-cyclic subspace generated by $v$ is $Z(v,T)=\\{f(T)(v):f(x)\\in F[x]\\}=\\operatorname{span}\\{v,T(v),T^2(v),\\dots\\}$."
+        },
+        {
+          "number": "12.3",
+          "kind": "Definition",
+          "name": "T-annihilator",
+          "description": "The monic polynomial of smallest degree satisfying $m_v(T)(v)=0$ is called the $T$-annihilator of $v$ and of its cyclic subspace $Z(v,T)$."
+        },
         {
           "number": "12.4",
           "kind": "Proposition",
@@ -494,6 +602,12 @@
           ]
         },
         {
+          "number": "12.12",
+          "kind": "Definition",
+          "name": "Rational canonical form",
+          "description": "The block-diagonal matrix in the Rational Canonical Form Theorem is called the rational canonical form (RCF) of $A$."
+        },
+        {
           "number": "12.15",
           "kind": "Proposition",
           "name": "",
@@ -509,11 +623,29 @@
       "title": "The dual space",
       "results": [
         {
+          "number": "13.1",
+          "kind": "Definition",
+          "name": "Linear functional",
+          "description": "A linear functional on a vector space $V$ over $F$ is a linear map $\\phi:V\\to F$, satisfying $\\phi(\\alpha v_1+\\beta v_2)=\\alpha\\phi(v_1)+\\beta\\phi(v_2)$."
+        },
+        {
+          "number": "13.3",
+          "kind": "Definition",
+          "name": "Dual space",
+          "description": "The dual space $V^*$ is the vector space of all linear functionals $\\phi:V\\to F$."
+        },
+        {
           "number": "13.4",
           "kind": "Proposition",
           "name": "",
           "description": "If $B = \\{v_1, \\dots, v_n\\}$ is a basis of $V$ and $\\phi_i \\in V^*$ is defined by $\\phi_i(v_j) = \\delta_{ij}$, then $\\{\\phi_1, \\dots, \\phi_n\\}$ is a basis of the dual space $V^*$, the dual basis of $B$; hence $\\dim V^* = \\dim V$.",
           "prerequisites": []
+        },
+        {
+          "number": "13.6",
+          "kind": "Definition",
+          "name": "Annihilator",
+          "description": "For a subset $X\\subseteq V$, its annihilator is $X^0=\\{\\phi\\in V^*: \\phi(x)=0\\text{ for all }x\\in X\\}$."
         },
         {
           "number": "13.7",
@@ -531,6 +663,18 @@
       "title": "Inner Product Spaces",
       "results": [
         {
+          "number": "14.1",
+          "kind": "Definition",
+          "name": "Inner product space",
+          "description": "For $F=\\mathbb{R}$ or $\\mathbb{C}$, an inner product on $V$ is left-linear in its first argument, conjugate-symmetric, and satisfies $(v,v)>0$ for $v\\neq 0$. A vector space with an inner product is an inner product space."
+        },
+        {
+          "number": "14.3",
+          "kind": "Definition",
+          "name": "Positive-definite Hermitian matrix",
+          "description": "A Hermitian matrix $A$ is positive-definite if its associated Hermitian form is strictly positive on every nonzero vector."
+        },
+        {
           "number": "14.4",
           "kind": "Proposition",
           "name": "Cauchy-Schwarz and triangle inequalities",
@@ -538,11 +682,23 @@
           "prerequisites": []
         },
         {
+          "number": "14.5",
+          "kind": "Definition",
+          "name": "Orthogonal and orthonormal sets",
+          "description": "A set of vectors is orthogonal if distinct vectors have inner product zero. It is orthonormal if it is orthogonal and every vector has norm one."
+        },
+        {
           "number": "14.7",
           "kind": "Theorem",
           "name": "",
           "description": "A finite-dimensional inner product space $V$ has an orthonormal basis, and any orthonormal set $\\{w_1, \\dots, w_r\\}$ can be extended to an orthonormal basis of $V$ (by the Gram-Schmidt process).",
           "prerequisites": []
+        },
+        {
+          "number": "14.8",
+          "kind": "Definition",
+          "name": "Orthogonal complement",
+          "description": "For $W\\subseteq V$, its orthogonal complement is $W^\\perp=\\{u\\in V:(u,w)=0\\text{ for every }w\\in W\\}$."
         },
         {
           "number": "14.10",
@@ -559,6 +715,12 @@
           "name": "",
           "description": "If $u_1, \\dots, u_n$ is an orthonormal basis, then every $v \\in V$ is $v = \\sum_{i=1}^n \\lambda_i u_i$ with Fourier coefficients $\\lambda_i = (v, u_i)$, and $\\|v\\|^2 = \\sum_{i=1}^n |\\lambda_i|^2$.",
           "prerequisites": []
+        },
+        {
+          "number": "14.12",
+          "kind": "Definition",
+          "name": "Orthogonal projection",
+          "description": "Writing $v=w+w'$ uniquely with $w\\in W$ and $w'\\in W^\\perp$, the orthogonal projection map along $W$ is $\\pi_W(v)=w$."
         },
         {
           "number": "14.13",
@@ -585,6 +747,12 @@
           "name": "",
           "description": "If $P = (p_{ij})$ is the change-of-basis matrix between orthonormal bases $E$ and $F$ of an inner product space, then $P^T \\bar{P} = I$.",
           "prerequisites": []
+        },
+        {
+          "number": "14.16",
+          "kind": "Definition",
+          "name": "Orthogonal and unitary matrices",
+          "description": "A real matrix $P$ is orthogonal if $P^TP=I$. A complex matrix $P$ is unitary if $P^T\\bar{P}=I$."
         }
       ]
     },
@@ -600,6 +768,12 @@
           "prerequisites": [
             "14.14"
           ]
+        },
+        {
+          "number": "15.2",
+          "kind": "Definition",
+          "name": "Adjoint and self-adjoint map",
+          "description": "The map $T^*$ satisfying $(T(u),v)=(u,T^*(v))$ is the adjoint of $T$. The map $T$ is self-adjoint if $T=T^*$."
         },
         {
           "number": "15.4",
@@ -648,11 +822,29 @@
       "title": "Bilinear and Quadratic Forms",
       "results": [
         {
+          "number": "16.1",
+          "kind": "Definition",
+          "name": "Bilinear form",
+          "description": "A bilinear form on a vector space $V$ over $F$ is a map $V\\times V\\to F$ that is linear in each argument."
+        },
+        {
+          "number": "16.3",
+          "kind": "Definition",
+          "name": "Symmetric and skew-symmetric bilinear forms",
+          "description": "A bilinear form is symmetric if $(v,u)=(u,v)$ for all $u,v$, and skew-symmetric if $(v,u)=-(u,v)$ for all $u,v$."
+        },
+        {
           "number": "16.4",
           "kind": "Theorem",
           "name": "",
           "description": "A bilinear form satisfies $(v, w) = 0 \\iff (w, v) = 0$ for all $v, w \\in V$ if and only if it is symmetric or skew-symmetric.",
           "prerequisites": []
+        },
+        {
+          "number": "16.5",
+          "kind": "Definition",
+          "name": "Non-degenerate bilinear form",
+          "description": "A bilinear form on $V$ is non-degenerate if $V^\\perp=\\{0\\}$; equivalently, $(u,v)=0$ for every $v\\in V$ implies $u=0$."
         },
         {
           "number": "16.6",
@@ -670,6 +862,12 @@
           "name": "",
           "description": "If $P$ is the change-of-basis matrix from $B_1$ to $B_2$, the matrices of a bilinear form $f$ are congruent: $f_{B_2} = P^T f_{B_1} P$.",
           "prerequisites": []
+        },
+        {
+          "number": "16.8",
+          "kind": "Definition",
+          "name": "Congruent matrices and equivalent bilinear forms",
+          "description": "Matrices $A,B$ are congruent if $B=P^TAP$ for an invertible $P$. Bilinear forms represented by congruent matrices are equivalent."
         },
         {
           "number": "16.9",
@@ -713,6 +911,18 @@
           ]
         },
         {
+          "number": "16.16",
+          "kind": "Definition",
+          "name": "Quadratic form",
+          "description": "A quadratic form on $V$ is $Q(v)=(v,v)$ for a symmetric bilinear form $(\\cdot,\\cdot)$. It is non-degenerate if the associated bilinear form is non-degenerate."
+        },
+        {
+          "number": "16.19",
+          "kind": "Definition",
+          "name": "Equivalent quadratic forms",
+          "description": "Quadratic forms $Q$ and $Q'$ are equivalent if an invertible change of variables relates them, so $Q(Py)=Q'(y)$ for some invertible matrix $P$."
+        },
+        {
           "number": "16.21",
           "kind": "Proposition",
           "name": "",
@@ -729,6 +939,12 @@
           "prerequisites": [
             "16.21"
           ]
+        },
+        {
+          "number": "16.24",
+          "kind": "Definition",
+          "name": "Isometry of a bilinear form",
+          "description": "An isometry of a non-degenerate symmetric or skew-symmetric bilinear form $f$ is a linear map $T$ such that $(T(u),T(v))=(u,v)$ for all $u,v\\in V$. The set of these isometries is $I(V,f)$."
         }
       ]
     }

@@ -139,6 +139,20 @@ phrase) are subclasses of `maths_modules.QueryError`.
 - `catalogs/`: one folder per module, each holding its `catalog.json`.
 - `app/streamlit.py`: the web interface; `.streamlit/config.toml` is its theme.
 
+## Tests
+
+Run the tests from the repository root:
+
+```powershell
+python -m unittest discover -s tests
+```
+
+The web app's tests drive it headlessly with Streamlit's `AppTest`, and are
+skipped when Streamlit is not installed. GitHub Actions runs the tests twice
+on every push and pull request: once with nothing installed, as the command
+line needs no dependencies, and once with `requirements.txt` installed, where
+the app's tests must run.
+
 ## Add a mathematics module
 
 Create a folder in `catalogs/` named `MATH<five-digit number>_<short name>` (the folder name

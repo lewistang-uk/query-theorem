@@ -95,7 +95,7 @@ class AnkiCliTests(unittest.TestCase):
             output = run_main("50003", "7", "7.1", "15.5", "--anki", str(path))
             deck = path.read_text(encoding="utf-8")
 
-        self.assertIn("Wrote 3 notes", output)
+        self.assertIn("Wrote 4 notes", output)
         ids = [line.split("\t")[0] for line in deck.splitlines() if not line.startswith("#")]
         # 7.1 appears once although chapter 7 includes it.
         self.assertEqual(
@@ -103,6 +103,7 @@ class AnkiCliTests(unittest.TestCase):
             [
                 "query-theorem:MATH50003_Lin_Alg:7.1",
                 "query-theorem:MATH50003_Lin_Alg:7.2",
+                "query-theorem:MATH50003_Lin_Alg:7.4",
                 "query-theorem:MATH50003_Lin_Alg:15.5",
             ],
         )
