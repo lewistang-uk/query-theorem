@@ -9,6 +9,7 @@ AppTest does not run JavaScript, so the scrolling (loading more cards and
 keeping the position) is only tested through the "Show more" button.
 """
 
+import json
 import os
 import unittest
 from pathlib import Path
@@ -38,6 +39,33 @@ class StreamlitAppTests(unittest.TestCase):
     def search(self, app, text):
         app.text_input(key="query").set_value(text).run()
         self.assertFalse(app.exception)
+
+    def test_home_page_shows_the_modules_by_year(self):
+        app = self.start()
+
+        self.assertEqual(app.title[0].value, "Theorem finder")
+        self.assertEqual([header.value for header in app.subheader], ["Year 1", "Year 2"])
+        self.assertEqual(len(app.sidebar.button), 0)
+
+        app.button(key="open-MATH40004_Calculus").click().run()
+        self.assertEqual(app.title[0].value, "Calculus and Applications")
+        app.button(key="nav-MATH50003_Lin_Alg").click().run()
+        self.assertEqual(app.title[0].value, "Linear Algebra")
+        self.assertEqual(app.query_params["module"], "MATH50003")
+        app.button(key="nav-home").click().run()
+        self.assertEqual(app.title[0].value, "Theorem finder")
+        self.assertNotIn("module", app.query_params)
+
+    def test_home_search_covers_every_module_and_back_returns_to_it(self):
+        app = self.start()
+        self.search(app, "taylor")
+
+        self.assertIn("#### MATH50001 - Analysis II", [m.value for m in app.markdown])
+        app.button(key="everywhere-MATH50001_Analysis_II-1.56-open").click().run()
+        self.assertEqual(app.session_state.module, "MATH50001_Analysis_II")
+        [b for b in app.button if b.label == "Back"][0].click().run()
+        self.assertIsNone(app.session_state.module)
+        self.assertIn("#### MATH50001 - Analysis II", [m.value for m in app.markdown])
 
     def test_opens_on_the_first_chapter(self):
         app = self.start(module="50003")
@@ -171,7 +199,7 @@ class StreamlitAppTests(unittest.TestCase):
         self.search(app, "taylor")
         app.toggle(key="everywhere").set_value(True).run()
 
-        self.assertIn("#### MATH 50001 - Analysis II", [m.value for m in app.markdown])
+        self.assertIn("#### MATH50001 - Analysis II", [m.value for m in app.markdown])
         self.assertEqual(app.query_params["all"], "1")
 
         # Opening a match from another module switches to that module, and
@@ -179,7 +207,7 @@ class StreamlitAppTests(unittest.TestCase):
         app.button(key="everywhere-MATH50001_Analysis_II-1.56-open").click().run()
         self.assertEqual(app.session_state.module, "MATH50001_Analysis_II")
         app.button[0].click().run()
-        self.assertIn("#### MATH 50001 - Analysis II", [m.value for m in app.markdown])
+        self.assertIn("#### MATH50001 - Analysis II", [m.value for m in app.markdown])
 
     def press(self, app, label):
         [button for button in app.button if button.label == label][0].click().run()
@@ -215,6 +243,47 @@ class StreamlitAppTests(unittest.TestCase):
         app.segmented_control(key="mode").set_value("explore").run()
 
         self.assertEqual(app.session_state.query, "jordan")
+
+    def test_a_chapter_can_be_selected_and_studied_as_flashcards(self):
+        app = self.start(module="50003")
+        app.selectbox(key="chapter-MATH50003_Lin_Alg").set_value(7).run()
+        self.press(app, "Select all 3")
+
+        self.assertTrue(any("**3 selected**" in m.value for m in app.markdown))
+        self.press(app, "Study as flashcards")
+        self.assertEqual(app.session_state.mode, "cards")
+        self.assertEqual(app.selectbox(key="cards-chapter-MATH50003_Lin_Alg").value, "selection")
+        self.assertIn("Card 1 of 3", app.get("progress")[0].proto.text)
+
+    def test_search_matches_can_be_selected_and_their_boxes_ticked(self):
+        app = self.start(module="50003")
+        self.search(app, "jordan")
+        caption = [c.value for c in app.caption if "most relevant first" in c.value][0]
+        total = int(caption.split()[0])
+
+        # Select all covers every match, not only the cards drawn so far.
+        self.press(app, "Select all {}".format(total))
+        self.assertEqual(len(app.session_state.picked["MATH50003_Lin_Alg"]), total)
+        # Each card's box (drawn in the browser, so AppTest cannot click it)
+        # is told that its result is selected.
+        boxes = [e for e in app.get("bidi_component") if e.proto.component_name.endswith("pick_box")]
+        self.assertTrue(boxes)
+        self.assertTrue(all(json.loads(box.proto.json)["chosen"] for box in boxes))
+        self.press(app, "Deselect all {}".format(total))
+        self.assertEqual(app.session_state.picked["MATH50003_Lin_Alg"], [])
+
+    def test_flashcards_fall_back_to_a_chapter_when_the_selection_is_cleared(self):
+        app = self.start(module="50003")
+        app.selectbox(key="chapter-MATH50003_Lin_Alg").set_value(7).run()
+        self.press(app, "Select all 3")
+        self.press(app, "Study as flashcards")
+        app.segmented_control(key="mode").set_value("explore").run()
+        self.press(app, "Clear")
+        app.segmented_control(key="mode").set_value("cards").run()
+
+        self.assertFalse(app.exception)
+        self.assertEqual(app.selectbox(key="cards-chapter-MATH50003_Lin_Alg").value, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

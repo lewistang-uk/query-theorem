@@ -1,4 +1,4 @@
-"""Checks on the real MATH 50004 Multivariable Calculus catalog data."""
+"""Checks on the real MATH50004 Multivariable Calculus catalog data."""
 
 import unittest
 from pathlib import Path
@@ -17,7 +17,7 @@ class MultivariableCalculusTests(unittest.TestCase):
         self.catalog = load_module("MATH50004_Multivariable_Calculus", ROOT)
 
     def test_catalog_has_both_parts_of_the_notes(self):
-        self.assertEqual(self.catalog.name, "MATH 50004 - Multivariable Calculus")
+        self.assertEqual(self.catalog.name, "MATH50004 - Multivariable Calculus")
         self.assertEqual(
             [(chapter.number, chapter.title) for chapter in self.catalog.chapters],
             [(1, "Vector Calculus"), (2, "The Calculus of Variations")],

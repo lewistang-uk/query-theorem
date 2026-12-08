@@ -1,0 +1,2504 @@
+{
+  "schema_version": 1,
+  "name": "MATH40005 - Probability and Statistics",
+  "chapters": [
+    {
+      "number": 2,
+      "title": "Sample spaces and interpretations of probability",
+      "results": [
+        {
+          "number": "2.2.1",
+          "kind": "Definition",
+          "name": "Sample space",
+          "description": "The sample space $\\Omega$ is the set of all possible outcomes of an experiment. Its elements, typically denoted by $\\omega$, are called sample points; subsets of $\\Omega$ are called events."
+        },
+        {
+          "number": "2.2.4b",
+          "kind": "Formula",
+          "name": "De Morgan's laws and distributivity for sets",
+          "description": "Let $I$ be any index set, $A_i \\subseteq \\Omega$ for $i \\in I$ and $B \\subseteq \\Omega$. De Morgan's laws: $\\left(\\bigcap_{i\\in I} A_i\\right)^c = \\bigcup_{i\\in I} A_i^c$ and $\\left(\\bigcup_{i\\in I} A_i\\right)^c = \\bigcap_{i\\in I} A_i^c$. Distributivity: $B \\cap \\bigcup_{i\\in I} A_i = \\bigcup_{i\\in I}(B\\cap A_i)$ and $B \\cup \\bigcap_{i\\in I} A_i = \\bigcap_{i\\in I}(B \\cup A_i)$."
+        },
+        {
+          "number": "2.2.7",
+          "kind": "Definition",
+          "name": "Cardinality of a set",
+          "description": "For any set $A$, the cardinality of $A$, written $\\mathrm{card}(A)$ or $|A|$, is the number of elements in $A$."
+        },
+        {
+          "number": "2.2.9",
+          "kind": "Definition",
+          "name": "Sets with the same cardinality",
+          "description": "Two sets have the same cardinality if there is a bijection between them.",
+          "prerequisites": [
+            "2.2.7"
+          ]
+        },
+        {
+          "number": "2.2.10",
+          "kind": "Definition",
+          "name": "Injective, surjective and bijective functions",
+          "description": "A function $f: A \\to B$ is injective if $f(a_1) = f(a_2) \\Rightarrow a_1 = a_2$ for all $a_1, a_2 \\in A$; surjective if for every $b \\in B$ there is $a \\in A$ with $f(a) = b$; and bijective if it is both injective and surjective."
+        },
+        {
+          "number": "2.2.11",
+          "kind": "Definition",
+          "name": "Finite, countable and uncountable sets",
+          "description": "A set $A$ is finite if it has finitely many elements; countably infinite if there is a bijection between $A$ and $\\mathbb{N} = \\{1, 2, \\dots\\}$; countable if it is finite or countably infinite; and uncountable (uncountably infinite) if it is neither finite nor countably infinite.",
+          "prerequisites": [
+            "2.2.10"
+          ]
+        },
+        {
+          "number": "2.3.1",
+          "kind": "Definition",
+          "name": "Naive definition of probability (classical interpretation)",
+          "description": "Suppose the sample space $\\Omega$ is finite, $\\mathrm{card}(\\Omega) < \\infty$, and $A \\subseteq \\Omega$. The naive probability of $A$ is $P_{\\mathrm{Naive}}(A) = \\frac{\\mathrm{card}(A)}{\\mathrm{card}(\\Omega)}$. It assumes all outcomes are equally likely.",
+          "prerequisites": [
+            "2.2.7"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Counting",
+      "results": [
+        {
+          "number": "3.1.1",
+          "kind": "Theorem",
+          "name": "Multiplication principle",
+          "description": "If Experiment A has $a$ possible outcomes and Experiment B has $b$ possible outcomes, then the compound experiment of performing A and B (in any order) has $ab$ possible outcomes."
+        },
+        {
+          "number": "3.2.2",
+          "kind": "Definition",
+          "name": "Power set",
+          "description": "The power set $\\mathcal{P}(A)$ of a set $A$ is the set of all subsets of $A$, including $\\varnothing$ and $A$."
+        },
+        {
+          "number": "3.2.3",
+          "kind": "Theorem",
+          "name": "Cardinality of the power set",
+          "description": "If $\\mathrm{card}(\\Omega) < \\infty$, then $\\mathrm{card}(\\mathcal{P}(\\Omega)) = 2^{\\mathrm{card}(\\Omega)}$.",
+          "prerequisites": [
+            "3.1.1",
+            "3.2.2"
+          ]
+        },
+        {
+          "number": "3.3.1",
+          "kind": "Theorem",
+          "name": "Sampling with replacement, ordered",
+          "description": "When $k$ balls are drawn with replacement from an urn of $n$ balls labelled $1, \\dots, n$ and the order matters, there are $n^k$ possible outcomes.",
+          "prerequisites": [
+            "3.1.1"
+          ]
+        },
+        {
+          "number": "3.3.2",
+          "kind": "Theorem",
+          "name": "Sampling without replacement, ordered",
+          "description": "When $k \\le n$ balls are drawn without replacement from an urn of $n$ labelled balls and the order matters, there are $n(n-1)\\cdots(n-(k-1)) = (n)_k$ possible outcomes. In particular (taking $k = n$) the numbers $1, \\dots, n$ have $n!$ permutations.",
+          "prerequisites": [
+            "3.1.1"
+          ]
+        },
+        {
+          "number": "3.3.3",
+          "kind": "Definition",
+          "name": "Factorial",
+          "description": "For $n \\in \\mathbb{N}$, $n! = n(n-1)(n-2)\\cdots 2 \\cdot 1 = \\prod_{i=1}^n i$, and $0! = 1$."
+        },
+        {
+          "number": "3.3.4",
+          "kind": "Definition",
+          "name": "Descending factorial",
+          "description": "For $k, n \\in \\mathbb{N}$ with $k \\le n$, the descending factorial is $(n)_k = n(n-1)\\cdots(n-k+1) = \\prod_{i=0}^{k-1}(n-i) = \\frac{n!}{(n-k)!}$, with $(n)_1 = n$.",
+          "prerequisites": [
+            "3.3.3"
+          ]
+        },
+        {
+          "number": "3.3.6",
+          "kind": "Example",
+          "name": "Birthday problem",
+          "description": "If $k \\le 365$ people each have a birthday equally likely to be any of 365 days, the probability that at least two share a birthday is $f(k) = 1 - \\frac{(365)_k}{365^k} = 1 - \\frac{365}{365}\\cdot\\frac{364}{365}\\cdots\\frac{365-(k-1)}{365}$. Here $f(22) \\approx 0.476$ and $f(23) \\approx 0.507$, so 23 people are needed for the probability to be at least $50\\%$.",
+          "prerequisites": [
+            "3.3.1",
+            "3.3.2"
+          ]
+        },
+        {
+          "number": "3.3.9",
+          "kind": "Definition",
+          "name": "Binomial coefficient (n choose k)",
+          "description": "For $k, n \\in \\mathbb{N}\\cup\\{0\\}$, the binomial coefficient $\\binom{n}{k}$ (read $n$ choose $k$) is the number of subsets of size $k$ of a set of size $n$."
+        },
+        {
+          "number": "3.3.10",
+          "kind": "Theorem",
+          "name": "Formula for the binomial coefficient",
+          "description": "For $k, n \\in \\mathbb{N}\\cup\\{0\\}$ with $k \\le n$, $\\binom{n}{k} = \\frac{n(n-1)\\cdots(n-(k-1))}{k!} = \\frac{(n)_k}{k!} = \\frac{n!}{(n-k)!\\,k!}$, and $\\binom{n}{k} = 0$ for $k > n$.",
+          "prerequisites": [
+            "3.3.2",
+            "3.3.9"
+          ]
+        },
+        {
+          "number": "3.3.11",
+          "kind": "Example",
+          "name": "Binomial theorem",
+          "description": "For any $x, y \\in \\mathbb{R}$ and $n \\in \\mathbb{N}$, $(x+y)^n = \\sum_{k=0}^n \\binom{n}{k} x^k y^{n-k}$.",
+          "prerequisites": [
+            "3.3.9"
+          ]
+        },
+        {
+          "number": "3.3.15",
+          "kind": "Theorem",
+          "name": "Sampling with replacement, unordered (stars and bars)",
+          "description": "When $k$ balls are drawn with replacement from an urn of $n$ labelled balls and the order does not matter, the number of possible outcomes (multisets of size $k$ from $\\{1,\\dots,n\\}$) is $\\binom{n+k-1}{k} = \\binom{n+k-1}{n-1}$. These unordered samples are typically not equally likely, so this count should not be used with the naive probability.",
+          "prerequisites": [
+            "3.3.10"
+          ]
+        },
+        {
+          "number": "3.3.17",
+          "kind": "Example",
+          "name": "Number of ways to write k as an ordered sum of n positive integers",
+          "description": "For $k, n \\in \\mathbb{N}$, the number of ways to write $k$ as an ordered sum of $n$ positive integers is $\\binom{k-1}{n-1}$ if $k \\ge n$ and $0$ if $k < n$ (stars and bars: choose $n-1$ of the $k-1$ gaps between $k$ stars).",
+          "prerequisites": [
+            "3.3.15"
+          ]
+        },
+        {
+          "number": "3.3.17b",
+          "kind": "Formula",
+          "name": "Summary table of sampling with and without replacement",
+          "description": "Drawing $k$ balls from an urn of $n$ balls, the number of possible outcomes is: ordered with replacement $n^k$; unordered with replacement $\\binom{n+k-1}{k}$; ordered without replacement $(n)_k$; unordered without replacement $\\binom{n}{k}$ (the last two for $k \\le n$ only).",
+          "prerequisites": [
+            "3.3.1",
+            "3.3.2",
+            "3.3.10",
+            "3.3.15"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Axiomatic definition of probability",
+      "results": [
+        {
+          "number": "4.1.1",
+          "kind": "Definition",
+          "name": "Algebra and sigma-algebra",
+          "description": "A collection $\\mathcal{F}$ of subsets of $\\Omega$ is an algebra (field) on $\\Omega$ if (a) $\\varnothing \\in \\mathcal{F}$, (b) $A \\in \\mathcal{F} \\Rightarrow A^c \\in \\mathcal{F}$, and (c) $A_1, A_2 \\in \\mathcal{F} \\Rightarrow A_1 \\cup A_2 \\in \\mathcal{F}$. It is a $\\sigma$-algebra ($\\sigma$-field) on $\\Omega$ if (a) and (b) hold and (c) $\\mathcal{F}$ is closed under countable unions: for any countable index set $I$, $A_i \\in \\mathcal{F}$ for all $i \\in I$ implies $\\bigcup_{i\\in I} A_i \\in \\mathcal{F}$. The event space is always taken to be a $\\sigma$-algebra."
+        },
+        {
+          "number": "4.1.4",
+          "kind": "Remark",
+          "name": "Closure properties of algebras and sigma-algebras",
+          "description": "Any algebra is closed under finite unions and finite intersections. Any $\\sigma$-algebra is closed under countable intersections, since $\\bigcap_{i=1}^\\infty A_i = \\left(\\bigcup_{i=1}^\\infty A_i^c\\right)^c$. Any ($\\sigma$-)algebra contains $\\Omega = \\varnothing^c$.",
+          "prerequisites": [
+            "4.1.1",
+            "2.2.4b"
+          ]
+        },
+        {
+          "number": "4.1.5",
+          "kind": "Example",
+          "name": "Trivial and power sigma-algebras",
+          "description": "For any sample space $\\Omega$, the trivial $\\sigma$-algebra is $\\{\\varnothing, \\Omega\\}$ and the total or power $\\sigma$-field is $\\mathcal{P}(\\Omega)$, the set of all subsets of $\\Omega$. For $A \\subseteq \\Omega$, $\\{\\varnothing, \\Omega, A, A^c\\}$ is the smallest $\\sigma$-algebra containing $A$.",
+          "prerequisites": [
+            "4.1.1"
+          ]
+        },
+        {
+          "number": "4.2.1",
+          "kind": "Definition",
+          "name": "Probability measure (axioms of probability)",
+          "description": "A mapping $\\mathbb{P}: \\mathcal{F} \\to \\mathbb{R}$ is a probability measure on $(\\Omega, \\mathcal{F})$ if (i) $\\mathbb{P}(A) \\ge 0$ for all $A \\in \\mathcal{F}$; (ii) $\\mathbb{P}(\\Omega) = 1$; (iii) for any countable sequence of disjoint events $(A_i)_{i\\in I}$ in $\\mathcal{F}$ (that is, $A_i \\cap A_j = \\varnothing$ for $i \\ne j$), $\\mathbb{P}\\left(\\bigcup_{i\\in I} A_i\\right) = \\sum_{i\\in I}\\mathbb{P}(A_i)$.",
+          "prerequisites": [
+            "4.1.1"
+          ]
+        },
+        {
+          "number": "4.2.2",
+          "kind": "Definition",
+          "name": "Probability space",
+          "description": "A probability space is a triple $(\\Omega, \\mathcal{F}, \\mathbb{P})$ where $\\Omega$ is a set (the sample space), $\\mathcal{F}$ is a $\\sigma$-algebra of subsets of $\\Omega$ (the event space) and $\\mathbb{P}$ is a probability measure on $(\\Omega, \\mathcal{F})$.",
+          "prerequisites": [
+            "4.1.1",
+            "4.2.1"
+          ]
+        },
+        {
+          "number": "4.2.3",
+          "kind": "Theorem",
+          "name": "Complement rule, monotonicity and addition rule",
+          "description": "In a probability space $(\\Omega, \\mathcal{F}, \\mathbb{P})$, for any events $A, B \\in \\mathcal{F}$: (1) $\\mathbb{P}(A^c) = 1 - \\mathbb{P}(A)$; (2) if $A \\subseteq B$ then $\\mathbb{P}(A) \\le \\mathbb{P}(B)$; (3) $\\mathbb{P}(A \\cup B) = \\mathbb{P}(A) + \\mathbb{P}(B) - \\mathbb{P}(A \\cap B)$ (inclusion-exclusion for two events).",
+          "prerequisites": [
+            "4.2.1"
+          ]
+        },
+        {
+          "number": "4.2.4",
+          "kind": "Remark",
+          "name": "Probability of the empty set",
+          "description": "In any probability space, $\\mathbb{P}(\\varnothing) = 0$, since $1 = \\mathbb{P}(\\Omega) = \\mathbb{P}(\\Omega \\cup \\varnothing) = \\mathbb{P}(\\Omega) + \\mathbb{P}(\\varnothing)$.",
+          "prerequisites": [
+            "4.2.1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Conditional probabilities",
+      "results": [
+        {
+          "number": "5.1.1",
+          "kind": "Definition",
+          "name": "Conditional probability",
+          "description": "Let $(\\Omega, \\mathcal{F}, \\mathbb{P})$ be a probability space and $A, B \\in \\mathcal{F}$ with $\\mathbb{P}(B) > 0$. The conditional probability of $A$ given $B$ is $\\mathbb{P}(A \\mid B) = \\frac{\\mathbb{P}(A\\cap B)}{\\mathbb{P}(B)}$. One calls $\\mathbb{P}(A)$ the prior and $\\mathbb{P}(A\\mid B)$ the posterior probability of $A$.",
+          "prerequisites": [
+            "4.2.2"
+          ]
+        },
+        {
+          "number": "5.1.3",
+          "kind": "Theorem",
+          "name": "Conditional probability is a probability measure",
+          "description": "Let $B \\in \\mathcal{F}$ with $\\mathbb{P}(B) > 0$ and define $Q: \\mathcal{F} \\to \\mathbb{R}$ by $Q(A) = \\mathbb{P}(A \\mid B)$. Then $(\\Omega, \\mathcal{F}, Q)$ is a probability space.",
+          "prerequisites": [
+            "5.1.1",
+            "4.2.1"
+          ]
+        },
+        {
+          "number": "5.3.1",
+          "kind": "Theorem",
+          "name": "Multiplication rule",
+          "description": "For events $A, B$ with $\\mathbb{P}(A), \\mathbb{P}(B) > 0$, $\\mathbb{P}(A \\cap B) = \\mathbb{P}(A\\mid B)\\mathbb{P}(B) = \\mathbb{P}(B \\mid A)\\mathbb{P}(A)$. More generally, for $n \\in \\mathbb{N}$ and events $A_1, \\dots, A_n$ with $\\mathbb{P}(A_2 \\cap \\cdots \\cap A_n) > 0$, $\\mathbb{P}(A_1 \\cap \\cdots \\cap A_n) = \\mathbb{P}(A_1 \\mid A_2 \\cap \\cdots \\cap A_n)\\,\\mathbb{P}(A_2 \\mid A_3 \\cap \\cdots \\cap A_n)\\cdots\\mathbb{P}(A_{n-1}\\mid A_n)\\,\\mathbb{P}(A_n)$, a product of $n$ terms; the events may be taken in any of the $n!$ orders.",
+          "prerequisites": [
+            "5.1.1"
+          ]
+        },
+        {
+          "number": "5.4.1",
+          "kind": "Theorem",
+          "name": "Bayes' rule",
+          "description": "Let $A, B \\in \\mathcal{F}$ with $\\mathbb{P}(A) > 0$ and $\\mathbb{P}(B) > 0$. Then $\\mathbb{P}(A \\mid B) = \\frac{\\mathbb{P}(B\\mid A)\\mathbb{P}(A)}{\\mathbb{P}(B)}$.",
+          "prerequisites": [
+            "5.1.1",
+            "5.3.1"
+          ]
+        },
+        {
+          "number": "5.4.2",
+          "kind": "Definition",
+          "name": "Partition of the sample space",
+          "description": "A partition of $\\Omega$ is a collection $\\{B_i : i \\in I\\}$, for a countable index set $I$, of disjoint events ($B_i \\in \\mathcal{F}$ and $B_i \\cap B_j = \\varnothing$ for $i \\ne j$) such that $\\Omega = \\bigcup_{i\\in I} B_i$. A partition is often not unique."
+        },
+        {
+          "number": "5.4.4",
+          "kind": "Theorem",
+          "name": "Law of total probability",
+          "description": "Let $\\{B_i : i \\in I\\}$ be a partition of $\\Omega$ with $\\mathbb{P}(B_i) > 0$ for all $i \\in I$. Then for all $A \\in \\mathcal{F}$, $\\mathbb{P}(A) = \\sum_{i\\in I}\\mathbb{P}(A\\cap B_i) = \\sum_{i\\in I}\\mathbb{P}(A \\mid B_i)\\mathbb{P}(B_i)$.",
+          "prerequisites": [
+            "5.4.2",
+            "4.2.1",
+            "5.3.1"
+          ]
+        },
+        {
+          "number": "5.4.5",
+          "kind": "Theorem",
+          "name": "General Bayes' rule (Bayes' theorem with a partition)",
+          "description": "Let $\\{B_i : i \\in I\\}$ be a partition of $\\Omega$ with $\\mathbb{P}(B_i) > 0$ for all $i \\in I$, and let $A \\in \\mathcal{F}$ with $\\mathbb{P}(A) > 0$. Then $\\mathbb{P}(B_i \\mid A) = \\frac{\\mathbb{P}(A\\mid B_i)\\mathbb{P}(B_i)}{\\mathbb{P}(A)} = \\frac{\\mathbb{P}(A\\mid B_i)\\mathbb{P}(B_i)}{\\sum_{k\\in I}\\mathbb{P}(A\\mid B_k)\\mathbb{P}(B_k)}$.",
+          "prerequisites": [
+            "5.4.1",
+            "5.4.4"
+          ]
+        },
+        {
+          "number": "5.4.6",
+          "kind": "Theorem",
+          "name": "Bayes' rule with extra conditioning",
+          "description": "For events $A, B, E$ with $\\mathbb{P}(A \\cap E) > 0$ and $\\mathbb{P}(B\\cap E) > 0$, $\\mathbb{P}(A \\mid B \\cap E) = \\frac{\\mathbb{P}(B \\mid A\\cap E)\\,\\mathbb{P}(A \\mid E)}{\\mathbb{P}(B \\mid E)}$.",
+          "prerequisites": [
+            "5.4.1"
+          ]
+        },
+        {
+          "number": "5.4.7",
+          "kind": "Theorem",
+          "name": "Law of total probability with additional conditioning",
+          "description": "Let $A, E$ be events with $\\mathbb{P}(E) > 0$ and let $\\{B_i : i \\in I\\}$ be a partition of $\\Omega$ with $\\mathbb{P}(B_i \\cap E) > 0$ for all $i \\in I$. Then $\\mathbb{P}(A \\mid E) = \\sum_{i\\in I}\\frac{\\mathbb{P}(A\\cap B_i \\cap E)}{\\mathbb{P}(E)} = \\sum_{i\\in I}\\mathbb{P}(A \\mid B_i\\cap E)\\,\\mathbb{P}(B_i \\mid E)$.",
+          "prerequisites": [
+            "5.4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Independence",
+      "results": [
+        {
+          "number": "6.1.1",
+          "kind": "Definition",
+          "name": "Independent events",
+          "description": "Events $A$ and $B$ are independent if $\\mathbb{P}(A\\cap B) = \\mathbb{P}(A)\\mathbb{P}(B)$, and dependent otherwise. If $\\mathbb{P}(A), \\mathbb{P}(B) > 0$ this is equivalent to $\\mathbb{P}(A\\mid B) = \\mathbb{P}(A)$ and $\\mathbb{P}(B \\mid A) = \\mathbb{P}(B)$, but the product definition does not require nonzero probabilities.",
+          "prerequisites": [
+            "5.1.1"
+          ]
+        },
+        {
+          "number": "6.1.3",
+          "kind": "Theorem",
+          "name": "Complements of independent events are independent",
+          "description": "If the events $A$ and $B$ are independent, then so are each of the pairs $A^c$ and $B$; $A$ and $B^c$; and $A^c$ and $B^c$.",
+          "prerequisites": [
+            "6.1.1",
+            "5.4.4"
+          ]
+        },
+        {
+          "number": "6.1.4",
+          "kind": "Definition",
+          "name": "Independence of several events (mutual independence)",
+          "description": "A finite collection of events $A_1, \\dots, A_n$ is independent if $\\mathbb{P}(A_{i_1}\\cap A_{i_2}\\cap\\cdots\\cap A_{i_k}) = \\mathbb{P}(A_{i_1})\\mathbb{P}(A_{i_2})\\cdots\\mathbb{P}(A_{i_k})$ for every subcollection $\\{i_1, \\dots, i_k\\}$ of $\\{1, \\dots, n\\}$, $k = 1, \\dots, n$. A countable or uncountably infinite collection of events is independent if each finite subcollection is independent.",
+          "prerequisites": [
+            "6.1.1"
+          ]
+        },
+        {
+          "number": "6.1.5",
+          "kind": "Remark",
+          "name": "Pairwise independence does not imply independence",
+          "description": "Pairwise independence of $(A_i, A_j)$ for all $i \\ne j$ is in general not sufficient for the independence of $(A_1, \\dots, A_n)$. For example, rolling two fair dice, the events first roll odd, second roll odd and sum odd are pairwise independent but not independent.",
+          "prerequisites": [
+            "6.1.4"
+          ]
+        },
+        {
+          "number": "6.1.8",
+          "kind": "Definition",
+          "name": "Conditional independence of events",
+          "description": "Let $A, B, C \\in \\mathcal{F}$ with $\\mathbb{P}(C) > 0$. Then $A$ and $B$ are conditionally independent given $C$ if $\\mathbb{P}(A\\cap B \\mid C) = \\mathbb{P}(A\\mid C)\\mathbb{P}(B \\mid C)$. If in addition $\\mathbb{P}(B\\cap C) > 0$, this is equivalent to $\\mathbb{P}(A \\mid B \\cap C) = \\mathbb{P}(A \\mid C)$.",
+          "prerequisites": [
+            "5.1.1"
+          ]
+        },
+        {
+          "number": "6.1.10",
+          "kind": "Definition",
+          "name": "Set difference",
+          "description": "For sets $A, B \\subseteq \\Omega$, the set difference is $A \\setminus B = \\{\\omega \\in \\Omega : \\omega \\in A \\text{ and } \\omega \\notin B\\} = A \\cap B^c$."
+        },
+        {
+          "number": "6.1.11",
+          "kind": "Lemma",
+          "name": "Countable union as a disjoint union",
+          "description": "Let $A_1, A_2, \\dots \\in \\mathcal{F}$ and define $D_1 = A_1$, $D_2 = A_2 \\setminus A_1$, $D_3 = A_3 \\setminus (A_1 \\cup A_2)$, and so on. Then the $D_i$ are disjoint and $\\bigcup_{i=1}^n A_i = \\bigcup_{i=1}^n D_i$ for $n$ any positive integer or $\\infty$.",
+          "prerequisites": [
+            "6.1.10"
+          ]
+        },
+        {
+          "number": "6.1.12",
+          "kind": "Definition",
+          "name": "Increasing and decreasing sequences of sets",
+          "description": "A sequence of sets $(A_i)_{i=1}^\\infty$ increases to $A$, written $A_i \\uparrow A$, if $A_1 \\subseteq A_2 \\subseteq \\cdots$ and $\\bigcup_{i=1}^\\infty A_i = A$. It decreases to $A$, written $A_i \\downarrow A$, if $A_1 \\supseteq A_2 \\supseteq \\cdots$ and $\\bigcap_{i=1}^\\infty A_i = A$. Note $A_i \\uparrow A$ if and only if $A_i^c \\downarrow A^c$."
+        },
+        {
+          "number": "6.1.16",
+          "kind": "Theorem",
+          "name": "Continuity of the probability measure",
+          "description": "If $A_1, A_2, \\dots \\in \\mathcal{F}$ and $A_i \\uparrow A$ or $A_i \\downarrow A$, then $\\lim_{i\\to\\infty}\\mathbb{P}(A_i) = \\mathbb{P}(A)$; that is, $\\lim_{i\\to\\infty}\\mathbb{P}(A_i) = \\mathbb{P}(\\lim_{i\\to\\infty} A_i)$, the set limit being the union or intersection respectively.",
+          "prerequisites": [
+            "6.1.11",
+            "6.1.12",
+            "4.2.1"
+          ]
+        },
+        {
+          "number": "6.1.17",
+          "kind": "Theorem",
+          "name": "Product rule for countably many independent events",
+          "description": "If $A_1, A_2, \\dots$ is a countably infinite collection of independent events, then $\\mathbb{P}\\left(\\bigcap_{i=1}^\\infty A_i\\right) = \\prod_{i=1}^\\infty \\mathbb{P}(A_i)$.",
+          "prerequisites": [
+            "6.1.4",
+            "6.1.16"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Discrete random variables",
+      "results": [
+        {
+          "number": "7.1.1",
+          "kind": "Definition",
+          "name": "Image and pre-image of a set under a function",
+          "description": "Let $f: \\mathcal{X} \\to \\mathcal{Y}$. For $A \\subseteq \\mathcal{X}$, the image of $A$ under $f$ is $f(A) = \\{f(x) : x \\in A\\}$, and $f(\\mathcal{X}) = \\mathrm{Im} f$ is the image of $f$. For $B \\subseteq \\mathcal{Y}$, the pre-image of $B$ under $f$ is $f^{-1}(B) = \\{x \\in \\mathcal{X} : f(x) \\in B\\}$, so $x \\in f^{-1}(B) \\Leftrightarrow f(x) \\in B$. The pre-image is defined for any function, not only invertible ones; one writes $f^{-1}(b)$ for $f^{-1}(\\{b\\})$."
+        },
+        {
+          "number": "7.1.2",
+          "kind": "Lemma",
+          "name": "Pre-image of a union",
+          "description": "For any function $f: \\mathcal{X}\\to\\mathcal{Y}$ and any collection of subsets $B_i \\subseteq \\mathcal{Y}$, $i \\in I$ (arbitrary index set), $f^{-1}\\left(\\bigcup_{i\\in I} B_i\\right) = \\bigcup_{i\\in I} f^{-1}(B_i)$.",
+          "prerequisites": [
+            "7.1.1"
+          ]
+        },
+        {
+          "number": "7.3.1",
+          "kind": "Definition",
+          "name": "Discrete random variable",
+          "description": "A discrete random variable on $(\\Omega, \\mathcal{F}, \\mathbb{P})$ is a mapping $X: \\Omega \\to \\mathbb{R}$ such that (i) its image $\\mathrm{Im} X = \\{X(\\omega) : \\omega \\in \\Omega\\}$ is a countable subset of $\\mathbb{R}$, and (ii) $X^{-1}(x) = \\{\\omega \\in \\Omega : X(\\omega) = x\\} \\in \\mathcal{F}$ for all $x \\in \\mathbb{R}$.",
+          "prerequisites": [
+            "7.1.1",
+            "4.2.2"
+          ]
+        },
+        {
+          "number": "7.3.4",
+          "kind": "Definition",
+          "name": "Probability mass function (pmf)",
+          "description": "The probability mass function of a discrete random variable $X$ is $p_X: \\mathbb{R}\\to[0,1]$, $p_X(x) = \\mathbb{P}(\\{\\omega \\in \\Omega : X(\\omega) = x\\}) = \\mathbb{P}(X^{-1}(x))$, written $\\mathbb{P}(X = x)$. It satisfies $p_X(x) = 0$ for $x \\notin \\mathrm{Im} X$ and $\\sum_{x\\in\\mathrm{Im}X} p_X(x) = 1$.",
+          "prerequisites": [
+            "7.3.1"
+          ]
+        },
+        {
+          "number": "7.3.6",
+          "kind": "Theorem",
+          "name": "Existence of a discrete random variable with a given pmf",
+          "description": "Let $I$ be a countable index set, $S = \\{s_i : i \\in I\\}$ a countable set of distinct real numbers and $\\{\\pi_i : i \\in I\\}$ numbers with $\\pi_i \\ge 0$ for all $i$ and $\\sum_{i\\in I}\\pi_i = 1$. Then there is a probability space $(\\Omega, \\mathcal{F}, \\mathbb{P})$ and a discrete random variable $X$ on it with $p_X(s_i) = \\pi_i$ for all $i \\in I$ and $p_X(s) = 0$ for $s \\notin S$ (take $\\Omega = S$, $\\mathcal{F} = \\mathcal{P}(\\Omega)$, $\\mathbb{P}(A) = \\sum_{i: s_i\\in A}\\pi_i$, $X(\\omega) = \\omega$).",
+          "prerequisites": [
+            "7.3.4"
+          ]
+        },
+        {
+          "number": "7.4.1",
+          "kind": "Definition",
+          "name": "Bernoulli distribution",
+          "description": "A discrete random variable $X$ has the Bernoulli distribution with parameter $p \\in (0,1)$, written $X \\sim \\mathrm{Bern}(p)$, if $\\mathrm{Im} X = \\{0, 1\\}$ and $\\mathbb{P}(X = 1) = p$, $\\mathbb{P}(X = 0) = 1 - p$, $p_X(x) = 0$ otherwise. It models a single trial with success probability $p$ (a Bernoulli trial).",
+          "prerequisites": [
+            "7.3.4"
+          ]
+        },
+        {
+          "number": "7.4.2",
+          "kind": "Definition",
+          "name": "Indicator variable of an event",
+          "description": "For an event $A \\in \\mathcal{F}$, the indicator variable of $A$ is $I_A(\\omega) = 1$ if $\\omega \\in A$ and $I_A(\\omega) = 0$ if $\\omega \\notin A$. Then $I_A \\sim \\mathrm{Bern}(\\mathbb{P}(A))$, since $\\mathbb{P}(I_A = 1) = \\mathbb{P}(A)$ and $\\mathbb{P}(I_A = 0) = 1 - \\mathbb{P}(A)$.",
+          "prerequisites": [
+            "7.4.1"
+          ]
+        },
+        {
+          "number": "7.4.3",
+          "kind": "Definition",
+          "name": "Binomial distribution",
+          "description": "A discrete random variable $X$ has the binomial distribution with parameters $n \\in \\mathbb{N}$ and $p \\in (0,1)$, written $X \\sim \\mathrm{Bin}(n, p)$, if $\\mathrm{Im} X = \\{0, 1, \\dots, n\\}$ and $\\mathbb{P}(X = x) = \\binom{n}{x}p^x(1-p)^{n-x}$ for $x \\in \\{0, 1, \\dots, n\\}$, and $0$ otherwise. It is the number of successes in $n$ independent Bernoulli trials with success probability $p$.",
+          "prerequisites": [
+            "7.4.1",
+            "3.3.10"
+          ]
+        },
+        {
+          "number": "7.4.4",
+          "kind": "Definition",
+          "name": "Hypergeometric distribution",
+          "description": "A discrete random variable $X$ has the hypergeometric distribution with parameters $N \\in \\mathbb{N}\\cup\\{0\\}$ and $K, n \\in \\{0, 1, \\dots, N\\}$, written $X \\sim \\mathrm{HGeom}(N, K, n)$, if $\\mathrm{Im} X = \\{\\max(0, n-(N-K)), \\dots, \\min(n, K)\\}$ and $\\mathbb{P}(X = x) = \\frac{\\binom{K}{x}\\binom{N-K}{n-x}}{\\binom{N}{n}}$ for $x \\in \\{0, \\dots, K\\}$ and $n - x \\in \\{0, \\dots, N-K\\}$, and $0$ otherwise. It is the number of white balls when drawing $n$ balls without replacement from an urn of $N$ balls of which $K$ are white ($N$ is the population size, $K$ the number of success states, $n$ the number of draws).",
+          "prerequisites": [
+            "3.3.10"
+          ]
+        },
+        {
+          "number": "7.4.6",
+          "kind": "Lemma",
+          "name": "Vandermonde's identity",
+          "description": "For $k, n, m \\in \\mathbb{N}\\cup\\{0\\}$ with $k \\le n + m$, $\\binom{m+n}{k} = \\sum_{i=0}^k\\binom{m}{i}\\binom{n}{k-i}$, using the convention $\\binom{m}{n} = 0$ if $n > m$.",
+          "prerequisites": [
+            "3.3.10",
+            "3.3.11"
+          ]
+        },
+        {
+          "number": "7.4.8",
+          "kind": "Definition",
+          "name": "Discrete uniform distribution",
+          "description": "Let $C$ be a finite nonempty set of numbers. A discrete random variable $X$ has the discrete uniform distribution on $C$, written $X \\sim \\mathrm{DUnif}(C)$, if $\\mathrm{Im} X = C$ and $\\mathbb{P}(X = x) = \\frac{1}{\\mathrm{card}(C)}$ for $x \\in C$, and $0$ otherwise. For $C = \\{1, \\dots, n\\}$, $\\mathbb{P}(X = x) = 1/n$.",
+          "prerequisites": [
+            "7.3.4"
+          ]
+        },
+        {
+          "number": "7.4.10",
+          "kind": "Definition",
+          "name": "Poisson distribution",
+          "description": "A discrete random variable $X$ has the Poisson distribution with parameter (rate or intensity) $\\lambda > 0$, written $X \\sim \\mathrm{Poi}(\\lambda)$, if $\\mathrm{Im} X = \\{0, 1, 2, \\dots\\}$ and $\\mathbb{P}(X = x) = \\frac{\\lambda^x}{x!}e^{-\\lambda}$ for $x = 0, 1, 2, \\dots$.",
+          "prerequisites": [
+            "7.3.4"
+          ]
+        },
+        {
+          "number": "7.4.11",
+          "kind": "Definition",
+          "name": "Geometric distribution",
+          "description": "A discrete random variable $X$ has the geometric distribution with parameter $p \\in (0,1)$, written $X \\sim \\mathrm{Geom}(p)$, if $\\mathrm{Im} X = \\mathbb{N}$ and $\\mathbb{P}(X = x) = (1-p)^{x-1}p$ for $x = 1, 2, \\dots$; it is the number of independent Bernoulli($p$) trials needed to obtain the first success. Warning: the number of failures $Y$ before the first success has $\\mathrm{Im} Y = \\mathbb{N}\\cup\\{0\\}$ and $\\mathbb{P}(Y = x) = (1-p)^x p$ for $x = 0, 1, 2, \\dots$.",
+          "prerequisites": [
+            "7.4.1"
+          ]
+        },
+        {
+          "number": "7.4.12",
+          "kind": "Definition",
+          "name": "Negative binomial distribution",
+          "description": "A discrete random variable $X$ has the negative binomial distribution with parameters $r \\in \\mathbb{N}$ and $p \\in (0,1)$, written $X \\sim \\mathrm{NBin}(r, p)$, if $\\mathrm{Im} X = \\mathbb{N}\\cup\\{0\\}$ and $\\mathbb{P}(X = x) = \\binom{x+r-1}{r-1}p^r(1-p)^x$ for $x = 0, 1, \\dots$. It is the number of failures in a sequence of independent Bernoulli($p$) trials before the $r$th success.",
+          "prerequisites": [
+            "7.4.1",
+            "3.3.10"
+          ]
+        },
+        {
+          "number": "7.4.14",
+          "kind": "Definition",
+          "name": "Generalised binomial coefficient",
+          "description": "For $\\alpha \\in \\mathbb{C}$ and $k \\in \\mathbb{N}$, $\\binom{\\alpha}{k} = \\frac{\\alpha(\\alpha-1)\\cdots(\\alpha-k+1)}{k!}$."
+        },
+        {
+          "number": "7.4.14b",
+          "kind": "Formula",
+          "name": "Generalised binomial formula",
+          "description": "For $\\alpha \\in \\mathbb{C}$ and $|x| < 1$, $(1+x)^\\alpha = \\sum_{k=0}^\\infty\\binom{\\alpha}{k}x^k$, with the generalised binomial coefficients of Definition 7.4.14.",
+          "prerequisites": [
+            "7.4.14"
+          ]
+        },
+        {
+          "number": "7.4.15",
+          "kind": "Lemma",
+          "name": "Negative binomial coefficient identity",
+          "description": "For $x \\in \\mathbb{N}\\cup\\{0\\}$ and $r \\in \\mathbb{N}$, $\\binom{x+r-1}{r-1} = (-1)^x\\binom{-r}{x}$. Together with the generalised binomial formula this shows that the $\\mathrm{NBin}(r, p)$ pmf sums to $p^r(1 + (p-1))^{-r} = 1$.",
+          "prerequisites": [
+            "7.4.14",
+            "7.4.14b",
+            "7.4.12"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Continuous random variables",
+      "results": [
+        {
+          "number": "8.1.1",
+          "kind": "Definition",
+          "name": "Random variable",
+          "description": "A random variable on $(\\Omega, \\mathcal{F}, \\mathbb{P})$ is a mapping $X: \\Omega \\to \\mathbb{R}$ such that $X^{-1}((-\\infty, x]) = \\{\\omega \\in \\Omega : X(\\omega) \\le x\\} \\in \\mathcal{F}$ for all $x \\in \\mathbb{R}$. Every discrete random variable is a random variable in this sense.",
+          "prerequisites": [
+            "7.3.1"
+          ]
+        },
+        {
+          "number": "8.1.3",
+          "kind": "Definition",
+          "name": "Cumulative distribution function (cdf)",
+          "description": "The cumulative distribution function of a random variable $X$ on $(\\Omega, \\mathcal{F}, \\mathbb{P})$ is $F_X: \\mathbb{R}\\to[0,1]$, $F_X(x) = \\mathbb{P}(\\{\\omega\\in\\Omega : X(\\omega)\\le x\\}) = \\mathbb{P}(X \\le x)$.",
+          "prerequisites": [
+            "8.1.1"
+          ]
+        },
+        {
+          "number": "8.1.5",
+          "kind": "Theorem",
+          "name": "Properties of the cdf",
+          "description": "For a random variable $X$ with cdf $F_X$: (1) $F_X$ is non-decreasing: $x \\le y \\Rightarrow F_X(x) \\le F_X(y)$; (2) $F_X$ is right-continuous: if $x_n \\downarrow x$ then $F_X(x_n) \\to F_X(x)$; (3) $\\lim_{x\\to-\\infty}F_X(x) = 0$ and $\\lim_{x\\to\\infty}F_X(x) = 1$.",
+          "prerequisites": [
+            "8.1.3",
+            "4.2.3",
+            "6.1.16"
+          ]
+        },
+        {
+          "number": "8.1.6",
+          "kind": "Remark",
+          "name": "Any function with the cdf properties is a cdf",
+          "description": "For any function $F$ satisfying the three conditions of Theorem 8.1.5 (non-decreasing, right-continuous, limits $0$ at $-\\infty$ and $1$ at $\\infty$) there is a probability space and a random variable on it with cdf $F$.",
+          "prerequisites": [
+            "8.1.5"
+          ]
+        },
+        {
+          "number": "8.1.7",
+          "kind": "Theorem",
+          "name": "Probability of an interval from the cdf",
+          "description": "For a random variable $X$ and $a < b$, $\\mathbb{P}(a < X \\le b) = F_X(b) - F_X(a)$.",
+          "prerequisites": [
+            "8.1.3"
+          ]
+        },
+        {
+          "number": "8.1.8",
+          "kind": "Remark",
+          "name": "Left limit of a cdf and jumps",
+          "description": "A cdf is right-continuous but not in general left-continuous: if $x_n \\uparrow x$ then $F_X(x_n) \\to \\mathbb{P}(X < x) = F_X(x) - \\mathbb{P}(X = x)$. Hence $F_X$ is (left) continuous at $x$ if and only if $\\mathbb{P}(X = x) = 0$.",
+          "prerequisites": [
+            "8.1.5",
+            "6.1.16"
+          ]
+        },
+        {
+          "number": "8.2.1",
+          "kind": "Definition",
+          "name": "Continuous random variable and probability density function (pdf)",
+          "description": "A random variable $X$ is continuous if its cdf can be written as $F_X(x) = \\mathbb{P}(X \\le x) = \\int_{-\\infty}^x f_X(u)\\,du$ for all $x \\in \\mathbb{R}$, where $f_X: \\mathbb{R}\\to\\mathbb{R}$ satisfies (i) $f_X(u) \\ge 0$ for all $u$ and (ii) $\\int_{-\\infty}^\\infty f_X(u)\\,du = 1$. Then $f_X$ is the probability density function (density) of $X$. By the fundamental theorem of calculus, $F_X'(x) = f_X(x)$ wherever $f_X$ is continuous. $f_X(x)$ is not a probability and may exceed 1; $\\mathbb{P}(x < X \\le x + dx) \\approx f_X(x)\\,dx$.",
+          "prerequisites": [
+            "8.1.3"
+          ]
+        },
+        {
+          "number": "8.2.3",
+          "kind": "Theorem",
+          "name": "Point probabilities of a continuous random variable are zero",
+          "description": "For a continuous random variable $X$ with density $f_X$, $\\mathbb{P}(X = x) = 0$ for all $x \\in \\mathbb{R}$, and $\\mathbb{P}(a \\le X \\le b) = \\int_a^b f_X(u)\\,du$ for all $a \\le b$. Consequently the cdf of a continuous random variable is continuous.",
+          "prerequisites": [
+            "8.2.1",
+            "8.1.7",
+            "6.1.16"
+          ]
+        },
+        {
+          "number": "8.3.1",
+          "kind": "Definition",
+          "name": "Uniform distribution",
+          "description": "A continuous random variable $X$ has the uniform distribution on $(a, b)$, $a < b$, written $X \\sim \\mathrm{U}(a, b)$, if $f_X(x) = \\frac{1}{b-a}$ for $a < x < b$ and $0$ otherwise. Its cdf is $F_X(x) = 0$ for $x \\le a$, $\\frac{x-a}{b-a}$ for $a < x < b$, and $1$ for $x \\ge b$.",
+          "prerequisites": [
+            "8.2.1"
+          ]
+        },
+        {
+          "number": "8.3.2",
+          "kind": "Definition",
+          "name": "Exponential distribution",
+          "description": "A continuous random variable $X$ has the exponential distribution with parameter $\\lambda > 0$, written $X \\sim \\mathrm{Exp}(\\lambda)$, if $f_X(x) = \\lambda e^{-\\lambda x}$ for $x > 0$ and $0$ otherwise. Its cdf is $F_X(x) = 1 - e^{-\\lambda x}$ for $x > 0$ and $0$ for $x \\le 0$.",
+          "prerequisites": [
+            "8.2.1"
+          ]
+        },
+        {
+          "number": "8.3.2b",
+          "kind": "Definition",
+          "name": "Gamma function",
+          "description": "For $t > 0$ the Gamma function is $\\Gamma(t) = \\int_0^\\infty x^{t-1}e^{-x}\\,dx$. It satisfies $\\Gamma(t) = (t-1)\\Gamma(t-1)$ for $t > 1$, and $\\Gamma(t) = (t-1)!$ for $t \\in \\mathbb{N}$."
+        },
+        {
+          "number": "8.3.3",
+          "kind": "Definition",
+          "name": "Gamma distribution",
+          "description": "A continuous random variable $X$ has the Gamma distribution with shape $\\alpha > 0$ and rate $\\beta > 0$, written $X \\sim \\mathrm{Gamma}(\\alpha, \\beta)$, if $f_X(x) = \\frac{\\beta^\\alpha}{\\Gamma(\\alpha)}x^{\\alpha-1}e^{-\\beta x}$ for $x > 0$ and $0$ otherwise. Its cdf has no closed form. When $\\alpha = n \\in \\mathbb{N}$ it is the Erlang distribution, with density $\\frac{\\beta^n}{(n-1)!}x^{n-1}e^{-\\beta x}$ for $x > 0$.",
+          "prerequisites": [
+            "8.3.2b",
+            "8.2.1"
+          ]
+        },
+        {
+          "number": "8.3.4",
+          "kind": "Definition",
+          "name": "Chi-squared distribution",
+          "description": "A continuous random variable $X$ has the chi-squared distribution with $n \\in \\mathbb{N}$ degrees of freedom, written $X \\sim \\chi^2(n)$ or $\\chi^2_n$, if $f_X(x) = \\frac{1}{2\\Gamma(n/2)}\\left(\\frac{x}{2}\\right)^{n/2-1}e^{-x/2}$ for $x > 0$ and $0$ otherwise. Its cdf has no closed form. The $\\chi^2(n)$ distribution is the same as $\\mathrm{Gamma}(n/2, 1/2)$.",
+          "prerequisites": [
+            "8.3.3"
+          ]
+        },
+        {
+          "number": "8.3.5",
+          "kind": "Definition",
+          "name": "F-distribution",
+          "description": "A continuous random variable $X$ has the F-distribution with $d_1, d_2 > 0$ degrees of freedom (not necessarily integers), written $X \\sim F(d_1, d_2)$ or $F_{d_1,d_2}$, if $f_X(x) = \\frac{\\Gamma\\left(\\frac{d_1+d_2}{2}\\right)}{\\Gamma\\left(\\frac{d_1}{2}\\right)\\Gamma\\left(\\frac{d_2}{2}\\right)}\\left(\\frac{d_1}{d_2}\\right)^{d_1/2}\\frac{x^{d_1/2-1}}{\\left(1+\\frac{d_1}{d_2}x\\right)^{(d_1+d_2)/2}}$ for $x > 0$ and $0$ otherwise. Its cdf has no closed form. If $X_1 \\sim \\chi^2_n$ and $X_2 \\sim \\chi^2_m$ are independent then $\\frac{X_1/n}{X_2/m} \\sim F_{n,m}$.",
+          "prerequisites": [
+            "8.3.2b",
+            "8.3.4"
+          ]
+        },
+        {
+          "number": "8.3.5b",
+          "kind": "Definition",
+          "name": "Beta function",
+          "description": "For $\\alpha, \\beta > 0$ the Beta function is $B(\\alpha, \\beta) = \\int_0^1 x^{\\alpha-1}(1-x)^{\\beta-1}\\,dx = \\frac{\\Gamma(\\alpha)\\Gamma(\\beta)}{\\Gamma(\\alpha+\\beta)}$.",
+          "prerequisites": [
+            "8.3.2b"
+          ]
+        },
+        {
+          "number": "8.3.6",
+          "kind": "Definition",
+          "name": "Beta distribution",
+          "description": "A continuous random variable $X$ has the Beta distribution with parameters $\\alpha, \\beta > 0$, written $X \\sim \\mathrm{Beta}(\\alpha, \\beta)$, if $f_X(x) = \\frac{1}{B(\\alpha,\\beta)}x^{\\alpha-1}(1-x)^{\\beta-1}$ for $0 \\le x \\le 1$ and $0$ otherwise. Its cdf has no closed form.",
+          "prerequisites": [
+            "8.3.5b"
+          ]
+        },
+        {
+          "number": "8.3.7",
+          "kind": "Definition",
+          "name": "Standard normal distribution",
+          "description": "A random variable $X$ has the standard normal (standard Gaussian) distribution, $X \\sim \\mathrm{N}(0,1)$, if it has density $\\varphi(x) = \\frac{1}{\\sqrt{2\\pi}}e^{-x^2/2}$ for $x \\in \\mathbb{R}$. Its cdf $\\Phi(x) = \\frac{1}{\\sqrt{2\\pi}}\\int_{-\\infty}^x e^{-t^2/2}\\,dt$ has no explicit formula. By symmetry, $\\varphi(x) = \\varphi(-x)$ and $\\Phi(-x) = 1 - \\Phi(x)$.",
+          "prerequisites": [
+            "8.2.1"
+          ]
+        },
+        {
+          "number": "8.3.8",
+          "kind": "Definition",
+          "name": "Normal distribution",
+          "description": "Let $\\mu \\in \\mathbb{R}$ and $\\sigma > 0$. A random variable $X$ has the normal (Gaussian) distribution with mean $\\mu$ and variance $\\sigma^2$, written $X \\sim \\mathrm{N}(\\mu, \\sigma^2)$, if it has density $f(x) = \\frac{1}{\\sqrt{2\\pi\\sigma^2}}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$ for $x \\in \\mathbb{R}$.",
+          "prerequisites": [
+            "8.3.7"
+          ]
+        },
+        {
+          "number": "8.3.9",
+          "kind": "Definition",
+          "name": "Cauchy distribution",
+          "description": "A continuous random variable $X$ has the Cauchy distribution if $f_X(x) = \\frac{1}{\\pi(1+x^2)}$ for $x \\in \\mathbb{R}$; its cdf is $F_X(x) = \\frac{1}{\\pi}\\arctan(x) + \\frac{1}{2}$. If $X, Y \\sim \\mathrm{N}(0,1)$ are independent, then $X/Y$ has the Cauchy distribution.",
+          "prerequisites": [
+            "8.2.1"
+          ]
+        },
+        {
+          "number": "8.3.10",
+          "kind": "Definition",
+          "name": "Student's t-distribution",
+          "description": "A continuous random variable $X$ has the (Student's) t-distribution with $\\nu > 0$ degrees of freedom if $f_X(x) = \\frac{\\Gamma\\left(\\frac{\\nu+1}{2}\\right)}{\\sqrt{\\nu\\pi}\\,\\Gamma\\left(\\frac{\\nu}{2}\\right)}\\left(1 + \\frac{x^2}{\\nu}\\right)^{-\\frac{\\nu+1}{2}}$ for $x \\in \\mathbb{R}$. Its cdf has no closed form.",
+          "prerequisites": [
+            "8.3.2b"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Transformations of random variables",
+      "results": [
+        {
+          "number": "9.1.1",
+          "kind": "Theorem",
+          "name": "Distribution of a function of a discrete random variable",
+          "description": "Let $X$ be a discrete random variable on $(\\Omega, \\mathcal{F}, \\mathbb{P})$ and $g: \\mathbb{R}\\to\\mathbb{R}$ a deterministic function. Then $Y = g(X)$ is a discrete random variable with pmf $p_Y(y) = \\sum_{x\\in\\mathrm{Im}X:\\, g(x) = y}\\mathbb{P}(X = x)$ for $y \\in \\mathrm{Im} Y$, and $0$ otherwise. If $g$ is bijective, $p_Y(y) = p_X(g^{-1}(y))$.",
+          "prerequisites": [
+            "7.3.4",
+            "7.1.2"
+          ]
+        },
+        {
+          "number": "9.2.1",
+          "kind": "Example",
+          "name": "Density of a linear transformation",
+          "description": "Let $X$ be a continuous random variable, $a > 0$, $b \\in \\mathbb{R}$ and $Y = aX + b$. Then $F_Y(y) = F_X\\left(\\frac{y-b}{a}\\right)$ and $f_Y(y) = \\frac{1}{a}f_X\\left(\\frac{y-b}{a}\\right)$.",
+          "prerequisites": [
+            "8.2.1"
+          ]
+        },
+        {
+          "number": "9.2.2",
+          "kind": "Theorem",
+          "name": "Density of a monotone transformation (change of variables)",
+          "description": "Suppose $X$ is a continuous random variable with density $f_X$, and $g: \\mathbb{R}\\to\\mathbb{R}$ is strictly increasing or strictly decreasing and differentiable, with inverse $g^{-1}$. Then $Y = g(X)$ has density $f_Y(y) = f_X(g^{-1}(y))\\left|\\frac{d}{dy}[g^{-1}(y)]\\right|$ for all $y \\in \\mathbb{R}$. The term $\\left|\\frac{d}{dy}g^{-1}(y)\\right|$ is called the Jacobian of the transformation; with $x = g^{-1}(y)$ this reads $f_Y(y) = f_X(x)\\left|\\frac{dx}{dy}\\right|$.",
+          "prerequisites": [
+            "8.2.1"
+          ]
+        },
+        {
+          "number": "9.2.5",
+          "kind": "Remark",
+          "name": "Cdf method for non-monotone transformations",
+          "description": "If $X$ is continuous and $g$ is not necessarily strictly monotone, the cdf of $Y = g(X)$ is $F_Y(y) = \\mathbb{P}(g(X) \\le y) = \\int_{\\{x\\in\\mathrm{Im}X:\\, g(x)\\le y\\}}f_X(x)\\,dx$; if $Y$ is continuous its density is obtained by differentiating $F_Y$.",
+          "prerequisites": [
+            "9.2.2"
+          ]
+        },
+        {
+          "number": "9.2.6",
+          "kind": "Example",
+          "name": "Square of a standard normal is chi-squared with one degree of freedom",
+          "description": "If $X \\sim \\mathrm{N}(0,1)$ and $Y = X^2$, then for $y \\ge 0$, $F_Y(y) = \\Phi(\\sqrt{y}) - \\Phi(-\\sqrt{y})$ and $f_Y(y) = \\frac{1}{\\sqrt{2\\pi y}}\\exp\\left(-\\frac{y}{2}\\right)$ (and $f_Y(y) = 0$ for $y < 0$), which is the density of a $\\chi^2_1$ random variable.",
+          "prerequisites": [
+            "9.2.5",
+            "8.3.7",
+            "8.3.4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Expectation of random variables",
+      "results": [
+        {
+          "number": "10.1.1",
+          "kind": "Definition",
+          "name": "Expectation of a discrete random variable",
+          "description": "For a discrete random variable $X$, the expectation (expected value, mean) is $\\mathbb{E}(X) = \\sum_{x\\in\\mathrm{Im}X}x\\,\\mathbb{P}(X = x) = \\sum_x x\\,p_X(x)$, whenever the sum converges absolutely, i.e. $\\sum_{x\\in\\mathrm{Im}X}|x|\\,\\mathbb{P}(X = x) < \\infty$.",
+          "prerequisites": [
+            "7.3.4"
+          ]
+        },
+        {
+          "number": "10.1.2",
+          "kind": "Definition",
+          "name": "Expectation of a continuous random variable",
+          "description": "For a continuous random variable $X$ with density $f_X$, the expectation is $\\mathbb{E}(X) = \\int_{-\\infty}^\\infty x f_X(x)\\,dx$, provided $\\int_{-\\infty}^\\infty |x| f_X(x)\\,dx < \\infty$.",
+          "prerequisites": [
+            "8.2.1"
+          ]
+        },
+        {
+          "number": "10.1.4",
+          "kind": "Remark",
+          "name": "Infinite expectations via positive and negative parts",
+          "description": "For a non-negative discrete or continuous random variable, $\\mathbb{E}(X) = \\sum_{x\\ge0}x\\,p_X(x)$ or $\\int_0^\\infty x f_X(x)\\,dx$ is allowed to equal $+\\infty$. For general $X$, write $X^+ = \\max\\{0, X\\}$ and $X^- = \\max\\{0, -X\\}$, so $X = X^+ - X^-$, and define $\\mathbb{E}(X) = \\mathbb{E}(X^+) - \\mathbb{E}(X^-)$ unless this is of the form $\\infty - \\infty$, in which case the expectation is undefined.",
+          "prerequisites": [
+            "10.1.1",
+            "10.1.2"
+          ]
+        },
+        {
+          "number": "10.2.1",
+          "kind": "Theorem",
+          "name": "Law of the unconscious statistician (LOTUS), discrete case",
+          "description": "Let $X$ be a discrete random variable and $g: \\mathbb{R}\\to\\mathbb{R}$. Then $\\mathbb{E}(g(X)) = \\sum_{x\\in\\mathrm{Im}X}g(x)\\,\\mathbb{P}(X = x)$, whenever the sum converges absolutely.",
+          "prerequisites": [
+            "10.1.1",
+            "9.1.1"
+          ]
+        },
+        {
+          "number": "10.2.4",
+          "kind": "Theorem",
+          "name": "Law of the unconscious statistician (LOTUS), continuous case",
+          "description": "Let $X$ be a continuous random variable with density $f_X$ and $g: \\mathbb{R}\\to\\mathbb{R}$ (such that $g(X)$ is a continuous random variable). Then $\\mathbb{E}(g(X)) = \\int_{-\\infty}^\\infty g(x) f_X(x)\\,dx$, provided $\\int_{-\\infty}^\\infty |g(x)| f_X(x)\\,dx < \\infty$.",
+          "prerequisites": [
+            "10.1.2"
+          ]
+        },
+        {
+          "number": "10.2.5",
+          "kind": "Example",
+          "name": "kth moment",
+          "description": "For $k \\in \\mathbb{N}$, $\\mathbb{E}(X^k)$ (computed by LOTUS with $g(x) = x^k$) is called the $k$th moment of $X$, provided it exists.",
+          "prerequisites": [
+            "10.2.1",
+            "10.2.4"
+          ]
+        },
+        {
+          "number": "10.2.6",
+          "kind": "Theorem",
+          "name": "Positivity and linearity of expectation for one random variable",
+          "description": "Let $X$ be a discrete or continuous random variable with finite expectation. (1) If $X$ is non-negative, then $\\mathbb{E}(X) \\ge 0$. (2) For $a, b \\in \\mathbb{R}$, $\\mathbb{E}(aX + b) = a\\,\\mathbb{E}(X) + b$.",
+          "prerequisites": [
+            "10.2.1",
+            "10.2.4"
+          ]
+        },
+        {
+          "number": "10.3.1",
+          "kind": "Definition",
+          "name": "Variance",
+          "description": "For a discrete or continuous random variable $X$, the variance is $\\mathrm{Var}(X) = \\mathbb{E}[(X - \\mathbb{E}(X))^2]$, provided it exists; often $\\sigma^2 = \\mathrm{Var}(X)$. It is always non-negative, and a constant random variable has variance $0$.",
+          "prerequisites": [
+            "10.2.6"
+          ]
+        },
+        {
+          "number": "10.3.2",
+          "kind": "Theorem",
+          "name": "Computational formula for the variance",
+          "description": "For a discrete or continuous random variable $X$ with finite variance, $\\mathrm{Var}(X) = \\mathbb{E}(X^2) - [\\mathbb{E}(X)]^2$.",
+          "prerequisites": [
+            "10.3.1",
+            "10.2.1",
+            "10.2.4"
+          ]
+        },
+        {
+          "number": "10.3.3",
+          "kind": "Theorem",
+          "name": "Variance of a linear transformation",
+          "description": "Let $X$ be a discrete or continuous random variable with finite variance and $a, b \\in \\mathbb{R}$. Then $\\mathrm{Var}(aX + b) = a^2\\,\\mathrm{Var}(X)$.",
+          "prerequisites": [
+            "10.3.1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Bridging lecture: Multivariate calculus",
+      "results": [
+        {
+          "number": "11.2",
+          "kind": "Formula",
+          "name": "Changing the order of integration in a double integral",
+          "description": "Let $A \\subseteq \\mathbb{R}^2$ and $f: \\mathbb{R}^2 \\to \\mathbb{R}$. Under mild conditions the order of integration does not matter, $\\iint_A f(x,y)\\,dx\\,dy = \\iint_A f(x,y)\\,dy\\,dx$, and the double integral can be computed as iterated one-variable integrals (the limits must be read off from $A$ when switching the order). Similarly, under mild assumptions mixed partial derivatives agree: $\\frac{\\partial^2 f}{\\partial x\\partial y} = \\frac{\\partial^2 f}{\\partial y\\partial x}$."
+        },
+        {
+          "number": "11.3.1",
+          "kind": "Formula",
+          "name": "Change of variables formula for double integrals (Jacobian determinant)",
+          "description": "Let $T(x,y) = (u(x,y), v(x,y))$ be a bijection from $D \\subseteq \\mathbb{R}^2$ onto $S \\subseteq \\mathbb{R}^2$ with inverse $(x, y) = (x(u,v), y(u,v))$. The Jacobian determinant of $T^{-1}$ is $J(u,v) = \\det\\frac{\\partial(x,y)}{\\partial(u,v)} = \\frac{\\partial x}{\\partial u}\\frac{\\partial y}{\\partial v} - \\frac{\\partial x}{\\partial v}\\frac{\\partial y}{\\partial u}$. Under mild conditions (the partial derivatives exist and are continuous and $J$ is never $0$), $\\iint_D f(x,y)\\,dx\\,dy = \\iint_S f(x(u,v), y(u,v))\\,|J(u,v)|\\,du\\,dv$. For polar coordinates $x = r\\cos\\theta$, $y = r\\sin\\theta$, $J(r,\\theta) = r$."
+        },
+        {
+          "number": "11.3.2",
+          "kind": "Formula",
+          "name": "Gaussian integral",
+          "description": "Using polar coordinates, $\\int_{-\\infty}^\\infty\\int_{-\\infty}^\\infty\\exp\\left(-\\frac{1}{2}(x^2+y^2)\\right)dx\\,dy = 2\\pi$, hence $\\int_{-\\infty}^\\infty e^{-x^2/2}\\,dx = \\sqrt{2\\pi}$ and the standard normal density satisfies $\\int_{-\\infty}^\\infty\\frac{1}{\\sqrt{2\\pi}}e^{-x^2/2}\\,dx = 1$.",
+          "prerequisites": [
+            "11.3.1",
+            "8.3.7"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Multivariate random variables",
+      "results": [
+        {
+          "number": "12.1.1",
+          "kind": "Definition",
+          "name": "Joint distribution function",
+          "description": "The joint distribution function of the random vector $(X, Y)$ is $F_{X,Y}: \\mathbb{R}^2\\to[0,1]$, $F_{X,Y}(x,y) = \\mathbb{P}(X \\le x, Y \\le y)$. For $\\mathbf{X} = (X_1, \\dots, X_n)$ it is $F_{\\mathbf{X}}(\\mathbf{x}) = \\mathbb{P}(X_1 \\le x_1, \\dots, X_n \\le x_n)$ for $\\mathbf{x} \\in \\mathbb{R}^n$.",
+          "prerequisites": [
+            "8.1.3"
+          ]
+        },
+        {
+          "number": "12.1.1b",
+          "kind": "Proposition",
+          "name": "Properties of the joint distribution function and marginal cdfs",
+          "description": "A joint distribution function $F_{X,Y}$ is non-decreasing in each variable ($F_{X,Y}(x_1,y_1) \\le F_{X,Y}(x_2,y_2)$ if $x_1 \\le x_2$ and $y_1 \\le y_2$); continuous from above; satisfies $\\lim_{x,y\\to-\\infty}F_{X,Y}(x,y) = 0$ and $\\lim_{x,y\\to\\infty}F_{X,Y}(x,y) = 1$; and determines the marginals: $F_X(x) = \\lim_{y\\to\\infty}F_{X,Y}(x,y)$ and $F_Y(y) = \\lim_{x\\to\\infty}F_{X,Y}(x,y)$.",
+          "prerequisites": [
+            "12.1.1"
+          ]
+        },
+        {
+          "number": "12.2.1",
+          "kind": "Definition",
+          "name": "Independence of random variables",
+          "description": "Random variables $X$ and $Y$ are independent if and only if $\\mathbb{P}(X \\le x, Y \\le y) = \\mathbb{P}(X\\le x)\\mathbb{P}(Y \\le y)$ for all $x, y \\in \\mathbb{R}$, i.e. $F_{X,Y}(x,y) = F_X(x)F_Y(y)$. Random variables $X_1, \\dots, X_n$ are independent if $F_{\\mathbf{X}}(\\mathbf{x}) = F_{X_1}(x_1)\\cdots F_{X_n}(x_n)$ for all $\\mathbf{x}\\in\\mathbb{R}^n$.",
+          "prerequisites": [
+            "12.1.1",
+            "6.1.1"
+          ]
+        },
+        {
+          "number": "12.2.2",
+          "kind": "Definition",
+          "name": "Pairwise independence of random variables",
+          "description": "Random variables $X_1, \\dots, X_n$ ($n > 2$) are pairwise independent if $F_{X_i,X_j}(x_i,x_j) = F_{X_i}(x_i)F_{X_j}(x_j)$ for all $x_i, x_j \\in \\mathbb{R}$ whenever $i \\ne j$. Independence implies pairwise independence, but not conversely in general.",
+          "prerequisites": [
+            "12.2.1"
+          ]
+        },
+        {
+          "number": "12.2.4",
+          "kind": "Definition",
+          "name": "Independence of a family of random variables",
+          "description": "Let $I \\subset \\mathbb{R}$ be an index set. A family $\\{X_i : i \\in I\\}$ of random variables is independent if for all finite subsets $J \\subseteq I$ and all $x_j \\in \\mathbb{R}$, $j \\in J$, $\\mathbb{P}\\left(\\bigcap_{j\\in J}\\{X_j \\le x_j\\}\\right) = \\prod_{j\\in J}\\mathbb{P}(X_j \\le x_j)$.",
+          "prerequisites": [
+            "12.2.1"
+          ]
+        },
+        {
+          "number": "12.2.5",
+          "kind": "Remark",
+          "name": "Functions of independent random variables are independent",
+          "description": "If $X_1, \\dots, X_n$ are independent and $f_i: \\mathbb{R}\\to\\mathbb{R}$, $i = 1, \\dots, n$, are continuous functions, then $Y_1 = f_1(X_1), \\dots, Y_n = f_n(X_n)$ are also independent.",
+          "prerequisites": [
+            "12.2.1"
+          ]
+        },
+        {
+          "number": "12.3.1",
+          "kind": "Definition",
+          "name": "Joint probability mass function and marginal pmfs",
+          "description": "For discrete random variables $X, Y$ on $(\\Omega, \\mathcal{F}, \\mathbb{P})$, the joint pmf is $p_{X,Y}(x,y) = \\mathbb{P}(X = x, Y = y)$. It satisfies $p_{X,Y}(x,y)\\ge0$ and $\\sum_x\\sum_y p_{X,Y}(x,y) = 1$. The marginal pmfs are $p_X(x) = \\sum_y p_{X,Y}(x,y)$ and $p_Y(y) = \\sum_x p_{X,Y}(x,y)$, and for nice sets $A \\subseteq \\mathbb{R}^2$, $\\mathbb{P}((X,Y)\\in A) = \\sum_{(x,y)\\in A}\\mathbb{P}(X = x, Y = y)$.",
+          "prerequisites": [
+            "7.3.4"
+          ]
+        },
+        {
+          "number": "12.3.2",
+          "kind": "Definition",
+          "name": "Independence of discrete random variables",
+          "description": "Discrete random variables $X$ and $Y$ are independent if $\\mathbb{P}(X = x, Y = y) = \\mathbb{P}(X = x)\\mathbb{P}(Y = y)$ for all $x, y \\in \\mathbb{R}$, i.e. $p_{X,Y}(x,y) = p_X(x)p_Y(y)$; otherwise they are dependent.",
+          "prerequisites": [
+            "12.3.1",
+            "12.2.1"
+          ]
+        },
+        {
+          "number": "12.4.1",
+          "kind": "Definition",
+          "name": "Jointly continuous random vector and joint density",
+          "description": "The random vector $(X, Y)$ is (jointly) continuous if $F_{X,Y}(x,y) = \\int_{-\\infty}^x\\int_{-\\infty}^y f_{X,Y}(u,v)\\,dv\\,du$ for a function $f_{X,Y}$ with $f_{X,Y}(u,v) \\ge 0$ and $\\int_{-\\infty}^\\infty\\int_{-\\infty}^\\infty f_{X,Y}(u,v)\\,dv\\,du = 1$, the joint density. Typically $f_{X,Y}(x,y) = \\frac{\\partial^2}{\\partial x\\partial y}F_{X,Y}(x,y)$ where this exists (and $0$ otherwise); $\\mathbb{P}((X,Y)\\in A) = \\iint_A f_{X,Y}(x,y)\\,dx\\,dy$ for nice $A$; and the marginal densities are $f_X(x) = \\int_{-\\infty}^\\infty f_{X,Y}(x,v)\\,dv$ and $f_Y(y) = \\int_{-\\infty}^\\infty f_{X,Y}(u,y)\\,du$.",
+          "prerequisites": [
+            "12.1.1",
+            "8.2.1"
+          ]
+        },
+        {
+          "number": "12.4.1b",
+          "kind": "Proposition",
+          "name": "Independence of jointly continuous random variables (factorisation of the density)",
+          "description": "Jointly continuous random variables $X$ and $Y$ are independent if and only if their joint density factorises: $f_{X,Y}(x,y) = f_X(x)f_Y(y)$ for all $x, y \\in \\mathbb{R}$.",
+          "prerequisites": [
+            "12.4.1",
+            "12.2.1"
+          ]
+        },
+        {
+          "number": "12.4.1c",
+          "kind": "Theorem",
+          "name": "Bivariate transformation formula (joint density of transformed random vector)",
+          "description": "Let $(X, Y)$ be jointly continuous with density $f_{X,Y}$, let $U = u(X,Y)$, $V = v(X,Y)$, and suppose $T(x,y) = (u(x,y), v(x,y))$ is a bijection from $D = \\{(x,y) : f_{X,Y}(x,y) > 0\\}$ onto $S \\subseteq \\mathbb{R}^2$ with inverse $(x, y) = (x(u,v), y(u,v))$ and Jacobian determinant $J(u,v) = \\frac{\\partial x}{\\partial u}\\frac{\\partial y}{\\partial v} - \\frac{\\partial x}{\\partial v}\\frac{\\partial y}{\\partial u}$. Then $f_{U,V}(u,v) = f_{X,Y}(x(u,v), y(u,v))\\,|J(u,v)|$ for $(u,v) \\in S$ and $0$ otherwise. For example, if $X, Y \\sim \\mathrm{Exp}(1)$ are independent, then $U = X + Y \\sim \\mathrm{Gamma}(2,1)$ and $V = X/(X+Y) \\sim \\mathrm{U}(0,1)$ are independent.",
+          "prerequisites": [
+            "12.4.1",
+            "11.3.1"
+          ]
+        },
+        {
+          "number": "12.6.1",
+          "kind": "Theorem",
+          "name": "2D LOTUS, discrete case",
+          "description": "Let $X, Y$ be discrete random variables on $(\\Omega, \\mathcal{F}, \\mathbb{P})$ and $g: \\mathbb{R}^2\\to\\mathbb{R}$. Then $Z = g(X,Y)$ is a discrete random variable and $\\mathbb{E}(g(X,Y)) = \\sum_{x\\in\\mathrm{Im}X}\\sum_{y\\in\\mathrm{Im}Y}g(x,y)\\,\\mathbb{P}(X = x, Y = y)$.",
+          "prerequisites": [
+            "12.3.1",
+            "10.2.1"
+          ]
+        },
+        {
+          "number": "12.6.2",
+          "kind": "Theorem",
+          "name": "2D LOTUS, continuous case",
+          "description": "Let $X, Y$ be jointly continuous random variables with density $f_{X,Y}$ and $h: \\mathbb{R}^2\\to\\mathbb{R}$. Then $\\mathbb{E}[h(X,Y)] = \\int_{-\\infty}^\\infty\\int_{-\\infty}^\\infty h(x,y)f_{X,Y}(x,y)\\,dx\\,dy$.",
+          "prerequisites": [
+            "12.4.1",
+            "10.2.4"
+          ]
+        },
+        {
+          "number": "12.6.3",
+          "kind": "Theorem",
+          "name": "Linearity of expectation",
+          "description": "Let $X, Y$ be jointly discrete or jointly continuous random variables on $(\\Omega, \\mathcal{F}, \\mathbb{P})$ and $a, b \\in \\mathbb{R}$. Then $\\mathbb{E}(aX + bY) = a\\,\\mathbb{E}(X) + b\\,\\mathbb{E}(Y)$, provided $\\mathbb{E}(X)$ and $\\mathbb{E}(Y)$ exist. By induction, $\\mathbb{E}(a_1X_1 + \\cdots + a_nX_n) = a_1\\mathbb{E}(X_1) + \\cdots + a_n\\mathbb{E}(X_n)$ for random variables with finite expectations. No independence is needed.",
+          "prerequisites": [
+            "12.6.1",
+            "12.6.2"
+          ]
+        },
+        {
+          "number": "12.7.1",
+          "kind": "Definition",
+          "name": "Covariance and correlation",
+          "description": "For random variables $X, Y$ on the same sample space with means $\\mu_X = \\mathbb{E}(X)$ and $\\mu_Y = \\mathbb{E}(Y)$, the covariance is $\\mathrm{Cov}(X,Y) = \\mathbb{E}[(X-\\mu_X)(Y-\\mu_Y)]$ if this is finite, and the correlation is $\\mathrm{Cor}(X,Y) = \\frac{\\mathrm{Cov}(X,Y)}{\\sqrt{\\mathrm{Var}(X)\\mathrm{Var}(Y)}}$. Note $\\mathrm{Cov}(X,X) = \\mathrm{Var}(X)$.",
+          "prerequisites": [
+            "10.3.1"
+          ]
+        },
+        {
+          "number": "12.7.2",
+          "kind": "Theorem",
+          "name": "Computational formula for the covariance",
+          "description": "For jointly discrete or jointly continuous random variables $X, Y$ with finite expectations, $\\mathrm{Cov}(X,Y) = \\mathbb{E}(XY) - \\mathbb{E}(X)\\mathbb{E}(Y)$.",
+          "prerequisites": [
+            "12.7.1",
+            "12.6.3"
+          ]
+        },
+        {
+          "number": "12.7.4",
+          "kind": "Remark",
+          "name": "Independent random variables are uncorrelated, but not conversely",
+          "description": "Independent random variables always have zero covariance, but zero covariance does not in general imply independence; likewise $\\mathbb{E}(XY) = \\mathbb{E}(X)\\mathbb{E}(Y)$ does not in general imply that $X$ and $Y$ are independent.",
+          "prerequisites": [
+            "12.7.1"
+          ]
+        },
+        {
+          "number": "12.7.5",
+          "kind": "Theorem",
+          "name": "Expectation of a product of independent random variables",
+          "description": "Let $X, Y$ be independent, jointly discrete or jointly continuous random variables with finite expectations. Then $\\mathbb{E}(XY) = \\mathbb{E}(X)\\mathbb{E}(Y)$. By induction, if $X_1, \\dots, X_n$ are independent then $\\mathbb{E}(X_1\\cdots X_n) = \\mathbb{E}(X_1)\\cdots\\mathbb{E}(X_n)$.",
+          "prerequisites": [
+            "12.6.1",
+            "12.6.2",
+            "12.3.2",
+            "12.4.1b"
+          ]
+        },
+        {
+          "number": "12.7.7",
+          "kind": "Theorem",
+          "name": "Variance of a sum of random variables",
+          "description": "Let $X, Y$ be jointly discrete or jointly continuous random variables with finite variances. Then $\\mathrm{Var}(X + Y) = \\mathrm{Var}(X) + \\mathrm{Var}(Y) + 2\\,\\mathrm{Cov}(X,Y)$.",
+          "prerequisites": [
+            "12.7.1",
+            "12.6.3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Generating functions",
+      "results": [
+        {
+          "number": "13.1.1",
+          "kind": "Definition",
+          "name": "Probability generating function (pgf)",
+          "description": "Let $X$ be a discrete random variable with $\\mathrm{Im}X \\subseteq \\mathbb{N}\\cup\\{0\\}$ and $S_X = \\{s \\in \\mathbb{R} : \\sum_{x=0}^\\infty |s|^x\\mathbb{P}(X = x) < \\infty\\}$. The probability generating function of $X$ is $G_X: S_X\\to\\mathbb{R}$, $G_X(s) = \\mathbb{E}(s^X) = \\sum_{x=0}^\\infty s^x\\,\\mathbb{P}(X = x)$. It is well defined for $|s| \\le 1$, and $G_X(0) = \\mathbb{P}(X = 0)$, $G_X(1) = 1$.",
+          "prerequisites": [
+            "10.2.1"
+          ]
+        },
+        {
+          "number": "13.1.2",
+          "kind": "Theorem",
+          "name": "The pgf determines the distribution (uniqueness of pgfs)",
+          "description": "Let $X, Y$ be discrete random variables with $\\mathrm{Im}X, \\mathrm{Im}Y \\subseteq \\mathbb{N}\\cup\\{0\\}$ and pgfs $G_X, G_Y$. Then $G_X(s) = G_Y(s)$ for all $s \\in S_X\\cap S_Y$ if and only if $\\mathbb{P}(X = x) = \\mathbb{P}(Y = x)$ for all $x = 0, 1, 2, \\dots$. Indeed $\\frac{d^n}{ds^n}G_X(s)\\big|_{s=0} = n!\\,\\mathbb{P}(X = n)$.",
+          "prerequisites": [
+            "13.1.1"
+          ]
+        },
+        {
+          "number": "13.1.4",
+          "kind": "Example",
+          "name": "Pgf of the Bernoulli distribution",
+          "description": "If $X \\sim \\mathrm{Bern}(p)$ then $G_X(s) = 1 - p + sp$ for all $s \\in \\mathbb{R}$.",
+          "prerequisites": [
+            "13.1.1",
+            "7.4.1"
+          ]
+        },
+        {
+          "number": "13.1.5",
+          "kind": "Example",
+          "name": "Pgf of the binomial distribution",
+          "description": "If $X \\sim \\mathrm{Bin}(n, p)$ then $G_X(s) = (1 - p + sp)^n$ for all $s \\in \\mathbb{R}$, by the binomial theorem.",
+          "prerequisites": [
+            "13.1.1",
+            "7.4.3",
+            "3.3.11"
+          ]
+        },
+        {
+          "number": "13.1.6",
+          "kind": "Example",
+          "name": "Pgf of the Poisson distribution",
+          "description": "If $X \\sim \\mathrm{Poi}(\\lambda)$ then $G_X(s) = \\exp(\\lambda(s-1))$ for all $s \\in \\mathbb{R}$.",
+          "prerequisites": [
+            "13.1.1",
+            "7.4.10"
+          ]
+        },
+        {
+          "number": "13.1.7",
+          "kind": "Theorem",
+          "name": "Pgf of a sum of independent random variables",
+          "description": "Let $X, Y$ be independent discrete random variables with $\\mathrm{Im}X, \\mathrm{Im}Y \\subseteq \\mathbb{N}\\cup\\{0\\}$. Then $G_{X+Y}(s) = G_X(s)G_Y(s)$ for all $s \\in S_X\\cap S_Y$. More generally, for independent non-negative integer-valued $X_1, \\dots, X_n$, $G_{\\sum_{i=1}^nX_i}(s) = \\prod_{i=1}^nG_{X_i}(s)$ for all $s \\in \\bigcap_{i=1}^nS_{X_i}$.",
+          "prerequisites": [
+            "13.1.1",
+            "12.7.5"
+          ]
+        },
+        {
+          "number": "13.1.8",
+          "kind": "Theorem",
+          "name": "Factorial moments from the pgf",
+          "description": "Let $X$ be a discrete random variable with $\\mathrm{Im}X \\subseteq \\mathbb{N}\\cup\\{0\\}$ and $k \\in \\mathbb{N}$. Then $\\frac{d^k}{ds^k}G_X(s)\\big|_{s=1} = G_X^{(k)}(1) = \\mathbb{E}[X(X-1)\\cdots(X-k+1)]$; in particular $G_X'(1) = \\mathbb{E}(X)$.",
+          "prerequisites": [
+            "13.1.1"
+          ]
+        },
+        {
+          "number": "13.1.9",
+          "kind": "Example",
+          "name": "Variance from the pgf",
+          "description": "For a non-negative integer-valued random variable $X$, $G_X''(1) = \\mathbb{E}[X(X-1)] = \\mathbb{E}(X^2) - \\mathbb{E}(X)$, hence $\\mathrm{Var}(X) = G_X''(1) + G_X'(1) - (G_X'(1))^2$.",
+          "prerequisites": [
+            "13.1.8",
+            "10.3.2"
+          ]
+        },
+        {
+          "number": "13.1.10",
+          "kind": "Example",
+          "name": "Mean and variance of the Bernoulli, binomial and Poisson distributions",
+          "description": "Using pgfs: if $X \\sim \\mathrm{Bern}(p)$ then $\\mathbb{E}(X) = p$ and $\\mathrm{Var}(X) = p(1-p)$; if $X \\sim \\mathrm{Bin}(n,p)$ then $\\mathbb{E}(X) = np$ and $\\mathrm{Var}(X) = np(1-p)$; if $X \\sim \\mathrm{Poi}(\\lambda)$ then $\\mathbb{E}(X) = \\lambda$ and $\\mathrm{Var}(X) = \\lambda$.",
+          "prerequisites": [
+            "13.1.4",
+            "13.1.5",
+            "13.1.6",
+            "13.1.9"
+          ]
+        },
+        {
+          "number": "13.2.1",
+          "kind": "Definition",
+          "name": "Moment generating function (mgf)",
+          "description": "The moment generating function of a random variable $X$ is $M_X(t) = \\mathbb{E}(e^{tX})$, provided the expectation exists for all $|t| < \\epsilon$ for some $\\epsilon > 0$. It is computed as $\\sum_x e^{tx}p_X(x)$ if $X$ is discrete and $\\int_{-\\infty}^\\infty e^{tx}f_X(x)\\,dx$ if $X$ is continuous, whenever the sum or integral converges absolutely.",
+          "prerequisites": [
+            "10.2.1",
+            "10.2.4"
+          ]
+        },
+        {
+          "number": "13.2.2",
+          "kind": "Remark",
+          "name": "Relation between pgf and mgf",
+          "description": "For a discrete random variable $X$ with $\\mathrm{Im}X \\subseteq \\mathbb{N}\\cup\\{0\\}$, $M_X(t) = \\mathbb{E}((e^t)^X) = G_X(e^t)$.",
+          "prerequisites": [
+            "13.1.1",
+            "13.2.1"
+          ]
+        },
+        {
+          "number": "13.2.3",
+          "kind": "Remark",
+          "name": "Taylor expansion of the mgf",
+          "description": "If the mgf of $X$ exists in a neighbourhood of zero, then $M_X(t) = \\sum_{n=0}^\\infty\\mathbb{E}(X^n)\\frac{t^n}{n!}$, and comparing with the Taylor series $\\sum_{n=0}^\\infty M_X^{(n)}(0)\\frac{t^n}{n!}$ gives $M_X^{(n)}(0) = \\mathbb{E}(X^n)$.",
+          "prerequisites": [
+            "13.2.1"
+          ]
+        },
+        {
+          "number": "13.2.4",
+          "kind": "Example",
+          "name": "Mgf of the standard normal distribution",
+          "description": "If $X \\sim \\mathrm{N}(0,1)$ then $M_X(t) = e^{t^2/2}$ for all $t \\in \\mathbb{R}$ (by completing the square).",
+          "prerequisites": [
+            "13.2.1",
+            "8.3.7"
+          ]
+        },
+        {
+          "number": "13.2.5",
+          "kind": "Example",
+          "name": "Mgf of the exponential distribution",
+          "description": "If $X \\sim \\mathrm{Exp}(\\lambda)$ then $M_X(t) = \\frac{\\lambda}{\\lambda - t}$ for $t < \\lambda$ and $M_X(t) = \\infty$ for $t \\ge \\lambda$.",
+          "prerequisites": [
+            "13.2.1",
+            "8.3.2"
+          ]
+        },
+        {
+          "number": "13.2.6",
+          "kind": "Theorem",
+          "name": "Moments from the mgf",
+          "description": "If $X$ has an mgf, then for $k \\in \\mathbb{N}$ the $k$th moment is $\\mathbb{E}(X^k) = M_X^{(k)}(0) = \\frac{d^k}{dt^k}M_X(t)\\big|_{t=0}$.",
+          "prerequisites": [
+            "13.2.1"
+          ]
+        },
+        {
+          "number": "13.2.7",
+          "kind": "Theorem",
+          "name": "Mgf of a linear transformation",
+          "description": "For $a, b \\in \\mathbb{R}$, $M_{aX+b}(t) = e^{bt}M_X(at)$.",
+          "prerequisites": [
+            "13.2.1"
+          ]
+        },
+        {
+          "number": "13.2.8",
+          "kind": "Example",
+          "name": "Mgf and mean of the normal distribution",
+          "description": "If $Z \\sim \\mathrm{N}(0,1)$, $\\mu \\in \\mathbb{R}$, $\\sigma > 0$ and $X = \\mu + \\sigma Z$, then $M_X(t) = e^{\\mu t + \\sigma^2t^2/2}$, the mgf of an $\\mathrm{N}(\\mu, \\sigma^2)$ random variable, and $\\mathbb{E}(X) = M_X'(0) = \\mu$.",
+          "prerequisites": [
+            "13.2.4",
+            "13.2.7",
+            "13.2.6",
+            "8.3.8"
+          ]
+        },
+        {
+          "number": "13.2.9",
+          "kind": "Theorem",
+          "name": "Mgf of a sum of independent random variables",
+          "description": "If $X_1, \\dots, X_n$ are independent random variables with mgfs $M_{X_1}, \\dots, M_{X_n}$, then $M_{\\sum_{i=1}^nX_i}(t) = \\prod_{i=1}^nM_{X_i}(t)$.",
+          "prerequisites": [
+            "13.2.1",
+            "12.7.5",
+            "12.2.5"
+          ]
+        },
+        {
+          "number": "13.2.10",
+          "kind": "Theorem",
+          "name": "Characterisation theorem for mgfs (uniqueness)",
+          "description": "If the mgfs of random variables $X$ and $Y$ exist and $M_X(t) = M_Y(t)$ in a neighbourhood of zero, then $F_X(u) = F_Y(u)$ for all $u$; that is, the mgf characterises the distribution uniquely.",
+          "prerequisites": [
+            "13.2.1"
+          ]
+        },
+        {
+          "number": "13.3.1",
+          "kind": "Example",
+          "name": "Moments of the exponential distribution",
+          "description": "If $X \\sim \\mathrm{Exp}(1)$ then $M_X(t) = (1-t)^{-1} = \\sum_{n=0}^\\infty t^n$ for $|t| < 1$, so $\\mathbb{E}(X^n) = n!$. If $Y \\sim \\mathrm{Exp}(\\lambda)$ then $\\lambda Y \\sim \\mathrm{Exp}(1)$ and $\\mathbb{E}(Y^n) = \\frac{n!}{\\lambda^n}$ for all $n \\in \\mathbb{N}$; in particular the mean is $\\lambda^{-1}$ and the variance is $\\lambda^{-2}$.",
+          "prerequisites": [
+            "13.2.5",
+            "13.2.3"
+          ]
+        },
+        {
+          "number": "13.3.2",
+          "kind": "Example",
+          "name": "Moments of the standard normal distribution",
+          "description": "If $X \\sim \\mathrm{N}(0,1)$ then expanding $M_X(t) = e^{t^2/2}$ gives $\\mathbb{E}(X^{2n}) = \\frac{(2n)!}{2^nn!}$ and $\\mathbb{E}(X^{2n-1}) = 0$ for all $n \\in \\mathbb{N}$.",
+          "prerequisites": [
+            "13.2.4",
+            "13.2.3"
+          ]
+        },
+        {
+          "number": "13.3.3",
+          "kind": "Lemma",
+          "name": "Double factorial identity for normal moments",
+          "description": "For $n \\in \\mathbb{N}$, $\\frac{(2n)!}{2^nn!} = (2n-1)(2n-3)\\cdots3\\cdot1$; both sides count the ways to split $2n$ people into $n$ pairs."
+        },
+        {
+          "number": "13.3.3b",
+          "kind": "Definition",
+          "name": "Characteristic function and Laplace transform",
+          "description": "The characteristic function of a random variable $X$ is $\\phi_X(t) = \\mathbb{E}(e^{itX}) = \\mathbb{E}[\\cos(tX) + i\\sin(tX)]$ for $t \\in \\mathbb{R}$, where $i = \\sqrt{-1}$; it exists for all distributions. For a non-negative random variable $X$, the Laplace transform is $L_X(t) = \\mathbb{E}(e^{-tX})$ for $t \\ge 0$, and $L_X(t) = M_X(-t)$. For $X \\sim \\mathrm{Exp}(\\lambda)$, $L_X(t) = \\frac{\\lambda}{\\lambda+t}$.",
+          "prerequisites": [
+            "13.2.1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "title": "Conditional distribution and conditional expectation",
+      "results": [
+        {
+          "number": "14.1.1",
+          "kind": "Definition",
+          "name": "Conditional distribution and conditional expectation given an event",
+          "description": "Let $Y$ be a discrete random variable on $(\\Omega, \\mathcal{F}, \\mathbb{P})$ and $B \\in \\mathcal{F}$ with $\\mathbb{P}(B) > 0$. The conditional distribution of $Y$ given $B$ is $\\mathbb{P}(Y = y \\mid B) = \\frac{\\mathbb{P}(\\{Y = y\\}\\cap B)}{\\mathbb{P}(B)}$ for $y \\in \\mathbb{R}$, and the conditional expectation of $Y$ given $B$ is $\\mathbb{E}(Y\\mid B) = \\sum_{y\\in\\mathrm{Im}Y}y\\,\\mathbb{P}(Y = y\\mid B)$, provided the sum is absolutely convergent.",
+          "prerequisites": [
+            "5.1.1",
+            "10.1.1"
+          ]
+        },
+        {
+          "number": "14.1.2",
+          "kind": "Theorem",
+          "name": "Law of total expectation (partition form)",
+          "description": "Let $\\{B_i : i \\in I\\}$ be a partition of $\\Omega$ with $\\mathbb{P}(B_i) > 0$ for all $i$, and let $Y$ be a discrete random variable with finite expectation. Then $\\mathbb{E}(Y) = \\sum_{i\\in I}\\mathbb{E}(Y\\mid B_i)\\mathbb{P}(B_i)$, whenever the sum converges absolutely. In particular, for jointly discrete $X, Y$ with $\\mathbb{E}|Y| < \\infty$, $\\mathbb{E}(Y) = \\sum_{x:\\,\\mathbb{P}(X=x)>0}\\mathbb{E}(Y\\mid X = x)\\mathbb{P}(X = x)$.",
+          "prerequisites": [
+            "14.1.1",
+            "5.4.4"
+          ]
+        },
+        {
+          "number": "14.1.2b",
+          "kind": "Definition",
+          "name": "Conditional pmf and conditional expectation given X = x",
+          "description": "For jointly discrete $X, Y$ and $x$ with $p_X(x) > 0$, the conditional pmf of $Y$ given $X = x$ is $p_{Y\\mid X}(y\\mid x) = \\mathbb{P}(Y = y\\mid X = x) = \\frac{p_{X,Y}(x,y)}{p_X(x)}$, and $\\mathbb{E}(Y\\mid X = x) = \\sum_y y\\,p_{Y\\mid X}(y\\mid x)$ if absolutely convergent; conditional LOTUS gives $\\mathbb{E}(g(Y)\\mid X = x) = \\sum_y g(y)p_{Y\\mid X}(y\\mid x)$. $X$ and $Y$ are independent if and only if $\\mathbb{P}(Y = y\\mid X = x) = \\mathbb{P}(Y = y)$ for all $x, y$ with $\\mathbb{P}(X = x) > 0$, and $p_{Y\\mid X}(y\\mid x)p_X(x) = p_{X,Y}(x,y) = p_{X\\mid Y}(x\\mid y)p_Y(y)$ when $p_X(x), p_Y(y) > 0$.",
+          "prerequisites": [
+            "14.1.1",
+            "12.3.1",
+            "12.3.2"
+          ]
+        },
+        {
+          "number": "14.1.3",
+          "kind": "Example",
+          "name": "Poisson thinning (splitting a Poisson number of trials)",
+          "description": "If $N \\sim \\mathrm{Poi}(\\lambda)$ and, given $N = n$, each of the $n$ items is independently a success with probability $p \\in (0,1)$, so $X\\mid N = n \\sim \\mathrm{Bin}(n, p)$ and $Y = N - X$, then $X$ and $Y$ are independent with $X \\sim \\mathrm{Poi}(p\\lambda)$ and $Y \\sim \\mathrm{Poi}((1-p)\\lambda)$.",
+          "prerequisites": [
+            "5.4.4",
+            "7.4.3",
+            "7.4.10"
+          ]
+        },
+        {
+          "number": "14.2.1",
+          "kind": "Definition",
+          "name": "Conditional density and conditional distribution function",
+          "description": "For jointly continuous random variables $X, Y$, the conditional density of $Y$ given $X = x$ is $f_{Y\\mid X}(y\\mid x) = \\frac{f_{X,Y}(x,y)}{f_X(x)}$ for all $y \\in \\mathbb{R}$ and all $x$ with $f_X(x) > 0$; the conditional distribution function is $F_{Y\\mid X=x}(y\\mid x) = \\frac{\\int_{-\\infty}^yf_{X,Y}(x,v)\\,dv}{f_X(x)}$. $X$ and $Y$ are independent if and only if $f_{Y\\mid X}(y\\mid x) = f_Y(y)$ for all $x, y$ with $f_X(x) > 0$.",
+          "prerequisites": [
+            "12.4.1",
+            "12.4.1b"
+          ]
+        },
+        {
+          "number": "14.2.2",
+          "kind": "Remark",
+          "name": "Bayes' formula for densities",
+          "description": "For jointly continuous $X, Y$, $f_{Y\\mid X}(y\\mid x)f_X(x) = f_{X,Y}(x,y) = f_{X\\mid Y}(x\\mid y)f_Y(y)$, provided $f_X(x), f_Y(y) > 0$.",
+          "prerequisites": [
+            "14.2.1"
+          ]
+        },
+        {
+          "number": "14.2.3",
+          "kind": "Proposition",
+          "name": "Continuous law of total probability",
+          "description": "Let $(X, Y)$ be jointly continuous with joint density $f_{X,Y}$, marginal densities $f_X, f_Y$, and conditional distribution function $F_{Y\\mid X=x}$ of $Y$ given $X = x$. Then $\\mathbb{P}(Y \\le y) = \\int_{\\{x: f_X(x)>0\\}}F_{Y\\mid X=x}(y\\mid x)f_X(x)\\,dx$ for $y \\in \\mathbb{R}$.",
+          "prerequisites": [
+            "14.2.1"
+          ]
+        },
+        {
+          "number": "14.2.4",
+          "kind": "Definition",
+          "name": "Conditional expectation for continuous random variables",
+          "description": "For jointly continuous random variables $X, Y$ and $x$ with $f_X(x) > 0$, the conditional expectation of $Y$ given $X = x$ is $\\mathbb{E}(Y\\mid X = x) = \\int_{-\\infty}^\\infty y f_{Y\\mid X}(y\\mid x)\\,dy = \\int_{-\\infty}^\\infty y\\frac{f_{X,Y}(x,y)}{f_X(x)}\\,dy$.",
+          "prerequisites": [
+            "14.2.1"
+          ]
+        },
+        {
+          "number": "14.2.5",
+          "kind": "Theorem",
+          "name": "Law of total expectation (continuous case)",
+          "description": "For jointly continuous random variables $X, Y$ with $\\mathbb{E}|Y| < \\infty$, $\\mathbb{E}(Y) = \\int_{\\{x: f_X(x)>0\\}}\\mathbb{E}(Y\\mid X = x)f_X(x)\\,dx$.",
+          "prerequisites": [
+            "14.2.4"
+          ]
+        },
+        {
+          "number": "14.2.7",
+          "kind": "Example",
+          "name": "Standard bivariate normal distribution",
+          "description": "For $\\rho \\in (-1,1)$, the standard bivariate normal distribution has joint density $f_{X,Y}(x,y) = \\frac{1}{2\\pi\\sqrt{1-\\rho^2}}\\exp\\left(-\\frac{1}{2(1-\\rho^2)}(x^2 - 2\\rho xy + y^2)\\right)$ for $x, y \\in \\mathbb{R}$. Then $X, Y \\sim \\mathrm{N}(0,1)$; $Y\\mid X = x \\sim \\mathrm{N}(\\rho x, 1-\\rho^2)$, so $\\mathbb{E}(Y\\mid X = x) = \\rho x$; $\\mathrm{Cov}(X,Y) = \\rho$; and $X, Y$ are independent if and only if $\\rho = 0$, i.e. if and only if $\\mathbb{E}(XY) = \\mathbb{E}(X)\\mathbb{E}(Y)$.",
+          "prerequisites": [
+            "14.2.1",
+            "14.2.4",
+            "14.2.5",
+            "12.7.2",
+            "12.4.1b"
+          ]
+        },
+        {
+          "number": "14.2.8",
+          "kind": "Remark",
+          "name": "Uncorrelated normal random variables need not be independent",
+          "description": "If $(X, Y)$ is bivariate normal and $\\mathrm{Cov}(X,Y) = 0$, then $X$ and $Y$ are independent. But if $X$ and $Y$ merely each have a univariate normal distribution, $\\mathrm{Cov}(X,Y) = 0$ does not imply independence: e.g. $X \\sim \\mathrm{N}(0,1)$, $Z$ independent of $X$ with $\\mathbb{P}(Z = 1) = \\mathbb{P}(Z = -1) = \\frac12$, and $Y = ZX$ give $Y \\sim \\mathrm{N}(0,1)$ and $\\mathrm{Cov}(X,Y) = 0$, yet $|X| = |Y|$, so $X, Y$ are not independent (and $(X, Y)$ is neither bivariate normal nor jointly continuous).",
+          "prerequisites": [
+            "14.2.7",
+            "12.7.4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "S1",
+      "title": "Central Tendency and Dispersion",
+      "results": [
+        {
+          "number": "S1.1.1",
+          "kind": "Theorem",
+          "name": "Mean minimises the expected squared deviation",
+          "description": "Given a random variable $X$, over all values $a \\in \\mathbb{R}$, $\\min_a E[(X-a)^2] = E[(X - E[X])^2]$. In other words, $E[X]$ is the value that minimises the expected squared deviation of $X$."
+        },
+        {
+          "number": "S1.1.2",
+          "kind": "Definition",
+          "name": "Variance and standard deviation",
+          "description": "The variance of a random variable $X$ is defined as $\\mathrm{Var}(X) = E[(X - E[X])^2]$. The positive square root of $\\mathrm{Var}(X)$ is the standard deviation of $X$."
+        },
+        {
+          "number": "S1.1.5",
+          "kind": "Formula",
+          "name": "Computational formula for the variance",
+          "description": "For any random variable $X$, $\\mathrm{Var}(X) = E[X^2] - (E[X])^2$. Together with Theorem S1.1.1, the variance can also be interpreted as $\\mathrm{Var}(X) = \\min_{a \\in \\mathbb{R}} E[(X-a)^2]$.",
+          "prerequisites": [
+            "S1.1.2"
+          ]
+        },
+        {
+          "number": "S1.1.6",
+          "kind": "Proposition",
+          "name": "Variance bound for bounded random variables",
+          "description": "Suppose that the random variable $X$ is known to only take values in the bounded range $[a, b]$. Then $\\mathrm{Var}(X) \\le \\frac{(b-a)^2}{4}$.",
+          "prerequisites": [
+            "S1.1.2"
+          ]
+        },
+        {
+          "number": "S1.1.7",
+          "kind": "Corollary",
+          "name": "Variance of a Bernoulli random variable is at most 1/4",
+          "description": "Suppose $X \\sim \\mathrm{Bern}(p)$, for some $p \\in [0,1]$. Then $\\mathrm{Var}(X) = p(1-p) \\le \\frac{1}{4}$.",
+          "prerequisites": [
+            "S1.1.6"
+          ]
+        },
+        {
+          "number": "S1.1.8",
+          "kind": "Definition",
+          "name": "Moments and central moments",
+          "description": "For each positive integer $k$, the $k$th moment of the random variable $X$ (or its distribution $F_X$) is $\\mu'_k = E[X^k]$. The $k$th central moment of $X$ is $\\mu_k = E[(X-\\mu)^k]$, where $\\mu = \\mu'_1 = E[X]$ is the first moment. The first moment is the mean and the second central moment is the variance. For continuous $X$ with p.d.f. $f_X$, $\\mu'_k = \\int_{-\\infty}^{\\infty} x^k f_X(x)\\,dx$, as long as $E[|X^k|] < \\infty$. The $\\mu'_k$ are also called raw or non-central moments."
+        },
+        {
+          "number": "S1.1.10",
+          "kind": "Formula",
+          "name": "Second moment in terms of mean and variance",
+          "description": "For a random variable $X$ with mean $\\mu$ and finite variance $\\sigma^2 < \\infty$, the second raw moment is $\\mu'_2 = E[X^2] = \\mu^2 + \\sigma^2$.",
+          "prerequisites": [
+            "S1.1.5",
+            "S1.1.8"
+          ]
+        },
+        {
+          "number": "S1.2.1",
+          "kind": "Definition",
+          "name": "Sample mean",
+          "description": "Given the random variables $X_1, X_2, \\ldots, X_n$, the sample mean $\\bar{X}$ is the statistic $\\bar{X} = \\frac{X_1 + X_2 + \\cdots + X_n}{n} = \\frac{1}{n}\\sum_{i=1}^n X_i$."
+        },
+        {
+          "number": "S1.2.2",
+          "kind": "Definition",
+          "name": "Sample variance",
+          "description": "Given the random variables $X_1, X_2, \\ldots, X_n$, the sample variance is $S^2 = \\frac{1}{n-1}\\sum_{i=1}^n (X_i - \\bar{X})^2$. The sample standard deviation is the statistic $S = \\sqrt{S^2}$.",
+          "prerequisites": [
+            "S1.2.1"
+          ]
+        },
+        {
+          "number": "S1.2.5",
+          "kind": "Formula",
+          "name": "Computational formula for the sample variance",
+          "description": "With $S^2$ as in Definition S1.2.2, $(n-1)S^2 = \\sum_{i=1}^n X_i^2 - n\\bar{X}^2$.",
+          "prerequisites": [
+            "S1.2.2"
+          ]
+        },
+        {
+          "number": "S1.2.6",
+          "kind": "Proposition",
+          "name": "Expectation and variance of the sample mean and sample variance",
+          "description": "Suppose that the random variables $X_1, X_2, \\ldots, X_n$ are independently sampled from a distribution $F_X$ that has mean $\\mu$ and finite variance $\\sigma^2$. Then (1) $E(\\bar{X}) = \\mu$; (2) $\\mathrm{Var}(\\bar{X}) = \\frac{\\sigma^2}{n}$; (3) $E(S^2) = \\sigma^2$. The distribution need not be normal. In particular $S^2$ is an unbiased estimator of $\\sigma^2$, while $\\hat{S}^2 = \\frac{1}{n}\\sum_{i=1}^n (X_i - \\bar{X})^2$ has $E(\\hat{S}^2) = \\frac{n-1}{n}\\sigma^2$.",
+          "prerequisites": [
+            "S1.2.1",
+            "S1.2.2"
+          ]
+        },
+        {
+          "number": "S1.2.9",
+          "kind": "Definition",
+          "name": "Sample variance of observed data",
+          "description": "For real values $x_1, x_2, \\ldots, x_n$, the sample variance is $s^2 = \\frac{1}{n-1}\\sum_{i=1}^n (x_i - \\bar{x})^2$, where $\\bar{x} = \\frac{1}{n}\\sum_{j=1}^n x_j$."
+        },
+        {
+          "number": "S1.2.10",
+          "kind": "Formula",
+          "name": "Sample mean minimises the sum of squared deviations",
+          "description": "Given a sample of observations $x_1, x_2, \\ldots, x_n$ with sample mean $\\bar{x}$, $\\min_a \\sum_{i=1}^n (x_i - a)^2 = \\sum_{i=1}^n (x_i - \\bar{x})^2 = (n-1)s^2$.",
+          "prerequisites": [
+            "S1.2.9"
+          ]
+        },
+        {
+          "number": "S1.3.1",
+          "kind": "Theorem",
+          "name": "Markov's Inequality",
+          "description": "If a random variable $X$ can only take nonnegative values, then $P(X \\ge a) \\le \\frac{E(X)}{a}$ for all $a > 0$."
+        },
+        {
+          "number": "S1.3.4",
+          "kind": "Theorem",
+          "name": "Chebyshev's Inequality",
+          "description": "If $X$ is a random variable with mean $\\mu$ and variance $\\sigma^2$, then for all $c > 0$, $P(|X - \\mu| \\ge c) \\le \\frac{\\sigma^2}{c^2}$.",
+          "prerequisites": [
+            "S1.3.1"
+          ]
+        },
+        {
+          "number": "S1.3.5",
+          "kind": "Corollary",
+          "name": "Chebyshev's Inequality in terms of standard deviations",
+          "description": "If $X$ is a random variable with mean $\\mu$ and variance $\\sigma^2$, then for all $k > 0$, $P(|X - \\mu| \\ge k\\sigma) \\le \\frac{1}{k^2}$.",
+          "prerequisites": [
+            "S1.3.4"
+          ]
+        },
+        {
+          "number": "S1.3.7",
+          "kind": "Theorem",
+          "name": "Sample version of Chebyshev's Inequality",
+          "description": "(Reading material.) Suppose $X_1, X_2, \\ldots, X_n$ and $X_{n+1}$ are i.i.d. random variables, and define $\\bar{X} = \\frac{1}{n}\\sum_{i=1}^n X_i$, $S^2 = \\frac{1}{n-1}\\sum_{i=1}^n (X_i - \\bar{X})^2$ and $Q^2 = \\frac{n+1}{n}S^2$. Then for all $\\lambda \\ge 1$, $P(|X_{n+1} - \\bar{X}| > \\lambda Q) \\le \\frac{1}{\\lambda^2} + \\frac{1}{n}$.",
+          "prerequisites": [
+            "S1.2.1",
+            "S1.2.2"
+          ]
+        },
+        {
+          "number": "S1.5.1",
+          "kind": "Definition",
+          "name": "Parameter",
+          "description": "In a problem of statistical inference, a characteristic or combination of characteristics that determine the (joint) distribution for the random variable(s) of interest is called a parameter of the distribution."
+        },
+        {
+          "number": "S1.5.3",
+          "kind": "Definition",
+          "name": "Statistic",
+          "description": "Suppose that the observable random variables of interest are $X_1, X_2, \\ldots, X_n$. Let $r$ be an arbitrary real-valued function of $n$ random variables. Then the random variable $T = r(X_1, X_2, \\ldots, X_n) = r(\\mathbf{X})$ is called a statistic."
+        },
+        {
+          "number": "S1.5.5",
+          "kind": "Definition",
+          "name": "Point estimator",
+          "description": "Given a sample of random variables $X_1, X_2, \\ldots, X_n$, a point estimator is any function $\\hat{\\Theta}(X_1, X_2, \\ldots, X_n)$. An estimator is itself a random variable, and any statistic is a point estimator; its realisation once the sample is observed is the estimate $\\hat{\\theta}$."
+        },
+        {
+          "number": "S1.5.10",
+          "kind": "Definition",
+          "name": "Standard error of an estimator",
+          "description": "The standard error of the estimator $\\hat{\\Theta}$ is defined as the square root of its variance, $\\mathrm{SE}(\\hat{\\Theta}) = \\sqrt{\\mathrm{Var}(\\hat{\\Theta})}$.",
+          "prerequisites": [
+            "S1.5.5"
+          ]
+        },
+        {
+          "number": "S1.5.11",
+          "kind": "Definition",
+          "name": "Interval estimate and interval estimator",
+          "description": "An interval estimate of a real-valued parameter $\\theta$ is any pair of functions $L(\\mathbf{x})$ and $U(\\mathbf{x})$ of a sample that satisfy $L(\\mathbf{x}) \\le U(\\mathbf{x})$ for all possible $\\mathbf{x} = (x_1, \\ldots, x_n)$. The random interval $[L(\\mathbf{X}), U(\\mathbf{X})]$ is called an interval estimator, and if $\\mathbf{X} = \\mathbf{x}$ is observed then the inference $L(\\mathbf{x}) \\le \\theta \\le U(\\mathbf{x})$ is made. Open, half-open or one-sided intervals (with $L = -\\infty$ or $U = \\infty$) are also possible."
+        },
+        {
+          "number": "S1.5.13",
+          "kind": "Definition",
+          "name": "Coverage probability",
+          "description": "For an interval estimator $[L(\\mathbf{X}), U(\\mathbf{X})]$ of a parameter $\\theta$, the coverage probability is the probability that the random interval covers the true parameter $\\theta$, denoted $P(\\theta \\in [L(\\mathbf{X}), U(\\mathbf{X})] \\mid \\theta)$ or $P_\\theta(\\theta \\in [L(\\mathbf{X}), U(\\mathbf{X})])$.",
+          "prerequisites": [
+            "S1.5.11"
+          ]
+        },
+        {
+          "number": "S1.5.14",
+          "kind": "Definition",
+          "name": "Confidence interval",
+          "description": "If the interval estimator $[L(\\mathbf{X}), U(\\mathbf{X})]$ is designed so that $L(\\mathbf{X}) \\le U(\\mathbf{X})$ and $P_\\theta(L(\\mathbf{X}) \\le \\theta \\le U(\\mathbf{X})) \\ge 1 - \\alpha$ for every possible value of $\\theta$, and some $\\alpha \\in (0,1)$, then $[L(\\mathbf{X}), U(\\mathbf{X})]$ is called a $1-\\alpha$ confidence interval, also called a $100(1-\\alpha)\\%$ confidence interval. Commonly $\\alpha = 0.05$, giving a 95 percent confidence interval.",
+          "prerequisites": [
+            "S1.5.13"
+          ]
+        },
+        {
+          "number": "S1.5.18",
+          "kind": "Definition",
+          "name": "Estimation error",
+          "description": "The estimation error of the estimator $\\hat{\\Theta}$ of a parameter $\\theta$ is defined to be $\\hat{\\Theta} - \\theta$.",
+          "prerequisites": [
+            "S1.5.5"
+          ]
+        },
+        {
+          "number": "S1.5.19",
+          "kind": "Definition",
+          "name": "Bias of an estimator",
+          "description": "The bias of the estimator $\\hat{\\Theta}$ of a parameter $\\theta$ is the expected value of the estimation error: $b_\\theta(\\hat{\\Theta}) = E[\\hat{\\Theta}] - \\theta$.",
+          "prerequisites": [
+            "S1.5.18"
+          ]
+        },
+        {
+          "number": "S1.5.21",
+          "kind": "Definition",
+          "name": "Unbiased estimator",
+          "description": "The estimator $\\hat{\\Theta}$ of a parameter $\\theta$ is called unbiased if $E[\\hat{\\Theta}] = \\theta$ for every possible value of $\\theta$. For example, the sample mean of an i.i.d. sample from a distribution with mean $\\mu$ is an unbiased estimator of $\\mu$.",
+          "prerequisites": [
+            "S1.5.19"
+          ]
+        },
+        {
+          "number": "S1.5.23",
+          "kind": "Definition",
+          "name": "Mean squared error",
+          "description": "The mean squared error of the estimator $\\hat{\\Theta}$ of a parameter $\\theta$ is defined as $E[(\\hat{\\Theta} - \\theta)^2]$.",
+          "prerequisites": [
+            "S1.5.5"
+          ]
+        },
+        {
+          "number": "S1.5.24",
+          "kind": "Theorem",
+          "name": "Bias-variance decomposition of the mean squared error",
+          "description": "The mean squared error of an estimator $\\hat{\\Theta}$ of a parameter $\\theta$ can be expressed in terms of its bias and variance: $E[(\\hat{\\Theta} - \\theta)^2] = [b_\\theta(\\hat{\\Theta})]^2 + \\mathrm{Var}(\\hat{\\Theta})$.",
+          "prerequisites": [
+            "S1.1.5",
+            "S1.5.19",
+            "S1.5.23"
+          ]
+        },
+        {
+          "number": "S1.5.25",
+          "kind": "Definition",
+          "name": "Support of a function",
+          "description": "The support of a function is the set of values in the domain that are not mapped to zero, i.e. the support of $f : \\mathbb{R} \\to \\mathbb{R}$ is the set $\\{x \\in \\mathbb{R} \\mid f(x) \\neq 0\\}$."
+        },
+        {
+          "number": "S1.6.1",
+          "kind": "Definition",
+          "name": "Mode",
+          "description": "For a random variable $X$ with probability density (or mass) function $f_X$, the mode of the distribution of $X$ is $\\mathrm{mode}(X) = \\arg\\max_x f_X(x)$, the argument at which $f_X$ attains its maximum. A distribution with one mode is unimodal; with two modes, bimodal. For a sample, the mode is the value (or values) occurring most often."
+        },
+        {
+          "number": "S1.6.10",
+          "kind": "Definition",
+          "name": "Median of a random variable",
+          "description": "For a random variable $X$, a median of the distribution of $X$ is a value $m$ such that $P(X \\ge m) \\ge \\frac{1}{2}$ and $P(X \\le m) \\ge \\frac{1}{2}$. One may write $m = \\mathrm{median}(X)$. The median need not be unique."
+        },
+        {
+          "number": "S1.6.13",
+          "kind": "Theorem",
+          "name": "Median minimises the expected absolute deviation",
+          "description": "Suppose that $m$ is a median of the distribution for the random variable $X$. Then $\\min_a E(|X - a|) = E(|X - m|)$, the minimum being over real values $a$.",
+          "prerequisites": [
+            "S1.6.10"
+          ]
+        },
+        {
+          "number": "S1.6.15",
+          "kind": "Definition",
+          "name": "Sample median and order statistics",
+          "description": "Given a sample of observations $x_1, x_2, \\ldots, x_n$, with order statistics $x_{(1)} \\le x_{(2)} \\le \\cdots \\le x_{(n)}$ (the sorted sample), the sample median is $m = x_{([n+1]/2)}$ if $n$ is odd, and $m = \\frac{1}{2}(x_{(n/2)} + x_{(n/2+1)})$ if $n$ is even. When $n$ is even, any value in the interval $[x_{(n/2)}, x_{(n/2+1)}]$ is a sample median. The median only requires the data to be ordinal."
+        },
+        {
+          "number": "S1.6.19",
+          "kind": "Proposition",
+          "name": "Sample median minimises the sum of absolute deviations",
+          "description": "Given a sample of observations $x_1, x_2, \\ldots, x_n$ with sample median $m$, $\\min_a \\sum_{i=1}^n |x_i - a| = \\sum_{i=1}^n |x_i - m|$, the minimum being over real values $a$.",
+          "prerequisites": [
+            "S1.6.15"
+          ]
+        },
+        {
+          "number": "S1.6.22",
+          "kind": "Definition",
+          "name": "Range of a sample",
+          "description": "Given a sample of interval-valued data $x_1, x_2, \\ldots, x_n$, the range is a measure of dispersion defined as the length of the smallest interval which contains all the data, computed as $R = x_{(n)} - x_{(1)}$, where $x_{(1)}$ is the smallest and $x_{(n)}$ the largest value of the sample."
+        },
+        {
+          "number": "S1.6.24",
+          "kind": "Definition",
+          "name": "Quantile function",
+          "description": "Let $F_X$ be the cumulative distribution function of the random variable $X$. The quantile function $F_X^{-1} : (0,1) \\to \\mathbb{R}$ is defined, for all $p \\in (0,1)$, by letting $F_X^{-1}(p)$ be the smallest value $x$ such that $F_X(x) \\ge p$. The median can be defined as $m = F_X^{-1}(0.5)$."
+        },
+        {
+          "number": "S1.6.27",
+          "kind": "Definition",
+          "name": "Lower and upper quartiles",
+          "description": "Given a quantile function $F_X^{-1}$ for a random variable $X$, the lower quartile is $q_{0.25} = F_X^{-1}(0.25)$ and the upper quartile is $q_{0.75} = F_X^{-1}(0.75)$.",
+          "prerequisites": [
+            "S1.6.24"
+          ]
+        },
+        {
+          "number": "S1.6.28",
+          "kind": "Definition",
+          "name": "Interquartile range",
+          "description": "Given a quantile function $F_X^{-1}$ for a random variable $X$, the interquartile range is $\\mathrm{IQR} = F_X^{-1}(0.75) - F_X^{-1}(0.25)$.",
+          "prerequisites": [
+            "S1.6.24"
+          ]
+        },
+        {
+          "number": "S1.6.29",
+          "kind": "Remark",
+          "name": "Sample quartiles",
+          "description": "For a sample $x_1, \\ldots, x_n$, compute the median index $i_m = \\frac{n+1}{2}$: if it is an integer the sample median is the order statistic $x_{(i_m)}$, otherwise it is the average of $x_{(i_m - 0.5)}$ and $x_{(i_m + 0.5)}$. For the lower quartile compute $i_{0.25} = \\frac{1}{2}(\\lfloor i_m \\rfloor + 1)$; if it is an integer the lower quartile is $x_{(i_{0.25})}$, otherwise it is the average of $x_{(i_{0.25} - 0.5)}$ and $x_{(i_{0.25} + 0.5)}$. The upper quartile uses the index $i_{0.75} = n - i_{0.25} + 1$ in the same way. These are the definitions used in R; other definitions exist.",
+          "prerequisites": [
+            "S1.6.15",
+            "S1.6.27"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "S2",
+      "title": "Exploratory Data Analysis",
+      "results": [
+        {
+          "number": "S2.6.1a",
+          "kind": "Definition",
+          "name": "Q-Q plot (quantile-quantile plot)",
+          "description": "A Q-Q plot compares two probability distributions by plotting their quantiles against each other. For a normal Q-Q plot of $n$ observations, the sorted data give the sample quantiles (the smallest value represents the $1/n$ quantile, the second smallest the $2/n$ quantile, and so on), these are plotted against the corresponding theoretical quantiles of the standard normal distribution, and if the points lie roughly along the line $y = x$ (after standardising the data by subtracting the sample mean and dividing by the sample standard deviation) the distributions are similar. Theoretical quantiles go on the x-axis and sample quantiles on the y-axis. It is a qualitative, graphical check.",
+          "prerequisites": [
+            "S1.6.24"
+          ]
+        },
+        {
+          "number": "S2.6.1b",
+          "kind": "Formula",
+          "name": "Box plot outlier rule (1.5 IQR rule)",
+          "description": "In a box plot, a box is drawn between the lower and upper quartiles $q_{0.25}$ and $q_{0.75}$ with the median marked, and with $\\mathrm{IQR} = q_{0.75} - q_{0.25}$ a value $x$ is an outlier if $x \\notin [q_{0.25} - 1.5 \\cdot \\mathrm{IQR},\\ q_{0.75} + 1.5 \\cdot \\mathrm{IQR}]$, i.e. if it is more than 1.5 times the IQR below the lower quartile or above the upper quartile. The whiskers show the smallest and largest values that are not outliers, and outliers are drawn as separate points.",
+          "prerequisites": [
+            "S1.6.28"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "S3",
+      "title": "Samples of Normal Random Variables",
+      "results": [
+        {
+          "number": "S3.1.1",
+          "kind": "Proposition",
+          "name": "Sum of independent normal random variables",
+          "description": "Suppose that $X_1, X_2, \\ldots, X_n$ are independent random variables, and that for $i \\in \\{1, 2, \\ldots, n\\}$, $X_i \\sim N(\\mu_i, \\sigma_i^2)$, where each $\\mu_i$ and each $\\sigma_i$ is finite. Then $Y = \\sum_{i=1}^n X_i \\sim N(\\mu, \\sigma^2)$, where $\\mu = \\sum_{i=1}^n \\mu_i$ and $\\sigma^2 = \\sum_{i=1}^n \\sigma_i^2$."
+        },
+        {
+          "number": "S3.1.3",
+          "kind": "Corollary",
+          "name": "Distribution of the sample mean of normal random variables",
+          "description": "Suppose $X_1, X_2, \\ldots, X_n$ are i.i.d. random variables distributed according to $N(\\mu, \\sigma^2)$. Then $\\bar{X} = \\frac{1}{n}\\sum_{i=1}^n X_i \\sim N\\left(\\mu, \\frac{\\sigma^2}{n}\\right)$.",
+          "prerequisites": [
+            "S3.1.1"
+          ]
+        },
+        {
+          "number": "S3.2.1",
+          "kind": "Proposition",
+          "name": "Orthogonal transformations of standard normal vectors",
+          "description": "Suppose that $Z_1, Z_2, \\ldots, Z_n$ are i.i.d. random variables each with a $N(0,1)$ distribution, and write $\\mathbf{Z} = (Z_1, \\ldots, Z_n)^T$. Suppose that $A$ is an orthogonal $n \\times n$ matrix, and define $\\mathbf{Y} = A\\mathbf{Z}$, with $\\mathbf{Y} = (Y_1, \\ldots, Y_n)^T$. Then $Y_1, Y_2, \\ldots, Y_n$ are also i.i.d. random variables each with a $N(0,1)$ distribution, and furthermore $\\sum_{i=1}^n Y_i^2 = \\sum_{i=1}^n Z_i^2$."
+        },
+        {
+          "number": "S3.2.2",
+          "kind": "Theorem",
+          "name": "Independence of sample mean and sample variance for normal samples",
+          "description": "Suppose that $X_1, X_2, \\ldots, X_n$ are i.i.d. random variables distributed according to $N(\\mu, \\sigma^2)$, with $\\bar{X} = \\frac{1}{n}\\sum_{i=1}^n X_i$ and $S^2 = \\frac{1}{n-1}\\sum_{i=1}^n (X_i - \\bar{X})^2$. Then $\\bar{X}$ and $S^2$ are independent random variables and $\\frac{(n-1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}$.",
+          "prerequisites": [
+            "S1.2.5",
+            "S3.2.1"
+          ]
+        },
+        {
+          "number": "S3.2.3",
+          "kind": "Remark",
+          "name": "Sum of squared standard normals is chi-squared",
+          "description": "If $Z \\sim N(0,1)$, then $Z^2 \\sim \\chi^2_1$. If $Y_1, Y_2, \\ldots, Y_n$ are independent and each $Y_i^2 \\sim \\chi^2_1$, then $\\sum_{i=1}^n Y_i^2 \\sim \\chi^2_n$."
+        },
+        {
+          "number": "S3.2.4a",
+          "kind": "Formula",
+          "name": "Confidence interval for the normal mean with known variance (z-interval)",
+          "description": "Suppose $X_1, \\ldots, X_n$ are i.i.d. normal with unknown mean $\\theta$ and known variance $\\sigma^2$. Then $Z = \\frac{\\theta - \\bar{X}}{\\sigma/\\sqrt{n}} \\sim N(0,1)$ by Corollary S3.1.3, and with $z_{1-\\alpha/2}$ such that $P(Z < z_{1-\\alpha/2}) = 1 - \\frac{\\alpha}{2}$ (so $z_{\\alpha/2} = -z_{1-\\alpha/2}$), $P\\left(\\bar{X} - z_{1-\\alpha/2}\\frac{\\sigma}{\\sqrt{n}} < \\theta < \\bar{X} + z_{1-\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}\\right) = 1 - \\alpha$. So a $1-\\alpha$ confidence interval for $\\theta$ is $\\left(\\bar{x} - z_{1-\\alpha/2}\\frac{\\sigma}{\\sqrt{n}},\\ \\bar{x} + z_{1-\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}\\right)$; for 95 percent, $z_{0.975} = 1.96$. It has the form $(\\hat{\\Theta} - k \\cdot \\mathrm{SE}(\\hat{\\Theta}),\\ \\hat{\\Theta} + k \\cdot \\mathrm{SE}(\\hat{\\Theta}))$ with $k = z_{1-\\alpha/2}$.",
+          "prerequisites": [
+            "S1.5.14",
+            "S3.1.3"
+          ]
+        },
+        {
+          "number": "S3.4.1",
+          "kind": "Proposition",
+          "name": "Studentised sample mean as a ratio of normal and chi-squared",
+          "description": "Suppose that $X_1, X_2, \\ldots, X_n$ are independent random variables that follow a $N(\\mu, \\sigma^2)$ distribution, with $\\bar{X} = \\frac{1}{n}\\sum_{i=1}^n X_i$ and $S^2 = \\frac{1}{n-1}\\sum_{i=1}^n (X_i - \\bar{X})^2$. Then the random variable $T = \\frac{\\mu - \\bar{X}}{S/\\sqrt{n}}$ can be written in the form $T = \\frac{U}{\\sqrt{V/p}}$, where $U \\sim N(0,1)$, $p = n-1$, $V \\sim \\chi^2_p$ (the chi-squared distribution with $p$ degrees of freedom), and $U$ and $V$ are independent random variables.",
+          "prerequisites": [
+            "S3.1.3",
+            "S3.2.2"
+          ]
+        },
+        {
+          "number": "S3.4.4",
+          "kind": "Theorem",
+          "name": "Student's t-distribution",
+          "description": "If $U \\sim N(0,1)$ and $V \\sim \\chi^2_\\nu$, and $U$ and $V$ are independent random variables, then $T = \\frac{U}{\\sqrt{V/\\nu}}$ follows Student's t-distribution with $\\nu$ degrees of freedom and has probability density function $f_T(t) = \\frac{\\Gamma\\left(\\frac{\\nu+1}{2}\\right)}{(\\pi\\nu)^{1/2}\\,\\Gamma\\left(\\frac{\\nu}{2}\\right)}\\left(1 + \\frac{t^2}{\\nu}\\right)^{-\\frac{\\nu+1}{2}}$. The density is symmetric, $f_T(-t) = f_T(t)$, has heavier tails than the standard normal, and approaches the standard normal as $\\nu$ increases."
+        },
+        {
+          "number": "S3.4.7a",
+          "kind": "Formula",
+          "name": "Confidence interval for the normal mean with unknown variance (t-interval)",
+          "description": "Suppose $X_1, \\ldots, X_n$ are i.i.d. normal with unknown mean $\\theta$ and unknown variance $\\sigma^2$. Then $T = \\frac{\\theta - \\bar{X}}{S/\\sqrt{n}}$ has Student's t-distribution with $\\nu = n-1$ degrees of freedom, and with $t_{\\nu, 1-\\alpha/2}$ such that $P(T < t_{\\nu,1-\\alpha/2}) = 1 - \\frac{\\alpha}{2}$, $P\\left(\\bar{X} - t_{\\nu,1-\\alpha/2}\\frac{S}{\\sqrt{n}} < \\theta < \\bar{X} + t_{\\nu,1-\\alpha/2}\\frac{S}{\\sqrt{n}}\\right) = 1 - \\alpha$. So a $1-\\alpha$ confidence interval for $\\theta$ is $\\left(\\bar{x} - t_{n-1,1-\\alpha/2}\\frac{s}{\\sqrt{n}},\\ \\bar{x} + t_{n-1,1-\\alpha/2}\\frac{s}{\\sqrt{n}}\\right)$.",
+          "prerequisites": [
+            "S3.4.1",
+            "S3.4.4"
+          ]
+        },
+        {
+          "number": "S3.4.7b",
+          "kind": "Formula",
+          "name": "Confidence interval for the normal variance (chi-squared interval)",
+          "description": "Suppose $X_1, \\ldots, X_n$ are i.i.d. $N(\\mu, \\sigma^2)$ with $\\mu$ and $\\sigma^2$ both unknown, so that $\\frac{(n-1)S^2}{\\sigma^2} \\sim \\chi^2_{n-1}$ by Theorem S3.2.2. Let $\\chi^2_{n-1,\\alpha/2}$ and $\\chi^2_{n-1,1-\\alpha/2}$ denote the $\\alpha/2$ and $1-\\alpha/2$ quantiles of the $\\chi^2_{n-1}$ distribution. Then $P\\left(\\frac{(n-1)S^2}{\\chi^2_{n-1,1-\\alpha/2}} < \\sigma^2 < \\frac{(n-1)S^2}{\\chi^2_{n-1,\\alpha/2}}\\right) = 1 - \\alpha$, so with observed sample variance $s^2$ a $1-\\alpha$ confidence interval for $\\sigma^2$ is $\\left(\\frac{(n-1)s^2}{\\chi^2_{n-1,1-\\alpha/2}},\\ \\frac{(n-1)s^2}{\\chi^2_{n-1,\\alpha/2}}\\right)$.",
+          "prerequisites": [
+            "S3.2.2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "S4",
+      "title": "Hypothesis testing",
+      "results": [
+        {
+          "number": "S4.1",
+          "kind": "Definition",
+          "name": "Hypothesis, null hypothesis and alternative hypothesis",
+          "description": "A hypothesis is a statement about a parameter (or parameters) of interest. In an experiment there are at least two competing hypotheses: the null hypothesis $H_0$, the default position specifying the conditions under which the experiment is assumed to take place, and the alternative hypothesis $H_1$, the hypothesis complementary to the null hypothesis. A hypothesis test uses data from the experiment to decide which of these two competing hypotheses is supported given the data."
+        },
+        {
+          "number": "S4.2",
+          "kind": "Definition",
+          "name": "p-value",
+          "description": "Suppose the data $\\mathbf{x}$ is observed, and the test statistic $t(\\mathbf{x})$ is computed. Then the p-value is the probability of obtaining a test statistic at least as extreme as $t(\\mathbf{x})$ under the assumption that the null hypothesis $H_0$ is true. If the test statistic $T = t(\\mathbf{X})$ has c.d.f. $F_T$ under $H_0$ and more extreme means smaller, the p-value is $p = F_T(T)$, with realised value $p = F_T(t(\\mathbf{x})) = P(T \\le t(\\mathbf{x}) \\mid H_0 \\text{ is true})$; other notions of more extreme give e.g. $p = 1 - F_T(T)$. The p-value is itself a random variable.",
+          "prerequisites": [
+            "S4.1"
+          ]
+        },
+        {
+          "number": "S4.1.5a",
+          "kind": "Remark",
+          "name": "Significance threshold and rejecting the null hypothesis",
+          "description": "Given a significance threshold $\\alpha \\in (0,1)$ chosen in advance (commonly $\\alpha = 0.05$), if the computed p-value satisfies $p < \\alpha$ the null hypothesis is rejected at significance threshold $\\alpha$ and the data supports $H_1$; if $p \\not< \\alpha$ we fail to reject $H_0$. Failing to reject $H_0$ does not mean $H_0$ is accepted, and rejecting $H_0$ does not mean $H_1$ is accepted; we never accept a hypothesis as being true after analysing the data.",
+          "prerequisites": [
+            "S4.2"
+          ]
+        },
+        {
+          "number": "S4.3.5",
+          "kind": "Remark",
+          "name": "One-sided and two-sided alternatives",
+          "description": "For a parameter $\\theta$ and value $\\theta_0$, the alternatives $H_1 : \\theta > \\theta_0$ (with $H_0 : \\theta \\le \\theta_0$) and $H_1 : \\theta < \\theta_0$ (with $H_0 : \\theta \\ge \\theta_0$) are one-sided alternatives, while $H_1 : \\theta \\neq \\theta_0$ (with $H_0 : \\theta = \\theta_0$) is a two-sided alternative. In the one-sided case the null hypothesis usually includes the boundary point.",
+          "prerequisites": [
+            "S4.1"
+          ]
+        },
+        {
+          "number": "S4.3.6a",
+          "kind": "Formula",
+          "name": "Two-sided z-test for a normal mean with known variance",
+          "description": "Suppose $X_1, \\ldots, X_n \\overset{\\text{i.i.d.}}{\\sim} N(\\theta, \\sigma^2)$ with $\\theta$ unknown and $\\sigma^2$ known, and test $H_0 : \\theta = \\theta_0$ against $H_1 : \\theta \\neq \\theta_0$ at significance level $\\alpha$. Under $H_0$, $Z = \\frac{\\theta_0 - \\bar{X}}{\\sigma/\\sqrt{n}} \\sim N(0,1)$ and $P\\left(\\theta_0 \\notin \\left(\\bar{X} + z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}},\\ \\bar{X} + z_{1-\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}\\right)\\right) = \\alpha$. So $H_0$ is rejected if $\\theta_0$ lies outside the observed $1-\\alpha$ confidence interval $\\left(\\bar{x} + z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}},\\ \\bar{x} + z_{1-\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}\\right)$.",
+          "prerequisites": [
+            "S3.2.4a",
+            "S4.3.5"
+          ]
+        },
+        {
+          "number": "S4.4.2",
+          "kind": "Proposition",
+          "name": "Mapping two-sided scores to a single p-value",
+          "description": "Suppose that $\\tilde{p}$ is a quantity such that, for some value $\\alpha \\in (0,1)$, either $\\tilde{p} < \\frac{\\alpha}{2}$ or $\\tilde{p} > 1 - \\frac{\\alpha}{2}$. Then defining $p = 1 - 2\\left|\\tilde{p} - \\frac{1}{2}\\right|$ results in $p < \\alpha$. Moreover, if $\\tilde{p} = \\frac{\\alpha}{2}$ or $\\tilde{p} = 1 - \\frac{\\alpha}{2}$, then $p = \\alpha$. (Here, for the two-sided z-test, $\\tilde{p} = 1 - F_Z(z)$ with $z = \\frac{\\theta_0 - \\bar{x}}{\\sigma/\\sqrt{n}}$.)",
+          "prerequisites": [
+            "S4.3.6a"
+          ]
+        },
+        {
+          "number": "S4.4.4a",
+          "kind": "Formula",
+          "name": "Two-sided p-value",
+          "description": "For a test statistic $Z$ with a symmetric distribution such as $N(0,1)$ and observed value $z$, the two-sided p-value is $p = P(Z \\le -|z| \\text{ or } Z \\ge |z|) = 2F_Z(-|z|)$ (doubling the lower-tail score). More generally, if the test statistic $T$ has c.d.f. $F_T$ and is observed as $t$, the two-sided p-value is $p = 2 \\cdot \\min\\{F_T(t), 1 - F_T(t)\\}$ (doubling the minimum score), which also works for non-symmetric distributions. These agree with Proposition S4.4.2.",
+          "prerequisites": [
+            "S4.2",
+            "S4.4.2"
+          ]
+        },
+        {
+          "number": "S4.5.1",
+          "kind": "Theorem",
+          "name": "Probability integral transform",
+          "description": "Let $X$ be a random variable with continuous cumulative distribution function $F_X$, and let $Y = F_X(X)$. Then $Y$ is uniformly distributed on the interval $[0,1]$."
+        },
+        {
+          "number": "S4.5.3",
+          "kind": "Corollary",
+          "name": "p-values are uniformly distributed under the null hypothesis",
+          "description": "Assuming the null hypothesis is true, a p-value based on a continuous test statistic follows a $\\mathrm{Unif}(0,1)$ distribution. This holds for $p = F_T(t(\\mathbf{x}))$, $p = 1 - F_T(t(\\mathbf{x}))$ or $p = 2\\min\\{F_T(t(\\mathbf{x})), 1 - F_T(t(\\mathbf{x}))\\}$. If the test statistic is discrete the p-value is discrete and cannot be $\\mathrm{Unif}(0,1)$.",
+          "prerequisites": [
+            "S4.2",
+            "S4.5.1"
+          ]
+        },
+        {
+          "number": "S4.3",
+          "kind": "Definition",
+          "name": "Type I error",
+          "description": "If the null hypothesis has been rejected, when in fact the null hypothesis is true, then a Type I error has occurred. With significance threshold $\\alpha$, $P(\\text{Reject } H_0 \\mid H_0 \\text{ is true}) = \\alpha$.",
+          "prerequisites": [
+            "S4.1"
+          ]
+        },
+        {
+          "number": "S4.4",
+          "kind": "Definition",
+          "name": "Type II error",
+          "description": "If the null hypothesis fails to be rejected, when in fact the null hypothesis is false, then a Type II error has occurred. Its probability is denoted $\\beta = P(\\text{Fail to reject } H_0 \\mid H_0 \\text{ is false})$.",
+          "prerequisites": [
+            "S4.1"
+          ]
+        },
+        {
+          "number": "S4.5",
+          "kind": "Definition",
+          "name": "Power of a test",
+          "description": "The probability of correctly rejecting the null hypothesis, when in fact the null hypothesis is false, is the power of the test: $P(\\text{Reject } H_0 \\mid H_0 \\text{ is false}) = 1 - \\beta$, where $\\beta$ is the probability of a Type II error. Lowering the Type I error probability $\\alpha$ tends to increase the Type II error probability.",
+          "prerequisites": [
+            "S4.4"
+          ]
+        },
+        {
+          "number": "S4.7.4a",
+          "kind": "Formula",
+          "name": "Student's two-sample t-test",
+          "description": "Suppose $X_1, \\ldots, X_n$ are independent $N(\\theta_1, \\sigma_1^2)$ and $Y_1, \\ldots, Y_m$ are independent $N(\\theta_2, \\sigma_2^2)$, each $X_i$ independent of each $Y_j$, with $\\theta_1, \\theta_2$ unknown and the variances unknown but assumed equal, $\\sigma_1^2 = \\sigma_2^2$. With $S_X^2 = \\frac{1}{n-1}\\sum_{i=1}^n (X_i - \\bar{X})^2$, $S_Y^2 = \\frac{1}{m-1}\\sum_{j=1}^m (Y_j - \\bar{Y})^2$ and the pooled sample variance $S_p^2 = \\frac{1}{n+m-2}\\left((n-1)S_X^2 + (m-1)S_Y^2\\right)$, the statistic $T = \\frac{(\\bar{X} - \\bar{Y}) - (\\theta_1 - \\theta_2)}{S_p\\sqrt{\\frac{1}{n} + \\frac{1}{m}}}$ follows $t_{n+m-2}$. To test $H_0 : \\theta_1 = \\theta_2$ against $H_1 : \\theta_1 \\neq \\theta_2$, compute $t = \\frac{\\bar{x} - \\bar{y}}{s_p\\sqrt{\\frac{1}{n} + \\frac{1}{m}}}$ and reject $H_0$ at level $\\alpha$ if $|t| > t_{n+m-2,1-\\alpha/2}$. Welch's test relaxes the equal-variance assumption (only approximately t-distributed).",
+          "prerequisites": [
+            "S3.2.2",
+            "S3.4.4",
+            "S4.4.4a"
+          ]
+        },
+        {
+          "number": "S4.8.4a",
+          "kind": "Definition",
+          "name": "Two-sample permutation test and permutation p-value",
+          "description": "Given independent observations $x_1, \\ldots, x_n$ of $X_i \\sim F_X$ and $y_1, \\ldots, y_m$ of $Y_j \\sim F_Y$ with $F_X, F_Y$ unknown, to test $H_0 : F_X = F_Y$ pool the $n+m$ observations and repeatedly (a total of $B$ times) randomly reassign the group labels (taking $n$ observations without replacement as the first sample and the remaining $m$ as the second), computing the test statistic (e.g. the t-statistic) for each permutation to obtain $t^* = \\{t^{*1}, \\ldots, t^{*B}\\}$. With $t$ the statistic of the original data, $\\tilde{p}_{\\ge} = \\frac{1}{B+1}\\left(1 + \\sum_{q \\in t^*} I(q \\ge t)\\right)$ and $\\tilde{p}_{\\le} = \\frac{1}{B+1}\\left(1 + \\sum_{q \\in t^*} I(q \\le t)\\right)$, and the two-sided permutation p-value is $p_{\\mathrm{perm}} = 2 \\cdot \\min\\{\\tilde{p}_{\\ge}, \\tilde{p}_{\\le}\\}$. The maximum number of distinct permutations is $\\binom{n+m}{n} = \\frac{(n+m)!}{n!\\,m!}$.",
+          "prerequisites": [
+            "S4.4.4a",
+            "S4.7.4a"
+          ]
+        },
+        {
+          "number": "S4.9.2",
+          "kind": "Lemma",
+          "name": "Permutation lemma",
+          "description": "Under the null hypothesis $H_0 : F_X = F_Y$, if the two groups are of size $n$ and $m$, respectively, then the vector of labels $\\mathbf{g}$ has probability $1/\\binom{n+m}{n}$ of equalling any one of its possible values. Hence any of the computed test statistics $\\{t, t^{*1}, \\ldots, t^{*B}\\}$ is equally likely, which justifies the permutation p-value.",
+          "prerequisites": [
+            "S4.8.4a"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "S5",
+      "title": "Pitfalls in Statistics",
+      "results": [
+        {
+          "number": "S5.1.1a",
+          "kind": "Formula",
+          "name": "Bonferroni correction for multiple hypothesis testing",
+          "description": "If $n$ hypothesis tests are performed with p-values $p_1, \\ldots, p_n$ and the nominal significance threshold is $\\alpha$, then under the null hypotheses each $P(p_i < \\alpha) = \\alpha$, so by Boole's Inequality the probability that at least one p-value is below $\\alpha$ is at most $n\\alpha$. The Bonferroni correction uses the adjusted significance threshold $\\alpha' = \\alpha/n$; then the probability that at least one $p_i < \\alpha/n$ is at most $\\sum_{i=1}^n \\frac{\\alpha}{n} = \\alpha$.",
+          "prerequisites": [
+            "S4.5.3"
+          ]
+        },
+        {
+          "number": "S5.1.3",
+          "kind": "Theorem",
+          "name": "Boole's Inequality",
+          "description": "For a set of events $A_i$, $i = 1, 2, \\ldots, n$, $P\\left(\\bigcup_{i=1}^n A_i\\right) \\le \\sum_{i=1}^n P(A_i)$."
+        },
+        {
+          "number": "S5.3.1",
+          "kind": "Remark",
+          "name": "Simpson's paradox",
+          "description": "Simpson's paradox is the phenomenon that a statistical trend in groups of data can be reversed when the data are aggregated together: it is possible that $\\frac{a_2}{a_1} < \\frac{A_2}{A_1}$ and $\\frac{b_2}{b_1} < \\frac{B_2}{B_1}$, but $\\frac{a_2 + b_2}{a_1 + b_1} > \\frac{A_2 + B_2}{A_1 + B_1}$. It is caused by combining ratios when the subgroups have very different sizes or proportions. Care must be taken when aggregating subgroups of data into a single group and drawing conclusions; one can ensure the subgroups follow similar proportions across the categories."
+        }
+      ]
+    },
+    {
+      "number": "S6",
+      "title": "Covariance and correlation",
+      "results": [
+        {
+          "number": "S6.1",
+          "kind": "Definition",
+          "name": "Covariance",
+          "description": "The covariance of two random variables $X$ and $Y$, with means $\\mu_X$ and $\\mu_Y$, respectively, is $\\mathrm{Cov}(X,Y) = E[(X - \\mu_X)(Y - \\mu_Y)]$. In particular $\\mathrm{Cov}(X,X) = \\mathrm{Var}(X)$ and $\\mathrm{Cov}(Y,X) = \\mathrm{Cov}(X,Y)$."
+        },
+        {
+          "number": "S6.1.3",
+          "kind": "Formula",
+          "name": "Variance of a linear combination",
+          "description": "For any two random variables $X$ and $Y$, and constants $a, b \\in \\mathbb{R}$, $\\mathrm{Var}(aX + bY) = a^2\\mathrm{Var}(X) + b^2\\mathrm{Var}(Y) + 2ab\\,\\mathrm{Cov}(X,Y)$. In particular $\\mathrm{Var}(X+Y) = \\mathrm{Var}(X) + \\mathrm{Var}(Y) + 2\\mathrm{Cov}(X,Y)$.",
+          "prerequisites": [
+            "S6.1"
+          ]
+        },
+        {
+          "number": "S6.1.5",
+          "kind": "Theorem",
+          "name": "Covariance bounded by the product of standard deviations",
+          "description": "For any two random variables $X$ and $Y$, with variances $\\sigma_X^2$ and $\\sigma_Y^2$, respectively, $|\\mathrm{Cov}(X,Y)| \\le \\sigma_X \\sigma_Y$.",
+          "prerequisites": [
+            "S6.1"
+          ]
+        },
+        {
+          "number": "S6.1.6a",
+          "kind": "Definition",
+          "name": "Sample covariance",
+          "description": "Suppose $X_1, \\ldots, X_n$ follow distribution $F_X$ and $Y_1, \\ldots, Y_n$ follow distribution $F_Y$. The sample covariance is $\\frac{1}{n-1}\\sum_{i=1}^n (X_i - \\bar{X})(Y_i - \\bar{Y})$, and, for observations $x_1, \\ldots, x_n$ and $y_1, \\ldots, y_n$, the observed sample covariance is $\\frac{1}{n-1}\\sum_{i=1}^n (x_i - \\bar{x})(y_i - \\bar{y})$.",
+          "prerequisites": [
+            "S6.1"
+          ]
+        },
+        {
+          "number": "S6.2",
+          "kind": "Definition",
+          "name": "Correlation (Pearson correlation)",
+          "description": "The correlation of the two random variables $X$ and $Y$, with variances $\\sigma_X^2$ and $\\sigma_Y^2$, respectively, is $\\rho_{XY} = \\frac{\\mathrm{Cov}(X,Y)}{\\sigma_X \\sigma_Y}$. This is known as Pearson correlation.",
+          "prerequisites": [
+            "S6.1"
+          ]
+        },
+        {
+          "number": "S6.2.3",
+          "kind": "Corollary",
+          "name": "Correlation lies between -1 and 1",
+          "description": "For any random variables $X$ and $Y$, $-1 \\le \\rho_{XY} \\le 1$.",
+          "prerequisites": [
+            "S6.1.5",
+            "S6.2"
+          ]
+        },
+        {
+          "number": "S6.2.4",
+          "kind": "Lemma",
+          "name": "Nonnegative random variable with zero mean is zero almost surely",
+          "description": "Suppose $Z$ is a nonnegative random variable. Then $E[Z] = 0$ implies that $P(Z = 0) = 1$.",
+          "prerequisites": [
+            "S1.3.1"
+          ]
+        },
+        {
+          "number": "S6.2.6",
+          "kind": "Corollary",
+          "name": "Correlation of plus or minus one means a linear relationship",
+          "description": "For any two random variables $X$ and $Y$, $|\\rho_{XY}| = 1$ if and only if there exist numbers $a \\neq 0$ and $b$ such that $P(Y = aX + b) = 1$. If $\\rho_{XY} = 1$, then $a > 0$, and if $\\rho_{XY} = -1$, then $a < 0$.",
+          "prerequisites": [
+            "S6.1.5",
+            "S6.2",
+            "S6.2.4"
+          ]
+        },
+        {
+          "number": "S6.3",
+          "kind": "Definition",
+          "name": "Sample correlation",
+          "description": "Suppose $X_1, \\ldots, X_n$ are observed as $x_1, \\ldots, x_n$ and $Y_1, \\ldots, Y_n$ are observed as $y_1, \\ldots, y_n$. Then the observed sample correlation is $r_{XY} = \\frac{\\sum_{i=1}^n (x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum_{i=1}^n (x_i - \\bar{x})^2}\\sqrt{\\sum_{i=1}^n (y_i - \\bar{y})^2}}$.",
+          "prerequisites": [
+            "S6.2"
+          ]
+        },
+        {
+          "number": "S6.2.8",
+          "kind": "Proposition",
+          "name": "Sample correlation is invariant under positive linear changes of units",
+          "description": "Suppose the pairs of measurements $(x_1, y_1), \\ldots, (x_n, y_n)$ are observed, and define $u_i = ax_i + b$, $v_i = cy_i + d$ for $i \\in \\{1, \\ldots, n\\}$, for some $a, b, c, d \\in \\mathbb{R}$ with $a > 0$ and $c > 0$. Then $r_{XY} = r_{UV}$. If exactly one of $a < 0$ or $c < 0$, then $r_{XY} = -r_{UV}$; if $a = 0$ or $c = 0$, $r_{UV}$ is undefined. The result does not hold for non-linear transformations.",
+          "prerequisites": [
+            "S6.3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "S7",
+      "title": "Statistical models",
+      "results": [
+        {
+          "number": "S7.1",
+          "kind": "Definition",
+          "name": "Sample space and events",
+          "description": "A sample space $\\Omega$ is a list of all possible outcomes or responses of some experiment. Collections of responses, which are subsets of $\\Omega$, are called events."
+        },
+        {
+          "number": "S7.2",
+          "kind": "Definition",
+          "name": "Probability measure",
+          "description": "A probability measure $P$ on a sample space $\\Omega$ is a specification of numbers $P(A)$ for all events $A \\subset \\Omega$ such that (1) $P(A) \\ge 0$ for every event $A$; (2) $P(\\Omega) = 1$; (3) for every finite or countable sequence of disjoint events $\\{A_j \\mid j \\in J\\}$, $P\\left(\\bigcup_{j \\in J} A_j\\right) = \\sum_{j \\in J} P(A_j)$.",
+          "prerequisites": [
+            "S7.1"
+          ]
+        },
+        {
+          "number": "S7.3",
+          "kind": "Definition",
+          "name": "Probability model",
+          "description": "A probability model consists of (1) a non-empty set called the sample space $\\Omega$; (2) a collection of events which are subsets of $\\Omega$; (3) a probability measure $P$ assigning a probability to each event in $\\Omega$.",
+          "prerequisites": [
+            "S7.1",
+            "S7.2"
+          ]
+        },
+        {
+          "number": "S7.4",
+          "kind": "Definition",
+          "name": "Random variable",
+          "description": "A random variable is a function from a sample space $\\Omega$ into the real numbers, $X : \\Omega \\to \\mathbb{R}$, usually denoted by an uppercase letter. For an elementary event $\\omega \\in \\Omega$, $X(\\omega) \\in \\mathbb{R}$.",
+          "prerequisites": [
+            "S7.1"
+          ]
+        },
+        {
+          "number": "S7.5",
+          "kind": "Definition",
+          "name": "Realisation (observation) of a random variable",
+          "description": "Let $\\Omega$ be the sample space for an experiment and let $X$ be a random variable defined on that sample space. Then for a particular elementary event $\\omega \\in \\Omega$, the value $x = X(\\omega) \\in \\mathbb{R}$ is called a realisation, or observation, of the random variable $X$. Realisations are denoted by lowercase letters, and vectors by bold letters, e.g. $\\mathbf{x} = (x_1, \\ldots, x_n)$ for $\\mathbf{X} = (X_1, \\ldots, X_n)$.",
+          "prerequisites": [
+            "S7.4"
+          ]
+        },
+        {
+          "number": "S7.6",
+          "kind": "Definition",
+          "name": "Parameter space",
+          "description": "The space containing all possible values of the parameter $\\theta$ is called the parameter space and is denoted by $\\Theta$, i.e. $\\theta \\in \\Theta$. A statistical model for data $\\mathbf{x}$ can be viewed as a set $\\{P_\\theta \\mid \\theta \\in \\Theta\\}$ of probability measures, one of which (with unknown true parameter $\\theta$) generated the data.",
+          "prerequisites": [
+            "S7.2"
+          ]
+        },
+        {
+          "number": "S7.7",
+          "kind": "Definition",
+          "name": "Statistical model",
+          "description": "A statistical model consists of (1) an identification of random variables of interest (both observable and hypothetically observable); (2) a specification of a joint distribution or family of possible distributions for the observable random variables; (3) the identification of any parameter(s) $\\theta$ of those distributions that are assumed unknown and possibly hypothetically observable; (4) for a Bayesian model, a specification of a (joint) distribution for the unknown parameters. When $\\theta$ is treated as random, the joint distribution of the observables indexed by $\\theta$ is the conditional distribution of the observables given $\\theta$.",
+          "prerequisites": [
+            "S7.6"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "S8",
+      "title": "Likelihood",
+      "results": [
+        {
+          "number": "S8.1",
+          "kind": "Definition",
+          "name": "Likelihood function",
+          "description": "Suppose we have a statistical model for the random variables $\\mathbf{X}$ described by $\\{P_\\theta \\mid \\theta \\in \\Theta\\}$, where each $P_\\theta$ is specified by the probability density function (or probability mass function) $f_\\theta$. Having observed the data $\\mathbf{x}$, the likelihood function $L(\\cdot \\mid \\mathbf{x}) : \\Theta \\to \\mathbb{R}$ is defined by $L(\\theta \\mid \\mathbf{x}) = f_\\theta(\\mathbf{x})$ for any $\\theta \\in \\Theta$. Writing $f(\\mathbf{x} \\mid \\theta) = f_\\theta(\\mathbf{x})$, $L(\\theta \\mid \\mathbf{x}) = f(\\mathbf{x} \\mid \\theta)$; in the likelihood the data are fixed and $\\theta$ varies.",
+          "prerequisites": [
+            "S7.6"
+          ]
+        },
+        {
+          "number": "S8.2",
+          "kind": "Definition",
+          "name": "Likelihood of a parameter value",
+          "description": "For any $\\theta \\in \\Theta$, $L(\\theta \\mid \\mathbf{x})$ is called the likelihood of $\\theta$ given the observed data $\\mathbf{x}$. For discrete random variables, $L(\\theta \\mid \\mathbf{x}) = P_\\theta(\\mathbf{X} = \\mathbf{x})$ is the probability of observing the data $\\mathbf{x}$ given that the true value of the parameter is $\\theta$ (not the probability that $\\theta$ is the true value).",
+          "prerequisites": [
+            "S8.1"
+          ]
+        },
+        {
+          "number": "S8.1.3",
+          "kind": "Remark",
+          "name": "Likelihood of an i.i.d. sample is a product",
+          "description": "The joint p.d.f. of independent random variables is the product of the individual p.d.f.s, so the likelihood function for an independent and identically distributed sample $\\mathbf{x} = (x_1, \\ldots, x_n)$ is the product of the individual likelihoods: $L(\\theta \\mid \\mathbf{x}) = \\prod_{i=1}^n f(x_i \\mid \\theta)$. For example, for $x_1, \\ldots, x_n$ independently sampled from $N(\\theta, 1)$, $L(\\theta \\mid \\mathbf{x}) = (2\\pi)^{-n/2}\\exp\\left(-\\frac{1}{2}\\sum_{i=1}^n (x_i - \\theta)^2\\right)$.",
+          "prerequisites": [
+            "S8.1"
+          ]
+        },
+        {
+          "number": "S8.3.1a",
+          "kind": "Definition",
+          "name": "Likelihood ratio",
+          "description": "For $\\theta_1, \\theta_2 \\in \\Theta$, the likelihood ratio is $\\frac{L(\\theta_1 \\mid \\mathbf{x})}{L(\\theta_2 \\mid \\mathbf{x})}$. For discrete $\\mathbf{X}$ it equals $\\frac{P_{\\theta_1}(\\mathbf{X} = \\mathbf{x})}{P_{\\theta_2}(\\mathbf{X} = \\mathbf{x})}$; for continuous $X$ with p.d.f. $f(x \\mid \\theta)$ continuous in $x$, since $P_\\theta(x - \\delta < X < x + \\delta) \\approx 2\\delta f(x \\mid \\theta)$ for small enough $\\delta > 0$, it is approximately $\\frac{P_{\\theta_1}(x - \\delta < X < x + \\delta)}{P_{\\theta_2}(x - \\delta < X < x + \\delta)}$. If $L(\\theta_1 \\mid \\mathbf{x}) > L(\\theta_2 \\mid \\mathbf{x})$, $\\theta_1$ is a more plausible value than $\\theta_2$.",
+          "prerequisites": [
+            "S8.2"
+          ]
+        },
+        {
+          "number": "S8.3",
+          "kind": "Definition",
+          "name": "Equivalent likelihood functions",
+          "description": "Given the likelihood function $L(\\cdot \\mid \\mathbf{x})$ from Definition S8.1, any function $L'(\\cdot \\mid \\mathbf{x}) = cL(\\cdot \\mid \\mathbf{x})$ for $c > 0$ is an equivalent likelihood function for the parameter $\\theta$. Equivalent likelihoods give the same likelihood ratios, and this relation is an equivalence relation.",
+          "prerequisites": [
+            "S8.1",
+            "S8.3.1a"
+          ]
+        },
+        {
+          "number": "S8.4.3",
+          "kind": "Formula",
+          "name": "Decomposition of the sum of squares about a point",
+          "description": "For observations $x_1, \\ldots, x_n$ with sample mean $\\bar{x}$ and sample variance $s^2$, and any $\\theta$, $\\sum_{i=1}^n (x_i - \\theta)^2 = (n-1)s^2 + n(\\bar{x} - \\theta)^2$. Consequently, for an i.i.d. $N(\\theta, \\sigma^2)$ sample with $\\sigma^2$ known, $L(\\theta \\mid \\mathbf{x}) = (2\\pi\\sigma^2)^{-n/2}\\exp\\left(-\\frac{1}{2\\sigma^2}\\left[(n-1)s^2 + n(\\bar{x} - \\theta)^2\\right]\\right)$, and an equivalent likelihood is $L'(\\theta \\mid \\mathbf{x}) = \\exp\\left(-\\frac{n}{2\\sigma^2}(\\bar{x} - \\theta)^2\\right)$.",
+          "prerequisites": [
+            "S1.2.9",
+            "S8.3"
+          ]
+        },
+        {
+          "number": "S8.4",
+          "kind": "Definition",
+          "name": "Maximum likelihood estimate",
+          "description": "Suppose $L(\\theta \\mid \\mathbf{x})$ is the likelihood of the parameter $\\theta$ given the observed data $\\mathbf{x}$. Then the parameter value $\\hat{\\theta}(\\mathbf{x})$ at which $L(\\theta \\mid \\mathbf{x})$ attains its maximum as a function of $\\theta$, with $\\mathbf{x}$ held fixed, is called the maximum likelihood estimate of $\\theta$. Candidates can be found by solving $\\frac{d}{d\\theta}L(\\theta \\mid \\mathbf{x}) = 0$, checking these are maxima and also checking the boundary of the domain.",
+          "prerequisites": [
+            "S8.1"
+          ]
+        },
+        {
+          "number": "S8.5",
+          "kind": "Definition",
+          "name": "Maximum likelihood estimator (MLE)",
+          "description": "If $L(\\theta \\mid \\mathbf{x})$ is the likelihood of the parameter $\\theta$, given the observed data $\\mathbf{x}$, with maximum likelihood estimate $\\hat{\\theta}(\\mathbf{x})$, then a maximum likelihood estimator of the parameter $\\theta$ based on the random sample $\\mathbf{X}$ is $\\hat{\\theta}(\\mathbf{X})$. MLE abbreviates both the estimator and the estimate.",
+          "prerequisites": [
+            "S8.4"
+          ]
+        },
+        {
+          "number": "S8.5.2",
+          "kind": "Example",
+          "name": "MLE of the mean of a normal distribution",
+          "description": "If $x_1, \\ldots, x_n$ are independently sampled from a $N(\\theta, 1)$ distribution, then the maximum likelihood estimate of $\\theta$ is $\\hat{\\theta}(\\mathbf{x}) = \\bar{x}$, and the sample mean $\\bar{X}$ is the maximum likelihood estimator. This can be shown by calculus, or (Example 8.5.4) directly from $\\sum_{i=1}^n (x_i - a)^2 \\ge \\sum_{i=1}^n (x_i - \\bar{x})^2$ with equality when $a = \\bar{x}$.",
+          "prerequisites": [
+            "S1.2.10",
+            "S8.5"
+          ]
+        },
+        {
+          "number": "S8.5.4a",
+          "kind": "Definition",
+          "name": "Log-likelihood",
+          "description": "The log-likelihood is $\\log L(\\theta \\mid \\mathbf{x})$. Since the logarithm is monotonic ($\\theta_1 \\le \\theta_2 \\Rightarrow \\log\\theta_1 \\le \\log\\theta_2$), finding the value $\\hat{\\theta}$ that maximises $\\log L(\\theta \\mid \\mathbf{x})$ is equivalent to finding the value that maximises $L(\\theta \\mid \\mathbf{x})$.",
+          "prerequisites": [
+            "S8.4"
+          ]
+        },
+        {
+          "number": "S8.5.5",
+          "kind": "Example",
+          "name": "MLE of the Bernoulli parameter",
+          "description": "Suppose $X_1, \\ldots, X_n$ follow a $\\mathrm{Bern}(\\theta)$ distribution and are observed as $x_1, \\ldots, x_n$. Then $L(\\theta \\mid \\mathbf{x}) = \\prod_{i=1}^n \\theta^{x_i}(1-\\theta)^{1-x_i} = \\theta^y(1-\\theta)^{n-y}$ with $y = \\sum_{i=1}^n x_i = n\\bar{x}$, the log-likelihood is $\\log L(\\theta \\mid \\mathbf{x}) = y\\log\\theta + (n-y)\\log(1-\\theta)$, and in all cases (including $y = 0$ and $y = n$) the MLE is $\\hat{\\theta} = \\frac{y}{n} = \\bar{x}$.",
+          "prerequisites": [
+            "S8.5",
+            "S8.5.4a"
+          ]
+        },
+        {
+          "number": "S8.5.6",
+          "kind": "Example",
+          "name": "MLEs of the mean and variance of a normal distribution",
+          "description": "Suppose $x_1, \\ldots, x_n$ are independently sampled from a $N(\\mu, \\sigma^2)$ distribution with both $\\mu$ and $\\sigma^2$ unknown, so $L(\\mu, \\sigma^2 \\mid \\mathbf{x}) = \\frac{1}{(2\\pi\\sigma^2)^{n/2}}\\exp\\left(-\\frac{1}{2\\sigma^2}\\sum_{i=1}^n (x_i - \\mu)^2\\right)$. Taking partial derivatives with respect to $\\mu$ and $\\sigma^2$, the MLEs are $\\hat{\\mu} = \\frac{1}{n}\\sum_{i=1}^n x_i$ and $\\hat{\\sigma}^2 = \\frac{1}{n}\\sum_{i=1}^n (x_i - \\bar{x})^2$. So the MLE of $\\mu$ is $\\bar{X}$ and the MLE of $\\sigma^2$ is $\\hat{S}^2$ (with divisor $n$, not $n-1$).",
+          "prerequisites": [
+            "S8.5"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "S9",
+      "title": "Simple Linear Regression",
+      "results": [
+        {
+          "number": "S9.1.1a",
+          "kind": "Definition",
+          "name": "Sums of squares, cross-products and residual sum of squares",
+          "description": "Given pairs of observations $(x_1, y_1), \\ldots, (x_n, y_n)$ with sample means $\\bar{x}$ and $\\bar{y}$, the sums of squares are $S_{xx} = \\sum_{i=1}^n (x_i - \\bar{x})^2$ and $S_{yy} = \\sum_{i=1}^n (y_i - \\bar{y})^2$, and the sum of cross-products is $S_{xy} = \\sum_{i=1}^n (x_i - \\bar{x})(y_i - \\bar{y})$. For the model $y_i = \\beta_0 + \\beta_1 x_i + e_i$ and estimates $\\hat{\\beta}_0, \\hat{\\beta}_1$, the residuals are $\\hat{e}_i = y_i - (\\hat{\\beta}_0 + \\hat{\\beta}_1 x_i)$, and the residual sum of squares function is $\\mathrm{RSS}(\\beta_0, \\beta_1) = \\sum_{i=1}^n [y_i - (\\beta_0 + \\beta_1 x_i)]^2$."
+        },
+        {
+          "number": "S9.1.1b",
+          "kind": "Formula",
+          "name": "Least squares estimators for a straight line",
+          "description": "The values $\\hat{\\beta}_0$ and $\\hat{\\beta}_1$ of $\\beta_0$ and $\\beta_1$ that minimise $\\mathrm{RSS}(\\beta_0, \\beta_1) = \\sum_{i=1}^n [y_i - (\\beta_0 + \\beta_1 x_i)]^2$ are $\\hat{\\beta}_1 = \\frac{S_{xy}}{S_{xx}}$ and $\\hat{\\beta}_0 = \\bar{y} - \\frac{S_{xy}}{S_{xx}}\\bar{x}$. This follows since $\\mathrm{RSS}(\\hat{\\beta}_0, \\beta_1) = S_{yy} - 2\\beta_1 S_{xy} + \\beta_1^2 S_{xx} = S_{xx}\\left(\\beta_1 - \\frac{S_{xy}}{S_{xx}}\\right)^2 + S_{yy} - \\frac{(S_{xy})^2}{S_{xx}}$.",
+          "prerequisites": [
+            "S1.2.10",
+            "S9.1.1a"
+          ]
+        },
+        {
+          "number": "S9.2.1a",
+          "kind": "Definition",
+          "name": "Simple linear regression model",
+          "description": "The simple linear regression model is $Y_i = \\beta_0 + \\beta_1 x_i + \\epsilon_i$ for $i \\in \\{1, \\ldots, n\\}$, where the $x_i$ are fixed, known values, the parameters $\\beta_0, \\beta_1$ are fixed, unknown parameters, the $\\epsilon_i$ are independent random variables, and $\\epsilon_i \\sim N(0, \\sigma^2)$ for some unknown $\\sigma^2$ (the conditional normal model). Then $E(Y_i) = \\beta_0 + \\beta_1 x_i$, $\\mathrm{Var}(Y_i) = \\sigma^2$, and the $Y_i$ are independent with $Y_i \\sim N(\\beta_0 + \\beta_1 x_i, \\sigma^2)$. It is called simple because there is one predictor and linear because each $Y_i$ is a linear function of the parameters $\\beta_0, \\beta_1$."
+        },
+        {
+          "number": "S9.3.4a",
+          "kind": "Formula",
+          "name": "Maximum likelihood estimators in simple linear regression",
+          "description": "In the simple linear regression model $Y_i = \\beta_0 + \\beta_1 x_i + \\epsilon_i$ with independent $\\epsilon_i \\sim N(0, \\sigma^2)$, the likelihood is $L(\\beta_0, \\beta_1, \\sigma^2 \\mid \\mathbf{x}; \\mathbf{y}) = (2\\pi\\sigma^2)^{-n/2}\\exp\\left[-\\frac{1}{2\\sigma^2}\\sum_{i=1}^n (y_i - (\\beta_0 + \\beta_1 x_i))^2\\right]$, and the maximum likelihood estimators are the least squares estimates $\\hat{\\beta}_0 = \\bar{y} - \\frac{S_{xy}}{S_{xx}}\\bar{x}$, $\\hat{\\beta}_1 = \\frac{S_{xy}}{S_{xx}}$, together with $\\hat{\\sigma}^2 = \\frac{1}{n}\\widehat{\\mathrm{RSS}}_{xy} = \\frac{1}{n}\\sum_{i=1}^n \\left[y_i - (\\hat{\\beta}_0 + \\hat{\\beta}_1 x_i)\\right]^2$, where $\\widehat{\\mathrm{RSS}}_{xy} = \\mathrm{RSS}(\\hat{\\beta}_0, \\hat{\\beta}_1)$.",
+          "prerequisites": [
+            "S8.5",
+            "S9.1.1b",
+            "S9.2.1a"
+          ]
+        },
+        {
+          "number": "S9.3.5a",
+          "kind": "Remark",
+          "name": "Residuals and residual plots",
+          "description": "Given the maximum likelihood estimates $\\hat{\\beta}_0, \\hat{\\beta}_1$ in the simple linear regression model, the residuals are $\\hat{\\epsilon}_i = y_i - (\\hat{\\beta}_0 + \\hat{\\beta}_1 x_i)$. If the model is correct these are realisations of the independent $N(0, \\sigma^2)$ errors $\\epsilon_i$, so when plotted they should appear independently distributed around 0; a pattern (such as a U shape) suggests the model is incorrect. In R, model <- lm(y ~ x) gives the coefficients and residuals.",
+          "prerequisites": [
+            "S9.3.4a"
+          ]
+        },
+        {
+          "number": "S9.1",
+          "kind": "Definition",
+          "name": "R-squared",
+          "description": "With the estimated residual sum of squares $\\widehat{\\mathrm{RSS}}_{xy} = \\sum_{i=1}^n \\left[y_i - (\\hat{\\beta}_0 + \\hat{\\beta}_1 x_i)\\right]^2$ and $S_{yy} = \\sum_{i=1}^n (y_i - \\bar{y})^2$, the statistic $R^2$ (R-squared) is defined as $R^2 = 1 - \\frac{\\widehat{\\mathrm{RSS}}_{xy}}{S_{yy}}$.",
+          "prerequisites": [
+            "S9.3.4a"
+          ]
+        },
+        {
+          "number": "S9.4.1a",
+          "kind": "Formula",
+          "name": "R-squared equals the squared sample correlation",
+          "description": "For simple linear regression, $R^2 = \\frac{(S_{xy})^2}{S_{xx}S_{yy}} = r_{XY}^2$, the square of the sample correlation, so $R^2 \\in [0, 1]$. An $R^2$ close to 1 does not by itself show that a model fits well; residual plots should always be examined.",
+          "prerequisites": [
+            "S6.3",
+            "S9.1"
+          ]
+        },
+        {
+          "number": "S9.4.3",
+          "kind": "Formula",
+          "name": "Residual sum of squares of the fitted line",
+          "description": "For the least squares (maximum likelihood) estimates $\\hat{\\beta}_0, \\hat{\\beta}_1$, $\\widehat{\\mathrm{RSS}}_{xy} = \\sum_{i=1}^n \\left[y_i - (\\hat{\\beta}_0 + \\hat{\\beta}_1 x_i)\\right]^2 = S_{yy} - \\frac{(S_{xy})^2}{S_{xx}}$.",
+          "prerequisites": [
+            "S9.1.1b"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "S10",
+      "title": "The Bootstrap",
+      "results": [
+        {
+          "number": "S10.1",
+          "kind": "Definition",
+          "name": "Empirical distribution (empirical CDF)",
+          "description": "Given data $\\mathbf{x} = (x_1, x_2, \\ldots, x_n)$, the empirical distribution $\\hat{F}$ on the (multi)set $\\mathbf{x}$ is the discrete distribution with probability mass function $p_X(x) = \\frac{1}{n}$ if $x \\in \\mathbf{x}$ and $p_X(x) = 0$ otherwise, if all of the data in $\\mathbf{x}$ are distinct. If the data are not distinct, then $p_X(x) = \\frac{1}{n}c_{\\mathbf{x}}(x)$, where $c_{\\mathbf{x}}(x) = \\sum_{i=1}^n I(x = x_i)$ is the number of times that $x$ occurs in the multiset $\\mathbf{x}$."
+        },
+        {
+          "number": "S10.1.1a",
+          "kind": "Formula",
+          "name": "Bootstrap standard error and percentile confidence interval",
+          "description": "Given bootstrap replications $\\hat{\\theta}^{*1}, \\hat{\\theta}^{*2}, \\ldots, \\hat{\\theta}^{*B}$ of an estimate $\\hat{\\theta}$, their sample variance is $\\frac{1}{B-1}\\sum_{i=1}^B \\left(\\hat{\\theta}^{*i} - \\frac{1}{B}\\sum_{j=1}^B \\hat{\\theta}^{*j}\\right)^2$, whose square root gives a bootstrap estimate of the standard error of $\\hat{\\theta}$. For an interval estimate, choose $\\alpha$, sort the replications, and use $\\left(\\hat{\\theta}^*_{(\\lfloor B[\\alpha/2] \\rfloor)},\\ \\hat{\\theta}^*_{(\\lfloor B[1-\\alpha/2] \\rfloor)}\\right)$, where $\\hat{\\theta}^*_{(i)}$ is the $i$th order statistic (the $i$th smallest replication); e.g. with $B = 1000$ and $\\alpha = 0.05$ this is $(\\hat{\\theta}^*_{(25)}, \\hat{\\theta}^*_{(975)})$. This is the simplest of several bootstrap confidence intervals.",
+          "prerequisites": [
+            "S1.2.2",
+            "S1.6.15",
+            "S10.1"
+          ]
+        },
+        {
+          "number": "S10.2.1a",
+          "kind": "Definition",
+          "name": "Bootstrap procedure (bootstrap samples and replications)",
+          "description": "To estimate the error of an estimate $\\hat{\\theta} = s(\\mathbf{x})$, where $s : \\mathbb{R}^n \\to \\mathbb{R}$ is a statistic such as the sample mean, sample variance or sample median, from data $\\mathbf{x} = (x_1, \\ldots, x_n)$: construct the empirical distribution $\\hat{F}$; obtain $B$ bootstrap samples $\\mathbf{x}^{*1}, \\ldots, \\mathbf{x}^{*B}$ of size $n$ by sampling from $\\mathbf{x}$ with replacement; compute the bootstrap replications $\\hat{\\theta}^{*i} = s(\\mathbf{x}^{*i})$ for $i = 1, \\ldots, B$; and from these compute a bootstrap estimate $\\mathrm{SE}_B$ of the standard error of $\\hat{\\theta}$ or an interval estimate $(\\hat{\\theta}_L, \\hat{\\theta}_U)$. The bootstrap does not require the underlying distribution to be known; bootstrap estimates approach the true values as the sample size increases, but there are few finite-sample guarantees.",
+          "prerequisites": [
+            "S10.1",
+            "S10.1.1a"
+          ]
+        }
+      ]
+    }
+  ]
+}

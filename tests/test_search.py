@@ -64,8 +64,12 @@ class GenericWordTests(unittest.TestCase):
         self.assertEqual(self.numbers("50003", "spectral thm"), ["15.5"])
 
     def test_modules_without_the_topic_have_no_matches(self):
+        # Only the linear algebra modules have a spectral theorem.
         groups = search_modules(discover_modules(), "spectral theorem")
-        self.assertEqual([c.slug for c, _ in groups], ["MATH50003_Lin_Alg"])
+        self.assertEqual(
+            {c.slug for c, _ in groups},
+            {"MATH50003_Lin_Alg", "MATH40003_Lin_Alg_Groups", "MATH40012_Lin_Alg_Groups_JMC"},
+        )
         self.assertEqual(self.numbers("50001", "spectral theorem"), [])
 
     def test_an_abbreviation_needs_every_word_it_stands_for(self):

@@ -29,12 +29,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "module",
         nargs="?",
-        help="five-digit module number (50003) or module folder (MATH50003_Lin_Alg)",
+        help="module code (MATH50003, or just 50003) or module folder (MATH50003_Lin_Alg)",
     )
     parser.add_argument(
         "numbers",
         nargs="*",
-        help="result numbers (12.10) or chapter numbers (12); omit to list everything",
+        help="result numbers (12.10, G2.1) or chapter numbers (12, G2); omit to list everything",
     )
     parser.add_argument(
         "-m",

@@ -1,0 +1,3076 @@
+{
+  "schema_version": 1,
+  "name": "MATH40012 - Linear Algebra and Groups for JMC",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Space R^n: Introduction to matrices and vectors",
+      "results": [
+        {
+          "number": "D1",
+          "kind": "Definition",
+          "name": "The space R^n of column vectors",
+          "description": "$\\mathbb{R}^n$ is the set of all column vectors of height $n$ whose entries are real numbers: $\\mathbb{R}^n = \\{ (a_1, a_2, \\dots, a_n)^T : a_1, \\dots, a_n \\in \\mathbb{R} \\}$. The set $\\mathbb{C}^n$ of column vectors of height $n$ with complex entries is defined the same way."
+        },
+        {
+          "number": "D2",
+          "kind": "Definition",
+          "name": "Zero vector",
+          "description": "The zero vector $0_n$ is the height $n$ column vector all of whose entries are $0$. When the height is clear from context it is written $0$."
+        },
+        {
+          "number": "D3",
+          "kind": "Definition",
+          "name": "Standard basis vectors",
+          "description": "The standard basis vectors for $\\mathbb{R}^n$ are $e_1, e_2, \\dots, e_n$, where $e_k$ is the vector with $k$th entry equal to $1$ and all other entries equal to $0$."
+        },
+        {
+          "number": "D4",
+          "kind": "Definition",
+          "name": "Vector addition, scalar multiplication and dot product",
+          "description": "Let $v = (v_1, \\dots, v_n)^T$ and $u = (u_1, \\dots, u_n)^T$ be column vectors in $\\mathbb{R}^n$ and $\\lambda$ a number. (1) The sum $v + u$ is the column vector with entries $v_i + u_i$. (2) The scalar multiple $\\lambda v$ is the column vector with entries $\\lambda v_i$ (scalar multiplication). (3) The dot product of $v$ and $u$ is the number $v \\cdot u = v_1 u_1 + v_2 u_2 + \\dots + v_n u_n$."
+        },
+        {
+          "number": "R1",
+          "kind": "Remark",
+          "name": "Properties of the zero vector and the dot product",
+          "description": "For any $v \\in \\mathbb{R}^n$: $v + 0_n = 0_n + v = v$, so $0_n$ is the identity of $(\\mathbb{R}^n, +)$, which is an abelian group; $0v = 0_n$ and $\\lambda 0_n = 0_n$ for any real $\\lambda$; vectors can only be added or dotted if they have the same height, and $v \\cdot 0_n = 0$; and the dot product with a standard basis vector picks out an entry: $v \\cdot e_k = v_k$.",
+          "prerequisites": [
+            "D2",
+            "D3",
+            "D4"
+          ]
+        },
+        {
+          "number": "D5",
+          "kind": "Definition",
+          "name": "Linear combination of vectors",
+          "description": "Let $v_1, \\dots, v_n$ be vectors in $\\mathbb{R}^n$. Any expression of the form $c_1 v_1 + c_2 v_2 + \\dots + c_n v_n$ with numbers $c_i$ is called a linear combination of the vectors $v_1, \\dots, v_n$.",
+          "prerequisites": [
+            "D4"
+          ]
+        },
+        {
+          "number": "D6",
+          "kind": "Definition",
+          "name": "Span of vectors",
+          "description": "The set of all linear combinations of a collection of vectors $v_1, v_2, \\dots, v_n$ is called the span of these vectors, written $\\operatorname{span}\\{v_1, v_2, \\dots, v_n\\}$. Every vector in $\\mathbb{R}^n$ is in the span of the standard basis vectors.",
+          "prerequisites": [
+            "D5"
+          ]
+        },
+        {
+          "number": "D7",
+          "kind": "Definition",
+          "name": "Length (norm) of a vector",
+          "description": "Let $v \\in \\mathbb{R}^n$. The length or norm of $v$ is the non-negative real number $\\|v\\| = \\sqrt{v \\cdot v}$. We have $\\|0\\| = 0$, and $\\|v\\| > 0$ if $v \\neq 0$.",
+          "prerequisites": [
+            "D4"
+          ]
+        },
+        {
+          "number": "D8",
+          "kind": "Definition",
+          "name": "Unit vector",
+          "description": "A vector $v \\in \\mathbb{R}^n$ is called a unit vector if $\\|v\\| = 1$. Any non-zero vector $v$ can be normalized to the unit vector $u := v / \\|v\\|$, and the standard basis vectors are unit vectors.",
+          "prerequisites": [
+            "D7"
+          ]
+        },
+        {
+          "number": "D9",
+          "kind": "Definition",
+          "name": "Distance between vectors",
+          "description": "Let $u$ and $v$ be vectors in $\\mathbb{R}^n$. The distance between $u$ and $v$ is $\\operatorname{dist}(u, v) := \\|u - v\\|$, the length of the vector $u - v$.",
+          "prerequisites": [
+            "D7"
+          ]
+        },
+        {
+          "number": "D10",
+          "kind": "Definition",
+          "name": "Matrix",
+          "description": "An $n \\times m$ matrix is a rectangular grid of numbers (its entries) with $n$ rows and $m$ columns. A real matrix has real entries and a complex matrix has complex entries. Column vectors of height $n$ are identified with $n \\times 1$ matrices, and row vectors of length $n$ with $1 \\times n$ matrices."
+        },
+        {
+          "number": "D11",
+          "kind": "Definition",
+          "name": "Entry of a matrix",
+          "description": "The $(i, j)$ entry of a matrix is the entry in row $i$ and column $j$. We write $M = (a_{ij})$ for the matrix whose $(i, j)$ entry is $a_{ij}$.",
+          "prerequisites": [
+            "D10"
+          ]
+        },
+        {
+          "number": "D12",
+          "kind": "Definition",
+          "name": "Zero matrix",
+          "description": "The $n \\times m$ zero matrix $0_{n \\times m}$ is the $n \\times m$ matrix all of whose entries are zero.",
+          "prerequisites": [
+            "D10"
+          ]
+        },
+        {
+          "number": "D13",
+          "kind": "Definition",
+          "name": "Matrix addition and scalar multiplication",
+          "description": "If $A = (a_{ij})$ and $B = (b_{ij})$ are $n \\times m$ matrices and $\\lambda$ is a real number, then $A + B$ is the $n \\times m$ matrix with $(i, j)$ entry $a_{ij} + b_{ij}$, and $\\lambda A$ is the $n \\times m$ matrix with $(i, j)$ entry $\\lambda a_{ij}$. Then $A + 0_{n \\times m} = A$, $\\lambda 0_{n \\times m} = 0_{n \\times m}$ and $0A = 0_{n \\times m}$.",
+          "prerequisites": [
+            "D11",
+            "D12"
+          ]
+        },
+        {
+          "number": "D14",
+          "kind": "Definition",
+          "name": "Transpose of a matrix",
+          "description": "The transpose of an $n \\times m$ matrix $A = (a_{ij})$ is the $m \\times n$ matrix $A^T$ whose $(i, j)$ entry is $a_{ji}$; it is the reflection of $A$ in the leading diagonal. The $i$th row of $A$ is the $i$th column of $A^T$, and $(A^T)^T = A$.",
+          "prerequisites": [
+            "D11"
+          ]
+        },
+        {
+          "number": "D15",
+          "kind": "Definition",
+          "name": "Square matrix",
+          "description": "A square matrix is an $n \\times n$ matrix, i.e. a matrix with the same number of rows and columns.",
+          "prerequisites": [
+            "D10"
+          ]
+        },
+        {
+          "number": "D16",
+          "kind": "Definition",
+          "name": "Identity matrix",
+          "description": "The identity matrix $I_n = (a_{ij})$ is the $n \\times n$ square matrix with $a_{ij} = 0$ for all $i \\neq j$ and $a_{ii} = 1$, for $0 < i, j \\le n$.",
+          "prerequisites": [
+            "D15"
+          ]
+        },
+        {
+          "number": "D17",
+          "kind": "Definition",
+          "name": "Matrix-vector product",
+          "description": "Let $A = (a_{ij})$ be an $n \\times m$ matrix and $v$ a column vector in $\\mathbb{R}^m$. Then $Av$ is the height $n$ column vector whose $k$th entry is $\\sum_{j=1}^{m} a_{kj} v_j$, the dot product of $v$ with the transpose of the $k$th row of $A$. The product $Av$ is defined only when the number of rows of $v$ equals the number of columns of $A$.",
+          "prerequisites": [
+            "D4",
+            "D11"
+          ]
+        },
+        {
+          "number": "L1",
+          "kind": "Lemma",
+          "name": "Multiplying a matrix by a standard basis vector gives a column",
+          "description": "Let $A$ be an $n \\times m$ matrix and let $e_k \\in \\mathbb{R}^m$ be the $k$th standard basis vector. Then $Ae_k$ is the column vector of height $n$ given by the $k$th column of $A$.",
+          "prerequisites": [
+            "D3",
+            "D17"
+          ]
+        },
+        {
+          "number": "E8",
+          "kind": "Example",
+          "name": "Identity matrix fixes every vector",
+          "description": "For any vector $v$ in $\\mathbb{R}^n$, $I_n v = v$: the $i$th row of $I_n$ is the transpose of $e_i$, so the $i$th entry of $I_n v$ is $e_i \\cdot v = v_i$.",
+          "prerequisites": [
+            "D16",
+            "D17",
+            "R1"
+          ]
+        },
+        {
+          "number": "E9",
+          "kind": "Example",
+          "name": "Linear combination as a matrix-vector product",
+          "description": "If $A = (u_1 \\; u_2 \\; \\cdots \\; u_m)$ is the matrix whose columns are the vectors $u_1, \\dots, u_m$ and $x = (x_1, \\dots, x_m)^T$, then $Ax = x_1 u_1 + x_2 u_2 + \\dots + x_m u_m$. So any linear combination of the columns of $A$ can be written as $Ax$ (the notes treat three vectors in $\\mathbb{R}^3$).",
+          "prerequisites": [
+            "D5",
+            "D17"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Systems of linear equations",
+      "results": [
+        {
+          "number": "D18",
+          "kind": "Definition",
+          "name": "Linear equation",
+          "description": "A linear equation in the variables $x_1, \\dots, x_n$ in $\\mathbb{R}$ is an equation that can be written in the form $a_1 x_1 + a_2 x_2 + \\dots + a_n x_n = b$ with $a_1, \\dots, a_n, b$ fixed real numbers and $n$ a positive integer. The numbers $a_1, \\dots, a_n$ are the coefficients of the equation. The terms cannot contain products or powers other than $1$ of variables, nor any other function of a variable."
+        },
+        {
+          "number": "D19",
+          "kind": "Definition",
+          "name": "System of linear equations",
+          "description": "A system of $n$ linear equations in $m$ variables $x_1, \\dots, x_m$ in $\\mathbb{R}$ is a list of simultaneous equations $a_{i1} x_1 + a_{i2} x_2 + \\dots + a_{im} x_m = b_i$ for $i = 1, \\dots, n$, where the $a_{ij}$ and $b_i$ are fixed numbers.",
+          "prerequisites": [
+            "D18"
+          ]
+        },
+        {
+          "number": "D20",
+          "kind": "Definition",
+          "name": "Solution of a linear system; consistent and inconsistent systems",
+          "description": "A solution of a system of linear equations is a list $(s_1, \\dots, s_m)$ of numbers satisfying each equation when substituted for $(x_1, \\dots, x_m)$. A system is called consistent if it has solutions, and inconsistent otherwise.",
+          "prerequisites": [
+            "D19"
+          ]
+        },
+        {
+          "number": "L2",
+          "kind": "Lemma",
+          "name": "Matrix form of a linear system",
+          "description": "Let $A$ be the $n \\times m$ matrix whose $(i, j)$ entry is $a_{ij}$ and $b$ the height $n$ column vector whose $i$th entry is $b_i$. Then a list of numbers is a solution of the system $a_{i1} x_1 + \\dots + a_{im} x_m = b_i$ ($i = 1, \\dots, n$) if and only if the vector $v \\in \\mathbb{R}^m$ with those entries is a solution of $Av = b$.",
+          "prerequisites": [
+            "D17",
+            "D19",
+            "D20"
+          ]
+        },
+        {
+          "number": "D21",
+          "kind": "Definition",
+          "name": "Coefficient matrix and augmented matrix",
+          "description": "For a system of linear equations written as $Ax = b$, the matrix $A$ is called the coefficient matrix of the system. The augmented matrix of the system, written $(A|b)$, is the matrix obtained by adding $b$ as an extra column to $A$.",
+          "prerequisites": [
+            "L2"
+          ]
+        },
+        {
+          "number": "D22",
+          "kind": "Definition",
+          "name": "Row operations",
+          "description": "A row operation is one of the following procedures applied to a matrix: (1) $r_i(\\lambda)$: multiply each entry in the $i$th row by a real number $\\lambda \\neq 0$; (2) $r_{ij}$: swap row $i$ and row $j$; (3) $r_{ij}(\\lambda)$: add $\\lambda$ times row $i$ to row $j$. Every row operation can be undone by a row operation of the same type: replace $\\lambda$ by $\\lambda^{-1}$ for type 1, repeat the swap for type 2, and replace $\\lambda$ by $-\\lambda$ for type 3."
+        },
+        {
+          "number": "P1",
+          "kind": "Proposition",
+          "name": "Row operations do not change the solutions of a linear system",
+          "description": "Let $Ax = b$ be a system of linear equations in matrix form, let $r$ be a row operation, and let $(A'|b')$ be the result of applying $r$ to the augmented matrix $(A|b)$. Then a vector $v$ is a solution of $Ax = b$ if and only if it is a solution of $A'x = b'$.",
+          "prerequisites": [
+            "D21",
+            "D22"
+          ]
+        },
+        {
+          "number": "D23",
+          "kind": "Definition",
+          "name": "Leading entry of a row",
+          "description": "The left-most non-zero entry in a non-zero row of a matrix is called the leading entry of that row."
+        },
+        {
+          "number": "D24",
+          "kind": "Definition",
+          "name": "Echelon form",
+          "description": "A matrix is in echelon form if (1) the leading entry in each non-zero row equals $1$, (2) the leading $1$ in each non-zero row is to the right of the leading $1$ in any row above it, and (3) the zero rows are below any non-zero rows.",
+          "prerequisites": [
+            "D23"
+          ]
+        },
+        {
+          "number": "D25",
+          "kind": "Definition",
+          "name": "Row reduced echelon form (RRE form)",
+          "description": "A matrix is in row reduced echelon form (RRE form) if it is in echelon form and the leading entry in each non-zero row is the only non-zero entry in its column.",
+          "prerequisites": [
+            "D24"
+          ]
+        },
+        {
+          "number": "D25b",
+          "kind": "Remark",
+          "name": "Reading off the solutions of a system in RRE form",
+          "description": "Suppose $Ax = b$ with $A$ in RRE form. (1) If every column of $A$ contains a leading $1$ and there are no zero rows, then $A = I_n$ and there is a unique solution $x_i = b_i$. (2) If every column contains a leading $1$ and there are $k$ zero rows, then $A$ is $I_n$ above a block $0_{k \\times n}$; the system is inconsistent if any of the last $k$ entries of $b$ is non-zero, and otherwise has the unique solution $x_i = b_i$ for $i \\in [1, n]$. (3) If some columns contain no leading $1$ and there are no zero rows, the variables of those columns are free variables (free parameters) that can take any values, each remaining basic variable $x_j$ is determined by one equation $x_j + (\\dots) = b_j$ involving only free parameters, and the system is underdetermined with infinitely many solutions.",
+          "prerequisites": [
+            "D25",
+            "D20"
+          ]
+        },
+        {
+          "number": "D26",
+          "kind": "Definition",
+          "name": "Pivot position and pivot column",
+          "description": "A leading entry in a matrix in RRE form is also called a pivot position, and a pivot column is a column containing a pivot position. A variable is a basic variable if it corresponds to a pivot column.",
+          "prerequisites": [
+            "D25"
+          ]
+        },
+        {
+          "number": "P2",
+          "kind": "Proposition",
+          "name": "Every matrix can be row reduced to RRE form (Gaussian elimination)",
+          "description": "Any matrix can be put into RRE form by performing a sequence of row operations. The proof is an algorithm: a forward phase (choose the left-most non-zero column, swap a row with a non-zero entry there to the top and scale it to get a leading $1$, subtract multiples of it to create zeros below, then repeat on the remaining rows) brings the matrix into echelon form, and a backward phase (subtract multiples of each pivot row to create zeros above every leading $1$) brings it into RRE form.",
+          "prerequisites": [
+            "D22",
+            "D24",
+            "D25",
+            "D26"
+          ]
+        },
+        {
+          "number": "P2b",
+          "kind": "Remark",
+          "name": "Uniqueness of RRE form and solving linear systems by row reduction",
+          "description": "The RRE form of a matrix is unique: any sequence of row operations putting the matrix into RRE form gives the same result (stated without proof). To solve $Ax = b$: form the augmented matrix $(A|b)$, apply row operations to put it into RRE form $(A'|b')$ (it suffices that $A'$ is in RRE form), and read off the solutions of $A'x = b'$.",
+          "prerequisites": [
+            "P1",
+            "P2",
+            "D25b"
+          ]
+        },
+        {
+          "number": "P3",
+          "kind": "Proposition",
+          "name": "A linear system has 0, 1 or infinitely many solutions",
+          "description": "The number of solutions of a system of linear equations $Ax = b$ is always either $0$, $1$ or $\\infty$. Indeed, if $u \\neq v$ are solutions then $k = u - v \\neq 0$ satisfies $Ak = 0$, and $u + \\lambda k$ is a solution for every number $\\lambda$.",
+          "prerequisites": [
+            "L2"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Matrix multiplication",
+      "results": [
+        {
+          "number": "D27",
+          "kind": "Definition",
+          "name": "Matrix multiplication",
+          "description": "Let $A = (a_{ij})$ be an $n \\times m$ matrix and $B = (b_{ij})$ an $m \\times l$ matrix. The product $AB$ is the $n \\times l$ matrix whose $(i, j)$ entry is $\\sum_{k=1}^{m} a_{ik} b_{kj}$. If the number of rows of $B$ is not equal to the number of columns of $A$, then $AB$ is not defined."
+        },
+        {
+          "number": "R3",
+          "kind": "Remark",
+          "name": "Entries and columns of a matrix product",
+          "description": "Let $A$ be an $n \\times m$ matrix with rows $r_1, \\dots, r_n$ and $B$ an $m \\times l$ matrix with columns $c_1, \\dots, c_l \\in \\mathbb{R}^m$. Then the $(i, j)$ entry of $AB$ is the dot product $r_i^T \\cdot c_j$, and the $j$th column of $AB$ is $Ac_j$. Multiplying a column vector by a matrix is the special case of a matrix with one column.",
+          "prerequisites": [
+            "D27",
+            "D17"
+          ]
+        },
+        {
+          "number": "L3",
+          "kind": "Lemma",
+          "name": "Matrix multiplication corresponds to composition of maps",
+          "description": "An $n \\times m$ matrix $A$ defines the function $T_A : \\mathbb{R}^m \\to \\mathbb{R}^n$, $v \\mapsto Av$. If $B$ is an $m \\times l$ matrix, then $T_A \\circ T_B = T_{AB}$, i.e. $A(Bv) = (AB)v$ for every $v \\in \\mathbb{R}^l$.",
+          "prerequisites": [
+            "D17",
+            "D27"
+          ]
+        },
+        {
+          "number": "P4",
+          "kind": "Proposition",
+          "name": "Rules of matrix multiplication (associativity and distributivity)",
+          "description": "Let $A$ and $A'$ be $m \\times n$ matrices, $B$ and $B'$ be $n \\times p$ matrices, and $C$ a $p \\times q$ matrix. (1) Matrix multiplication is associative: $A(BC) = (AB)C$. (2) It distributes over addition: $A(B + B') = AB + AB'$ and $(A + A')B = AB + A'B$. (3) For any $\\lambda \\in \\mathbb{R}$, $(\\lambda A)B = \\lambda(AB) = A(\\lambda B)$.",
+          "prerequisites": [
+            "D27",
+            "L3",
+            "R3"
+          ]
+        },
+        {
+          "number": "L4",
+          "kind": "Lemma",
+          "name": "Multiplying by the zero matrix and the identity matrix",
+          "description": "Let $A$ be an $n \\times m$ matrix. (1) For any $k$, $0_{k \\times n} A = 0_{k \\times m}$ and $A 0_{m \\times k} = 0_{n \\times k}$. (2) $I_n A = A = A I_m$.",
+          "prerequisites": [
+            "D12",
+            "D16",
+            "D27"
+          ]
+        },
+        {
+          "number": "E18",
+          "kind": "Example",
+          "name": "Matrix multiplication is not commutative",
+          "description": "If $A$ is $n \\times m$ and $B$ is $m \\times n$ then both $AB$ and $BA$ are defined, but in general $AB \\neq BA$; this is obvious if $n \\neq m$, and also happens for $n = m$, for example $\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix} \\begin{pmatrix} 2 & 3 \\\\ 4 & 5 \\end{pmatrix} = \\begin{pmatrix} 10 & 13 \\\\ 22 & 29 \\end{pmatrix} \\neq \\begin{pmatrix} 11 & 16 \\\\ 19 & 28 \\end{pmatrix} = \\begin{pmatrix} 2 & 3 \\\\ 4 & 5 \\end{pmatrix} \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$.",
+          "prerequisites": [
+            "D27"
+          ]
+        },
+        {
+          "number": "E19",
+          "kind": "Example",
+          "name": "A product of non-zero matrices can be zero",
+          "description": "Unlike for numbers, $AB = 0$ does not imply $A = 0$ or $B = 0$ for matrices: $\\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix} \\begin{pmatrix} 0 & 0 \\\\ 1 & 0 \\end{pmatrix} = 0_{2 \\times 2}$.",
+          "prerequisites": [
+            "D27"
+          ]
+        },
+        {
+          "number": "D28",
+          "kind": "Definition",
+          "name": "Diagonal matrix",
+          "description": "A diagonal matrix is a square matrix $D = (d_{ij})$ such that $d_{ij} = 0$ if $i \\neq j$. We write $\\operatorname{diag}(d_1, \\dots, d_n)$ for the $n \\times n$ diagonal matrix with diagonal entries $d_1, \\dots, d_n$. For example $I_n$ and $0_{n \\times n}$ are diagonal.",
+          "prerequisites": [
+            "D15"
+          ]
+        },
+        {
+          "number": "D28b",
+          "kind": "Remark",
+          "name": "Product of diagonal matrices",
+          "description": "The product of two diagonal matrices is diagonal: $\\operatorname{diag}(d_1, \\dots, d_n) \\operatorname{diag}(d'_1, \\dots, d'_n) = \\operatorname{diag}(d_1 d'_1, \\dots, d_n d'_n)$.",
+          "prerequisites": [
+            "D27",
+            "D28"
+          ]
+        },
+        {
+          "number": "D29",
+          "kind": "Definition",
+          "name": "Upper and lower triangular matrices",
+          "description": "A square matrix $A = (a_{ij})$ is called upper triangular if $a_{ij} = 0$ when $i > j$; strictly upper triangular if $a_{ij} = 0$ when $i \\ge j$; lower triangular if $a_{ij} = 0$ when $i < j$; strictly lower triangular if $a_{ij} = 0$ when $i \\le j$. A matrix is both upper and lower triangular if and only if it is diagonal, and $0_{n \\times n}$ is the only $n \\times n$ matrix that is both strictly upper and strictly lower triangular.",
+          "prerequisites": [
+            "D28"
+          ]
+        },
+        {
+          "number": "D29b",
+          "kind": "Remark",
+          "name": "Products of triangular matrices are triangular",
+          "description": "The product of two upper triangular matrices is upper triangular, and the product of two lower triangular matrices is lower triangular (left as an exercise in the notes).",
+          "prerequisites": [
+            "D27",
+            "D29"
+          ]
+        },
+        {
+          "number": "D30",
+          "kind": "Definition",
+          "name": "Inverse of a matrix; invertible and singular matrices",
+          "description": "Let $A$ be an $n \\times n$ matrix. An $n \\times n$ matrix $A^{-1}$ such that $AA^{-1} = A^{-1}A = I_n$ is called an inverse of $A$. The matrix $A$ is called invertible if $A^{-1}$ exists, and singular if not.",
+          "prerequisites": [
+            "D16",
+            "D27"
+          ]
+        },
+        {
+          "number": "L5",
+          "kind": "Lemma",
+          "name": "Invertible matrices have unique inverses",
+          "description": "(1) If an $n \\times n$ matrix $A$ is invertible, then its inverse is unique. (2) If $A$ is invertible and either $AB = I_n$ or $BA = I_n$ for some $n \\times n$ matrix $B$, then $B = A^{-1}$.",
+          "prerequisites": [
+            "D30",
+            "P4"
+          ]
+        },
+        {
+          "number": "L6",
+          "kind": "Lemma",
+          "name": "Inverse of a product of matrices",
+          "description": "Suppose $A$ and $B$ are invertible $n \\times n$ matrices. Then $AB$ is invertible and $(AB)^{-1} = B^{-1}A^{-1}$.",
+          "prerequisites": [
+            "D30",
+            "P4"
+          ]
+        },
+        {
+          "number": "L7",
+          "kind": "Lemma",
+          "name": "Matrices with a non-trivial null vector or zero divisor are not invertible",
+          "description": "Let $A$ be an $n \\times n$ matrix. (1) If there exists $v \\neq 0$ in $\\mathbb{R}^n$ such that $Av = 0$, then $A$ is not invertible. (2) If there exists a non-zero $n \\times n$ matrix $B$ such that $AB = 0_{n \\times n}$ or $BA = 0_{n \\times n}$, then $A$ is not invertible.",
+          "prerequisites": [
+            "D30",
+            "L3",
+            "P4"
+          ]
+        },
+        {
+          "number": "C1",
+          "kind": "Corollary",
+          "name": "A matrix with a column of zeros is not invertible",
+          "description": "If an $n \\times n$ matrix $A$ has a column of zeros, then $A$ is not invertible. (If the $k$th column is zero then $Ae_k = 0$ with $e_k \\neq 0$.)",
+          "prerequisites": [
+            "L1",
+            "L7"
+          ]
+        },
+        {
+          "number": "C2",
+          "kind": "Corollary",
+          "name": "A matrix with a row of zeros is not invertible",
+          "description": "If an $n \\times n$ matrix $A$ has a row of zeros, then $A$ is not invertible.",
+          "prerequisites": [
+            "L7"
+          ]
+        },
+        {
+          "number": "E23",
+          "kind": "Example",
+          "name": "Inverse of a 2x2 matrix and its determinant",
+          "description": "For a $2 \\times 2$ matrix $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ one computes $A^{-1} = \\frac{1}{ad - bc} \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$. Hence $A$ is invertible if and only if $ad - bc \\neq 0$; this number is called the determinant of $A$, written $\\det A$.",
+          "prerequisites": [
+            "D30"
+          ]
+        },
+        {
+          "number": "D31",
+          "kind": "Definition",
+          "name": "Elementary matrices",
+          "description": "An elementary matrix is a matrix which differs from the identity matrix $I_n$ by one row operation. There are three kinds: $R_i(\\lambda) = \\operatorname{diag}(1, \\dots, 1, \\lambda, 1, \\dots, 1)$ with $\\lambda$ in the $i$th diagonal entry; $R_{ij}$, the identity with rows $i$ and $j$ swapped; and $R_{ij}(\\lambda)$, the identity with an additional $(j, i)$ entry $\\lambda$. Multiplying a matrix $A$ on the left by $R_i(\\lambda)$, $R_{ij}$ or $R_{ij}(\\lambda)$ performs on $A$ the row operation multiply row $i$ by $\\lambda$, swap rows $i$ and $j$, or add $\\lambda$ times row $i$ to row $j$, respectively.",
+          "prerequisites": [
+            "D22",
+            "D16"
+          ]
+        },
+        {
+          "number": "R4",
+          "kind": "Remark",
+          "name": "Inverses of elementary matrices",
+          "description": "All elementary matrices are invertible, since all row operations are reversible: $R_i(\\lambda)^{-1} = R_i(\\lambda^{-1})$, $R_{ij}^{-1} = R_{ij}$ and $R_{ij}(\\lambda)^{-1} = R_{ij}(-\\lambda)$.",
+          "prerequisites": [
+            "D31",
+            "D30"
+          ]
+        },
+        {
+          "number": "L8",
+          "kind": "Lemma",
+          "name": "Row operations preserve invertibility",
+          "description": "If $A$ is an $n \\times n$ matrix and $A'$ is obtained from $A$ by a row operation, then $A'$ is invertible if and only if $A$ is. (Here $A' = RA$ for an elementary matrix $R$.)",
+          "prerequisites": [
+            "D31",
+            "R4",
+            "L6"
+          ]
+        },
+        {
+          "number": "L9",
+          "kind": "Lemma",
+          "name": "An RRE form is invertible if and only if it has no zero rows",
+          "description": "If $A$ is an $n \\times n$ matrix and $A'$ is the RRE form of $A$, then $A'$ is invertible if and only if it has no zero rows.",
+          "prerequisites": [
+            "C2",
+            "D25"
+          ]
+        },
+        {
+          "number": "L10",
+          "kind": "Lemma",
+          "name": "A square matrix is invertible if and only if its RRE form is the identity",
+          "description": "An $n \\times n$ matrix $A$ is invertible if and only if its RRE form is the identity matrix $I_n$.",
+          "prerequisites": [
+            "L8",
+            "L9"
+          ]
+        },
+        {
+          "number": "P5",
+          "kind": "Proposition",
+          "name": "Invertibility and the equation Av = 0",
+          "description": "An $n \\times n$ matrix $A$ is invertible if and only if there is no non-zero vector $v \\in \\mathbb{R}^n$ such that $Av = 0$.",
+          "prerequisites": [
+            "L7",
+            "L10",
+            "D25b"
+          ]
+        },
+        {
+          "number": "P5b",
+          "kind": "Remark",
+          "name": "Computing the inverse of a matrix by row reduction",
+          "description": "To compute the inverse of an $n \\times n$ matrix $A$: write the augmented matrix $(A|I_n)$ and row reduce it into RRE form. If $A$ is invertible, the left block becomes $I_n$ and the right block becomes $A^{-1}$: if $R_1, \\dots, R_k$ are the elementary matrices applied, then $R_k \\cdots R_1 A = I_n$, so $R_k \\cdots R_1 = A^{-1}$. If the left block acquires a row or column of zeros, $A$ is not invertible.",
+          "prerequisites": [
+            "D31",
+            "L10",
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "number": "R5",
+          "kind": "Remark",
+          "name": "Solving linear systems with the inverse matrix",
+          "description": "Finding $A^{-1}$ amounts to solving the $n$ linear systems $Av_i = e_i$ simultaneously, the columns $v_i$ of $A^{-1}$. If $A$ is invertible, the system $Ax = b$ has the unique solution $x = A^{-1}b$; this works only if $A$ is invertible.",
+          "prerequisites": [
+            "P5b",
+            "L1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Vector spaces",
+      "results": [
+        {
+          "number": "D4.1",
+          "kind": "Definition",
+          "name": "Vector space",
+          "description": "A (real) vector space is a set $V$ of vectors with a binary operation $+ : V \\times V \\to V$ (addition) and a function $\\mathbb{R} \\times V \\to V$, $(\\lambda, v) \\mapsto \\lambda v$ (scalar multiplication), such that: (1) $(V, +)$ is an abelian group, with identity element written $0_V$; (2) $1v = v$ for all $v \\in V$; (3) $\\lambda(\\mu v) = (\\lambda\\mu)v$ for all $\\lambda, \\mu \\in \\mathbb{R}$, $v \\in V$; (4) $\\lambda(u + v) = \\lambda u + \\lambda v$ for all $\\lambda \\in \\mathbb{R}$, $u, v \\in V$; (5) $(\\lambda + \\mu)v = \\lambda v + \\mu v$ for all $\\lambda, \\mu \\in \\mathbb{R}$, $v \\in V$. Replacing $\\mathbb{R}$ by $\\mathbb{C}$ gives a complex vector space, and in general one can define a vector space over any field."
+        },
+        {
+          "number": "E4.1",
+          "kind": "Example",
+          "name": "Examples of vector spaces",
+          "description": "The following are vector spaces: $\\mathbb{R}^n$ for any $n$ (including $\\mathbb{R}$); the space $\\mathbb{R}[X]_{\\le d}$ of polynomials of degree at most $d$; the space $\\mathbb{R}[X]$ of all polynomials; the space $\\mathbb{R}^{\\mathbb{R}}$ of all functions $\\mathbb{R} \\to \\mathbb{R}$ with point-wise addition and scalar multiplication; the space $\\operatorname{Mat}_{n \\times m}(\\mathbb{R})$ of real $n \\times m$ matrices; and the zero vector space $\\{0_V\\}$, sometimes written $\\mathbb{R}^0$.",
+          "prerequisites": [
+            "D4.1"
+          ]
+        },
+        {
+          "number": "4.1",
+          "kind": "Lemma",
+          "name": "Basic consequences of the vector space axioms",
+          "description": "Let $V$ be a vector space and $x \\in V$. (a) For any positive integer $n$, $nx = x + x + \\dots + x$ with $n$ terms. (b) $0x = 0_V$. (c) $(-1)x$ is the additive inverse of $x$, i.e. $x + (-1)x = 0_V$, so $(-1)x = -x$.",
+          "prerequisites": [
+            "D4.1"
+          ]
+        },
+        {
+          "number": "D4.2",
+          "kind": "Definition",
+          "name": "Subspace",
+          "description": "Let $V$ be a vector space. A subset $U \\subset V$ is called a subspace of $V$ if (1) $x + y \\in U$ whenever $x, y \\in U$; (2) $0_V \\in U$; (3) $\\lambda x \\in U$ for all $x \\in U$ and $\\lambda \\in \\mathbb{R}$. Every vector space $V$ has the subspaces $V$ and $\\{0_V\\}$; a proper subspace is a subspace that is neither of these.",
+          "prerequisites": [
+            "D4.1"
+          ]
+        },
+        {
+          "number": "D4.2b",
+          "kind": "Remark",
+          "name": "A subspace is a vector space in its own right",
+          "description": "A subspace $U$ of a vector space $V$ is non-empty and is an abelian subgroup of $(V, +)$ (inverses lie in $U$ because $-x = (-1)x$); all vector space axioms hold in $U$ because they hold in $V$, so $U$ is a vector space in its own right. If $U$ is assumed non-empty, condition (2) $0_V \\in U$ can be dropped.",
+          "prerequisites": [
+            "D4.2",
+            "4.1"
+          ]
+        },
+        {
+          "number": "4.2",
+          "kind": "Lemma",
+          "name": "Intersection and union of subspaces",
+          "description": "Let $V$ be a vector space and $U, W \\subset V$ two subspaces. Then (a) the intersection $U \\cap W$ is a subspace of $V$; (b) the union $U \\cup W$ is not a subspace of $V$ unless $U \\subseteq W$ or $W \\subseteq U$.",
+          "prerequisites": [
+            "D4.2"
+          ]
+        },
+        {
+          "number": "4.2b",
+          "kind": "Definition",
+          "name": "Sum of subspaces",
+          "description": "For subspaces $U, W$ of a vector space $V$, their sum is the subset $U + W = \\{x + y : x \\in U, y \\in W\\} \\subset V$. It contains $U \\cup W$ and is a subspace of $V$ (exercise).",
+          "prerequisites": [
+            "4.2"
+          ]
+        },
+        {
+          "number": "D4.3",
+          "kind": "Definition",
+          "name": "Linear combination",
+          "description": "Let $V$ be a vector space and $S \\subset V$ any subset. A linear combination of elements of $S$ is a vector $x \\in V$ which can be written as $x = \\lambda_1 v_1 + \\lambda_2 v_2 + \\dots + \\lambda_n v_n$ with $v_1, \\dots, v_n \\in S$ and real numbers $\\lambda_1, \\dots, \\lambda_n$. Even if $S$ is infinite, a linear combination involves only finitely many elements.",
+          "prerequisites": [
+            "D4.1"
+          ]
+        },
+        {
+          "number": "4.3",
+          "kind": "Lemma",
+          "name": "Subspaces are closed under linear combinations",
+          "description": "A non-empty subset $U$ of a vector space $V$ is a subspace if and only if every linear combination of elements of $U$ is again in $U$.",
+          "prerequisites": [
+            "D4.2",
+            "D4.3"
+          ]
+        },
+        {
+          "number": "D4.4",
+          "kind": "Definition",
+          "name": "Span of a set",
+          "description": "Let $V$ be a vector space and $S \\subset V$ a non-empty subset. The span of $S$, written $\\operatorname{span} S \\subset V$, is the set of all linear combinations of elements of $S$. If $S = \\emptyset$ we define $\\operatorname{span} S = \\{0_V\\}$.",
+          "prerequisites": [
+            "D4.3"
+          ]
+        },
+        {
+          "number": "4.4",
+          "kind": "Lemma",
+          "name": "The span of a set is a subspace",
+          "description": "Let $V$ be a vector space and $S \\subset V$ any subset. Then $\\operatorname{span} S$ is a subspace of $V$.",
+          "prerequisites": [
+            "D4.4",
+            "D4.2"
+          ]
+        },
+        {
+          "number": "D4.5",
+          "kind": "Definition",
+          "name": "Spanning set",
+          "description": "Let $V$ be a vector space. A subset $S \\subset V$ is called a spanning set if $\\operatorname{span} S = V$, i.e. every element of $V$ can be written as a linear combination of elements of $S$.",
+          "prerequisites": [
+            "D4.4"
+          ]
+        },
+        {
+          "number": "4.5",
+          "kind": "Lemma",
+          "name": "A subspace containing a set contains its span",
+          "description": "Let $V$ be a vector space and $S \\subset V$ any subset. If $S \\subset U$ for some subspace $U \\subset V$, then $\\operatorname{span} S \\subset U$. So a spanning set for $V$ cannot be contained in any proper subspace $U \\subsetneq V$.",
+          "prerequisites": [
+            "4.3",
+            "D4.4"
+          ]
+        },
+        {
+          "number": "D4.6",
+          "kind": "Definition",
+          "name": "Finite-dimensional vector space",
+          "description": "A vector space is called finite-dimensional if it has a finite spanning set, i.e. a finite set $\\{v_1, \\dots, v_n\\}$ of elements of $V$ such that every element of $V$ is a linear combination of the $v_i$. For example $\\mathbb{R}^n$ and $\\mathbb{R}[X]_{\\le d}$ are finite-dimensional.",
+          "prerequisites": [
+            "D4.5"
+          ]
+        },
+        {
+          "number": "E4.7",
+          "kind": "Example",
+          "name": "The space of all polynomials is not finite-dimensional",
+          "description": "The vector space $\\mathbb{R}[X]$ of all polynomials is not finite-dimensional: any finite set $S = \\{P_1, \\dots, P_n\\}$ of polynomials, with $d$ the largest of their degrees, lies in the proper subspace $\\mathbb{R}[X]_{\\le d}$, so it is not a spanning set.",
+          "prerequisites": [
+            "D4.6",
+            "4.5"
+          ]
+        },
+        {
+          "number": "D4.7",
+          "kind": "Definition",
+          "name": "Dimension",
+          "description": "Let $V$ be a finite-dimensional vector space. The dimension of $V$, written $\\dim V$, is the smallest $n \\in \\mathbb{N}$ such that $V$ has a spanning set of size $n$. The zero vector space is the only vector space of dimension $0$ (the empty set spans it).",
+          "prerequisites": [
+            "D4.6"
+          ]
+        },
+        {
+          "number": "D4.8",
+          "kind": "Definition",
+          "name": "Linearly dependent and linearly independent sets",
+          "description": "A subset $L$ of a vector space $V$ is called linearly dependent if there are distinct vectors $v_1, \\dots, v_n \\in L$ and non-zero scalars $\\lambda_1, \\dots, \\lambda_n$ such that $\\lambda_1 v_1 + \\dots + \\lambda_n v_n = 0_V$; otherwise $L$ is linearly independent. A finite set $\\{u_1, \\dots, u_k\\}$ is linearly dependent if and only if $\\lambda_1 u_1 + \\dots + \\lambda_k u_k = 0_V$ for some scalars not all zero. The empty set is linearly independent, and every subset of a linearly independent set is linearly independent.",
+          "prerequisites": [
+            "D4.3"
+          ]
+        },
+        {
+          "number": "E4.10",
+          "kind": "Example",
+          "name": "Examples of linearly dependent and independent sets",
+          "description": "If a subset $L$ of a vector space contains two distinct vectors $x, y$ with $x = \\lambda y$ for some $\\lambda \\in \\mathbb{R}$, then $L$ is linearly dependent; if $0_V \\in L$ then $L$ is linearly dependent; and the standard basis vectors $\\{e_1, \\dots, e_n\\}$ in $\\mathbb{R}^n$ are linearly independent.",
+          "prerequisites": [
+            "D4.8"
+          ]
+        },
+        {
+          "number": "D4.9",
+          "kind": "Definition",
+          "name": "Basis",
+          "description": "A basis of a vector space is a linearly independent spanning set. The plural of basis is bases.",
+          "prerequisites": [
+            "D4.5",
+            "D4.8"
+          ]
+        },
+        {
+          "number": "E4.11",
+          "kind": "Example",
+          "name": "Standard basis and other examples of bases",
+          "description": "$\\{e_1, \\dots, e_n\\}$ is a basis of $\\mathbb{R}^n$, called the standard basis. The empty set is a basis of the zero vector space. $\\{1, X, X^2, \\dots, X^d\\}$ is a basis of $\\mathbb{R}[X]_{\\le d}$ and $\\{1, X, X^2, \\dots\\}$ is a basis of $\\mathbb{R}[X]$. The four matrices with a single entry $1$ and all other entries $0$ form a basis of $\\operatorname{Mat}_{2 \\times 2}(\\mathbb{R})$.",
+          "prerequisites": [
+            "D4.9",
+            "E4.10"
+          ]
+        },
+        {
+          "number": "4.6",
+          "kind": "Proposition",
+          "name": "Unique expansion in a basis",
+          "description": "Let $B = \\{v_1, \\dots, v_n\\}$ be a finite basis of a vector space $V$. Then every vector in $V$ can be written as a linear combination of elements of $B$ in a unique way. Conversely, any finite subset $B$ with this property is a basis.",
+          "prerequisites": [
+            "D4.9"
+          ]
+        },
+        {
+          "number": "4.6b",
+          "kind": "Remark",
+          "name": "Coefficients with respect to a basis",
+          "description": "If $B = \\{v_1, \\dots, v_n\\}$ is a basis of $V$, every $x \\in V$ is uniquely $x = \\lambda_1 v_1 + \\dots + \\lambda_n v_n$, and the scalars $\\lambda_i$ are called the coefficients of $x$ with respect to $B$. Choosing an ordering of $B$, the map $F_B : \\mathbb{R}^n \\to V$, $(\\lambda_1, \\dots, \\lambda_n)^T \\mapsto \\lambda_1 v_1 + \\dots + \\lambda_n v_n$ is a bijection that preserves addition and scalar multiplication (an isomorphism of vector spaces), and $F_B^{-1}$ sends a vector to its coefficients.",
+          "prerequisites": [
+            "4.6"
+          ]
+        },
+        {
+          "number": "4.7",
+          "kind": "Lemma",
+          "name": "Removing a vector from a dependent spanning set",
+          "description": "Let $S \\subset V$ be a spanning set, and suppose that $S$ is not linearly independent. Then there exists a vector $x \\in S$ such that $S' = S \\setminus \\{x\\}$ is still a spanning set.",
+          "prerequisites": [
+            "D4.5",
+            "D4.8",
+            "4.5"
+          ]
+        },
+        {
+          "number": "4.8",
+          "kind": "Corollary",
+          "name": "Every finite spanning set contains a basis",
+          "description": "Any finite spanning set of a vector space contains a basis.",
+          "prerequisites": [
+            "4.7"
+          ]
+        },
+        {
+          "number": "4.9",
+          "kind": "Corollary",
+          "name": "Every finite-dimensional vector space has a basis",
+          "description": "Any finite-dimensional vector space $V$ has a basis.",
+          "prerequisites": [
+            "4.8",
+            "D4.6"
+          ]
+        },
+        {
+          "number": "4.10",
+          "kind": "Proposition",
+          "name": "Steinitz exchange lemma (easy version)",
+          "description": "Let $S \\subset V$ be a spanning set, and let $x \\in V$ be any non-zero vector. Then there exists a vector $y \\in S$ such that $S' = (S \\setminus \\{y\\}) \\cup \\{x\\}$ is still a spanning set.",
+          "prerequisites": [
+            "D4.5",
+            "4.5"
+          ]
+        },
+        {
+          "number": "4.11",
+          "kind": "Proposition",
+          "name": "Steinitz exchange lemma (full version)",
+          "description": "Let $S \\subset V$ be a spanning set of $V$, and let $L = \\{x_1, \\dots, x_n\\}$ be a finite linearly independent subset of $V$. Then there is a subset $T = \\{y_1, \\dots, y_n\\} \\subset S$ of the same size as $L$ such that $S' = (S \\setminus T) \\cup L$ is a spanning set.",
+          "prerequisites": [
+            "4.10",
+            "D4.8"
+          ]
+        },
+        {
+          "number": "4.12",
+          "kind": "Corollary",
+          "name": "Linearly independent sets are no larger than spanning sets",
+          "description": "Let $V$ be a finite-dimensional vector space, let $S \\subset V$ be a finite spanning set and let $L \\subset V$ be a linearly independent subset. Then $L$ is finite and $\\#L \\le \\#S$.",
+          "prerequisites": [
+            "4.11"
+          ]
+        },
+        {
+          "number": "4.13",
+          "kind": "Theorem",
+          "name": "All bases have size equal to the dimension",
+          "description": "Let $V$ be a finite-dimensional vector space with $\\dim V = n$. Then any basis of $V$ is finite and has size $n$. So the dimension of $V$ can equivalently be defined as the size of any basis of $V$.",
+          "prerequisites": [
+            "D4.7",
+            "D4.9",
+            "4.12"
+          ]
+        },
+        {
+          "number": "E4.13",
+          "kind": "Example",
+          "name": "Dimensions of standard vector spaces",
+          "description": "$\\dim \\mathbb{R}^n = n$, because the standard basis has $n$ vectors; $\\dim \\operatorname{Mat}_{2 \\times 2}(\\mathbb{R}) = 4$ and more generally $\\dim \\operatorname{Mat}_{n \\times m}(\\mathbb{R}) = nm$; and the subspace $\\{(x, y, z)^T : x + y + z = 0\\}$ of $\\mathbb{R}^3$ has dimension $2$.",
+          "prerequisites": [
+            "4.13",
+            "E4.11"
+          ]
+        },
+        {
+          "number": "4.14",
+          "kind": "Lemma",
+          "name": "Adding a vector outside the span keeps a set linearly independent",
+          "description": "Suppose $L \\subset V$ is a linearly independent subset and $v \\in V$ is a vector which does not lie in $\\operatorname{span} L$. Then $L \\cup \\{v\\}$ is linearly independent.",
+          "prerequisites": [
+            "D4.8",
+            "D4.4"
+          ]
+        },
+        {
+          "number": "4.15",
+          "kind": "Lemma",
+          "name": "Infinite-dimensional spaces have arbitrarily large independent sets",
+          "description": "If a vector space $V$ is not finite-dimensional, then for any $n \\in \\mathbb{N}$ there is a linearly independent subset $L \\subset V$ of size $n$.",
+          "prerequisites": [
+            "4.14",
+            "D4.6"
+          ]
+        },
+        {
+          "number": "4.16",
+          "kind": "Lemma",
+          "name": "A linearly independent set of size dim V is a basis",
+          "description": "If $V$ is finite-dimensional and $\\dim V = n$, then any linearly independent subset $L \\subset V$ of size $n$ is a basis.",
+          "prerequisites": [
+            "4.14",
+            "4.12"
+          ]
+        },
+        {
+          "number": "4.17",
+          "kind": "Lemma",
+          "name": "Extending a linearly independent set to a basis",
+          "description": "If $V$ is finite-dimensional, then any linearly independent subset $L = \\{x_1, \\dots, x_k\\}$ of $V$ is contained in a basis $\\{x_1, \\dots, x_k, x_{k+1}, \\dots, x_n\\}$ of $V$ (extending to a basis).",
+          "prerequisites": [
+            "4.14",
+            "4.16"
+          ]
+        },
+        {
+          "number": "4.18",
+          "kind": "Proposition",
+          "name": "Dimension of a subspace",
+          "description": "Let $V$ be a finite-dimensional vector space and $U \\subset V$ a subspace. Then (a) $U$ is finite-dimensional; (b) $\\dim U \\le \\dim V$; (c) if $\\dim U = \\dim V$ then $U = V$.",
+          "prerequisites": [
+            "4.15",
+            "4.12",
+            "4.17",
+            "4.16"
+          ]
+        },
+        {
+          "number": "E4.15",
+          "kind": "Example",
+          "name": "Subspaces of R^2 and R^3",
+          "description": "The subspaces of $\\mathbb{R}^2$ are $\\{0\\}$, $\\mathbb{R}^2$, and the lines through the origin $\\{\\lambda v : \\lambda \\in \\mathbb{R}\\}$ with $v \\neq 0$ (the subspaces of dimension $1$). The subspaces of $\\mathbb{R}^3$ are $\\{0\\}$, $\\mathbb{R}^3$, the lines through the origin, and the planes through the origin $\\{\\lambda u + \\mu v : \\lambda, \\mu \\in \\mathbb{R}\\}$ spanned by two linearly independent vectors $u, v$ (the subspaces of dimension $2$).",
+          "prerequisites": [
+            "4.18"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Linear maps",
+      "results": [
+        {
+          "number": "D5.1",
+          "kind": "Definition",
+          "name": "Linear map",
+          "description": "Let $U$ and $V$ be vector spaces. A function $f : U \\to V$ is called a linear map if $f(x + y) = f(x) + f(y)$ for all $x, y \\in U$, and $f(\\lambda x) = \\lambda f(x)$ for all $x \\in U$ and all $\\lambda \\in \\mathbb{R}$.",
+          "prerequisites": [
+            "D4.1"
+          ]
+        },
+        {
+          "number": "E5.1",
+          "kind": "Example",
+          "name": "Examples of linear maps",
+          "description": "For an $n \\times k$ matrix $A \\in \\operatorname{Mat}_{n \\times k}(\\mathbb{R})$, the map $T_A : \\mathbb{R}^k \\to \\mathbb{R}^n$, $v \\mapsto Av$ is linear (the most important example). The identity map $\\operatorname{id}_V$, the zero map $U \\to V$, $x \\mapsto 0_V$, and differentiation $D : \\mathbb{R}[X] \\to \\mathbb{R}[X]$, $P \\mapsto dP/dX$ are linear. The map $\\mathbb{R}^2 \\to \\mathbb{R}$, $(x, y)^T \\mapsto x^2 + y^2$ is not linear.",
+          "prerequisites": [
+            "D5.1",
+            "P4"
+          ]
+        },
+        {
+          "number": "5.1",
+          "kind": "Lemma",
+          "name": "A linear map sends zero to zero",
+          "description": "If $f : U \\to V$ is linear then $f(0_U) = 0_V$.",
+          "prerequisites": [
+            "D5.1"
+          ]
+        },
+        {
+          "number": "5.2",
+          "kind": "Lemma",
+          "name": "Composition of linear maps is linear",
+          "description": "Let $f : U \\to V$ and $g : V \\to W$ be linear maps. Then $g \\circ f : U \\to W$ is a linear map.",
+          "prerequisites": [
+            "D5.1"
+          ]
+        },
+        {
+          "number": "D5.2",
+          "kind": "Definition",
+          "name": "Image and kernel of a linear map",
+          "description": "Let $f : U \\to V$ be a linear map between vector spaces. The image of $f$ is $\\operatorname{Im} f = \\{f(u) : u \\in U\\} \\subset V$, and the kernel of $f$ is $\\operatorname{Ker} f = \\{u \\in U : f(u) = 0_V\\} \\subset U$.",
+          "prerequisites": [
+            "D5.1"
+          ]
+        },
+        {
+          "number": "5.3",
+          "kind": "Lemma",
+          "name": "Kernel and image are subspaces",
+          "description": "Let $f : U \\to V$ be a linear map between vector spaces. Then $\\operatorname{Ker} f$ is a subspace of $U$ and $\\operatorname{Im} f$ is a subspace of $V$.",
+          "prerequisites": [
+            "D5.2",
+            "5.1",
+            "D4.2"
+          ]
+        },
+        {
+          "number": "5.4",
+          "kind": "Lemma",
+          "name": "A linear map is injective if and only if its kernel is zero",
+          "description": "A linear map $f : U \\to V$ is injective if and only if $\\operatorname{Ker} f = \\{0_U\\}$. (It is surjective if and only if $\\operatorname{Im} f = V$.)",
+          "prerequisites": [
+            "D5.2",
+            "5.1"
+          ]
+        },
+        {
+          "number": "5.5",
+          "kind": "Lemma",
+          "name": "Preimage of a point is a translate of the kernel",
+          "description": "Let $f : U \\to V$ be linear and fix $y \\in V$. Suppose $x \\in U$ satisfies $f(x) = y$. Then the pre-image of $y$ is $f^{-1}(y) = \\{x + v : v \\in \\operatorname{Ker} f\\}$.",
+          "prerequisites": [
+            "D5.2"
+          ]
+        },
+        {
+          "number": "E5.4",
+          "kind": "Example",
+          "name": "Structure of the solutions of a linear system Ax = b",
+          "description": "Let $A \\in \\operatorname{Mat}_{n \\times k}(\\mathbb{R})$ and $b \\in \\mathbb{R}^n$. The solutions of $Ax = b$ are the $x$ with $T_A(x) = b$, so given one solution all others are obtained by adding vectors $v$ with $Av = 0$. Either $b \\notin \\operatorname{Im} T_A$ and there are no solutions; or $b \\in \\operatorname{Im} T_A$ and $\\operatorname{Ker} T_A = \\{0\\}$, and there is a unique solution; or $b \\in \\operatorname{Im} T_A$ and $\\dim \\operatorname{Ker} T_A > 0$, and there are infinitely many solutions, with $\\dim \\operatorname{Ker} T_A$ free parameters.",
+          "prerequisites": [
+            "5.5",
+            "E5.1"
+          ]
+        },
+        {
+          "number": "5.6",
+          "kind": "Proposition",
+          "name": "Linear maps from R^k to R^n are given by matrices",
+          "description": "Let $f : \\mathbb{R}^k \\to \\mathbb{R}^n$ be linear. Then $f = T_A$ for some matrix $A \\in \\operatorname{Mat}_{n \\times k}(\\mathbb{R})$; namely $A$ is the matrix whose $i$th column is $f(e_i)$.",
+          "prerequisites": [
+            "E5.1",
+            "L1"
+          ]
+        },
+        {
+          "number": "5.7",
+          "kind": "Proposition",
+          "name": "Linear maps that agree on a basis are equal",
+          "description": "Let $f : U \\to V$ and $g : U \\to V$ be two linear maps and let $B = \\{b_1, \\dots, b_k\\}$ be a basis for $U$. If $f(b_i) = g(b_i)$ for each $i = 1, \\dots, k$, then $f = g$.",
+          "prerequisites": [
+            "D5.1",
+            "D4.9"
+          ]
+        },
+        {
+          "number": "5.8",
+          "kind": "Proposition",
+          "name": "Extending linearly: a linear map is determined by its values on a basis",
+          "description": "Let $U$ and $V$ be vector spaces, let $B = \\{b_1, \\dots, b_k\\}$ be a basis for $U$, and let $v_1, \\dots, v_k$ be any $k$ vectors in $V$. Then there is a unique linear map $f : U \\to V$ such that $f(b_i) = v_i$ for each $i$, namely $f(\\lambda_1 b_1 + \\dots + \\lambda_k b_k) = \\lambda_1 v_1 + \\dots + \\lambda_k v_k$.",
+          "prerequisites": [
+            "4.6",
+            "5.7"
+          ]
+        },
+        {
+          "number": "D5.3",
+          "kind": "Definition",
+          "name": "Isomorphism of vector spaces",
+          "description": "A linear map $f : U \\to V$ between two vector spaces is called an isomorphism if $f$ is bijective. If there exists an isomorphism from $U$ to $V$, we say that $U$ is isomorphic to $V$ and write $U \\cong V$.",
+          "prerequisites": [
+            "D5.1"
+          ]
+        },
+        {
+          "number": "D5.3b",
+          "kind": "Remark",
+          "name": "The inverse of an isomorphism is an isomorphism",
+          "description": "If $f : U \\to V$ is an isomorphism then its inverse function $f^{-1} : V \\to U$ is linear (exercise), so it is also an isomorphism, and $U \\cong V$ implies $V \\cong U$. A linear map $f : U \\to V$ is an isomorphism if and only if $\\operatorname{Im} f = V$ and $\\operatorname{Ker} f = \\{0_U\\}$.",
+          "prerequisites": [
+            "D5.3",
+            "5.4"
+          ]
+        },
+        {
+          "number": "5.9",
+          "kind": "Proposition",
+          "name": "Every n-dimensional vector space is isomorphic to R^n",
+          "description": "Let $V$ be a vector space with $\\dim V = n$. Then $V$ is isomorphic to $\\mathbb{R}^n$: for an ordered basis $B = \\{b_1, \\dots, b_n\\}$ of $V$, the map $F_B : \\mathbb{R}^n \\to V$, $(\\lambda_1, \\dots, \\lambda_n)^T \\mapsto \\lambda_1 b_1 + \\dots + \\lambda_n b_n$ is an isomorphism, and $F_B^{-1}$ sends a vector to its coefficients with respect to $B$.",
+          "prerequisites": [
+            "5.8",
+            "4.6",
+            "4.9",
+            "D5.3"
+          ]
+        },
+        {
+          "number": "5.10",
+          "kind": "Lemma",
+          "name": "Images of a basis under a linear map",
+          "description": "Let $f : U \\to V$ be a linear map, let $B = \\{b_1, \\dots, b_k\\}$ be a basis for $U$, and let $C = \\{f(b_1), \\dots, f(b_k)\\} \\subset V$. Then (i) $C$ is a spanning set if and only if $f$ is surjective; (ii) $C$ is linearly independent if and only if $f$ is injective; (iii) $C$ is a basis if and only if $f$ is an isomorphism.",
+          "prerequisites": [
+            "5.4",
+            "4.6"
+          ]
+        },
+        {
+          "number": "5.11",
+          "kind": "Corollary",
+          "name": "Isomorphic vector spaces have the same dimension",
+          "description": "If $U \\cong V$ then $\\dim U = \\dim V$.",
+          "prerequisites": [
+            "5.10",
+            "4.13"
+          ]
+        },
+        {
+          "number": "5.12",
+          "kind": "Corollary",
+          "name": "Injective, surjective and isomorphism are equivalent when dimensions agree",
+          "description": "Let $f : U \\to V$ be a linear map, and suppose that $\\dim U = \\dim V$. Then the following are equivalent: (i) $f$ is injective; (ii) $f$ is surjective; (iii) $f$ is an isomorphism.",
+          "prerequisites": [
+            "5.10",
+            "4.7",
+            "4.16"
+          ]
+        },
+        {
+          "number": "5.13",
+          "kind": "Corollary",
+          "name": "An isomorphism from R^n gives a basis",
+          "description": "If $f : \\mathbb{R}^n \\to V$ is an isomorphism, then $C = \\{f(e_1), \\dots, f(e_n)\\}$ is a basis for $V$. So choosing a basis of $V$ is the same thing as choosing an isomorphism from $\\mathbb{R}^n$ to $V$.",
+          "prerequisites": [
+            "5.10",
+            "E4.11"
+          ]
+        },
+        {
+          "number": "D5.4",
+          "kind": "Definition",
+          "name": "Rank and nullity of a linear map",
+          "description": "Let $U$ and $V$ be vector spaces and $f : U \\to V$ a linear map. The rank of $f$, written $\\operatorname{rank} f$, is the dimension of $\\operatorname{Im} f$, and the nullity of $f$, written $\\operatorname{null} f$, is the dimension of $\\operatorname{Ker} f$.",
+          "prerequisites": [
+            "D5.2",
+            "5.3"
+          ]
+        },
+        {
+          "number": "5.14",
+          "kind": "Theorem",
+          "name": "Rank-Nullity theorem",
+          "description": "Let $U$ and $V$ be (finite-dimensional) vector spaces and let $f : U \\to V$ be a linear map. Then $\\operatorname{rank} f + \\operatorname{null} f = \\dim U$.",
+          "prerequisites": [
+            "D5.4",
+            "4.17",
+            "4.13"
+          ]
+        },
+        {
+          "number": "E5.10",
+          "kind": "Example",
+          "name": "Rank of the linear map of a matrix in RRE form",
+          "description": "Let $A \\in \\operatorname{Mat}_{n \\times k}(\\mathbb{R})$ be in RRE form with $r$ columns containing a leading $1$, and $T_A : \\mathbb{R}^k \\to \\mathbb{R}^n$ the associated linear map. Then $\\operatorname{Im} T_A$ is spanned by $e_1, \\dots, e_r$, so $\\operatorname{rank} T_A = r$, and by the Rank-Nullity theorem $\\operatorname{null} T_A = \\dim \\{u \\in \\mathbb{R}^k : Au = 0\\} = k - r$, the number of free parameters of the linear system.",
+          "prerequisites": [
+            "5.14",
+            "D25"
+          ]
+        },
+        {
+          "number": "5.14b",
+          "kind": "Definition",
+          "name": "Matrix of a linear map with respect to bases",
+          "description": "Let $f : U \\to V$ be a linear map and $B = \\{b_1, \\dots, b_k\\} \\subset U$, $C = \\{c_1, \\dots, c_n\\} \\subset V$ bases, with isomorphisms $F_B : \\mathbb{R}^k \\to U$ and $F_C : \\mathbb{R}^n \\to V$. The matrix representing $f$ with respect to $B$ and $C$, written ${}_C[f]_B$, is the matrix $A \\in \\operatorname{Mat}_{n \\times k}(\\mathbb{R})$ with $F_C^{-1} \\circ f \\circ F_B(v) = Av$ for all $v \\in \\mathbb{R}^k$. Its $j$th column holds the coefficients of $f(b_j)$ with respect to $C$: if $f(b_j) = a_{1j} c_1 + \\dots + a_{nj} c_n$ then ${}_C[f]_B = (a_{ij})$. If $B$ and $C$ are the standard bases then ${}_C[T_M]_B = M$.",
+          "prerequisites": [
+            "5.6",
+            "5.9",
+            "L1"
+          ]
+        },
+        {
+          "number": "D5.5",
+          "kind": "Definition",
+          "name": "Change-of-basis matrix",
+          "description": "Let $V$ be a vector space and $B = \\{b_1, \\dots, b_n\\}$, $C = \\{c_1, \\dots, c_n\\}$ two bases for $V$. The change-of-basis matrix from $B$ to $C$ is ${}_C P_B = {}_C[\\operatorname{id}_V]_B$, the matrix representing the identity map with respect to $B$ and $C$. Its $j$th column holds the coefficients of $b_j$ with respect to $C$.",
+          "prerequisites": [
+            "5.14b"
+          ]
+        },
+        {
+          "number": "5.15",
+          "kind": "Lemma",
+          "name": "Change-of-basis matrix converts coefficients",
+          "description": "Let $V$ be a vector space, $B, C \\subset V$ two bases, and $P = {}_C[\\operatorname{id}_V]_B$ the change-of-basis matrix. Pick any $x \\in V$. If the coefficients of $x$ with respect to $B$ are the vector $v \\in \\mathbb{R}^n$, then the coefficients of $x$ with respect to $C$ are the vector $Pv$.",
+          "prerequisites": [
+            "D5.5"
+          ]
+        },
+        {
+          "number": "5.15b",
+          "kind": "Remark",
+          "name": "Inverse of a change-of-basis matrix",
+          "description": "The change-of-basis matrix is always invertible, and its inverse changes bases in the other direction: $({}_C P_B)^{-1} = {}_B P_C$ (exercise).",
+          "prerequisites": [
+            "D5.5"
+          ]
+        },
+        {
+          "number": "5.16",
+          "kind": "Proposition",
+          "name": "Change-of-basis formula",
+          "description": "Let $f : U \\to V$ be a linear map. Let $B$ and $B'$ be two bases for $U$ with change-of-basis matrix ${}_B P_{B'}$, and let $C$ and $C'$ be two bases for $V$ with change-of-basis matrix ${}_{C'} P_C$. Then ${}_{C'}[f]_{B'} = {}_{C'} P_C \\, {}_C[f]_B \\, {}_B P_{B'}$.",
+          "prerequisites": [
+            "5.14b",
+            "D5.5",
+            "L3"
+          ]
+        },
+        {
+          "number": "5.16b",
+          "kind": "Remark",
+          "name": "Matrices of a linear map from a space to itself are similar",
+          "description": "Let $f : V \\to V$ be linear, $B$ and $B'$ two bases of $V$, and $P = {}_B[\\operatorname{id}_V]_{B'}$ the change-of-basis matrix from $B'$ to $B$. Then ${}_{B'}[f]_{B'} = P^{-1} \\, {}_B[f]_B \\, P$, so the two matrices are similar (matrices $M$ and $N$ are similar if $M = P^{-1}NP$ for some invertible $P$). A matrix can be diagonalized if and only if there is a basis consisting of eigenvectors for it.",
+          "prerequisites": [
+            "5.16",
+            "5.15b"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "A2",
+      "title": "Systems of Linear Equations and Matrices",
+      "results": [
+        {
+          "number": "A2.1.1",
+          "kind": "Definition",
+          "name": "Matrix form and augmented matrix of a linear system",
+          "description": "A system of $m$ linear equations in $n$ unknowns $\\sum_{j=1}^n a_{ij}x_j = b_i$ ($1 \\le i \\le m$) can be written in matrix form $Ax = b$, where $x = (x_1, \\dots, x_n)^T$, $b = (b_1, \\dots, b_m)^T$ and $A = (a_{ij}) \\in M_{m\\times n}$. The augmented matrix of the system is $(A|b)$, the matrix $A$ with the column $b$ appended."
+        },
+        {
+          "number": "A2.1.3",
+          "kind": "Remark",
+          "name": "Matrix multiplication matches linear systems",
+          "description": "Matrix multiplication is defined precisely so that the system of equations $\\sum_j a_{ij}x_j = b_i$ is the same as the matrix equation $Ax = b$.",
+          "prerequisites": [
+            "A2.1.1"
+          ]
+        },
+        {
+          "number": "A2.2.1",
+          "kind": "Definition",
+          "name": "Matrix addition",
+          "description": "Given $A = [a_{ij}]_{m\\times n}$ and $B = [b_{ij}]_{m\\times n}$ in $M_{m\\times n}(\\mathbb{R})$, their sum is $A + B = [a_{ij} + b_{ij}]_{m\\times n}$. Matrices can only be added if they have the same size."
+        },
+        {
+          "number": "A2.2.2",
+          "kind": "Definition",
+          "name": "Scalar multiple of a matrix",
+          "description": "Let $A = [a_{ij}]_{m\\times n} \\in M_{m\\times n}(\\mathbb{R})$ and $\\lambda \\in \\mathbb{R}$. The scalar multiple of $A$ by $\\lambda$ is $\\lambda A = [\\lambda a_{ij}]_{m\\times n}$."
+        },
+        {
+          "number": "A2.2.3",
+          "kind": "Definition",
+          "name": "Matrix product",
+          "description": "Let $A = [a_{ij}] \\in M_{p\\times q}(\\mathbb{R})$ and $B = [b_{ij}] \\in M_{q\\times r}(\\mathbb{R})$. The matrix product $AB$ is the matrix $C = [c_{ij}]_{p\\times r}$ with $c_{ij} = \\sum_{k=1}^q a_{ik}b_{kj}$."
+        },
+        {
+          "number": "A2.2.4",
+          "kind": "Theorem",
+          "name": "Matrix multiplication is associative",
+          "description": "Matrix multiplication is associative: for matrices $A, B, C$ of compatible sizes, $(AB)C = A(BC)$.",
+          "prerequisites": [
+            "A2.2.3"
+          ]
+        },
+        {
+          "number": "A2.3.2",
+          "kind": "Definition",
+          "name": "Elementary row operations",
+          "description": "The elementary row operations on an (augmented) matrix are: multiply a row by a non-zero scalar; add a multiple of one row to another row; swap two rows."
+        },
+        {
+          "number": "A2.3.3",
+          "kind": "Remark",
+          "name": "Row operations preserve solutions and are invertible",
+          "description": "Performing elementary row operations on the augmented matrix preserves the solutions of a linear system, and every row operation has an inverse row operation.",
+          "prerequisites": [
+            "A2.3.2"
+          ]
+        },
+        {
+          "number": "A2.3.5",
+          "kind": "Definition",
+          "name": "Equivalent linear systems",
+          "description": "Two systems of linear equations are equivalent iff either they are both inconsistent, or the augmented matrix of the first system can be obtained by row operations from the augmented matrix of the second.",
+          "prerequisites": [
+            "A2.3.2"
+          ]
+        },
+        {
+          "number": "A2.3.6",
+          "kind": "Remark",
+          "name": "Equivalent systems have the same solutions",
+          "description": "By Remark A2.3.3, two systems of linear equations are equivalent if and only if they have the same solutions.",
+          "prerequisites": [
+            "A2.3.3",
+            "A2.3.5"
+          ]
+        },
+        {
+          "number": "A2.3.8",
+          "kind": "Definition",
+          "name": "Echelon form and row reduced echelon form",
+          "description": "A matrix is in echelon form if all zero rows are at the bottom, the first non-zero entry in each row is $1$, and the first non-zero entry of row $i$ is strictly to the left of the first non-zero entry of row $i+1$. It is in row reduced echelon form if moreover, whenever the leading entry of row $i$ is in column $j$, every other entry of column $j$ is zero."
+        },
+        {
+          "number": "A2.4.1",
+          "kind": "Definition",
+          "name": "Elementary matrix",
+          "description": "An elementary matrix is a matrix obtained from an identity matrix by one elementary row operation. There are three types: $E_r(\\alpha)$ multiplies row $r$ by $\\alpha \\ne 0$; $E_{rs}(\\alpha)$ adds $\\alpha$ times row $s$ to row $r$; $E_{rs}$ swaps rows $r$ and $s$.",
+          "prerequisites": [
+            "A2.3.2"
+          ]
+        },
+        {
+          "number": "A2.4.2",
+          "kind": "Theorem",
+          "name": "Left multiplication by an elementary matrix performs a row operation",
+          "description": "Let $A \\in M_{m\\times n}(\\mathbb{R})$ and $E$ an elementary $m\\times m$ matrix. Then $EA$ is the result of applying to $A$ the same elementary row operation that was applied to $I_m$ to obtain $E$.",
+          "prerequisites": [
+            "A2.4.1",
+            "A2.2.3"
+          ]
+        },
+        {
+          "number": "A2.5.1",
+          "kind": "Definition",
+          "name": "Square matrix",
+          "description": "A matrix is square if it has the same number of rows as columns."
+        },
+        {
+          "number": "A2.5.2",
+          "kind": "Definition",
+          "name": "Upper triangular, lower triangular and diagonal matrices",
+          "description": "A square matrix $A = (a_{ij}) \\in M_{n\\times n}(F)$ is upper triangular if $a_{ij} = 0$ whenever $i > j$, lower triangular if $a_{ij} = 0$ whenever $i < j$, and diagonal if $a_{ij} = 0$ whenever $i \\ne j$.",
+          "prerequisites": [
+            "A2.5.1"
+          ]
+        },
+        {
+          "number": "A2.5.4",
+          "kind": "Definition",
+          "name": "Identity matrix",
+          "description": "The $n\\times n$ identity matrix $I_n$ has all diagonal entries $1$ and all other entries $0$. It is the multiplicative identity of $M_{n\\times n}(F)$: $AI_n = I_nA = A$ for all $A \\in M_{n\\times n}(F)$."
+        },
+        {
+          "number": "A2.5.5",
+          "kind": "Definition",
+          "name": "Invertible matrix and inverse",
+          "description": "$B \\in M_{n\\times n}(F)$ is invertible with inverse $A$ if there is $A \\in M_{n\\times n}(F)$ with $AB = BA = I_n$. We write $A = B^{-1}$. Not every square matrix is invertible, e.g. the zero matrix.",
+          "prerequisites": [
+            "A2.5.4"
+          ]
+        },
+        {
+          "number": "A2.5.6",
+          "kind": "Definition",
+          "name": "Singular matrix",
+          "description": "A square matrix without an inverse is called singular.",
+          "prerequisites": [
+            "A2.5.5"
+          ]
+        },
+        {
+          "number": "A2.5.8",
+          "kind": "Theorem",
+          "name": "Uniqueness of the matrix inverse",
+          "description": "The inverse of a matrix is unique: if $A, B, C \\in M_{n\\times n}(F)$ with $AB = BA = I_n$ and $AC = CA = I_n$, then $B = C$.",
+          "prerequisites": [
+            "A2.5.5",
+            "A2.2.4"
+          ]
+        },
+        {
+          "number": "A2.5.9",
+          "kind": "Definition",
+          "name": "Transpose of a matrix",
+          "description": "If $A = (a_{ij})_{m\\times n}$ then its transpose is $A^T = (a_{ji})_{n\\times m}$."
+        },
+        {
+          "number": "A2.5.10a",
+          "kind": "Corollary",
+          "name": "Transpose of an invertible matrix is invertible",
+          "description": "Let $A \\in M_{n\\times n}(\\mathbb{R})$ be invertible. Then $A^T$ is invertible and $(A^T)^{-1} = (A^{-1})^T$.",
+          "prerequisites": [
+            "A2.5.9",
+            "A2.5.5"
+          ]
+        },
+        {
+          "number": "A2.5.11",
+          "kind": "Lemma",
+          "name": "Transpose of a product",
+          "description": "Let $A \\in M_{n\\times m}(\\mathbb{R})$ and $B \\in M_{m\\times p}(\\mathbb{R})$. Then $(AB)^T = B^TA^T$.",
+          "prerequisites": [
+            "A2.5.9",
+            "A2.2.3"
+          ]
+        },
+        {
+          "number": "A2.6.1",
+          "kind": "Theorem",
+          "name": "Elementary matrices are invertible",
+          "description": "Every elementary matrix is invertible and its inverse is an elementary matrix: $E_r(\\alpha)^{-1} = E_r(\\alpha^{-1})$, $E_{rs}(\\alpha)^{-1} = E_{rs}(-\\alpha)$ and $E_{rs}^{-1} = E_{rs}$.",
+          "prerequisites": [
+            "A2.4.1"
+          ]
+        },
+        {
+          "number": "A2.6.2",
+          "kind": "Theorem",
+          "name": "Inverse by row reduction",
+          "description": "If $A \\in M_{n\\times n}(\\mathbb{R})$ can be reduced to $I_n$ by a sequence of elementary row operations, then $A$ is invertible, and $A^{-1}$ is obtained by applying the same sequence of row operations to $I_n$. In practice, row reduce $(A|I_n)$ to $(I_n|A^{-1})$.",
+          "prerequisites": [
+            "A2.6.1",
+            "A2.4.2"
+          ]
+        },
+        {
+          "number": "A2.7.3",
+          "kind": "Definition",
+          "name": "Linear transformation from R^n to R^m",
+          "description": "A function $T: \\mathbb{R}^n \\to \\mathbb{R}^m$ is a linear transformation if for all $v_1, v_2 \\in \\mathbb{R}^n$ and all $\\alpha, \\beta \\in \\mathbb{R}$, $T(\\alpha v_1 + \\beta v_2) = \\alpha T(v_1) + \\beta T(v_2)$."
+        },
+        {
+          "number": "A2.7.4",
+          "kind": "Theorem",
+          "name": "Matrices define linear transformations",
+          "description": "Let $A \\in M_{m\\times n}(\\mathbb{R})$, seen as the function $\\mathbb{R}^n \\to \\mathbb{R}^m$, $v \\mapsto Av$. Then $A$ is a linear transformation.",
+          "prerequisites": [
+            "A2.7.3"
+          ]
+        },
+        {
+          "number": "A2.7.5",
+          "kind": "Lemma",
+          "name": "Characterisations of orthogonal matrices",
+          "description": "Let $A \\in M_{n\\times n}(\\mathbb{R})$. The following are equivalent: (1) $A$ is invertible with $A^{-1} = A^T$; (2) $AA^T = I_n = A^TA$; (3) $A$ preserves inner products, i.e. $(Ax)\\cdot(Ay) = x \\cdot y$ for all $x, y \\in \\mathbb{R}^n$.",
+          "prerequisites": [
+            "A2.5.5",
+            "A2.5.9"
+          ]
+        },
+        {
+          "number": "A2.7.6",
+          "kind": "Definition",
+          "name": "Orthogonal matrix",
+          "description": "$A \\in M_{n\\times n}(\\mathbb{R})$ is orthogonal if $A^{-1} = A^T$.",
+          "prerequisites": [
+            "A2.7.5"
+          ]
+        },
+        {
+          "number": "A2.7.7",
+          "kind": "Example",
+          "name": "Rotation by pi/2 and reflection in y = -x are orthogonal",
+          "description": "The matrix $\\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$ is orthogonal and acts on $\\mathbb{R}^2$ as a clockwise rotation by $\\pi/2$; the matrix $\\begin{pmatrix} 0 & -1 \\\\ -1 & 0 \\end{pmatrix}$ is orthogonal and acts as a reflection in the line $y = -x$.",
+          "prerequisites": [
+            "A2.7.6"
+          ]
+        },
+        {
+          "number": "A2.7.8",
+          "kind": "Lemma",
+          "name": "Rotation matrix",
+          "description": "The rotation of $\\mathbb{R}^2$ about the origin by angle $\\theta$ is given by the matrix $R_\\theta = \\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}$. In general the columns of a $2\\times 2$ matrix $A$ are $Ae_1$ and $Ae_2$."
+        },
+        {
+          "number": "A2.7.9",
+          "kind": "Theorem",
+          "name": "Orthogonal 2x2 matrices are rotations or reflections",
+          "description": "If $A$ is a real orthogonal matrix (in $\\mathbb{R}^2$), then $A$ is either a rotation or a reflection.",
+          "prerequisites": [
+            "A2.7.6",
+            "A2.7.8"
+          ]
+        },
+        {
+          "number": "A2.7.10",
+          "kind": "Definition",
+          "name": "Orthogonal matrix via orthonormal columns",
+          "description": "A matrix $A$ is orthogonal if and only if its columns are orthonormal, i.e. each column has norm $1$ and distinct columns have zero dot product.",
+          "prerequisites": [
+            "A2.7.6"
+          ]
+        },
+        {
+          "number": "A2.8.1",
+          "kind": "Remark",
+          "name": "The field matters for scalar multiplication",
+          "description": "It is important to know which field we work over: e.g. $M_{n\\times m}(\\mathbb{Q})$ is not closed under multiplication by real scalars such as $\\sqrt{2}$. Besides $\\mathbb{Q}, \\mathbb{R}, \\mathbb{C}$ there are also finite fields. Over any field $F$ there are a zero matrix and an identity matrix."
+        },
+        {
+          "number": "A2.8.2",
+          "kind": "Theorem",
+          "name": "The finite field F_p",
+          "description": "Let $p$ be prime and $\\mathbb{F}_p = \\{0, 1, \\dots, p-1\\}$ with addition $a + b \\equiv (a+b) \\bmod p$ and multiplication $ab \\equiv (ab) \\bmod p$. Then $\\mathbb{F}_p$ is a field."
+        }
+      ]
+    },
+    {
+      "number": "A3",
+      "title": "Vector Spaces",
+      "results": [
+        {
+          "number": "A3.1.1",
+          "kind": "Definition",
+          "name": "Vector space",
+          "description": "Let $F$ be a field. A vector space over $F$ is a non-empty set $V$ with an addition $+: V\\times V \\to V$ and a scalar multiplication $\\cdot: F \\times V \\to V$ satisfying: (A1) $u + (v + w) = (u + v) + w$; (A2) $u + v = v + u$; (A3) there is a zero vector $0 \\in V$ with $0 + v = v + 0 = v$ for all $v$; (A4) every $v$ has an additive inverse $u$ with $v + u = u + v = 0$; (A5) $r\\cdot(u + v) = r\\cdot u + r\\cdot v$; (A6) $(r + s)\\cdot u = r\\cdot u + s\\cdot u$; (A7) $(rs)\\cdot u = r\\cdot(s\\cdot u)$; (A8) $1\\cdot v = v$, for all $u, v, w \\in V$ and $r, s \\in F$."
+        },
+        {
+          "number": "A3.1.2",
+          "kind": "Definition",
+          "name": "Vectors, scalars and F-vector spaces",
+          "description": "If $V$ is a vector space over $F$, elements of $V$ are called vectors, elements of $F$ are called scalars, and $V$ is called an $F$-vector space.",
+          "prerequisites": [
+            "A3.1.1"
+          ]
+        },
+        {
+          "number": "A3.1.3",
+          "kind": "Example",
+          "name": "Examples of real vector spaces",
+          "description": "The following are real vector spaces: $\\mathbb{R}^n$ with matrix addition and scalar multiplication; $M_{m\\times n}(\\mathbb{R})$; and the set $\\mathbb{R}^X$ of real-valued functions on a set $X$, with pointwise operations $(f + g)(x) = f(x) + g(x)$ and $(\\alpha f)(x) = \\alpha f(x)$.",
+          "prerequisites": [
+            "A3.1.1"
+          ]
+        },
+        {
+          "number": "A3.1.4",
+          "kind": "Example",
+          "name": "Non-examples of real vector spaces",
+          "description": "$\\{(a, b)^T : a, b \\in \\mathbb{Z}\\}$ is not a real vector space (not closed under multiplication by $\\sqrt{2}$); $\\{(a + 1, 2)^T : a \\in \\mathbb{R}\\}$ is not one (no zero vector); and $\\mathbb{R}^2$ with the usual addition but $r\\cdot(x, y)^T = (0, ry)^T$ is not one, since it fails axiom A8.",
+          "prerequisites": [
+            "A3.1.1"
+          ]
+        },
+        {
+          "number": "A3.2.1",
+          "kind": "Definition",
+          "name": "Subspace",
+          "description": "A subset $W$ of an $F$-vector space $V$ is a subspace, written $W \\le V$, if (S1) $W \\ne \\emptyset$; (S2) $v + w \\in W$ for all $v, w \\in W$; (S3) $\\alpha v \\in W$ for all $v \\in W$, $\\alpha \\in F$.",
+          "prerequisites": [
+            "A3.1.1"
+          ]
+        },
+        {
+          "number": "A3.2.2",
+          "kind": "Remark",
+          "name": "Trivial and proper subspaces",
+          "description": "$V$ and the zero subspace $\\{0\\}$ are always subspaces of $V$. Any other subspace is called a proper subspace.",
+          "prerequisites": [
+            "A3.2.1"
+          ]
+        },
+        {
+          "number": "A3.2.3",
+          "kind": "Proposition",
+          "name": "Every subspace contains the zero vector",
+          "description": "Every subspace of a vector space contains the zero vector. (The proof uses $0\\cdot v = 0$ for all $v \\in V$.)",
+          "prerequisites": [
+            "A3.2.1"
+          ]
+        },
+        {
+          "number": "A3.2.5",
+          "kind": "Theorem",
+          "name": "Intersection of subspaces is a subspace",
+          "description": "Let $V$ be an $F$-vector space and $U, W \\le V$. Then $U \\cap W \\le V$. More generally, the intersection of any set of subspaces of $V$ is a subspace.",
+          "prerequisites": [
+            "A3.2.1",
+            "A3.2.3"
+          ]
+        },
+        {
+          "number": "A3.2.6",
+          "kind": "Proposition",
+          "name": "A subspace is a vector space",
+          "description": "Let $V$ be an $F$-vector space and $W \\le V$. Then $W$ is itself an $F$-vector space with the operations of $V$.",
+          "prerequisites": [
+            "A3.2.1"
+          ]
+        },
+        {
+          "number": "A3.2.7",
+          "kind": "Example",
+          "name": "Union of subspaces need not be a subspace",
+          "description": "If $U, W \\le V$, then $U \\cup W$ need not be a subspace: in $\\mathbb{R}^2$ with $U$ the $x$-axis and $W$ the $y$-axis, $(1, 0)^T, (0, 1)^T \\in U \\cup W$ but $(1, 1)^T \\notin U \\cup W$.",
+          "prerequisites": [
+            "A3.2.1"
+          ]
+        },
+        {
+          "number": "A3.3.1",
+          "kind": "Definition",
+          "name": "Linear combination and span",
+          "description": "Let $V$ be an $F$-vector space and $u_1, \\dots, u_m \\in V$. A linear combination of $u_1, \\dots, u_m$ is a vector $\\sum_{i=1}^m \\alpha_i u_i$ with $\\alpha_i \\in F$. The span $\\mathrm{Span}(u_1, \\dots, u_m)$ is the set of all linear combinations of $u_1, \\dots, u_m$."
+        },
+        {
+          "number": "A3.3.2",
+          "kind": "Lemma",
+          "name": "Span is a subspace",
+          "description": "Let $V$ be an $F$-vector space and $u_1, \\dots, u_m \\in V$. Then $\\mathrm{Span}(u_1, \\dots, u_m)$ is a subspace of $V$.",
+          "prerequisites": [
+            "A3.3.1",
+            "A3.2.1"
+          ]
+        },
+        {
+          "number": "A3.3.3",
+          "kind": "Remark",
+          "name": "Span of the empty set and of infinite sets",
+          "description": "By convention the empty sum is $0$, so $\\mathrm{Span}(\\emptyset) = \\{0\\}$. For an infinite set $S$, $\\mathrm{Span}(S)$ consists of finite linear combinations: $\\mathrm{Span}(S) = \\{\\sum_{s_i \\in S'} \\alpha_i s_i : S' \\text{ a finite subset of } S, \\alpha_i \\in F\\}$.",
+          "prerequisites": [
+            "A3.3.1"
+          ]
+        },
+        {
+          "number": "A3.3.4",
+          "kind": "Proposition",
+          "name": "Span of an infinite set is a subspace",
+          "description": "For an infinite subset $S$ of an $F$-vector space $V$, $\\mathrm{Span}(S)$ is a subspace of $V$.",
+          "prerequisites": [
+            "A3.3.3",
+            "A3.2.1"
+          ]
+        },
+        {
+          "number": "A3.3.5",
+          "kind": "Definition",
+          "name": "Spanning set",
+          "description": "Let $V$ be an $F$-vector space and $S \\subseteq V$ with $\\mathrm{Span}(S) = V$. Then $S$ is a spanning set for $V$, or $S$ spans $V$.",
+          "prerequisites": [
+            "A3.3.1"
+          ]
+        },
+        {
+          "number": "A3.4.1",
+          "kind": "Definition",
+          "name": "Linear independence",
+          "description": "Vectors $u_1, \\dots, u_m$ in an $F$-vector space $V$ are linearly independent if $\\alpha_1 u_1 + \\dots + \\alpha_m u_m = 0$ with $\\alpha_i \\in F$ implies $\\alpha_1 = \\dots = \\alpha_m = 0$. Otherwise they are linearly dependent, i.e. some linear combination with not all $\\alpha_i = 0$ equals $0$."
+        },
+        {
+          "number": "A3.4.3",
+          "kind": "Example",
+          "name": "Linear independence examples",
+          "description": "The functions $f(x) = x$ and $g(x) = x^2$ are linearly independent in $\\mathbb{R}^{\\mathbb{R}}$. The set $\\{0\\}$ is linearly dependent, and for $v \\in V$, $\\{v\\}$ is linearly independent iff $v \\ne 0$.",
+          "prerequisites": [
+            "A3.4.1"
+          ]
+        },
+        {
+          "number": "A3.4.4",
+          "kind": "Lemma",
+          "name": "Extending a linearly independent set",
+          "description": "Let $v_1, \\dots, v_m$ be linearly independent in an $F$-vector space $V$ and let $v_{m+1} \\notin \\mathrm{Span}(v_1, \\dots, v_m)$. Then $\\{v_1, \\dots, v_m, v_{m+1}\\}$ is linearly independent.",
+          "prerequisites": [
+            "A3.4.1",
+            "A3.3.1"
+          ]
+        },
+        {
+          "number": "A3.5.1",
+          "kind": "Definition",
+          "name": "Basis and finite dimensional vector space",
+          "description": "A basis of an $F$-vector space $V$ is a linearly independent spanning set. If $V$ has a finite basis, $V$ is finite dimensional.",
+          "prerequisites": [
+            "A3.4.1",
+            "A3.3.5"
+          ]
+        },
+        {
+          "number": "A3.5.2",
+          "kind": "Example",
+          "name": "Standard basis of F^n",
+          "description": "For a field $F$, let $\\hat{e}_i \\in F^n$ be the column vector with $1$ in row $i$ and $0$ elsewhere. Then $\\{\\hat{e}_1, \\dots, \\hat{e}_n\\}$ is a basis of $F^n$ (the standard basis).",
+          "prerequisites": [
+            "A3.5.1"
+          ]
+        },
+        {
+          "number": "A3.5.3",
+          "kind": "Remark",
+          "name": "Not every vector space is finite dimensional",
+          "description": "The vector space $\\mathbb{R}[x]$ of real polynomials has basis $\\{1, x, x^2, x^3, \\dots\\}$ and is not finite dimensional.",
+          "prerequisites": [
+            "A3.5.1"
+          ]
+        },
+        {
+          "number": "A3.5.4",
+          "kind": "Proposition",
+          "name": "Basis iff unique expression as a linear combination",
+          "description": "Let $V$ be an $F$-vector space and $S = \\{u_1, \\dots, u_m\\} \\subseteq V$. Then $S$ is a basis if and only if every vector in $V$ has a unique expression as a linear combination of elements of $S$.",
+          "prerequisites": [
+            "A3.5.1"
+          ]
+        },
+        {
+          "number": "A3.5.5",
+          "kind": "Remark",
+          "name": "Coordinates with respect to a basis",
+          "description": "If $B = \\{u_1, \\dots, u_m\\}$ is a basis of an $F$-vector space $V$, Proposition A3.5.4 gives a bijection $V \\to F^m$, $v = \\alpha_1 u_1 + \\dots + \\alpha_m u_m \\mapsto (\\alpha_1, \\dots, \\alpha_m)$. The $\\alpha_i$ are the coordinates of $v$ with respect to $B$.",
+          "prerequisites": [
+            "A3.5.4"
+          ]
+        },
+        {
+          "number": "A3.5.6",
+          "kind": "Proposition",
+          "name": "Every finite spanning set contains a basis",
+          "description": "Let $V \\ne \\{0\\}$ be an $F$-vector space with a finite spanning set $S$. Then $S$ contains a linearly independent spanning set, i.e. a basis of $V$.",
+          "prerequisites": [
+            "A3.4.4",
+            "A3.5.1"
+          ]
+        },
+        {
+          "number": "A3.6.1",
+          "kind": "Lemma",
+          "name": "Steinitz Exchange Lemma",
+          "description": "Let $V$ be a vector space over $F$ and $X \\subseteq V$. Suppose $u \\in \\mathrm{Span}(X)$ but $u \\notin \\mathrm{Span}(X \\setminus \\{v\\})$ for some $v \\in X$. Let $Y = (X \\setminus \\{v\\}) \\cup \\{u\\}$ (exchange $v$ for $u$). Then $\\mathrm{Span}(X) = \\mathrm{Span}(Y)$.",
+          "prerequisites": [
+            "A3.3.1"
+          ]
+        },
+        {
+          "number": "A3.6.2",
+          "kind": "Remark",
+          "name": "The exchange lemma needs inverses in F",
+          "description": "The Steinitz Exchange Lemma is needed to define dimension; its proof relies on taking inverses in the field $F$.",
+          "prerequisites": [
+            "A3.6.1"
+          ]
+        },
+        {
+          "number": "A3.6.3",
+          "kind": "Theorem",
+          "name": "Linearly independent sets are no larger than spanning sets",
+          "description": "Let $V$ be a vector space and $S, T$ finite subsets of $V$ with $S$ linearly independent and $T$ spanning $V$. Then $|S| \\le |T|$.",
+          "prerequisites": [
+            "A3.6.1",
+            "A3.4.1",
+            "A3.3.5"
+          ]
+        },
+        {
+          "number": "A3.6.3a",
+          "kind": "Corollary",
+          "name": "All bases have the same size",
+          "description": "Let $V$ be a finite dimensional vector space and $S, T$ bases of $V$. Then $S$ and $T$ are finite and $|S| = |T|$.",
+          "prerequisites": [
+            "A3.6.3",
+            "A3.5.1"
+          ]
+        },
+        {
+          "number": "A3.6.4",
+          "kind": "Definition",
+          "name": "Dimension of a vector space",
+          "description": "Let $V$ be a finite dimensional vector space. The dimension of $V$, written $\\dim V$, is the size of any basis of $V$ (well defined by Corollary A3.6.3a).",
+          "prerequisites": [
+            "A3.6.3a"
+          ]
+        },
+        {
+          "number": "A3.6.5",
+          "kind": "Example",
+          "name": "Subspaces of R^3",
+          "description": "The subspaces of $\\mathbb{R}^3$ are: $\\mathbb{R}^3$ (dimension 3), planes through the origin (dimension 2), lines through the origin (dimension 1) and $\\{0\\}$ (dimension 0).",
+          "prerequisites": [
+            "A3.6.4"
+          ]
+        },
+        {
+          "number": "A3.7.1",
+          "kind": "Definition",
+          "name": "Intersection and sum of subspaces",
+          "description": "Let $V$ be a vector space and $U, W$ subspaces. Their intersection is $U \\cap W = \\{v \\in V : v \\in U, v \\in W\\}$ and their sum is $U + W = \\{u + w : u \\in U, w \\in W\\}$.",
+          "prerequisites": [
+            "A3.2.1"
+          ]
+        },
+        {
+          "number": "A3.7.2",
+          "kind": "Remark",
+          "name": "Subspaces are contained in their sum",
+          "description": "$U \\le U + W$ and $W \\le U + W$, since $0 \\in U$, $0 \\in W$.",
+          "prerequisites": [
+            "A3.7.1"
+          ]
+        },
+        {
+          "number": "A3.7.4",
+          "kind": "Example",
+          "name": "Sum and intersection of subspaces are subspaces",
+          "description": "Let $U$ and $W$ be subspaces of an $F$-vector space $V$. Then $U + W$ and $U \\cap W$ are subspaces of $V$.",
+          "prerequisites": [
+            "A3.7.1",
+            "A3.2.5"
+          ]
+        },
+        {
+          "number": "A3.7.5",
+          "kind": "Proposition",
+          "name": "Spanning set for a sum of subspaces",
+          "description": "Let $V$ be a vector space over $F$ and $U, W \\le V$ with $U = \\mathrm{Span}\\{u_1, \\dots, u_s\\}$ and $W = \\mathrm{Span}\\{w_1, \\dots, w_r\\}$. Then $U + W = \\mathrm{Span}\\{u_1, \\dots, u_s, w_1, \\dots, w_r\\}$.",
+          "prerequisites": [
+            "A3.7.1",
+            "A3.3.1"
+          ]
+        },
+        {
+          "number": "A3.7.8",
+          "kind": "Remark",
+          "name": "Basis of U + W from a basis of U intersect W",
+          "description": "To find a basis of $U + W$: take a basis of $U \\cap W$, extend it to a basis $B_U$ of $U$ and to a basis $B_W$ of $W$; then $B_U \\cup B_W$ is a basis of $U + W$.",
+          "prerequisites": [
+            "A3.7.1",
+            "A3.5.1"
+          ]
+        },
+        {
+          "number": "A3.7.9",
+          "kind": "Theorem",
+          "name": "Dimension formula for sum of subspaces",
+          "description": "Let $V$ be a vector space over $F$ and $U, W \\le V$ finite dimensional. Then $\\dim(U + W) = \\dim U + \\dim W - \\dim(U \\cap W)$.",
+          "prerequisites": [
+            "A3.7.5",
+            "A3.6.4",
+            "A3.7.1"
+          ]
+        },
+        {
+          "number": "A3.8.1",
+          "kind": "Definition",
+          "name": "Row space, column space, row rank and column rank",
+          "description": "Let $A \\in M_{m\\times n}(F)$. The row space $\\mathrm{RSp}(A) \\le F^n$ is the span of the rows of $A$, and the column space $\\mathrm{CSp}(A) \\le F^m$ is the span of the columns of $A$. The row rank of $A$ is $\\dim \\mathrm{RSp}(A)$ and the column rank is $\\dim \\mathrm{CSp}(A)$.",
+          "prerequisites": [
+            "A3.3.1",
+            "A3.6.4"
+          ]
+        },
+        {
+          "number": "A3.8.3",
+          "kind": "Example",
+          "name": "Computing the row rank by row reduction",
+          "description": "To find the row rank of $A$, reduce $A$ to echelon form $A_{ech}$ by row operations. Row operations preserve the row space, so $\\mathrm{RSp}(A) = \\mathrm{RSp}(A_{ech})$, and the non-zero rows of $A_{ech}$ are linearly independent. Hence the non-zero rows of $A_{ech}$ form a basis of $\\mathrm{RSp}(A)$ and the row rank is their number.",
+          "prerequisites": [
+            "A3.8.1"
+          ]
+        },
+        {
+          "number": "A3.8.6",
+          "kind": "Theorem",
+          "name": "Row rank equals column rank",
+          "description": "For any matrix $A \\in M_{n\\times m}(F)$, the row rank of $A$ equals the column rank of $A$.",
+          "prerequisites": [
+            "A3.8.1"
+          ]
+        },
+        {
+          "number": "A3.8.8",
+          "kind": "Definition",
+          "name": "Rank of a matrix",
+          "description": "The rank of a matrix $A$, written $\\mathrm{rank}(A)$ or $\\mathrm{rk}(A)$, is its row rank, equivalently its column rank.",
+          "prerequisites": [
+            "A3.8.6"
+          ]
+        },
+        {
+          "number": "A3.8.9",
+          "kind": "Proposition",
+          "name": "Full rank iff invertible",
+          "description": "Let $A \\in M_{n\\times n}(F)$. The following are equivalent: (1) $\\mathrm{rk}(A) = n$; (2) the rows of $A$ form a basis of $F^n$; (3) the columns of $A$ form a basis of $F^n$; (4) $A$ is invertible.",
+          "prerequisites": [
+            "A3.8.8",
+            "A3.8.3"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "A4",
+      "title": "Linear transformations",
+      "results": [
+        {
+          "number": "A4.1.1",
+          "kind": "Definition",
+          "name": "Linear transformation",
+          "description": "Let $V, W$ be vector spaces over $F$ and $T: V \\to W$ a function. $T$ preserves addition if $T(v_1 + v_2) = T(v_1) + T(v_2)$ for all $v_1, v_2 \\in V$; $T$ preserves scalar multiplication if $T(\\lambda v) = \\lambda T(v)$ for all $v \\in V$, $\\lambda \\in F$. $T$ is a linear transformation (linear map, linear operator) if it does both."
+        },
+        {
+          "number": "A4.1.2",
+          "kind": "Example",
+          "name": "Examples of linear and non-linear maps",
+          "description": "The identity map of a vector space, $T: \\mathbb{R}^2 \\to \\mathbb{R}$, $T(x, y) = x + y$, and differentiation $\\frac{d}{dx}: \\mathbb{R}[x] \\to \\mathbb{R}[x]$ are linear. Complex conjugation $z \\mapsto \\bar{z}$ on $\\mathbb{C}$ as a $1$-dimensional $\\mathbb{C}$-vector space is not linear, since $\\overline{\\lambda z} = \\bar{\\lambda}\\bar{z} \\ne \\lambda\\bar{z}$ for $\\lambda \\notin \\mathbb{R}$.",
+          "prerequisites": [
+            "A4.1.1"
+          ]
+        },
+        {
+          "number": "A4.1.3",
+          "kind": "Proposition",
+          "name": "Matrix maps are linear",
+          "description": "Let $A \\in M_{m\\times n}(F)$ and define $T: F^n \\to F^m$ by $T(v) = Av$. Then $T$ is a linear transformation.",
+          "prerequisites": [
+            "A4.1.1"
+          ]
+        },
+        {
+          "number": "A4.1.4",
+          "kind": "Proposition",
+          "name": "Rotations of the plane are linear",
+          "description": "(a) $T: \\mathbb{R}^3 \\to \\mathbb{R}^2$, $T(a_1, a_2, a_3)^T = (a_1 - 3a_2 + a_3, a_1 + a_2 - 2a_3)^T$ is linear, being given by a matrix. (b) The anticlockwise rotation $\\rho_\\theta$ of $\\mathbb{R}^2$ through angle $\\theta$ about the origin is given by $\\rho_\\theta(x) = \\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix} x$, so is linear.",
+          "prerequisites": [
+            "A4.1.3"
+          ]
+        },
+        {
+          "number": "A4.1.5",
+          "kind": "Proposition",
+          "name": "Linear maps preserve zero and linear combinations",
+          "description": "Let $T: V \\to W$ be a linear transformation of $F$-vector spaces. Then (1) $T(0_V) = 0_W$; (2) if $v = \\lambda_1 v_1 + \\dots + \\lambda_k v_k$ then $T(v) = \\lambda_1 T(v_1) + \\dots + \\lambda_k T(v_k)$.",
+          "prerequisites": [
+            "A4.1.1"
+          ]
+        },
+        {
+          "number": "A4.1.7",
+          "kind": "Proposition",
+          "name": "A linear map is determined by its values on a basis",
+          "description": "Let $V, W$ be vector spaces over $F$, let $v_1, \\dots, v_n$ be a basis of $V$ and let $w_1, \\dots, w_n$ be any vectors in $W$. Then there is a unique linear transformation $T: V \\to W$ with $T(v_i) = w_i$ for $i = 1, \\dots, n$.",
+          "prerequisites": [
+            "A4.1.1",
+            "A3.5.4"
+          ]
+        },
+        {
+          "number": "A4.1.8",
+          "kind": "Remark",
+          "name": "Linear maps are determined by a basis",
+          "description": "Proposition A4.1.7 shows that a linear transformation is determined by what it does to a basis.",
+          "prerequisites": [
+            "A4.1.7"
+          ]
+        },
+        {
+          "number": "A4.2.1",
+          "kind": "Definition",
+          "name": "Image and kernel of a linear map",
+          "description": "Let $T: V \\to W$ be a linear transformation. The image of $T$ is $\\mathrm{Im}(T) = \\{T(v) : v \\in V\\} \\subseteq W$ and the kernel of $T$ is $\\mathrm{Ker}(T) = \\{v \\in V : T(v) = 0\\} \\subseteq V$.",
+          "prerequisites": [
+            "A4.1.1"
+          ]
+        },
+        {
+          "number": "A4.2.3",
+          "kind": "Proposition",
+          "name": "Image and kernel are subspaces",
+          "description": "Let $T: V \\to W$ be a linear transformation. Then $\\mathrm{Im}(T)$ is a subspace of $W$ and $\\mathrm{Ker}(T)$ is a subspace of $V$.",
+          "prerequisites": [
+            "A4.2.1",
+            "A3.2.1"
+          ]
+        },
+        {
+          "number": "A4.2.4",
+          "kind": "Example",
+          "name": "Kernel and image of differentiation",
+          "description": "Let $V_n$ be the real polynomials of degree less than $n$ and $T: V_n \\to V_{n-1}$, $T(f) = f'$. Then $\\mathrm{Ker}(T) = V_1$ (constant polynomials) and $\\mathrm{Im}(T) = V_{n-1}$. The set of antiderivatives of $g$ is $\\{f + s : s \\in \\mathrm{Ker}(T)\\}$ for any one antiderivative $f$.",
+          "prerequisites": [
+            "A4.2.1"
+          ]
+        },
+        {
+          "number": "A4.2.5",
+          "kind": "Proposition",
+          "name": "Equal images iff difference in kernel",
+          "description": "Let $T: V \\to W$ be a linear transformation and $v_1, v_2 \\in V$. Then $T(v_1) = T(v_2)$ iff $v_1 - v_2 \\in \\mathrm{Ker}(T)$.",
+          "prerequisites": [
+            "A4.2.1"
+          ]
+        },
+        {
+          "number": "A4.2.6",
+          "kind": "Proposition",
+          "name": "Image is spanned by images of a basis",
+          "description": "Let $T: V \\to W$ be a linear transformation and $v_1, \\dots, v_n$ a basis of $V$. Then $\\mathrm{Im}(T) = \\mathrm{Span}\\{T(v_1), \\dots, T(v_n)\\}$.",
+          "prerequisites": [
+            "A4.2.1",
+            "A4.1.5"
+          ]
+        },
+        {
+          "number": "A4.2.7",
+          "kind": "Proposition",
+          "name": "Kernel and image of a matrix map",
+          "description": "Let $A \\in M_{m\\times n}(F)$ and $T: F^n \\to F^m$, $T(v) = Av$. Then (1) $\\mathrm{Ker}(T)$ is the solution space of $Av = 0$; (2) $\\mathrm{Im}(T)$ is the column space of $A$; (3) $\\dim \\mathrm{Im}(T) = \\mathrm{rank}(A)$.",
+          "prerequisites": [
+            "A4.2.6",
+            "A3.8.8"
+          ]
+        },
+        {
+          "number": "A4.2.8",
+          "kind": "Theorem",
+          "name": "Rank-Nullity Theorem",
+          "description": "Let $T: V \\to W$ be a linear transformation with $V$ finite dimensional. Then $\\dim V = \\dim(\\mathrm{Im}\\, T) + \\dim(\\mathrm{Ker}\\, T)$.",
+          "prerequisites": [
+            "A4.2.1",
+            "A4.2.5",
+            "A4.2.3"
+          ]
+        },
+        {
+          "number": "A4.2.8a",
+          "kind": "Corollary",
+          "name": "Dimension of the solution space of a homogeneous system",
+          "description": "A homogeneous system $Ax = 0$ of linear equations in $n$ unknowns over $F$ ($A \\in M_{m\\times n}(F)$) has solution space $\\mathrm{Ker}(A)$ of dimension $n - \\mathrm{rank}(A)$. So if $\\mathrm{rank}(A) = n$ the only solution is $x = 0$; if $\\mathrm{rank}(A) < n$ the solution space has dimension at least $1$, and there are infinitely many solutions when $F$ is infinite.",
+          "prerequisites": [
+            "A4.2.8",
+            "A4.2.7"
+          ]
+        },
+        {
+          "number": "A4.3.1",
+          "kind": "Definition",
+          "name": "Coordinate vector with respect to a basis",
+          "description": "Let $V$ be an $n$-dimensional $F$-vector space with basis $B = \\{v_1, \\dots, v_n\\}$. For $v = \\lambda_1 v_1 + \\dots + \\lambda_n v_n \\in V$, the vector of $v$ with respect to $B$ is $[v]_B = (\\lambda_1, \\dots, \\lambda_n)^T \\in F^n$; it is well defined since $B$ is linearly independent.",
+          "prerequisites": [
+            "A3.5.4"
+          ]
+        },
+        {
+          "number": "A4.3.4",
+          "kind": "Proposition",
+          "name": "The coordinate map is a linear bijection",
+          "description": "Let $V$ be an $n$-dimensional $F$-vector space with basis $B$. Then the map $T: V \\to F^n$, $T(v) = [v]_B$, is a bijective linear transformation.",
+          "prerequisites": [
+            "A4.3.1",
+            "A4.1.1"
+          ]
+        },
+        {
+          "number": "A4.3.5",
+          "kind": "Definition",
+          "name": "Matrix of a linear map with respect to bases",
+          "description": "Let $V, W$ be finite dimensional $F$-vector spaces with bases $B = \\{b_1, \\dots, b_n\\}$ and $C = \\{c_1, \\dots, c_m\\}$, and $T: V \\to W$ linear. Write $T(b_i) = a_{1i}c_1 + \\dots + a_{mi}c_m$. The matrix of $T$ with respect to $B$ and $C$ is ${}_C[T]_B = (a_{ij}) \\in M_{m\\times n}(F)$, whose $i$th column is $[T(b_i)]_C$. It satisfies ${}_C[T]_B[v]_B = [T(v)]_C$ for all $v \\in V$.",
+          "prerequisites": [
+            "A4.3.1",
+            "A4.3.4"
+          ]
+        },
+        {
+          "number": "A4.3.6",
+          "kind": "Proposition",
+          "name": "Matrix of a linear operator in one basis",
+          "description": "If $T: V \\to V$ is linear and $B$ is a basis of $V$, then $[T(v)]_B = [T]_B[v]_B$ for all $v \\in V$, where $[T]_B = {}_B[T]_B$.",
+          "prerequisites": [
+            "A4.3.5"
+          ]
+        },
+        {
+          "number": "A4.3.8",
+          "kind": "Proposition",
+          "name": "Change of basis matrix properties",
+          "description": "Let $B = \\{v_1, \\dots, v_n\\}$ and $C = \\{w_1, \\dots, w_n\\}$ be bases of an $F$-vector space $V$, write $v_j = \\lambda_{1j}w_1 + \\dots + \\lambda_{nj}w_n$, and let $P = (\\lambda_{ij})$, so the $j$th column of $P$ is $[v_j]_C$. Then $P = [X]_C$ where $X: V \\to V$ is the unique linear map with $X(w_j) = v_j$; $P[v]_B = [v]_C$ for all $v \\in V$; and $P = {}_C[\\mathrm{Id}]_B$.",
+          "prerequisites": [
+            "A4.3.5",
+            "A4.1.7"
+          ]
+        },
+        {
+          "number": "A4.3.9",
+          "kind": "Definition",
+          "name": "Change of basis matrix",
+          "description": "The matrix $P = {}_C[\\mathrm{Id}]_B$ of Proposition A4.3.8, whose $j$th column is $[v_j]_C$, is the change of basis matrix from $B$ to $C$; it satisfies $P[v]_B = [v]_C$.",
+          "prerequisites": [
+            "A4.3.8"
+          ]
+        },
+        {
+          "number": "A4.3.10",
+          "kind": "Proposition",
+          "name": "Change of basis formula for a linear map",
+          "description": "Let $B, C$ be bases of $V$ and $P$ the change of basis matrix from $B$ to $C$. Then $P$ is invertible and $P^{-1}$ is the change of basis matrix from $C$ to $B$. If $T: V \\to V$ is linear, then $[T]_C = P[T]_BP^{-1}$.",
+          "prerequisites": [
+            "A4.3.9",
+            "A4.3.6"
+          ]
+        },
+        {
+          "number": "A4.3.12",
+          "kind": "Remark",
+          "name": "Composing change of basis matrices",
+          "description": "If $P = {}_C[\\mathrm{Id}]_B$ and $Q = {}_D[\\mathrm{Id}]_C$ then $QP = {}_D[\\mathrm{Id}]_B$ is the change of basis matrix from $B$ to $D$. In particular, with $E$ the standard basis, ${}_C[\\mathrm{Id}]_B = ({}_E[\\mathrm{Id}]_C)^{-1}\\,{}_E[\\mathrm{Id}]_B$, which gives a quick way to compute change of basis matrices.",
+          "prerequisites": [
+            "A4.3.9",
+            "A4.3.10"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "A5",
+      "title": "Determinants",
+      "results": [
+        {
+          "number": "A5.1.2",
+          "kind": "Definition",
+          "name": "ij-minor of a matrix",
+          "description": "If $A \\in M_n(F)$ and $1 \\le i, j \\le n$, let $A_{ij}$ denote the $(n-1)\\times(n-1)$ matrix obtained by deleting row $i$ and column $j$ from $A$. This is the $ij$-minor of $A$."
+        },
+        {
+          "number": "A5.1.3",
+          "kind": "Definition",
+          "name": "Determinant",
+          "description": "The determinant $\\det(A) = |A|$ of $A = (a_{ij}) \\in M_n(F)$ is defined inductively on $n$: for $n = 1$, $\\det(A) = a_{11}$; for $n \\ge 2$, $\\det(A) = \\sum_{j=1}^n (-1)^{j+1}a_{1j}\\det(A_{1j})$ (expansion along the first row). For $n = 2$ this is $a_{11}a_{22} - a_{12}a_{21}$.",
+          "prerequisites": [
+            "A5.1.2"
+          ]
+        },
+        {
+          "number": "A5.1.4",
+          "kind": "Theorem",
+          "name": "Scaling a row scales the determinant",
+          "description": "Let $A \\in M_n(F)$, $\\alpha \\in F$ and $1 \\le l \\le n$, and let $B$ be obtained by multiplying row $l$ of $A$ by $\\alpha$. Then $\\det(B) = \\alpha\\det(A)$.",
+          "prerequisites": [
+            "A5.1.3"
+          ]
+        },
+        {
+          "number": "A5.1.5",
+          "kind": "Theorem",
+          "name": "Determinant is additive in each row",
+          "description": "Let $A, B, C \\in M_n(F)$ and $1 \\le l \\le n$. Suppose $A, B, C$ agree except in row $l$, and row $l$ of $C$ is the sum of row $l$ of $A$ and row $l$ of $B$. Then $\\det(C) = \\det(A) + \\det(B)$.",
+          "prerequisites": [
+            "A5.1.3"
+          ]
+        },
+        {
+          "number": "A5.1.6",
+          "kind": "Theorem",
+          "name": "Two equal consecutive rows give zero determinant",
+          "description": "Let $A \\in M_n(F)$ and $1 \\le l < n$. If rows $l$ and $l+1$ of $A$ are equal, then $\\det(A) = 0$.",
+          "prerequisites": [
+            "A5.1.3"
+          ]
+        },
+        {
+          "number": "A5.1.6a",
+          "kind": "Remark",
+          "name": "Determinant rules D1 to D4",
+          "description": "The determinant $\\det: M_n(F) \\to F$ satisfies: (D1) multiplying a row by $\\alpha$ multiplies $\\det$ by $\\alpha$; (D2) $\\det$ is a linear function of each row; (D3) if two consecutive rows are equal then $\\det(A) = 0$; (D4) $\\det(I_n) = 1$.",
+          "prerequisites": [
+            "A5.1.4",
+            "A5.1.5",
+            "A5.1.6"
+          ]
+        },
+        {
+          "number": "A5.1.7",
+          "kind": "Theorem",
+          "name": "Determinant of the identity matrix",
+          "description": "$\\det(I_n) = 1$.",
+          "prerequisites": [
+            "A5.1.3"
+          ]
+        },
+        {
+          "number": "A5.1.8",
+          "kind": "Theorem",
+          "name": "Effect of row operations on the determinant",
+          "description": "Let $A, B \\in M_n(F)$. (i) If $B$ is obtained from $A$ by swapping rows $i$ and $i+1$, then $\\det(B) = -\\det(A)$. (ii) If $A$ has two equal rows, then $\\det(A) = 0$. (iii) If $B$ is obtained from $A$ by swapping any two rows, then $\\det(B) = -\\det(A)$. (iv) If $i \\ne j$ and $B$ is obtained from $A$ by adding $\\alpha R_i$ to $R_j$, then $\\det(B) = \\det(A)$.",
+          "prerequisites": [
+            "A5.1.6a"
+          ]
+        },
+        {
+          "number": "A5.1.8a",
+          "kind": "Corollary",
+          "name": "Row-equivalent matrices have proportional determinants",
+          "description": "If $A, B \\in M_n(F)$ are row-equivalent, then there is a non-zero scalar $\\beta \\in F$ with $\\det(B) = \\beta\\det(A)$. Hence $\\det(A) = 0 \\iff \\det(B) = 0$.",
+          "prerequisites": [
+            "A5.1.8",
+            "A5.1.4"
+          ]
+        },
+        {
+          "number": "A5.1.9",
+          "kind": "Definition",
+          "name": "Singular and non-singular matrix (via kernel)",
+          "description": "$A \\in M_n(F)$ is singular if there is a non-zero vector $v \\in F^n$ with $Av = 0$. Otherwise $A$ is non-singular."
+        },
+        {
+          "number": "A5.1.10",
+          "kind": "Theorem",
+          "name": "Invertible iff non-zero determinant",
+          "description": "Let $A \\in M_n(F)$. The following are equivalent: (1) $A$ is invertible; (2) $A$ is non-singular; (3) the rows of $A$ are linearly independent; (4) $A$ is row-equivalent to $I_n$; (5) $\\det(A) \\ne 0$.",
+          "prerequisites": [
+            "A5.1.9",
+            "A5.1.8a",
+            "A5.1.7",
+            "A3.8.9"
+          ]
+        },
+        {
+          "number": "A5.1.11",
+          "kind": "Theorem",
+          "name": "Laplace expansion along any row",
+          "description": "Let $A = (a_{ij}) \\in M_n(F)$ and $1 \\le i \\le n$. Then $\\det(A) = \\sum_{j=1}^n (-1)^{i+j}a_{ij}\\det(A_{ij})$ (expansion along row $i$).",
+          "prerequisites": [
+            "A5.1.3",
+            "A5.1.8"
+          ]
+        },
+        {
+          "number": "A5.1.11a",
+          "kind": "Corollary",
+          "name": "Determinant of a triangular matrix",
+          "description": "If $A \\in M_n(F)$ is upper triangular, then $\\det(A) = a_{11}a_{22}\\cdots a_{nn}$, the product of the diagonal entries.",
+          "prerequisites": [
+            "A5.1.11"
+          ]
+        },
+        {
+          "number": "A5.2.0",
+          "kind": "Lemma",
+          "name": "Non-singular matrices are products of elementary matrices",
+          "description": "If $A \\in M_n(F)$ is non-singular, then there are elementary matrices $E_1, \\dots, E_r$ with $A = E_1\\cdots E_r$.",
+          "prerequisites": [
+            "A5.1.10",
+            "A2.6.1"
+          ]
+        },
+        {
+          "number": "A5.2.1",
+          "kind": "Lemma",
+          "name": "Determinant of an elementary matrix times a matrix",
+          "description": "If $A, E \\in M_n(F)$ with $E$ elementary, then $\\det(EA) = \\det(E)\\det(A)$. Here $\\det(E_{rs}(\\alpha)) = 1$, $\\det(E_{rs}) = -1$ and $\\det(E_r(\\alpha)) = \\alpha$.",
+          "prerequisites": [
+            "A5.1.8",
+            "A2.4.2"
+          ]
+        },
+        {
+          "number": "A5.2.2",
+          "kind": "Lemma",
+          "name": "Product is singular iff a factor is singular",
+          "description": "Let $A, B \\in M_n(F)$. Then (1) $AB$ is singular iff $A$ or $B$ is singular; (2) $\\det(AB) = 0$ iff $\\det(A) = 0$ or $\\det(B) = 0$.",
+          "prerequisites": [
+            "A5.1.9",
+            "A5.1.10"
+          ]
+        },
+        {
+          "number": "A5.2.3",
+          "kind": "Theorem",
+          "name": "Determinant is multiplicative",
+          "description": "If $A, B \\in M_n(F)$, then $\\det(AB) = \\det(A)\\det(B)$.",
+          "prerequisites": [
+            "A5.2.0",
+            "A5.2.1",
+            "A5.2.2"
+          ]
+        },
+        {
+          "number": "A5.2.4",
+          "kind": "Theorem",
+          "name": "Determinant of the transpose",
+          "description": "For $A \\in M_n(F)$, $\\det(A^T) = \\det(A)$.",
+          "prerequisites": [
+            "A5.1.3"
+          ]
+        },
+        {
+          "number": "A5.2.4a",
+          "kind": "Corollary",
+          "name": "Laplace expansion down a column",
+          "description": "Let $A = (a_{ij}) \\in M_n(F)$ and $1 \\le j \\le n$. Then $\\det(A) = \\sum_{i=1}^n (-1)^{i+j}a_{ij}\\det(A_{ij})$ (expansion down column $j$).",
+          "prerequisites": [
+            "A5.2.4",
+            "A5.1.11"
+          ]
+        },
+        {
+          "number": "A5.2.4b",
+          "kind": "Example",
+          "name": "Vandermonde determinant",
+          "description": "For $x_1, \\dots, x_n \\in F$, the matrix with rows $(1, x_i, x_i^2, \\dots, x_i^{n-1})$ for $i = 1, \\dots, n$ has determinant $\\prod_{1 \\le i < j \\le n}(x_j - x_i)$. This is $0$ iff $x_i = x_j$ for some $i \\ne j$.",
+          "prerequisites": [
+            "A5.2.4a"
+          ]
+        },
+        {
+          "number": "A5.3.1",
+          "kind": "Definition",
+          "name": "Cofactor and adjugate matrix",
+          "description": "Let $A = (a_{ij}) \\in M_n(F)$. The $ij$ cofactor of $A$ is $c_{ij} = (-1)^{i+j}\\det(A_{ij})$. With $C = (c_{ij})$, the adjugate of $A$ is $\\mathrm{adj}(A) = C^T$.",
+          "prerequisites": [
+            "A5.1.2"
+          ]
+        },
+        {
+          "number": "A5.3.2",
+          "kind": "Theorem",
+          "name": "Adjugate formula for the inverse",
+          "description": "For $A \\in M_n(F)$, $\\mathrm{adj}(A)A = \\det(A)I_n$. So if $\\det(A) \\ne 0$, then $A^{-1} = \\frac{1}{\\det(A)}\\mathrm{adj}(A)$.",
+          "prerequisites": [
+            "A5.3.1",
+            "A5.2.4a",
+            "A5.1.8"
+          ]
+        },
+        {
+          "number": "A5.3.2a",
+          "kind": "Corollary",
+          "name": "Integer matrices with determinant plus or minus one",
+          "description": "If $A$ is an $n\\times n$ matrix of integers and $\\det(A) = \\pm 1$, then $A^{-1}$ is also a matrix of integers.",
+          "prerequisites": [
+            "A5.3.2"
+          ]
+        },
+        {
+          "number": "A5.4.1",
+          "kind": "Theorem",
+          "name": "Determinant of a linear transformation is well defined",
+          "description": "Let $V$ be a finite dimensional vector space over $F$ and $T: V \\to V$ linear. Define $\\det(T) = \\det([T]_B)$ for a basis $B$ of $V$. This does not depend on the choice of basis $B$, since $[T]_B = P^{-1}[T]_CP$ and $\\det$ is multiplicative.",
+          "prerequisites": [
+            "A5.2.3",
+            "A4.3.10"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "A6",
+      "title": "Eigenvalues and Eigenvectors",
+      "results": [
+        {
+          "number": "A6.1.1",
+          "kind": "Definition",
+          "name": "Eigenvalue and eigenvector",
+          "description": "Let $A \\in M_n(F)$ and $\\lambda \\in F$. Then $\\lambda$ is an eigenvalue of $A$ if there is a non-zero $v \\in F^n$ with $Av = \\lambda v$; such a $v$ is an eigenvector of $A$. (2) If $V$ is a vector space over $F$ and $T: V \\to V$ is linear, $\\lambda \\in F$ is an eigenvalue of $T$ if there is a non-zero $v \\in V$ with $T(v) = \\lambda v$; such a $v$ is an eigenvector of $T$."
+        },
+        {
+          "number": "A6.1.3",
+          "kind": "Proposition",
+          "name": "Eigenvalues of a map equal those of its matrix",
+          "description": "Let $V$ be a finite dimensional vector space over $F$ with basis $B$ and $T: V \\to V$ linear. (i) The eigenvalues of $T$ and of the matrix $[T]_B$ are the same. (ii) $v \\in V$ is an eigenvector of $T$ iff $[v]_B$ is an eigenvector of $[T]_B$.",
+          "prerequisites": [
+            "A6.1.1",
+            "A4.3.6"
+          ]
+        },
+        {
+          "number": "A6.2.1",
+          "kind": "Definition",
+          "name": "Characteristic polynomial",
+          "description": "The characteristic polynomial of $A \\in M_n(F)$ is $\\chi_A(x) = \\det(xI_n - A)$. (2) If $V$ is finite dimensional over $F$, $T: V \\to V$ is linear and $B$ is a basis of $V$, the characteristic polynomial of $T$ is $\\chi_T(x) = \\chi_C(x)$ where $C = [T]_B$.",
+          "prerequisites": [
+            "A5.1.3"
+          ]
+        },
+        {
+          "number": "A6.2.2",
+          "kind": "Remark",
+          "name": "Characteristic polynomial is monic of degree n and basis independent",
+          "description": "Some authors use $\\det(A - xI_n)$ instead. $\\det(xI_n - A)$ is a polynomial of degree $n$ with leading coefficient $1$. The characteristic polynomial $\\chi_T(x)$ of a linear map does not depend on the choice of basis $B$ (proof as in Theorem A5.4.1).",
+          "prerequisites": [
+            "A6.2.1",
+            "A5.4.1"
+          ]
+        },
+        {
+          "number": "A6.2.3",
+          "kind": "Theorem",
+          "name": "Eigenvalues are roots of the characteristic polynomial",
+          "description": "If $A \\in M_n(F)$ and $\\lambda \\in F$, then $\\lambda$ is an eigenvalue of $A$ iff $\\chi_A(\\lambda) = 0$. (2) If $V$ is finite dimensional over $F$ and $T: V \\to V$ is linear, then $\\lambda \\in F$ is an eigenvalue of $T$ iff $\\chi_T(\\lambda) = 0$.",
+          "prerequisites": [
+            "A6.2.1",
+            "A6.1.3",
+            "A5.1.10"
+          ]
+        },
+        {
+          "number": "A6.2.3a",
+          "kind": "Corollary",
+          "name": "An n x n matrix has at most n eigenvalues",
+          "description": "If $A \\in M_n(F)$ then $A$ has at most $n$ eigenvalues.",
+          "prerequisites": [
+            "A6.2.3",
+            "A6.2.2"
+          ]
+        },
+        {
+          "number": "A6.2.3b",
+          "kind": "Definition",
+          "name": "Eigenspace",
+          "description": "If $A \\in M_n(F)$ and $\\lambda \\in F$, the eigenspace is $E_\\lambda = \\{v \\in F^n : Av = \\lambda v\\} = \\{v \\in F^n : (\\lambda I_n - A)v = 0\\}$, a subspace of $F^n$.",
+          "prerequisites": [
+            "A6.1.1"
+          ]
+        },
+        {
+          "number": "A6.3.1",
+          "kind": "Definition",
+          "name": "Diagonalisable linear map and matrix",
+          "description": "A linear transformation $T: V \\to V$ is diagonalisable if there is a basis of $V$ consisting of eigenvectors of $T$. (2) A matrix $A \\in M_n(F)$ is diagonalisable if there is a basis of $F^n$ consisting of eigenvectors of $A$. So $A$ is diagonalisable iff $T_A: v \\mapsto Av$ is.",
+          "prerequisites": [
+            "A6.1.1"
+          ]
+        },
+        {
+          "number": "A6.3.2",
+          "kind": "Theorem",
+          "name": "Diagonalisable iff similar to a diagonal matrix",
+          "description": "Let $V$ be finite dimensional over $F$ and $T: V \\to V$ linear. Then $T$ is diagonalisable iff there is a basis $B$ of $V$ with $[T]_B$ diagonal. (2) $A \\in M_n(F)$ is diagonalisable iff there is an invertible $P \\in M_n(F)$ with $P^{-1}AP$ diagonal; in this case the columns of $P$ are eigenvectors of $A$.",
+          "prerequisites": [
+            "A6.3.1",
+            "A4.3.10"
+          ]
+        },
+        {
+          "number": "A6.3.3",
+          "kind": "Example",
+          "name": "A rotation matrix diagonalisable over C but not R",
+          "description": "$A = \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$ has $\\chi_A(x) = x^2 + 1$, so has no real eigenvalues and is not diagonalisable over $\\mathbb{R}$; over $\\mathbb{C}$ it has eigenvalues $\\pm i$ with eigenvectors $(i, 1)^T$ and $(-i, 1)^T$, so is diagonalisable over $\\mathbb{C}$.",
+          "prerequisites": [
+            "A6.3.1",
+            "A6.2.3"
+          ]
+        },
+        {
+          "number": "A6.3.4",
+          "kind": "Example",
+          "name": "Powers and roots of diagonalisable matrices",
+          "description": "If $P^{-1}AP = D = \\mathrm{diag}(d_1, \\dots, d_n)$ then $A^k = PD^kP^{-1}$ with $D^k = \\mathrm{diag}(d_1^k, \\dots, d_n^k)$ for $k \\in \\mathbb{N}$. If $c_i^k = d_i$ for all $i$ and $E = \\mathrm{diag}(c_1, \\dots, c_n)$, then $(PEP^{-1})^k = A$. This is used e.g. to solve linear recurrence relations.",
+          "prerequisites": [
+            "A6.3.2"
+          ]
+        },
+        {
+          "number": "A6.3.5",
+          "kind": "Theorem",
+          "name": "Eigenvectors for distinct eigenvalues are linearly independent",
+          "description": "Let $V$ be a vector space over $F$ and $T: V \\to V$ linear. If $v_1, \\dots, v_n$ are eigenvectors of $T$ with $T(v_i) = \\lambda_i v_i$ and $\\lambda_i \\ne \\lambda_j$ for $i \\ne j$, then $v_1, \\dots, v_n$ are linearly independent.",
+          "prerequisites": [
+            "A6.1.1",
+            "A3.4.1"
+          ]
+        },
+        {
+          "number": "A6.3.5a",
+          "kind": "Corollary",
+          "name": "n distinct eigenvalues implies diagonalisable",
+          "description": "If $\\dim V = n$ and $T: V \\to V$ has $n$ distinct eigenvalues in $F$, then $T$ is diagonalisable. (2) If $A \\in M_n(F)$ and $\\chi_A(x)$ has $n$ distinct roots in $F$, then $A$ is diagonalisable over $F$.",
+          "prerequisites": [
+            "A6.3.5",
+            "A6.3.1"
+          ]
+        },
+        {
+          "number": "A6.3.6",
+          "kind": "Example",
+          "name": "Test for diagonalisability via eigenspace dimensions",
+          "description": "Let $V$ be finite dimensional and $T: V \\to V$ linear with distinct eigenvalues $\\lambda_1, \\dots, \\lambda_r \\in F$ (the roots of $\\chi_T$). Find a basis $B_i$ of each eigenspace $E_{\\lambda_i}$. If $\\sum_{i=1}^r \\dim E_{\\lambda_i} < \\dim V$ then $T$ is not diagonalisable; if $\\sum_{i=1}^r \\dim E_{\\lambda_i} = \\dim V$ then $\\bigcup_i B_i$ is a basis of $V$ of eigenvectors and $T$ is diagonalisable.",
+          "prerequisites": [
+            "A6.3.5",
+            "A6.2.3b"
+          ]
+        },
+        {
+          "number": "A6.4.1",
+          "kind": "Definition",
+          "name": "Inner product, orthogonal vectors and norm in R^n",
+          "description": "For $u = (\\alpha_1, \\dots, \\alpha_n)^T, v = (\\beta_1, \\dots, \\beta_n)^T \\in \\mathbb{R}^n$, the inner product is $u \\cdot v = \\sum_{i=1}^n \\alpha_i\\beta_i$; $u, v$ are orthogonal if $u \\cdot v = 0$. The norm is $\\|u\\| = \\sqrt{u \\cdot u} = (\\sum_i \\alpha_i^2)^{1/2}$, and $\\|u - v\\|$ is the distance from $u$ to $v$. Also $u\\cdot(v + w) = u\\cdot v + u\\cdot w$, $\\|u\\| = 0 \\iff u = 0$, and $\\|\\alpha u\\| = |\\alpha|\\,\\|u\\|$, so $u/\\|u\\|$ has norm $1$ for $u \\ne 0$."
+        },
+        {
+          "number": "A6.4.2",
+          "kind": "Theorem",
+          "name": "Cauchy-Schwarz and triangle inequalities",
+          "description": "For $u, v, w \\in \\mathbb{R}^n$: (1) (Cauchy-Schwarz inequality) $\\|u\\|\\,\\|v\\| \\ge |u \\cdot v|$, with equality iff $u, v$ are linearly dependent; (2) (Triangle inequality) $\\|u + v\\| \\le \\|u\\| + \\|v\\|$; (3) (Metric triangle inequality) $\\|u - v\\| \\le \\|u - w\\| + \\|w - v\\|$.",
+          "prerequisites": [
+            "A6.4.1"
+          ]
+        },
+        {
+          "number": "A6.4.2a",
+          "kind": "Definition",
+          "name": "Orthonormal set",
+          "description": "Vectors $u_1, \\dots, u_r \\in \\mathbb{R}^n$ form an orthonormal set if $\\|u_i\\| = 1$ for all $i$ and $u_i \\cdot u_j = 0$ for $i \\ne j$.",
+          "prerequisites": [
+            "A6.4.1"
+          ]
+        },
+        {
+          "number": "A6.4.3",
+          "kind": "Definition",
+          "name": "Orthogonal matrix",
+          "description": "$P \\in M_n(\\mathbb{R})$ is an orthogonal matrix if $P^TP = I_n$."
+        },
+        {
+          "number": "A6.4.4",
+          "kind": "Lemma",
+          "name": "Orthogonal iff columns orthonormal",
+          "description": "$P \\in M_n(\\mathbb{R})$ is an orthogonal matrix iff the columns of $P$ form an orthonormal set in $\\mathbb{R}^n$.",
+          "prerequisites": [
+            "A6.4.3",
+            "A6.4.2a"
+          ]
+        },
+        {
+          "number": "A6.4.5",
+          "kind": "Theorem",
+          "name": "Gram-Schmidt Theorem",
+          "description": "Let $v_1, \\dots, v_r$ be linearly independent vectors in $\\mathbb{R}^n$. Then there is an orthonormal set $u_1, \\dots, u_r \\in \\mathbb{R}^n$ with $\\mathrm{Span}(v_1, \\dots, v_i) = \\mathrm{Span}(u_1, \\dots, u_i)$ for all $i \\le r$.",
+          "prerequisites": [
+            "A6.4.2a"
+          ]
+        },
+        {
+          "number": "A6.4.5a",
+          "kind": "Corollary",
+          "name": "Existence of orthonormal bases",
+          "description": "Every subspace $U$ of $\\mathbb{R}^n$ has an orthonormal basis. (2) If $v \\in \\mathbb{R}^n$ with $\\|v\\| = 1$, there is an orthogonal matrix $P$ with first column $v$.",
+          "prerequisites": [
+            "A6.4.5",
+            "A6.4.4"
+          ]
+        },
+        {
+          "number": "A6.4.5b",
+          "kind": "Formula",
+          "name": "Gram-Schmidt process",
+          "description": "Given linearly independent $v_1, \\dots, v_r \\in \\mathbb{R}^n$, define $w_1 = v_1$ and $w_i = v_i - \\sum_{j=1}^{i-1}\\frac{w_j \\cdot v_i}{w_j \\cdot w_j}w_j$. Then $w_i \\ne 0$, $w_k \\cdot w_i = 0$ for $k < i$, and $\\mathrm{Span}(v_1, \\dots, v_i) = \\mathrm{Span}(w_1, \\dots, w_i)$. Normalising, $u_i = w_i/\\|w_i\\|$ gives an orthonormal set with the same spans.",
+          "prerequisites": [
+            "A6.4.5"
+          ]
+        },
+        {
+          "number": "A6.4.5c",
+          "kind": "Remark",
+          "name": "Real symmetric matrices are self-adjoint",
+          "description": "If $A \\in M_n(\\mathbb{R})$ is symmetric ($A^T = A$), then $(Au)\\cdot v = u \\cdot (Av)$ for all $u, v \\in \\mathbb{R}^n$, i.e. the linear map given by $A$ is self-adjoint.",
+          "prerequisites": [
+            "A6.4.1"
+          ]
+        },
+        {
+          "number": "A6.4.5d",
+          "kind": "Theorem",
+          "name": "Fundamental Theorem of Algebra",
+          "description": "Every non-constant polynomial $p(x)$ with coefficients in $\\mathbb{C}$ has a root $\\alpha \\in \\mathbb{C}$, i.e. $p(\\alpha) = 0$. (Stated without proof.)"
+        },
+        {
+          "number": "A6.5.1",
+          "kind": "Lemma",
+          "name": "Eigenvalues of a real symmetric matrix are real",
+          "description": "Let $A \\in M_n(\\mathbb{R})$ be symmetric and $\\lambda \\in \\mathbb{C}$ a root of $\\chi_A(x)$. Then $\\lambda \\in \\mathbb{R}$.",
+          "prerequisites": [
+            "A6.2.3"
+          ]
+        },
+        {
+          "number": "A6.5.1a",
+          "kind": "Corollary",
+          "name": "A real symmetric matrix has a real eigenvalue",
+          "description": "If $A \\in M_n(\\mathbb{R})$ is symmetric, then $A$ has an eigenvalue $\\lambda \\in \\mathbb{R}$.",
+          "prerequisites": [
+            "A6.5.1",
+            "A6.4.5d"
+          ]
+        },
+        {
+          "number": "A6.5.2",
+          "kind": "Lemma",
+          "name": "Eigenvectors of a symmetric matrix for distinct eigenvalues are orthogonal",
+          "description": "Let $A \\in M_n(\\mathbb{R})$ be symmetric with distinct eigenvalues $\\lambda, \\mu \\in \\mathbb{R}$, and let $u, v \\in \\mathbb{R}^n$ be eigenvectors for $\\lambda, \\mu$ respectively. Then $u \\cdot v = 0$.",
+          "prerequisites": [
+            "A6.4.5c"
+          ]
+        },
+        {
+          "number": "A6.5.3",
+          "kind": "Theorem",
+          "name": "Spectral theorem for real symmetric matrices",
+          "description": "If $A \\in M_n(\\mathbb{R})$ is symmetric, there is an orthogonal matrix $P \\in M_n(\\mathbb{R})$ with $P^{-1}AP = P^TAP$ diagonal.",
+          "prerequisites": [
+            "A6.5.1a",
+            "A6.4.5a"
+          ]
+        },
+        {
+          "number": "A6.5.3a",
+          "kind": "Remark",
+          "name": "Method for orthogonally diagonalising a symmetric matrix",
+          "description": "To find $P$ for symmetric $A \\in M_n(\\mathbb{R})$: compute the eigenvalues $\\lambda_1, \\dots, \\lambda_r \\in \\mathbb{R}$; for each $i$ find a basis of the eigenspace $E_{\\lambda_i}$ and apply Gram-Schmidt to get an orthonormal basis; together these form an orthonormal basis of $\\mathbb{R}^n$ (by Lemma A6.5.2), which are taken as the columns of $P$.",
+          "prerequisites": [
+            "A6.5.3",
+            "A6.5.2",
+            "A6.4.5b"
+          ]
+        },
+        {
+          "number": "A6.5.5",
+          "kind": "Remark",
+          "name": "Orthogonal matrices have determinant plus or minus one",
+          "description": "If $PP^T = I$ then $\\det(P) = \\pm 1$.",
+          "prerequisites": [
+            "A6.4.3",
+            "A5.2.3",
+            "A5.2.4"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "G1",
+      "title": "Groups and Subgroups",
+      "results": [
+        {
+          "number": "G1.1.1",
+          "kind": "Definition",
+          "name": "Binary operation",
+          "description": "A binary operation on a set $S$ assigns to each ordered pair $(a, b)$ of elements of $S$ an element $a * b$ of $S$; formally it is a function $*: S \\times S \\to S$. E.g. matrix multiplication and matrix addition on $M_2(\\mathbb{R})$, and matrix multiplication on the invertible matrices."
+        },
+        {
+          "number": "G1.1.2",
+          "kind": "Definition",
+          "name": "Associative binary operation",
+          "description": "A binary operation $*$ on $S$ is associative if $(a * b) * c = a * (b * c)$ for all $a, b, c \\in S$. Then expressions like $((a_1 * a_2) * (a_3 * a_4)) * a_5$ can be written unambiguously as $a_1 * a_2 * a_3 * a_4 * a_5$.",
+          "prerequisites": [
+            "G1.1.1"
+          ]
+        },
+        {
+          "number": "G1.1.3",
+          "kind": "Definition",
+          "name": "Group",
+          "description": "A group $(G, *)$ is a set $G$ with a binary operation $*$ on $G$ such that: (G1, associativity) $g * (h * k) = (g * h) * k$ for all $g, h, k \\in G$; (G2, identity) there is $e \\in G$ with $e * g = g * e = g$ for all $g \\in G$; (G3, inverses) for every $g \\in G$ there is $h \\in G$ with $g * h = h * g = e$. The identity $e$ is unique, and $h$ is uniquely determined by $g$; it is the inverse $g^{-1}$ of $g$. The operation is often written $g \\cdot h$ or $gh$ and called the product.",
+          "prerequisites": [
+            "G1.1.1",
+            "G1.1.2"
+          ]
+        },
+        {
+          "number": "G1.1.3a",
+          "kind": "Proposition",
+          "name": "Uniqueness of the identity and of inverses",
+          "description": "Let $G$ be a group. If $e, e' \\in G$ both satisfy $eg = ge = g$ and $e'g = ge' = g$ for all $g \\in G$, then $e = e'$. If $g, g', g'' \\in G$ with $gg' = e = g'g$ and $gg'' = e = g''g$, then $g' = g''$.",
+          "prerequisites": [
+            "G1.1.3"
+          ]
+        },
+        {
+          "number": "G1.1.3b",
+          "kind": "Definition",
+          "name": "Abelian group",
+          "description": "A group $(G, *)$ is abelian (or commutative) if $g * h = h * g$ for all $g, h \\in G$. The operation of an abelian group is sometimes written $+$, with identity $0$ and the inverse of $a$ written $-a$.",
+          "prerequisites": [
+            "G1.1.3"
+          ]
+        },
+        {
+          "number": "G1.1.4",
+          "kind": "Lemma",
+          "name": "Solving equations in groups",
+          "description": "Let $G$ be a group and $g, h \\in G$. Then (1) for $x \\in G$, $gx = h \\iff x = g^{-1}h$; (2) for $y \\in G$, $yg = h \\iff y = hg^{-1}$.",
+          "prerequisites": [
+            "G1.1.3"
+          ]
+        },
+        {
+          "number": "G1.1.5",
+          "kind": "Lemma",
+          "name": "Inverse of a product",
+          "description": "Let $G$ be a group. (1) If $g, h \\in G$ then $(gh)^{-1} = h^{-1}g^{-1}$. (2) If $g_1, \\dots, g_n \\in G$ then $(g_1\\cdots g_n)^{-1} = g_n^{-1}\\cdots g_1^{-1}$.",
+          "prerequisites": [
+            "G1.1.3"
+          ]
+        },
+        {
+          "number": "G1.1.6",
+          "kind": "Example",
+          "name": "Groups from fields and the general linear group",
+          "description": "$(\\mathbb{R}, +)$ is a group with identity $0$ and inverse $-a$; $\\mathbb{R}^\\times = \\mathbb{R}\\setminus\\{0\\}$ under multiplication is a group; the same holds in any field $F$. $(F^n, +)$ and $(V, +)$ for a vector space $V$ are groups. For $n \\in \\mathbb{N}$ and a field $F$, the general linear group $GL(n, F)$ of invertible $n\\times n$ matrices over $F$ under matrix multiplication is a group.",
+          "prerequisites": [
+            "G1.1.3"
+          ]
+        },
+        {
+          "number": "G1.2.1",
+          "kind": "Definition",
+          "name": "Permutation",
+          "description": "A permutation of a non-empty set $X$ is a bijection $\\alpha: X \\to X$. For $X = \\{1, \\dots, n\\}$ it is written in two-line notation $\\begin{pmatrix} 1 & 2 & \\cdots & n \\\\ \\alpha(1) & \\alpha(2) & \\cdots & \\alpha(n) \\end{pmatrix}$."
+        },
+        {
+          "number": "G1.2.2",
+          "kind": "Example",
+          "name": "Composition of permutations",
+          "description": "If $\\alpha, \\beta: X \\to X$ are permutations then so is their composition $(\\alpha \\circ \\beta)(x) = \\alpha(\\beta(x))$. $\\mathrm{Sym}(X)$ denotes the set of all permutations of $X$.",
+          "prerequisites": [
+            "G1.2.1"
+          ]
+        },
+        {
+          "number": "G1.2.3",
+          "kind": "Theorem",
+          "name": "The symmetric group",
+          "description": "$\\mathrm{Sym}(X)$ is a group under composition, called the symmetric group on $X$. If $X = \\{1, \\dots, n\\}$ it is denoted $\\mathrm{Sym}(n)$ or $S_n$. We often write $\\alpha\\beta$ for $\\alpha \\circ \\beta$.",
+          "prerequisites": [
+            "G1.2.2",
+            "G1.1.3"
+          ]
+        },
+        {
+          "number": "G1.2.5",
+          "kind": "Definition",
+          "name": "Finite group and order of a group",
+          "description": "A group $(G, \\cdot)$ is a finite group if the set $G$ is finite. In this case the order of $G$ is $|G|$.",
+          "prerequisites": [
+            "G1.1.3"
+          ]
+        },
+        {
+          "number": "G1.2.6",
+          "kind": "Lemma",
+          "name": "Order of the symmetric group",
+          "description": "If $n \\in \\mathbb{N}$, then $|S_n| = n!$.",
+          "prerequisites": [
+            "G1.2.3",
+            "G1.2.5"
+          ]
+        },
+        {
+          "number": "G1.3.1",
+          "kind": "Definition",
+          "name": "Powers of a group element",
+          "description": "Let $G$ be a group and $g \\in G$. Define $g^0 = e$ and inductively $g^{n+1} = g^n \\cdot g$ for $n \\ge 0$, and $g^{-n} = (g^{-1})^n$.",
+          "prerequisites": [
+            "G1.1.3"
+          ]
+        },
+        {
+          "number": "G1.3.2",
+          "kind": "Lemma",
+          "name": "Laws of indices in a group",
+          "description": "Let $G$ be a group, $g \\in G$ and $m, n \\in \\mathbb{Z}$. Then (i) $g^{m+n} = g^mg^n$; (ii) $(g^m)^{-1} = g^{-m}$; (iii) $g^{mn} = (g^m)^n$.",
+          "prerequisites": [
+            "G1.3.1"
+          ]
+        },
+        {
+          "number": "G1.3.3",
+          "kind": "Remark",
+          "name": "Multiples in additive groups",
+          "description": "If the group is written additively, $(G, +)$, we write $g + g + \\dots + g$ ($n$ times) as $ng$ rather than $g^n$.",
+          "prerequisites": [
+            "G1.3.1"
+          ]
+        },
+        {
+          "number": "G1.3.4",
+          "kind": "Definition",
+          "name": "Subgroup",
+          "description": "Let $(G, \\cdot)$ be a group and $H \\subseteq G$. $H$ is a subgroup of $G$, written $H \\le G$, if $H$ with the operation inherited from $G$ is a group, i.e. $h_1h_2 \\in H$ for all $h_1, h_2 \\in H$ and $(H, \\cdot)$ satisfies G1, G2, G3.",
+          "prerequisites": [
+            "G1.1.3"
+          ]
+        },
+        {
+          "number": "G1.3.5",
+          "kind": "Example",
+          "name": "Trivial subgroups",
+          "description": "For any group $G$, $G$ and $\\{e\\}$ are subgroups of $G$.",
+          "prerequisites": [
+            "G1.3.4"
+          ]
+        },
+        {
+          "number": "G1.3.6",
+          "kind": "Theorem",
+          "name": "Subgroup test",
+          "description": "Let $G$ be a group and $H \\subseteq G$. Then $H$ is a subgroup of $G$ iff (1) $H \\ne \\emptyset$; (2) $h_1h_2 \\in H$ for all $h_1, h_2 \\in H$; (3) $h^{-1} \\in H$ for all $h \\in H$.",
+          "prerequisites": [
+            "G1.3.4",
+            "G1.1.4"
+          ]
+        },
+        {
+          "number": "G1.3.7",
+          "kind": "Remark",
+          "name": "Identity and inverses of a subgroup",
+          "description": "If $H$ is a subgroup of $G$, then the identity $e_G$ of $G$ lies in $H$, and inverses in $H$ are the same as in $G$.",
+          "prerequisites": [
+            "G1.3.6"
+          ]
+        },
+        {
+          "number": "G1.3.8",
+          "kind": "Definition",
+          "name": "Cyclic subgroup and cyclic group",
+          "description": "Let $G$ be a group and $g \\in G$. (i) The cyclic subgroup generated by $g$ is $\\langle g \\rangle = \\{g^m : m \\in \\mathbb{Z}\\}$, a subgroup of $G$. (ii) $G$ is cyclic if $\\langle g \\rangle = G$ for some $g \\in G$; such $g$ is a generator of $G$.",
+          "prerequisites": [
+            "G1.3.2",
+            "G1.3.6"
+          ]
+        },
+        {
+          "number": "G1.3.9",
+          "kind": "Example",
+          "name": "Examples of subgroups and the Klein four-group",
+          "description": "$\\{g \\in GL(n, \\mathbb{R}) : \\det(g) = 1\\} \\le GL(n, \\mathbb{R})$. The rotations $\\{\\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}\\} \\le GL(2, \\mathbb{R})$ form an abelian, non-cyclic group. $\\mathbb{Z} \\le \\mathbb{Q} \\le \\mathbb{R} \\le (\\mathbb{C}, +)$ and $\\mathbb{Z} = \\langle 1 \\rangle$ is cyclic. $U = \\{z \\in \\mathbb{C} : |z| = 1\\} \\le (\\mathbb{C}^\\times, \\cdot)$ is abelian, non-cyclic, and $\\langle e^{2\\pi i/n} \\rangle \\le U$ is cyclic of order $n$. Subspaces of $F^n$ are subgroups of $(F^n, +)$ but not conversely, e.g. $(\\mathbb{Q}^2, +) \\le (\\mathbb{R}^2, +)$. The Klein four-group $V = \\{1, (12)(34), (13)(24), (14)(23)\\} \\le S_4$ is abelian but not cyclic.",
+          "prerequisites": [
+            "G1.3.6",
+            "G1.3.8"
+          ]
+        },
+        {
+          "number": "G1.4.1",
+          "kind": "Definition",
+          "name": "Order of a group element",
+          "description": "Let $G$ be a group and $g \\in G$. $g$ has finite order if there is some $n \\in \\mathbb{N}$ with $g^n = e$; the smallest such $n$ is the order of $g$, $\\mathrm{ord}(g)$. If there is no such $n$, $g$ has infinite order. E.g. $e$ has order $1$, $2 \\in (\\mathbb{R}^\\times, \\cdot)$ has infinite order, $-1$ has order $2$, and $e^{2\\pi i/n} \\in \\mathbb{C}^\\times$ has order $n$.",
+          "prerequisites": [
+            "G1.3.1"
+          ]
+        },
+        {
+          "number": "G1.4.2",
+          "kind": "Theorem",
+          "name": "Elements of a finite group have finite order; finite subgroup test",
+          "description": "Let $G$ be a finite group. (1) Every $g \\in G$ has finite order. (2) If $H \\subseteq G$ is non-empty and $h_1h_2 \\in H$ for all $h_1, h_2 \\in H$, then $H$ is a subgroup of $G$.",
+          "prerequisites": [
+            "G1.4.1",
+            "G1.3.6"
+          ]
+        },
+        {
+          "number": "G1.5.1",
+          "kind": "Theorem",
+          "name": "Subgroups of cyclic groups",
+          "description": "Let $G = \\langle g \\rangle$ be a cyclic group. (1) Every subgroup $H \\le G$ is cyclic. (2) If $|G| = n$ and $m \\in \\mathbb{Z}$, with $d = \\gcd(m, n)$, then $\\langle g^m \\rangle = \\langle g^d \\rangle$ and $|\\langle g^d \\rangle| = n/d$; so $\\langle g^m \\rangle = G$ iff $\\gcd(m, n) = 1$. (3) If $|G| = n$, then $G$ has a subgroup of order $k$ iff $k \\mid n$, and in this case it is the unique such subgroup, $\\langle g^{n/k} \\rangle$.",
+          "prerequisites": [
+            "G1.3.8",
+            "G1.4.1"
+          ]
+        },
+        {
+          "number": "G1.5.1a",
+          "kind": "Definition",
+          "name": "Euler totient function",
+          "description": "The Euler totient function $\\varphi: \\mathbb{N} \\to \\mathbb{N}$ is $\\varphi(n) = |\\{k \\in \\mathbb{N} : 1 \\le k \\le n, \\gcd(k, n) = 1\\}|$."
+        },
+        {
+          "number": "G1.5.2",
+          "kind": "Theorem",
+          "name": "Sum of totients over divisors",
+          "description": "For $n \\in \\mathbb{N}$, $\\sum_{d \\mid n,\\, 1 \\le d \\le n}\\varphi(d) = n$.",
+          "prerequisites": [
+            "G1.5.1",
+            "G1.5.1a"
+          ]
+        },
+        {
+          "number": "G1.5.3",
+          "kind": "Definition",
+          "name": "Subgroup generated by a subset",
+          "description": "Let $G$ be a group and $\\emptyset \\ne S \\subseteq G$. Let $S^{-1} = \\{g^{-1} : g \\in S\\}$ and $\\langle S \\rangle = \\{g_1g_2\\cdots g_k : k \\in \\mathbb{N}, g_1, \\dots, g_k \\in S \\cup S^{-1}\\}$, the set of all products of elements of $S$ and their inverses (repetitions allowed).",
+          "prerequisites": [
+            "G1.1.3"
+          ]
+        },
+        {
+          "number": "G1.5.4",
+          "kind": "Lemma",
+          "name": "Subgroup generated by S is the smallest containing S",
+          "description": "With the notation of G1.5.3: (1) $\\langle S \\rangle$ is a subgroup of $G$; (2) if $H \\le G$ and $S \\subseteq H$ then $\\langle S \\rangle \\le H$. So $\\langle S \\rangle$ is the smallest subgroup of $G$ containing $S$, the subgroup generated by $S$. If $G$ is abelian, $\\langle x_1, \\dots, x_r \\rangle = \\{x_1^{k_1}\\cdots x_r^{k_r} : k_1, \\dots, k_r \\in \\mathbb{Z}\\}$.",
+          "prerequisites": [
+            "G1.5.3",
+            "G1.3.6"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "G2",
+      "title": "Lagrange's Theorem and Cosets",
+      "results": [
+        {
+          "number": "G2.0.1",
+          "kind": "Theorem",
+          "name": "Lagrange's Theorem",
+          "description": "Let $G$ be a finite group and $H \\le G$. Then $|H|$ divides $|G|$. E.g. $S_5$, of order $120$, has no subgroup of order $50$.",
+          "prerequisites": [
+            "G1.3.4",
+            "G1.2.5"
+          ]
+        },
+        {
+          "number": "G2.0.2",
+          "kind": "Theorem",
+          "name": "Order of an element divides the order of the group",
+          "description": "Let $G$ be a finite group with $|G| = n$ and $g \\in G$. Then (1) the order of $g$ divides $n$; (2) $g^n = e$.",
+          "prerequisites": [
+            "G2.0.1",
+            "G1.4.1",
+            "G1.3.8"
+          ]
+        },
+        {
+          "number": "G2.0.2a",
+          "kind": "Corollary",
+          "name": "Fermat's Little Theorem",
+          "description": "Let $p$ be prime. If $x \\in \\mathbb{Z}$ and $p \\nmid x$ then $x^{p-1} \\equiv 1 \\pmod p$.",
+          "prerequisites": [
+            "G2.0.2"
+          ]
+        },
+        {
+          "number": "G2.0.3",
+          "kind": "Example",
+          "name": "S_3 is generated by a 3-cycle and a transposition",
+          "description": "In $G = S_3$, let $\\alpha = (1\\,2\\,3)$ of order $3$ and $\\beta = (1\\,2)$ of order $2$. By Lagrange's theorem $2$ and $3$ divide $|\\langle \\alpha, \\beta \\rangle|$, so $6$ divides it, and $\\langle \\alpha, \\beta \\rangle = S_3$.",
+          "prerequisites": [
+            "G2.0.1",
+            "G1.5.4"
+          ]
+        },
+        {
+          "number": "G2.0.4",
+          "kind": "Theorem",
+          "name": "Groups of prime order are cyclic",
+          "description": "Let $p$ be prime and $G$ a group of order $p$. Then $G$ is cyclic; in fact $\\langle g \\rangle = G$ for every $g \\in G$ with $g \\ne e$.",
+          "prerequisites": [
+            "G2.0.1",
+            "G1.3.8"
+          ]
+        },
+        {
+          "number": "G2.1.1",
+          "kind": "Definition",
+          "name": "Left coset",
+          "description": "Let $G$ be a group, $H \\le G$ and $g \\in G$. The subset $gH = \\{gh : h \\in H\\} \\subseteq G$ is a left coset of $H$ in $G$ (an $H$-coset). The right coset is $Hg = \\{hg : h \\in H\\}$.",
+          "prerequisites": [
+            "G1.3.4"
+          ]
+        },
+        {
+          "number": "G2.1.2",
+          "kind": "Example",
+          "name": "Cosets in C^x, Z and solution sets of linear systems",
+          "description": "In $(\\mathbb{C}^\\times, \\cdot)$ with $H = \\{z : |z| = 1\\}$, $wH = \\{z : |z| = |w|\\}$. In $(\\mathbb{Z}, +)$ with $H = 5\\mathbb{Z}$, the cosets are the residue classes $[0]_5, \\dots, [4]_5$. If $A \\in M_{m\\times n}(\\mathbb{R})$, $W = \\{x : Ax = 0\\}$ and $Ac = b$, then the solution set of $Ax = b$ is the coset $c + W$.",
+          "prerequisites": [
+            "G2.1.1"
+          ]
+        },
+        {
+          "number": "G2.1.3",
+          "kind": "Lemma",
+          "name": "Cosets are equal or disjoint",
+          "description": "Let $G$ be a group and $H \\le G$. (1) If $g_1, g_2 \\in G$ and $g_2 \\in g_1H$, then $g_2H = g_1H$. (2) If $g, k \\in G$ and $gH \\cap kH \\ne \\emptyset$, then $gH = kH$.",
+          "prerequisites": [
+            "G2.1.1"
+          ]
+        },
+        {
+          "number": "G2.1.4",
+          "kind": "Lemma",
+          "name": "All cosets have the same size",
+          "description": "Let $G$ be a group, $H \\le G$ and $g \\in G$. The map $H \\to gH$, $h \\mapsto gh$, is a bijection. So if $H$ is finite, $|gH| = |H|$.",
+          "prerequisites": [
+            "G2.1.1",
+            "G1.1.4"
+          ]
+        },
+        {
+          "number": "G2.1.5",
+          "kind": "Definition",
+          "name": "Index of a subgroup",
+          "description": "The number of left cosets of $H$ in $G$ is the index of $H$ in $G$. By the proof of Lagrange's theorem, for finite $G$, $|G| = |H| \\times$ (index of $H$ in $G$).",
+          "prerequisites": [
+            "G2.1.1",
+            "G2.1.3",
+            "G2.1.4"
+          ]
+        },
+        {
+          "number": "G2.1.6",
+          "kind": "Theorem",
+          "name": "Cosets as equivalence classes",
+          "description": "Let $G$ be a group and $H \\le G$. Define $g \\sim k \\iff g^{-1}k \\in H$. Then (1) $\\sim$ is an equivalence relation on $G$; (2) $g \\sim k \\iff gH = kH$. So the equivalence classes are the left $H$-cosets.",
+          "prerequisites": [
+            "G2.1.1",
+            "G2.1.3"
+          ]
+        },
+        {
+          "number": "G2.1.7",
+          "kind": "Example",
+          "name": "Left and right cosets can differ",
+          "description": "In $G = S_3$ with $H = \\langle (2\\,3) \\rangle$ and $\\beta = (1\\,2\\,3)$, $\\beta H = \\{\\beta, \\beta\\alpha\\} \\ne H\\beta = \\{\\beta, \\alpha\\beta\\}$, where $\\alpha = (2\\,3)$. So left and right cosets need not coincide.",
+          "prerequisites": [
+            "G2.1.1"
+          ]
+        }
+      ]
+    },
+    {
+      "number": "G3",
+      "title": "Homomorphisms",
+      "results": [
+        {
+          "number": "G3.0.1",
+          "kind": "Definition",
+          "name": "Group homomorphism, image, kernel and isomorphism",
+          "description": "Let $G, H$ be groups. (1) A function $\\varphi: G \\to H$ is a homomorphism if $\\varphi(g_1g_2) = \\varphi(g_1)\\varphi(g_2)$ for all $g_1, g_2 \\in G$. (2) Its image is $\\mathrm{Im}\\,\\varphi = \\{\\varphi(g) : g \\in G\\}$ and its kernel is $\\mathrm{Ker}\\,\\varphi = \\{g \\in G : \\varphi(g) = e_H\\}$. (3) A bijective homomorphism is an isomorphism; if there is an isomorphism $G \\to H$, then $G$ and $H$ are isomorphic, $G \\cong H$.",
+          "prerequisites": [
+            "G1.1.3"
+          ]
+        },
+        {
+          "number": "G3.0.2",
+          "kind": "Lemma",
+          "name": "Basic properties of homomorphisms",
+          "description": "Let $\\varphi: G \\to H$ be a homomorphism of groups. Then (i) $\\varphi(e_G) = e_H$; (ii) $\\varphi(g^{-1}) = \\varphi(g)^{-1}$ for all $g \\in G$; (iii) $\\mathrm{Im}\\,\\varphi \\le H$ and $\\mathrm{Ker}\\,\\varphi \\le G$.",
+          "prerequisites": [
+            "G3.0.1",
+            "G1.3.6"
+          ]
+        },
+        {
+          "number": "G3.0.3",
+          "kind": "Example",
+          "name": "Examples of group homomorphisms",
+          "description": "The identity $G \\to G$ and the trivial map $g \\mapsto e_H$ are homomorphisms. $\\det: GL_n(F) \\to (F^\\times, \\cdot)$ is a homomorphism. For $h \\in H$, $\\varphi: (\\mathbb{Z}, +) \\to H$, $n \\mapsto h^n$ is a homomorphism with image $\\langle h \\rangle$, and kernel $\\{0\\}$ if $h$ has infinite order or $n\\mathbb{Z}$ if $h$ has order $n$. $\\exp: (\\mathbb{R}, +) \\to (\\mathbb{R}_{>0}, \\cdot)$ is an isomorphism. The modulus $|\\cdot|: (\\mathbb{C}^\\times, \\cdot) \\to (\\mathbb{R}^\\times, \\cdot)$ is a homomorphism with kernel $\\{z : |z| = 1\\}$.",
+          "prerequisites": [
+            "G3.0.1"
+          ]
+        },
+        {
+          "number": "G3.0.4",
+          "kind": "Lemma",
+          "name": "Injective iff trivial kernel; compositions and inverses of homomorphisms",
+          "description": "A homomorphism $\\varphi: G \\to H$ is injective iff $\\mathrm{Ker}\\,\\varphi = \\{e_G\\}$. (ii) If $\\varphi: G \\to H$ and $\\psi: H \\to K$ are homomorphisms then $\\psi \\circ \\varphi: G \\to K$ is a homomorphism. (iii) If $\\varphi: G \\to H$ is an isomorphism then $\\varphi^{-1}: H \\to G$ is an isomorphism.",
+          "prerequisites": [
+            "G3.0.1",
+            "G3.0.2"
+          ]
+        },
+        {
+          "number": "G3.0.5",
+          "kind": "Theorem",
+          "name": "Cyclic groups of the same order are isomorphic",
+          "description": "If $G, H$ are cyclic groups of the same order (finite or infinite), there is an isomorphism $\\alpha: G \\to H$; if $G = \\langle g \\rangle$, $H = \\langle h \\rangle$ it is $\\alpha(g^k) = h^k$. (2) Any two non-cyclic groups of order $4$ are isomorphic.",
+          "prerequisites": [
+            "G3.0.1",
+            "G1.3.8",
+            "G1.4.1"
+          ]
+        }
+      ]
+    }
+  ]
+}

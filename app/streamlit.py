@@ -2,9 +2,11 @@
 
 Run from the repository root with ``python -m streamlit run app/streamlit.py``.
 
-The sidebar picks a module and one of two modes.
+The home page searches every module and shows each module as a card, by
+year. On a module's page, the sidebar lists the modules by year, under a
+link back to the home page.
 
-Explore has three views:
+A module's page has two modes. Explore has three views:
 
 - browse: one chapter (or all of them) as result cards;
 - results: the cards for a phrase search, in this module or in every
@@ -12,11 +14,14 @@ Explore has three views:
 - detail: one result, with what it depends on and what depends on it.
 
 One search box drives the first two. It takes a phrase, numbers such as
-``12.6 12.4``, or a whole command-line query such as ``50001 -m compact``,
+``12.6 12.4``, or a whole command-line query such as ``MATH50001 -m compact``,
 which also switches module.
 
 Flashcards shows one result at a time with its statement hidden, and keeps
-the ones the reader missed for another round.
+the ones the reader missed for another round. A round covers a chapter, the
+whole module, or the reader's own selection: Explore puts a select button on
+every card and a "Select all" button on every list (a chapter, a search, typed
+numbers), and a bar offers to study what is selected.
 
 Long lists (all chapters, and search matches) load in batches: more cards
 are drawn when the reader scrolls near the end of the list, so a long list
@@ -29,7 +34,7 @@ import random
 import re
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence
+from typing import Dict, List, Optional, Sequence, Tuple
 
 import streamlit as st
 
@@ -56,19 +61,24 @@ from maths_modules import (  # noqa: E402  (needs the path set up above)
     search_catalog,
     search_modules,
 )
+from maths_modules.catalog import CATALOGS_ROOT  # noqa: E402
 
 
-# Typed numbers: chapters ("12") and results ("12.10", "1.8.6", "2.7b").
-NUMBER = re.compile(r"[0-9]+(?:\.[0-9A-Za-z]+)*")
-# The first word of a command-line query names a module: a five-digit code
-# or a folder name such as MATH50003_Lin_Alg.
-MODULE_CODE = re.compile(r"[0-9]{5}")
+# Typed numbers: chapters ("12", "G2") and results ("12.10", "1.8.6", "2.7b",
+# "G2.1", "P2b"). A leading letter names a part of a module's notes, or a kind
+# in notes that count each kind separately (see README.md).
+NUMBER = re.compile(r"[A-Za-z]?[0-9]+[a-z]?(?:\.[0-9A-Za-z]+)*")
+# The first word of a command-line query names a module: a code such as
+# MATH50003 (or just 50003), or a folder name such as MATH50003_Lin_Alg.
+MODULE_CODE = re.compile(r"(?:[A-Za-z]+)?[0-9]{5}")
 # How many cards a long list draws at first, and how many more each time the
 # reader scrolls to its end.
 BATCH_SIZE = 15
 # Matches shown per module when searching every module.
 MATCHES_PER_MODULE = 3
 ALL_CHAPTERS = "all"
+# The flashcards' chapter box value for the reader's own selection.
+SELECTION = "selection"
 EXPLORE = "explore"
 FLASHCARDS = "cards"
 
@@ -87,11 +97,12 @@ KIND_COLOURS = {
 # State
 #
 # st.session_state holds the view:
-#   module     - the catalog's folder name (the sidebar selectbox's key)
-#   mode       - EXPLORE or FLASHCARDS (the sidebar mode switch's key)
+#   module     - the catalog's folder name, or None for the home page
+#   mode       - EXPLORE or FLASHCARDS (the mode switch's key)
 #   query      - the search box text (the search box's key)
 #   everywhere - whether a phrase searches every module (a toggle's key)
 #   selected   - the number of the result shown in detail, or None
+#   back_home  - whether Back from that result returns to the home page
 #   notice     - an error message from the last query, or None
 #   going_back, restoring - whether this run follows the Back button (see
 #                place_scroll)
@@ -99,20 +110,68 @@ KIND_COLOURS = {
 #                load_more_on_scroll)
 #   kinds-<module>, chapter-<module>, cards-* - per-module widget choices
 #   deck       - the flashcard round in progress (see Deck)
+#   picked     - the results chosen for flashcards: a list of result
+#                numbers for each module, by folder name
 # Callbacks below change it; the page is then drawn from it.
 # ---------------------------------------------------------------------------
 
 
-def module_code(catalog: ModuleCatalog) -> str:
-    """Return the five-digit code in a folder name such as MATH50003_Lin_Alg."""
-    match = re.search(r"[0-9]{5}", catalog.slug)
-    return match.group(0) if match else catalog.slug
+def catalog_files() -> Tuple[Tuple[str, float], ...]:
+    """Each catalog file with its modification time: cheap to read, and it
+    changes whenever a catalog is added, removed or edited."""
+    return tuple(
+        (str(path), path.stat().st_mtime) for path in sorted(CATALOGS_ROOT.glob("*/catalog.json"))
+    )
 
 
-def split_name(catalog: ModuleCatalog):
-    """Split "MATH 50003 - Linear Algebra" into its code and title parts."""
-    code, separator, title = catalog.name.partition(" - ")
-    return (code, title) if separator else ("", catalog.name)
+@st.cache_resource(show_spinner=False, max_entries=1)
+def load_catalogs(files: Tuple[Tuple[str, float], ...]) -> Dict[str, ModuleCatalog]:
+    """Every catalog, by folder name, loaded once until a file changes.
+
+    Every click reruns the page, and loading and checking every catalog on
+    each run made clicks slow. ``files`` is only the cache key.
+    """
+    return {catalog.slug: catalog for catalog in discover_modules()}
+
+
+def all_catalogs() -> Dict[str, ModuleCatalog]:
+    return load_catalogs(catalog_files())
+
+
+def url_module(catalog: ModuleCatalog) -> str:
+    """Name a catalog in the URL: by its code, unless the code is shared.
+
+    A module split across catalogs (such as Linear Algebra and Groups) has
+    one code for several catalogs, so a link uses the folder name instead.
+    The rule is find_module's, applied to the catalogs already loaded.
+    """
+    owners = [
+        other
+        for other in all_catalogs().values()
+        if other.code == catalog.code
+        or any(code == catalog.code for code, _ in other.alias_codes)
+    ]
+    return catalog.code if owners == [catalog] else catalog.slug
+
+
+def year_of(catalog: ModuleCatalog) -> str:
+    """Name the year a module is taught in, from its number's first digit.
+
+    Imperial's module numbers start with 4 in the first year, 5 in the
+    second, and so on.
+    """
+    number = catalog.code[len(catalog.department):]
+    if number.isdigit() and number[0] in "4567":
+        return "Year {}".format(int(number[0]) - 3)
+    return "Other"
+
+
+def modules_by_year(catalogs: Dict[str, ModuleCatalog]) -> Dict[str, List[ModuleCatalog]]:
+    """Group the catalogs by year, years in order and modules by code."""
+    years: Dict[str, List[ModuleCatalog]] = {}
+    for catalog in sorted(catalogs.values(), key=lambda c: (year_of(c), c.slug)):
+        years.setdefault(year_of(catalog), []).append(catalog)
+    return years
 
 
 def initialise_state(catalogs: Dict[str, ModuleCatalog]) -> None:
@@ -120,7 +179,7 @@ def initialise_state(catalogs: Dict[str, ModuleCatalog]) -> None:
     if "module" in st.session_state:
         return
     params = st.query_params
-    slug = next(iter(catalogs))
+    slug = None
     if params.get("module"):
         try:
             slug = find_module(params["module"]).slug
@@ -132,16 +191,17 @@ def initialise_state(catalogs: Dict[str, ModuleCatalog]) -> None:
     st.session_state.everywhere = params.get("all") == "1"
     selected = params.get("result")
     st.session_state.selected = (
-        selected if selected in catalogs[slug].results_by_number else None
+        selected if slug and selected in catalogs[slug].results_by_number else None
     )
     st.session_state.notice = None
     st.session_state.shown = {}
+    st.session_state.picked = {}
     # Flashcards are shuffled unless the reader turns it off.
     st.session_state["cards-shuffle"] = True
 
 
 # Widget values Streamlit must keep while their widget is not drawn.
-PERSISTENT_KEYS = ("query", "everywhere")
+PERSISTENT_KEYS = ("query", "everywhere", "mode")
 PERSISTENT_PREFIXES = ("chapter-", "kinds-", "cards-")
 
 
@@ -158,12 +218,17 @@ def keep_widget_state() -> None:
             st.session_state[key] = st.session_state[key]
 
 
-def save_state_to_url(catalog: ModuleCatalog) -> None:
+def save_state_to_url(catalog: Optional[ModuleCatalog]) -> None:
     """Mirror the current view in the URL, so it can be bookmarked."""
-    params = {"module": module_code(catalog)}
-    if st.session_state.mode == FLASHCARDS:
+    params = {}
+    if catalog is None:
+        if st.session_state.query.strip():
+            params["q"] = st.session_state.query.strip()
+    elif st.session_state.mode == FLASHCARDS:
+        params["module"] = url_module(catalog)
         params["mode"] = FLASHCARDS
     else:
+        params["module"] = url_module(catalog)
         if st.session_state.query.strip():
             params["q"] = st.session_state.query.strip()
         if st.session_state.everywhere:
@@ -177,12 +242,16 @@ def save_state_to_url(catalog: ModuleCatalog) -> None:
 def open_result(number: str, slug: Optional[str] = None) -> None:
     """Show a result in detail, switching module first if ``slug`` is given."""
     if slug is not None:
+        # Back returns to the home page's search if the result was found there.
+        st.session_state.back_home = st.session_state.module is None
         st.session_state.module = slug
     st.session_state.selected = number
 
 
 def close_result() -> None:
     st.session_state.selected = None
+    if st.session_state.pop("back_home", False):
+        st.session_state.module = None
     # The list shown next scrolls back to where the reader opened the result.
     st.session_state.going_back = True
 
@@ -192,6 +261,13 @@ def search_only(slug: str) -> None:
     st.session_state.module = slug
     st.session_state.everywhere = False
     st.session_state.selected = None
+
+
+def go_to(slug: Optional[str]) -> None:
+    """Open a module's page, or the home page when ``slug`` is None."""
+    if slug != st.session_state.module:
+        st.session_state.module = slug
+        change_module()
 
 
 def change_module() -> None:
@@ -210,14 +286,14 @@ def is_module_name(word: str, catalogs: Dict[str, ModuleCatalog]) -> bool:
 def change_query() -> None:
     """Run when the search box changes.
 
-    A command-line query such as ``50001 1.59`` or ``50003 -m spectral``
+    A command-line query such as ``MATH50001 1.59`` or ``50003 -m spectral``
     switches to its module, and the box keeps only the numbers or phrase.
     """
     st.session_state.selected = None
     st.session_state.notice = None
     text = st.session_state.query.strip()
     words = text.split()
-    if not words or not is_module_name(words[0], {c.slug: c for c in discover_modules()}):
+    if not words or not is_module_name(words[0], all_catalogs()):
         return
     try:
         query = parse_query(text)
@@ -269,33 +345,48 @@ def copy_latex_button(result: Result, key: str) -> None:
         st.code(format_latex(result), language="latex", wrap_lines=True)
 
 
-def result_links(
-    results: Sequence[Result], catalog: ModuleCatalog, key: str, label: str = ""
-) -> None:
-    """Draw a row of buttons that open each of ``results``, after a label."""
+def link_buttons(results: Sequence[Result], catalog: ModuleCatalog, key: str) -> None:
+    """Draw a button that opens each of ``results``, in the current row."""
+    for result in results:
+        st.button(
+            result.label,
+            key="{}-{}".format(key, result.number),
+            help=markdown_text(result.name) if result.name else None,
+            on_click=open_result,
+            args=(result.number, catalog.slug),
+        )
+
+
+def result_links(results: Sequence[Result], catalog: ModuleCatalog, key: str) -> None:
+    """Draw a row of buttons that open each of ``results``."""
     with st.container(horizontal=True, vertical_alignment="center", gap="small"):
-        if label:
-            st.caption(label, width="content")
-        for result in results:
-            st.button(
-                result.label,
-                key="{}-{}".format(key, result.number),
-                help=markdown_text(result.name) if result.name else None,
-                on_click=open_result,
-                args=(result.number, catalog.slug),
-            )
+        link_buttons(results, catalog, key)
 
 
 def result_card(result: Result, catalog: ModuleCatalog, key: str) -> None:
-    """Draw one result as a card: kind and name, statement, prerequisites."""
+    """Draw one result as a card: kind and name, statement, then a footer.
+
+    The footer holds the prerequisites and the buttons, so a long name has
+    the header's whole width and the buttons never wrap under it.
+    """
     # Keys include the module, as an every-module search mixes modules.
     key = "{}-{}-{}".format(key, catalog.slug, result.number)
-    with st.container(border=True):
+    with st.container(border=True, gap="small", key="card-" + key):
         with st.container(horizontal=True, vertical_alignment="center", gap="small"):
             badge(result)
             if result.name:
                 st.markdown("**{}**".format(markdown_text(result.name)))
+        st.markdown(markdown_text(result.description))
+        with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+            if result.prerequisites:
+                st.caption("Uses", width="content")
+                link_buttons(
+                    [catalog.results_by_number[n] for n in result.prerequisites],
+                    catalog,
+                    key + "-uses",
+                )
             st.space("stretch")
+            pick_button(result, catalog, key + "-pick")
             copy_latex_button(result, key + "-latex")
             st.button(
                 "Details",
@@ -305,14 +396,6 @@ def result_card(result: Result, catalog: ModuleCatalog, key: str) -> None:
                 type="tertiary",
                 on_click=open_result,
                 args=(result.number, catalog.slug),
-            )
-        st.markdown(markdown_text(result.description))
-        if result.prerequisites:
-            result_links(
-                [catalog.results_by_number[n] for n in result.prerequisites],
-                catalog,
-                key + "-uses",
-                label="Uses",
             )
 
 
@@ -509,11 +592,21 @@ def load_more_on_scroll(list_key: str, shown: int, total: int) -> None:
 # ---------------------------------------------------------------------------
 
 
+def chapter_heading(chapter: Chapter, catalog: ModuleCatalog, results, key: str) -> None:
+    """The chapter's title, with a button selecting its (shown) results."""
+    with st.container(horizontal=True, vertical_alignment="center"):
+        st.subheader(
+            "Chapter {} · {}".format(chapter.number, markdown_text(chapter.title)),
+            width="stretch",
+        )
+        select_all_button(results, catalog, "{}-{}".format(key, chapter.number))
+
+
 def chapter_section(
     chapter: Chapter, catalog: ModuleCatalog, key: str, kinds: Sequence[str] = ()
 ) -> None:
-    st.subheader("Chapter {} · {}".format(chapter.number, markdown_text(chapter.title)))
     results = keep_kinds(chapter.results, kinds)
+    chapter_heading(chapter, catalog, results, key)
     if not results:
         st.caption("Nothing of the chosen kinds in this chapter.")
     for result in results:
@@ -522,6 +615,133 @@ def chapter_section(
 
 def set_state(key: str, value) -> None:
     st.session_state[key] = value
+
+
+# ---------------------------------------------------------------------------
+# Choosing results for flashcards
+# ---------------------------------------------------------------------------
+
+
+def picked(catalog: ModuleCatalog) -> List[str]:
+    """The numbers of the results chosen for flashcards, in catalog order."""
+    chosen = set(st.session_state.picked.get(catalog.slug, ()))
+    return [result.number for result in catalog.results if result.number in chosen]
+
+
+def toggle_pick(slug: str, number: str) -> None:
+    chosen = st.session_state.picked.setdefault(slug, [])
+    if number in chosen:
+        chosen.remove(number)
+    else:
+        chosen.append(number)
+
+
+def pick_all(slug: str, numbers: Sequence[str], keep: bool) -> None:
+    """Add ``numbers`` to the module's selection, or remove them."""
+    chosen = st.session_state.picked.setdefault(slug, [])
+    if keep:
+        chosen.extend(number for number in numbers if number not in chosen)
+    else:
+        st.session_state.picked[slug] = [n for n in chosen if n not in set(numbers)]
+
+
+def study_selection(slug: str) -> None:
+    """Switch to flashcards on the module's selection."""
+    st.session_state.mode = FLASHCARDS
+    st.session_state["cards-chapter-{}".format(slug)] = SELECTION
+
+
+# The select box on each card is drawn in the browser, so it ticks the moment
+# it is clicked; a Streamlit button would only change after the page had run
+# again (a round trip and a redraw of every card on the page). The page still
+# runs again afterwards, to update the count of selected results.
+PICK_BOX_JS = """
+export default function (component) {
+  const { parentElement, data, setTriggerValue } = component;
+  let box = parentElement.querySelector("button");
+  if (!box) {
+    box = document.createElement("button");
+    box.type = "button";
+    box.className = "query-theorem-pick";
+    box.addEventListener("click", () => {
+      box.dataset.chosen = box.dataset.chosen === "1" ? "0" : "1";
+      draw();
+      setTriggerValue("toggled", true);
+    });
+    parentElement.appendChild(box);
+  }
+  const draw = () => {
+    const chosen = box.dataset.chosen === "1";
+    box.textContent = chosen ? "check_box" : "check_box_outline_blank";
+    box.title = chosen ? "Remove from your flashcards" : "Add to your flashcards";
+    box.setAttribute("aria-pressed", String(chosen));
+  };
+  box.dataset.chosen = data.chosen ? "1" : "0";
+  draw();
+}
+"""
+
+pick_box = st.components.v2.component(
+    "query_theorem.pick_box", js=PICK_BOX_JS, isolate_styles=False
+)
+
+
+def pick_button(result: Result, catalog: ModuleCatalog, key: str) -> None:
+    """A checkbox that adds the result to the flashcards or takes it out."""
+    pick_box(
+        key=key,
+        data={"chosen": result.number in st.session_state.picked.get(catalog.slug, ())},
+        on_toggled_change=lambda: toggle_pick(catalog.slug, result.number),
+        width="content",
+    )
+
+
+def select_all_button(results: Sequence[Result], catalog: ModuleCatalog, key: str) -> None:
+    """Select every result of a list (all of it, not only the cards drawn),
+    or deselect them if they are all selected already."""
+    numbers = [result.number for result in results]
+    if not numbers:
+        return
+    chosen = set(st.session_state.picked.get(catalog.slug, ()))
+    everything = all(number in chosen for number in numbers)
+    st.button(
+        "Deselect all {}".format(len(numbers)) if everything
+        else "Select all {}".format(len(numbers)),
+        key="select-all-{}".format(key),
+        icon=":material/deselect:" if everything else ":material/select_all:",
+        help="Choose these for flashcards",
+        type="tertiary",
+        on_click=pick_all,
+        args=(catalog.slug, numbers, not everything),
+    )
+
+
+def selection_bar(catalog: ModuleCatalog) -> None:
+    """While results are selected, offer to study them or clear them."""
+    numbers = picked(catalog)
+    if not numbers:
+        return
+    with st.container(
+        border=True, horizontal=True, vertical_alignment="center", key="selection-bar"
+    ):
+        st.markdown(
+            ":material/check_box: **{} selected** for flashcards".format(len(numbers)),
+            width="stretch",
+        )
+        st.button(
+            "Clear",
+            icon=":material/close:",
+            type="tertiary",
+            on_click=pick_all,
+            args=(catalog.slug, numbers, False),
+        )
+        st.button(
+            "Study as flashcards",
+            icon=":material/style:",
+            type="primary",
+            on_click=study_selection,
+            args=(catalog.slug,),
+        )
 
 
 def chapter_choices(catalog: ModuleCatalog) -> Dict[object, str]:
@@ -539,13 +759,16 @@ def all_chapters_view(catalog: ModuleCatalog, kinds: Sequence[str]) -> None:
     sections = [(chapter, keep_kinds(chapter.results, kinds)) for chapter in catalog.chapters]
     total = sum(len(results) for _, results in sections)
     place_scroll("all-chapters-{}".format(catalog.slug))
+    with st.container(horizontal=True, vertical_alignment="center"):
+        st.caption("{} results in {} chapters".format(total, len(sections)), width="stretch")
+        select_all_button([r for _, results in sections for r in results], catalog, "all")
     list_key = "browse-{}-{}".format(catalog.slug, ",".join(kinds))
     shown = shown_count(list_key)
     remaining = shown
     for chapter, results in sections:
         if remaining <= 0:
             break
-        st.subheader("Chapter {} · {}".format(chapter.number, markdown_text(chapter.title)))
+        chapter_heading(chapter, catalog, results, "all")
         if not results:
             st.caption("Nothing of the chosen kinds in this chapter.")
         for result in results[:remaining]:
@@ -605,6 +828,14 @@ def lookup_view(catalog: ModuleCatalog, numbers: Sequence[str]) -> None:
     except QueryError as error:
         st.warning(str(error), icon=":material/search_off:")
         return
+    if len(items) > 1:
+        everything = [
+            result
+            for item in items
+            for result in (item.results if isinstance(item, Chapter) else [item])
+        ]
+        with st.container(horizontal=True, horizontal_alignment="right"):
+            select_all_button(everything, catalog, "lookup")
     for position, item in enumerate(items):
         key = "lookup{}".format(position)
         if isinstance(item, Chapter):
@@ -635,11 +866,14 @@ def search_view(catalog: ModuleCatalog, phrase: str, kinds: Sequence[str]) -> No
     if not results:
         no_matches()
         return
-    st.caption(
-        "{} match{}, most relevant first".format(
-            len(results), "" if len(results) == 1 else "es"
+    with st.container(horizontal=True, vertical_alignment="center"):
+        st.caption(
+            "{} match{}, most relevant first".format(
+                len(results), "" if len(results) == 1 else "es"
+            ),
+            width="stretch",
         )
-    )
+        select_all_button(results, catalog, "search")
     place_scroll("search-{}-{}".format(catalog.slug, phrase))
     list_key = "search-{}-{}-{}".format(catalog.slug, phrase, ",".join(kinds))
     shown = shown_count(list_key)
@@ -786,6 +1020,7 @@ def explore(catalogs: Dict[str, ModuleCatalog], catalog: ModuleCatalog) -> None:
     )
     if st.session_state.notice:
         st.error(st.session_state.notice)
+    selection_bar(catalog)
 
     selected = st.session_state.selected
     if selected and selected in catalog.results_by_number:
@@ -861,15 +1096,22 @@ def restart_deck(numbers: List[str], shuffle: bool) -> None:
 
 
 def flashcards_view(catalog: ModuleCatalog) -> None:
-    """Revise results one at a time, statement hidden until asked for."""
+    """Revise results one at a time, statement hidden until asked for.
+
+    The cards come from a chapter, the whole module, or the reader's
+    selection, which is offered first whenever there is one.
+    """
+    selection = picked(catalog)
     titles = chapter_choices(catalog)
+    key = "cards-chapter-{}".format(catalog.slug)
+    if selection:
+        titles = {SELECTION: "Your selection ({})".format(len(selection)), **titles}
+    elif st.session_state.get(key) == SELECTION:
+        # The selection was cleared since it was chosen.
+        st.session_state[key] = catalog.chapters[0].number
     with st.container(horizontal=True, vertical_alignment="bottom"):
         chapter = st.selectbox(
-            "Chapter",
-            list(titles),
-            format_func=titles.get,
-            key="cards-chapter-{}".format(catalog.slug),
-            width=320,
+            "Cards from", list(titles), format_func=titles.get, key=key, width=320
         )
         named_only = st.toggle(
             "Named results only",
@@ -879,8 +1121,13 @@ def flashcards_view(catalog: ModuleCatalog) -> None:
         shuffle = st.toggle("Shuffle", key="cards-shuffle")
     kinds = kind_filter(catalog)
 
-    chapters = catalog.chapters if chapter == ALL_CHAPTERS else [catalog.get_chapter(chapter)]
-    results = keep_kinds([r for c in chapters for r in c.results], kinds)
+    if chapter == SELECTION:
+        results = [catalog.get_result(number) for number in selection]
+    elif chapter == ALL_CHAPTERS:
+        results = list(catalog.results)
+    else:
+        results = list(catalog.get_chapter(chapter).results)
+    results = keep_kinds(results, kinds)
     if named_only:
         results = [result for result in results if result.name]
     if not results:
@@ -899,7 +1146,9 @@ def flashcards_view(catalog: ModuleCatalog) -> None:
         "after the catalog changes updates the cards instead of duplicating them.",
     )
 
-    settings = (catalog.slug, chapter, tuple(kinds), named_only, shuffle)
+    # A changed selection starts a new deck, like any other setting.
+    chosen = tuple(selection) if chapter == SELECTION else ()
+    settings = (catalog.slug, chapter, chosen, tuple(kinds), named_only, shuffle)
     deck = st.session_state.get("deck")
     if deck is None or deck["settings"] != settings:
         deck = st.session_state.deck = new_deck(
@@ -995,20 +1244,68 @@ def flashcards_summary(deck: dict, shuffle: bool) -> None:
 # ---------------------------------------------------------------------------
 
 
-def sidebar(catalogs: Dict[str, ModuleCatalog]) -> ModuleCatalog:
-    """Draw the module picker, mode switch and help; return the catalog."""
+HELP = (
+    "- Type words to search names and statements, e.g. `spectral theorem`. "
+    "On a module's page, turn on **All modules** to search every module.\n"
+    "- Type numbers to jump to results or chapters, e.g. `12.6 12.4` or `12`.\n"
+    "- Command-line queries also work and switch module, e.g. "
+    "`MATH50001 1.59` or `MATH50003 -m cyclic` (the number alone, `50001`, "
+    "works too).\n"
+    "- **Details** shows what a result depends on and what uses it. The copy "
+    "icon gives its LaTeX.\n"
+    "- To make your own flashcards, tick the box on a card or use **Select "
+    "all** on a chapter or search, then **Study as flashcards**.\n"
+    "- Keys: **←** and **→** step through chapters or results, **Esc** goes "
+    "back. In flashcards, **Space** shows the statement and **Y** or **N** "
+    "answers."
+)
+
+
+def sidebar(catalogs: Dict[str, ModuleCatalog]) -> None:
+    """List the modules by year, under a link to the home page."""
+    current = st.session_state.module
     with st.sidebar:
         st.markdown("## :material/functions: Theorem finder")
-        slug = st.selectbox(
-            "Module",
-            list(catalogs),
-            format_func=lambda slug: catalogs[slug].name,
-            key="module",
-            on_change=change_module,
-        )
-        catalog = catalogs[slug]
-        for code, name in catalog.aliases:
-            st.caption("Also covers MATH {} · {}".format(code, name))
+        nav_button(":material/home: Home", "home", None, current is None)
+        for year, modules in modules_by_year(catalogs).items():
+            with st.container(gap="xsmall"):
+                st.caption(year.upper())
+                for catalog in modules:
+                    nav_button(
+                        ":gray[{}] {}".format(catalog.code, catalog.title),
+                        catalog.slug,
+                        catalog.slug,
+                        catalog.slug == current,
+                        help=catalog.name,
+                    )
+        st.space("small")
+        with st.expander("How to use", icon=":material/help:"):
+            st.markdown(HELP)
+
+
+def nav_button(
+    label: str, key: str, slug: Optional[str], current: bool, help: Optional[str] = None
+) -> None:
+    """A sidebar link to a module's page (or home), marked when it is open."""
+    st.button(
+        label,
+        key="nav-{}".format(key),
+        help=help,
+        on_click=go_to,
+        args=(slug,),
+        type="secondary" if current else "tertiary",
+        width="stretch",
+    )
+
+
+def module_header(catalog: ModuleCatalog) -> None:
+    """The module's code, title and size, and the mode switch."""
+    facts = [catalog.code]
+    facts.append("{} chapters · {} results".format(len(catalog.chapters), len(catalog.results)))
+    facts.extend("also {} ({})".format(code, name) for code, name in catalog.alias_codes)
+    st.caption(" · ".join(facts))
+    with st.container(horizontal=True, vertical_alignment="center"):
+        st.title(catalog.title, width="stretch")
         st.segmented_control(
             "Mode",
             [EXPLORE, FLASHCARDS],
@@ -1018,28 +1315,91 @@ def sidebar(catalogs: Dict[str, ModuleCatalog]) -> ModuleCatalog:
             }.get,
             key="mode",
             required=True,
+            label_visibility="collapsed",
+            width="content",
+        )
+
+
+def home_view(catalogs: Dict[str, ModuleCatalog]) -> None:
+    """Search every module, and show each module as a card, by year."""
+    st.title("Theorem finder")
+    st.text_input(
+        "Search",
+        key="query",
+        on_change=change_query,
+        placeholder="Search every module, e.g. spectral theorem, or MATH50001 2.142",
+        icon=":material/search:",
+        label_visibility="collapsed",
+    )
+    if st.session_state.notice:
+        st.error(st.session_state.notice)
+    query = st.session_state.query.strip()
+    with st.expander("How to use", icon=":material/help:"):
+        st.markdown(HELP)
+    if query and all(NUMBER.fullmatch(word) for word in query.split()):
+        st.info(
+            "Numbers belong to a module: open one below, or type its code "
+            "first, e.g. `MATH50001 {}`.".format(query),
+            icon=":material/tag:",
+        )
+    elif query:
+        search_everywhere_view(catalogs, query)
+        return
+    for year, modules in modules_by_year(catalogs).items():
+        st.subheader(year)
+        for row in range(0, len(modules), 3):
+            columns = st.columns(3)
+            for column, catalog in zip(columns, modules[row : row + 3]):
+                with column:
+                    module_card(catalog)
+
+
+def module_card(catalog: ModuleCatalog) -> None:
+    with st.container(border=True, height="stretch"):
+        st.caption(catalog.code)
+        st.markdown("**{}**".format(markdown_text(catalog.title)))
+        st.space("stretch")
+        st.caption(
+            "{} chapters · {} results".format(len(catalog.chapters), len(catalog.results))
+        )
+        st.button(
+            "Open",
+            key="open-{}".format(catalog.slug),
+            icon=":material/arrow_forward:",
+            icon_position="right",
+            on_click=go_to,
+            args=(catalog.slug,),
             width="stretch",
         )
-        with st.container(horizontal=True):
-            st.metric("Chapters", len(catalog.chapters), border=True)
-            st.metric("Results", len(catalog.results), border=True)
-        with st.expander("How to use", icon=":material/help:"):
-            st.markdown(
-                "- Type words to search names and statements, e.g. "
-                "`spectral theorem`. Turn on **All modules** to search "
-                "every module.\n"
-                "- Type numbers to jump to results or chapters, e.g. "
-                "`12.6 12.4` or `12`.\n"
-                "- Command-line queries also work and switch module, e.g. "
-                "`50001 1.59` or `50003 -m cyclic`.\n"
-                "- **Details** shows what a result depends on, what uses "
-                "it. The copy icon gives its "
-                "LaTeX.\n"
-                "- Keys: **←** and **→** step through chapters or results, "
-                "**Esc** goes back. In flashcards, **Space** shows the "
-                "statement and **Y** or **N** answers."
-            )
-    return catalog
+
+
+# Spacing for statements full of inline maths. KaTeX draws formulas at 1.21
+# times the text size, which with Streamlit's line height makes sub- and
+# superscripts crowd the lines above and below; slightly smaller formulas and
+# taller lines give them room. Lists of cards also get a wider column.
+STYLE = """
+<style>
+[class*='st-key-scroll-'] { display: none; }
+.query-theorem-pick {
+  font-family: 'Material Symbols Rounded'; font-size: 1.25rem; line-height: 1;
+  border: none; background: none; color: inherit; cursor: pointer;
+  padding: 0.25rem; border-radius: 0.25rem;
+}
+.query-theorem-pick:hover { color: var(--st-primary-color, #ff4b4b); }
+[data-testid='stMainBlockContainer'] { max-width: 58rem; padding-top: 4.5rem; }
+[data-testid='stMarkdownContainer'] p,
+[data-testid='stMarkdownContainer'] li { line-height: 1.75; }
+[data-testid='stMarkdownContainer'] .katex { font-size: 1.08em; }
+[data-testid='stCaptionContainer'] .katex { font-size: 1.04em; }
+[class*='st-key-nav-'] button,
+[class*='st-key-detail-'] button { justify-content: flex-start; text-align: left; }
+[class*='st-key-nav-'] button > div,
+[class*='st-key-detail-'] button > div { justify-content: flex-start; }
+[class*='st-key-nav-'] button p,
+[class*='st-key-detail-'] button p { text-align: left; }
+[class*='st-key-nav-'] button { min-height: 2.1rem; padding: 0.2rem 0.75rem; }
+</style>
+"""
 
 
 def main() -> None:
@@ -1048,10 +1408,10 @@ def main() -> None:
         page_icon=":material/functions:",
         layout="centered",
     )
-    # The scroll markers draw nothing, but their containers would
-    # still add a gap to the layout. (A style-only st.html adds no element.)
-    st.html("<style>[class*='st-key-scroll-'] { display: none; }</style>")
-    catalogs = {catalog.slug: catalog for catalog in discover_modules()}
+    # The scroll markers draw nothing, but their containers would still add
+    # a gap to the layout. (A style-only st.html adds no element.)
+    st.html(STYLE)
+    catalogs = all_catalogs()
     if not catalogs:
         st.error("No module catalogs found.")
         return
@@ -1059,13 +1419,15 @@ def main() -> None:
     keep_widget_state()
     # Set by the Back button's callback, so only for the run it starts.
     st.session_state.restoring = st.session_state.pop("going_back", False)
-    catalog = sidebar(catalogs)
-
-    code, title = split_name(catalog)
-    if code:
-        st.caption(code)
-    st.title(title)
-
+    slug = st.session_state.module
+    if slug is None:
+        # The home page lists the modules itself, so it has no sidebar.
+        home_view(catalogs)
+        save_state_to_url(None)
+        return
+    sidebar(catalogs)
+    catalog = catalogs[slug]
+    module_header(catalog)
     if st.session_state.mode == FLASHCARDS:
         flashcards_view(catalog)
     else:

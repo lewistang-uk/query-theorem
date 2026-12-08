@@ -81,6 +81,28 @@ class CatalogTests(unittest.TestCase):
                     load_catalog(path)
 
 
+class PartNumberTests(unittest.TestCase):
+    """Modules whose notes come in parts prefix numbers with a part letter."""
+
+    def load(self, chapters):
+        with TemporaryDirectory() as directory:
+            return load_catalog(write_catalog(directory, chapters))
+
+    def test_part_letters_keep_each_part_s_own_numbers(self):
+        catalog = self.load([chapter(1, "1.1"), chapter("G1", "G1.1")])
+
+        self.assertEqual(catalog.get_chapter("g1").number, "G1")
+        self.assertEqual(catalog.get_chapter("1").number, 1)
+        self.assertEqual(catalog.get_result("g1.1").number, "G1.1")
+        self.assertEqual(catalog.get_result("1.1").number, "1.1")
+
+    def test_other_chapter_numbers_are_rejected(self):
+        for number in ["G", "g1", "GG1", "1.5", True]:
+            with self.subTest(number=number):
+                with self.assertRaisesRegex(CatalogError, "part letter"):
+                    self.load([chapter(number, "1.1")])
+
+
 class DependencyTests(unittest.TestCase):
     """The reverse and transitive views of prerequisites, on real data."""
 
@@ -114,6 +136,26 @@ class FindModuleTests(unittest.TestCase):
     def test_module_code_and_folder_name_find_the_same_catalog(self):
         self.assertEqual(find_module("50003"), find_module("MATH50003_Lin_Alg"))
 
+    def test_full_code_finds_the_catalog_in_any_case(self):
+        for code in ("MATH50003", "math50003", "MATH50012"):
+            with self.subTest(code=code):
+                self.assertEqual(find_module(code).slug, "MATH50003_Lin_Alg")
+        self.assertEqual(find_module("MATH50003").code, "MATH50003")
+        self.assertEqual(find_module("MATH50003").title, "Linear Algebra")
+
+    def test_codes_keep_their_department(self):
+        with TemporaryDirectory() as directory:
+            write_module(directory, "MATH12345_A", {"54321": "A for JMC"})
+            write_module(directory, "COMP12345_B")
+
+            self.assertEqual(find_module("COMP12345", Path(directory)).slug, "COMP12345_B")
+            self.assertEqual(find_module("MATH54321", Path(directory)).slug, "MATH12345_A")
+            with self.assertRaises(NotFoundError):
+                find_module("COMP54321", Path(directory))
+            # The number alone names it in every department.
+            with self.assertRaisesRegex(InvalidQueryError, "matches multiple catalogs"):
+                find_module("12345", Path(directory))
+
     def test_folder_name_is_case_insensitive(self):
         self.assertEqual("MATH50001_Analysis_II", find_module("math50001_analysis_ii").slug)
 
@@ -144,12 +186,24 @@ class FindModuleTests(unittest.TestCase):
             ):
                 find_module("12345", Path(directory))
 
-    def test_real_module_codes_each_find_one_catalog(self):
+    def test_real_module_codes_find_their_catalogs(self):
+        # A module whose notes come in several parts (such as Linear Algebra
+        # and Groups) has a catalog per part, so its code names them all and
+        # the user must choose one by folder name.
+        catalogs_by_code = {}
         for catalog in discover_modules():
             codes = [catalog.slug[4:9]] + [code for code, _ in catalog.aliases]
             for code in codes:
-                with self.subTest(code=code):
-                    self.assertEqual(find_module(code).slug, catalog.slug)
+                catalogs_by_code.setdefault(code, []).append(catalog.slug)
+        for code, slugs in catalogs_by_code.items():
+            with self.subTest(code=code):
+                if len(slugs) == 1:
+                    self.assertEqual(find_module(code).slug, slugs[0])
+                else:
+                    with self.assertRaisesRegex(InvalidQueryError, "matches multiple catalogs"):
+                        find_module(code)
+                for slug in slugs:
+                    self.assertEqual(find_module(slug).slug, slug)
 
     def test_jmc_module_codes_find_the_shared_catalogs(self):
         for code, slug in [

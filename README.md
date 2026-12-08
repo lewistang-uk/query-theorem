@@ -18,14 +18,14 @@ List the available modules:
 python -m maths_modules
 ```
 
-Name a module by its five-digit number (or another code listed in its
-`aliases`, such as `50012` for the linear algebra catalog) or by its folder
-name, then give result numbers (`12.10`) or chapter numbers (`12`). Results
+Name a module by its full code, such as `MATH50001` (or another code listed
+in its `aliases`, such as `MATH50012` for the linear algebra catalog), by the
+five-digit number alone (`50001`), or by its folder name, then give result numbers (`12.10`) or chapter numbers (`12`). Results
 are printed in the order requested, even across chapters. With no numbers, the
 whole module is printed.
 
 ```powershell
-python query_statement.py 50001 1.59
+python query_statement.py MATH50001 1.59
 python query_statement.py 50003 12.15 12.4
 python query_statement.py 50003 12
 python query_statement.py 50003
@@ -72,7 +72,9 @@ python -m pip install -r requirements.txt
 python -m streamlit run app/streamlit.py
 ```
 
-Pick a module in the sidebar, then a mode: **Explore** or **Flashcards**.
+The home page searches every module and shows each one as a card, by year.
+On a module's page the sidebar lists the modules by year, under a link back
+home, and the page has two modes: **Explore** or **Flashcards**.
 
 In Explore, an empty search box shows one chapter of results at a time,
 with LaTeX rendered; choose another chapter from the list, step to the next
@@ -94,7 +96,9 @@ indirectly. Search results are shown without similarity scores.
 Flashcards show one result at a time with its statement hidden. Reveal it,
 say whether you knew it, and at the end of the round go through the ones you
 missed again. A round can cover one chapter or all of them, some kinds only,
-or only named results.
+or only named results, or your own selection: in Explore, the checkbox on a
+card adds it, and **Select all** adds a whole chapter, search or list of typed
+numbers. **Study as flashcards** then starts a round on what you selected.
 
 Keyboard shortcuts: **←** and **→** step through chapters, or through
 results on a details page, and **Esc** goes back. In flashcards, **Space**
@@ -165,7 +169,8 @@ The catalog format is versioned and uses these fields:
 
 - Top level: `schema_version` (currently `1`), `name`, and `chapters`, plus
   an optional `aliases` object (see below).
-- Chapter: integer `number`, `title`, and a `results` array.
+- Chapter: integer `number` (or a part number, see below), `title`, and a
+  `results` array.
 - Result: string `number`, `kind`, `name`, and `description`, plus an optional
   `prerequisites` array of result-number strings.
 
@@ -179,8 +184,9 @@ theorem states $...$"): search only sees text, and ignores LaTeX commands
 such as `\frac`.
 
 When another module shares a catalog's content, list its code under
-`aliases`, mapping each five-digit code to that module's name. The code then
-finds the catalog too, and `python -m maths_modules` lists it under the
+`aliases`, mapping each five-digit number to that module's name; it is read
+in the catalog's own department, so `50012` in a MATH catalog means
+MATH50012. The code then finds the catalog too, and `python -m maths_modules` lists it under the
 catalog. For example, MATH50003 Linear Algebra and Numerical Analysis contains
 MATH50012 Linear Algebra for JMC:
 
@@ -192,6 +198,18 @@ A code that finds more than one catalog is rejected as ambiguous. That is
 deliberate for a module split across catalogs: once Numerical Analysis has
 its own catalog with `"aliases": {"50003": ...}`, the code `50003` will
 ask the user to choose between `50012` and `50016`.
+
+When a module's notes come in parts that each start their own numbering
+(MATH40003 Linear Algebra and Groups has Term 1 notes, Term 2 linear algebra
+notes and Groups notes), the parts share one catalog and every part after the
+first puts a capital letter before its numbers: chapter `"G2"` and result
+`"G2.1"` are chapter 2 and result 2.1 of the Groups notes. Numbers still match
+their notes, and a letter may be typed in either case (`g2.1`).
+
+Notes that count each kind separately (Definition 1, Lemma 1, Proposition 1)
+put the kind's letter before the number in the same way: `"D1"`, `"L1"` and
+`"P1"`. Typed alone, `L1` means chapter L1 if the catalog has one, and
+otherwise the result L1.
 
 Prerequisites must refer to results in the same catalog. They represent direct
 numbered-result dependencies; include definitions or other unnumbered
