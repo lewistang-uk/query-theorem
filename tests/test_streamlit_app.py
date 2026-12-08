@@ -85,7 +85,7 @@ class StreamlitAppTests(unittest.TestCase):
     def test_details_show_both_directions_of_the_dependency_graph(self):
         app = self.start(module="50001")
         self.search(app, "heine borel")
-        app.button(key="search-open-2.142").click().run()
+        app.button(key="search-MATH50001_Analysis_II-2.142-open").click().run()
 
         self.assertEqual(app.query_params["result"], "2.142")
         labels = [button.label for button in app.button]
@@ -102,6 +102,78 @@ class StreamlitAppTests(unittest.TestCase):
         self.assertEqual(app.session_state.module, "MATH50003_Lin_Alg")
         self.assertIn("### Cyclic Decomposition Theorem", [m.value for m in app.markdown])
 
+
+    def badges(self, app):
+        return [m.value for m in app.markdown if "badge[" in m.value]
+
+    def test_kind_filter_hides_other_kinds(self):
+        app = self.start(module="50003")
+        app.selectbox(key="chapter-MATH50003_Lin_Alg").set_value(12).run()
+        app.pills(key="kinds-MATH50003_Lin_Alg").set_value(["Theorem"]).run()
+
+        self.assertEqual(
+            self.badges(app),
+            [":blue-badge[Theorem 12.6]", ":blue-badge[Theorem 12.10]"],
+        )
+
+    def test_chapter_choice_survives_opening_a_result(self):
+        app = self.start(module="50003")
+        app.selectbox(key="chapter-MATH50003_Lin_Alg").set_value(12).run()
+        app.button(key="browse-MATH50003_Lin_Alg-12.6-open").click().run()
+        app.button[0].click().run()  # Back
+
+        self.assertEqual(
+            app.subheader[0].value,
+            "Chapter 12 · Cyclic Decomposition and Rational Canonical Form",
+        )
+
+    def test_details_list_indirect_prerequisites_and_offer_latex(self):
+        app = self.start(module="50001", result="2.142")
+
+        # 2.135 uses 2.50, so Heine-Borel depends on it indirectly.
+        self.assertIn("Theorem 2.50", [button.label for button in app.button])
+        self.assertIn("\\begin{theorem}[Heine-Borel Theorem]", app.code[0].value)
+
+    def test_all_modules_search_groups_by_module(self):
+        app = self.start(module="50003")
+        self.search(app, "taylor")
+        app.toggle(key="everywhere").set_value(True).run()
+
+        self.assertIn("#### MATH 50001 - Analysis II", [m.value for m in app.markdown])
+        self.assertEqual(app.query_params["all"], "1")
+
+        # Opening a match from another module switches to that module, and
+        # going back returns to the same search.
+        app.button(key="everywhere-MATH50001_Analysis_II-1.56-open").click().run()
+        self.assertEqual(app.session_state.module, "MATH50001_Analysis_II")
+        app.button[0].click().run()
+        self.assertIn("#### MATH 50001 - Analysis II", [m.value for m in app.markdown])
+
+    def press(self, app, label):
+        [button for button in app.button if button.label == label][0].click().run()
+        self.assertFalse(app.exception)
+
+    def test_flashcards_run_a_round_and_repeat_the_missed_ones(self):
+        app = self.start(module="50003", mode="cards")
+        app.selectbox(key="cards-chapter-MATH50003_Lin_Alg").set_value(7).run()
+
+        # Chapter 7 has two results; miss one and know the other.
+        self.press(app, "Show statement")
+        self.press(app, "Missed it")
+        self.press(app, "Show statement")
+        self.press(app, "Knew it")
+        self.assertIn("1 known, 1 to review", app.warning[0].value)
+
+        self.press(app, "Review the 1 missed")
+        self.assertIn("Card 1 of 1", app.get("progress")[0].proto.text)
+
+    def test_flashcards_keep_the_search_for_later(self):
+        app = self.start(module="50003")
+        self.search(app, "jordan")
+        app.segmented_control(key="mode").set_value("cards").run()
+        app.segmented_control(key="mode").set_value("explore").run()
+
+        self.assertEqual(app.session_state.query, "jordan")
 
 if __name__ == "__main__":
     unittest.main()

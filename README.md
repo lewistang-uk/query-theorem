@@ -50,23 +50,36 @@ python -m pip install -r requirements.txt
 python -m streamlit run app/streamlit.py
 ```
 
-Pick a module in the sidebar. With an empty search box the page shows one
-chapter of results at a time, with LaTeX rendered; choose another chapter
-from the list, step to the next one, or pick "All chapters" (slower, as it
-draws the whole module). Type in the search box to
-narrow it down:
+Pick a module in the sidebar, then a mode: **Explore** or **Flashcards**.
 
-- words search names and statements (`spectral theorem`);
+In Explore, an empty search box shows one chapter of results at a time,
+with LaTeX rendered; choose another chapter from the list, step to the next
+one, or pick "All chapters" (slower, as it draws the whole module). Type in
+the search box to narrow it down:
+
+- words search names and statements (`spectral theorem`); turn on
+  **All modules** to search every module, grouped by module;
 - numbers jump to results or chapters, in the order typed (`12.6 12.4`, `12`);
 - a command-line query switches module too (`50001 1.59`,
   `50003 -m cyclic decomposition`).
 
-Each result card links to the results it uses. **Details** opens a result
+The buttons above the results show only some kinds (Theorems, Lemmas and
+so on). Each result card links to the results it uses, and its copy icon
+gives the result as a LaTeX theorem environment. **Details** opens a result
 with what it depends on, what depends on it, and everything it depends on
-indirectly; the arrows step through the module in order. The address bar
-keeps the module, search and open result (`?module=50001&result=2.142`), so
-any view can be bookmarked or shared. Search results are shown without
-similarity scores.
+indirectly. Search results are shown without similarity scores.
+
+Flashcards show one result at a time with its statement hidden. Reveal it,
+say whether you knew it, and at the end of the round go through the ones you
+missed again. A round can cover one chapter or all of them, some kinds only,
+or only named results.
+
+Keyboard shortcuts: **←** and **→** step through chapters, or through
+results on a details page, and **Esc** goes back. In flashcards, **Space**
+shows the statement and **Y** or **N** answers.
+
+The address bar keeps the module, mode, search and open result
+(`?module=50001&result=2.142`), so any view can be bookmarked or shared.
 
 The app has a light and a dark theme and follows the system setting. To
 choose one, open the menu at the top right (⋮) and pick Light, Dark or
