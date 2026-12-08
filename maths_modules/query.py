@@ -12,12 +12,13 @@ from pathlib import Path
 from typing import Iterable, List, Optional, Tuple
 
 from .catalog import CATALOGS_ROOT, ModuleCatalog, find_module
-from .errors import InvalidQueryError
+from .errors import InvalidQueryError, NotFoundError
 from .formatting import Item, format_catalog, format_items, format_search
 from .search import DEFAULT_LIMIT, search_catalog
 
-# A number without a dot ("12") means a whole chapter; "12.10" is a result.
-CHAPTER_NUMBER_PATTERN = re.compile(r"[0-9]+")
+# A number without a dot ("12", or "G2" with a part letter) means a whole
+# chapter; "12.10" and "G2.1" are results.
+CHAPTER_NUMBER_PATTERN = re.compile(r"[A-Za-z]?[0-9]+")
 MATCH_FLAGS = ("-m", "--match")
 MATCH_USAGE = 'Use natural-language search as: 50003 -m "your phrase".'
 # "<module> -m <phrase>", where everything after the flag is the phrase.
@@ -60,7 +61,17 @@ def lookup(catalog: ModuleCatalog, numbers: Iterable[str]) -> List[Item]:
     for number in numbers:
         number = number.strip()
         if CHAPTER_NUMBER_PATTERN.fullmatch(number):
-            items.append(catalog.get_chapter(int(number)))
+            try:
+                items.append(catalog.get_chapter(number))
+            except NotFoundError:
+                # Notes that count each kind separately give results numbers
+                # like "L6" (Lemma 6), which look like a part's chapter.
+                if not number[:1].isalpha():
+                    raise
+                try:
+                    items.append(catalog.get_result(number))
+                except NotFoundError:
+                    raise NotFoundError("No chapter or result numbered {}.".format(number)) from None
         else:
             items.append(catalog.get_result(number))
     return items

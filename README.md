@@ -165,7 +165,8 @@ The catalog format is versioned and uses these fields:
 
 - Top level: `schema_version` (currently `1`), `name`, and `chapters`, plus
   an optional `aliases` object (see below).
-- Chapter: integer `number`, `title`, and a `results` array.
+- Chapter: integer `number` (or a part number, see below), `title`, and a
+  `results` array.
 - Result: string `number`, `kind`, `name`, and `description`, plus an optional
   `prerequisites` array of result-number strings.
 
@@ -192,6 +193,18 @@ A code that finds more than one catalog is rejected as ambiguous. That is
 deliberate for a module split across catalogs: once Numerical Analysis has
 its own catalog with `"aliases": {"50003": ...}`, the code `50003` will
 ask the user to choose between `50012` and `50016`.
+
+When a module's notes come in parts that each start their own numbering
+(MATH40003 Linear Algebra and Groups has Term 1 notes, Term 2 linear algebra
+notes and Groups notes), the parts share one catalog and every part after the
+first puts a capital letter before its numbers: chapter `"G2"` and result
+`"G2.1"` are chapter 2 and result 2.1 of the Groups notes. Numbers still match
+their notes, and a letter may be typed in either case (`g2.1`).
+
+Notes that count each kind separately (Definition 1, Lemma 1, Proposition 1)
+put the kind's letter before the number in the same way: `"D1"`, `"L1"` and
+`"P1"`. Typed alone, `L1` means chapter L1 if the catalog has one, and
+otherwise the result L1.
 
 Prerequisites must refer to results in the same catalog. They represent direct
 numbered-result dependencies; include definitions or other unnumbered

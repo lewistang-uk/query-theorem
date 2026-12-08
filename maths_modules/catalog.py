@@ -17,7 +17,7 @@ import re
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple, Union
 
 from .errors import CatalogError, InvalidQueryError, NotFoundError
 from .latex import check_math
@@ -32,6 +32,14 @@ CATALOG_FILENAME = "catalog.json"
 SUPPORTED_SCHEMA_VERSION = 1
 # An all-digit identifier is a module code such as "50003", not a folder name.
 MODULE_CODE_PATTERN = re.compile(r"[0-9]+")
+# A chapter number in a module whose notes come in parts: the part's capital
+# letter and the chapter's number in that part's notes, such as "G2".
+PART_CHAPTER_PATTERN = re.compile(r"[A-Z][0-9]+")
+
+
+def _normalize_part_letter(number: str) -> str:
+    """Capitalize a leading part letter, so "g2.1" is read as "G2.1"."""
+    return number[:1].upper() + number[1:] if number[:1].isalpha() else number
 
 
 @dataclass(frozen=True)
@@ -60,7 +68,9 @@ class Result:
 class Chapter:
     """A numbered chapter and its results, in lecture-note order."""
 
-    number: int
+    # An integer, or for a module whose notes come in parts, a capital
+    # letter naming the part and an integer, such as "G2" (see README.md).
+    number: Union[int, str]
     title: str
     results: Tuple[Result, ...]
 
@@ -136,8 +146,11 @@ class ModuleCatalog:
         return tuple(result for result in self.results if result.number in needed)
 
     def get_result(self, number: str) -> Result:
-        """Return the result with this number, or raise ``NotFoundError``."""
-        normalized_number = number.strip()
+        """Return the result with this number, or raise ``NotFoundError``.
+
+        A part letter may be typed in either case: "g2.1" finds "G2.1".
+        """
+        normalized_number = _normalize_part_letter(number.strip())
         try:
             return self.results_by_number[normalized_number]
         except KeyError:
@@ -149,8 +162,14 @@ class ModuleCatalog:
                 )
             ) from None
 
-    def get_chapter(self, number: int) -> Chapter:
-        """Return the chapter with this number, or raise ``NotFoundError``."""
+    def get_chapter(self, number: Union[int, str]) -> Chapter:
+        """Return the chapter with this number, or raise ``NotFoundError``.
+
+        ``number`` may be an integer or text: "12", or "g2" for "G2".
+        """
+        if isinstance(number, str):
+            number = number.strip()
+            number = int(number) if number.isdigit() else _normalize_part_letter(number)
         try:
             return self.chapters_by_number[number]
         except KeyError:
@@ -224,8 +243,13 @@ def _parse_chapter(data: object, context: str) -> Chapter:
         raise CatalogError("{} must be an object.".format(context))
     number = data.get("number")
     # bool is a subclass of int in Python, so ``true`` would otherwise pass.
-    if not isinstance(number, int) or isinstance(number, bool):
-        raise CatalogError("{} must contain an integer 'number'.".format(context))
+    is_integer = isinstance(number, int) and not isinstance(number, bool)
+    is_part_number = isinstance(number, str) and PART_CHAPTER_PATTERN.fullmatch(number)
+    if not (is_integer or is_part_number):
+        raise CatalogError(
+            "{} must contain an integer 'number', or a part letter and an "
+            "integer such as \"G2\".".format(context)
+        )
     title = _require_string(data, "title", context)
     results_data = data.get("results")
     if not isinstance(results_data, list):

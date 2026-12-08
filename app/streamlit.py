@@ -58,8 +58,10 @@ from maths_modules import (  # noqa: E402  (needs the path set up above)
 )
 
 
-# Typed numbers: chapters ("12") and results ("12.10", "1.8.6", "2.7b").
-NUMBER = re.compile(r"[0-9]+(?:\.[0-9A-Za-z]+)*")
+# Typed numbers: chapters ("12", "G2") and results ("12.10", "1.8.6", "2.7b",
+# "G2.1", "P2b"). A leading letter names a part of a module's notes, or a kind
+# in notes that count each kind separately (see README.md).
+NUMBER = re.compile(r"[A-Za-z]?[0-9]+[a-z]?(?:\.[0-9A-Za-z]+)*")
 # The first word of a command-line query names a module: a five-digit code
 # or a folder name such as MATH50003_Lin_Alg.
 MODULE_CODE = re.compile(r"[0-9]{5}")
@@ -107,6 +109,21 @@ def module_code(catalog: ModuleCatalog) -> str:
     """Return the five-digit code in a folder name such as MATH50003_Lin_Alg."""
     match = re.search(r"[0-9]{5}", catalog.slug)
     return match.group(0) if match else catalog.slug
+
+
+def url_module(catalog: ModuleCatalog) -> str:
+    """Name a catalog in the URL: by its code, unless the code is shared.
+
+    A module split across catalogs (such as Linear Algebra and Groups) has
+    one code for several catalogs, so a link uses the folder name instead.
+    """
+    code = module_code(catalog)
+    try:
+        if find_module(code).slug == catalog.slug:
+            return code
+    except QueryError:
+        pass
+    return catalog.slug
 
 
 def split_name(catalog: ModuleCatalog):
@@ -160,7 +177,7 @@ def keep_widget_state() -> None:
 
 def save_state_to_url(catalog: ModuleCatalog) -> None:
     """Mirror the current view in the URL, so it can be bookmarked."""
-    params = {"module": module_code(catalog)}
+    params = {"module": url_module(catalog)}
     if st.session_state.mode == FLASHCARDS:
         params["mode"] = FLASHCARDS
     else:
