@@ -1,15 +1,23 @@
 """The web app, driven headlessly with Streamlit's AppTest.
 
 Skipped when Streamlit is not installed, since the command line and the
-library do not need it.
+library do not need it, unless the REQUIRE_STREAMLIT environment variable
+is set (as in the GitHub Actions job for the app), where a missing
+Streamlit is an error.
+
+AppTest does not run JavaScript, so the scrolling (loading more cards and
+keeping the position) is only tested through the "Show more" button.
 """
 
+import os
 import unittest
 from pathlib import Path
 
 try:
     from streamlit.testing.v1 import AppTest
 except ImportError:  # pragma: no cover - depends on the environment
+    if os.environ.get("REQUIRE_STREAMLIT"):
+        raise
     AppTest = None
 
 
@@ -49,8 +57,31 @@ class StreamlitAppTests(unittest.TestCase):
             "Chapter 3 · Algebraic and geometric multiplicities of eigenvalues",
         )
 
+        # All chapters load a batch at a time, as the reader scrolls (or
+        # presses "Show more").
         app.selectbox(key="chapter-MATH50003_Lin_Alg").set_value("all").run()
+        self.assertLess(len(app.subheader), 15)
+        while self.more_buttons(app):
+            self.more_buttons(app)[0].click().run()
         self.assertEqual(len(app.subheader), 15)
+
+    def more_buttons(self, app):
+        return [b for b in app.button if b.label.startswith("Show more")]
+
+    def test_search_shows_every_match_a_batch_at_a_time(self):
+        app = self.start(module="50003")
+        self.search(app, "linear map")
+
+        caption = [c.value for c in app.caption if "most relevant first" in c.value][0]
+        total = int(caption.split()[0])
+        self.assertGreater(total, 15)
+        self.assertEqual(len(self.badges(app)), 15)
+        self.more_buttons(app)[0].click().run()
+        self.assertEqual(len(self.badges(app)), min(total, 30))
+
+        # Another search starts again from one batch.
+        self.search(app, "eigenvalue")
+        self.assertLessEqual(len(self.badges(app)), 15)
 
     def test_phrase_search_puts_the_named_theorem_first(self):
         app = self.start(module="50003")
