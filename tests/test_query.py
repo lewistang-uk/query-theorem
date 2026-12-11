@@ -55,7 +55,7 @@ class RunQueryTests(unittest.TestCase):
         self.assertTrue(result.startswith("Results for phrase 'cyclic decomposition':"))
         self.assertLess(
             result.index("Theorem 12.6 (Cyclic Decomposition Theorem)"),
-            result.index("Corollary 12.7:"),
+            result.index("Corollary 12.7 ("),
         )
         self.assertIn("Similarity:", result)
 

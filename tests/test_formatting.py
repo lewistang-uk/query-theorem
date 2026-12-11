@@ -71,7 +71,7 @@ class LatexExportTests(unittest.TestCase):
         )
 
     def test_unnamed_result_has_no_title(self):
-        latex = format_latex(find_module("50003").get_result("9.3"))
+        latex = format_latex(Result("9.3", "Proposition", "", "Statement."))
 
         self.assertIn("\\begin{proposition}\n", latex)
         self.assertTrue(latex.endswith("\\end{proposition}"))
